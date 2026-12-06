@@ -20,8 +20,8 @@ FocusScope {
     readonly property color muted: Qt.alpha(theme.foreground, 0.55)
     // What each series of a chart is drawn in.
     readonly property var tones: ({
-        speed: theme.accent, trend: theme.accent, accuracy: theme.colors.green, complexity: theme.colors.magenta,
-        fit: theme.colors.orange, target: theme.colors.yellow
+        speed: win.chartColor(theme.accent), trend: win.chartColor(theme.accent), accuracy: win.chartColor(theme.colors.green), complexity: win.chartColor(theme.colors.magenta),
+        fit: win.chartColor(theme.colors.orange), target: win.chartColor(theme.colors.yellow)
     })
     property string speedPeriod: "average"
     property string accuracyPeriod: "average"
@@ -347,8 +347,8 @@ FocusScope {
                                 : [0, 1, 2, 3, 4].map(i => root.percent(0.8 + i * 0.05, 0))
                             rightTicks: [0, 1, 2, 3, 4].map(i => root.percent(i / 4, 0))
                             lineHeight: win.rem
-                            speedColor: theme.colors.green
-                            thresholdColor: theme.colors.magenta
+                            speedColor: win.chartColor(theme.colors.green)
+                            thresholdColor: win.chartColor(theme.colors.magenta)
                             valueColor: theme.foreground
                             gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                             textColor: theme.foreground
@@ -625,9 +625,9 @@ FocusScope {
                     }
                     Repeater {
                         model: [
-                            { data: profile.keyHits, color: theme.colors.green, decimals: 0 },
-                            { data: profile.keyMisses, color: theme.colors.red, decimals: 0 },
-                            { data: profile.keyRatios, color: theme.colors.yellow, decimals: 2 }
+                            { data: profile.keyHits, color: win.chartColor(theme.colors.green), decimals: 0 },
+                            { data: profile.keyMisses, color: win.chartColor(theme.colors.red), decimals: 0 },
+                            { data: profile.keyRatios, color: win.chartColor(theme.colors.yellow), decimals: 2 }
                         ]
                         delegate: Item {
                             id: frequency
@@ -661,9 +661,9 @@ FocusScope {
                         Layout.fillWidth: true
                         prefix: qsTr("Bar color:")
                         items: [
-                            { color: theme.colors.green, text: qsTr("hit count") },
-                            { color: theme.colors.red, text: qsTr("miss count") },
-                            { color: theme.colors.yellow, text: qsTr("miss/hit ratio (relative miss frequency)") }
+                            { color: win.chartColor(theme.colors.green), text: qsTr("hit count") },
+                            { color: win.chartColor(theme.colors.red), text: qsTr("miss count") },
+                            { color: win.chartColor(theme.colors.yellow), text: qsTr("miss/hit ratio (relative miss frequency)") }
                         ]
                     }
                 }
@@ -690,8 +690,8 @@ FocusScope {
                         missHeatmap: profile.missHeatmap
                         splitHeatmap: true
                         normalizeHeatmap: true
-                        heatmapColor: Qt.alpha(theme.colors.green, 0.8)
-                        missColor: Qt.alpha(theme.colors.red, 0.8)
+                        heatmapColor: Qt.alpha(win.chartColor(theme.colors.green), 0.8)
+                        missColor: Qt.alpha(win.chartColor(theme.colors.red), 0.8)
                         font.pixelSize: 12
                         frameColor: "transparent"
                         keyColor: theme.colors.selection
@@ -703,8 +703,8 @@ FocusScope {
                         Layout.fillWidth: true
                         prefix: qsTr("Circle color:")
                         items: [
-                            { color: theme.colors.green, text: qsTr("hit count") },
-                            { color: theme.colors.red, text: qsTr("miss count") }
+                            { color: win.chartColor(theme.colors.green), text: qsTr("hit count") },
+                            { color: win.chartColor(theme.colors.red), text: qsTr("miss count") }
                         ]
                     }
                 }
@@ -730,7 +730,7 @@ FocusScope {
                         headerColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         borderColor: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
                         cellSize: win.rem * 1.5
-                        activeColor: theme.colors.blue
+                        activeColor: win.chartColor(theme.colors.blue)
                         activeTextColor: theme.foreground
                         font.pixelSize: win.rem * 0.75
 
@@ -770,7 +770,7 @@ FocusScope {
                                 color: (theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.03))
                                 Rectangle {
                                     anchors.fill: parent
-                                    color: Qt.alpha(theme.colors.blue, parent.modelData)
+                                    color: Qt.alpha(win.chartColor(theme.colors.blue), parent.modelData)
                                 }
                                 Label {
                                     anchors.centerIn: parent

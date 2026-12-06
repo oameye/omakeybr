@@ -144,9 +144,9 @@ Flickable {
         textColor: win.nameColor
         gridColor: win.separatorColor
         valueColor: win.valueColor
-        speedColor: theme.colors.green || theme.accent
-        thresholdColor: theme.colors.magenta || theme.accent
-        accuracyColor: theme.colors.red || win.errorColor
+        speedColor: win.chartColor(theme.colors.green)
+        thresholdColor: win.chartColor(theme.colors.magenta)
+        accuracyColor: win.chartColor(theme.colors.red || win.errorColor)
         emptyText: qsTr("Not enough data")
     }
 

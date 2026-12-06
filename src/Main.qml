@@ -83,6 +83,9 @@ ApplicationWindow {
     // keybr's palettes.less: --Name-color, --Value-color and the text input's
     // hit color, from the theme's foreground ("secondary") and background
     // ("primary"). Less's mix() weighs its first color.
+    // palettes.less `.use-chart-colors`: chart colors are mixed into the
+    // background not at all in light themes and halfway in dark ones.
+    function chartColor(c) { return mix(c || theme.accent, theme.background, theme.light ? 0 : 0.5) }
     readonly property color nameColor: lighten(theme.foreground, 0.2)
     readonly property color valueColor: darken(theme.foreground, 0.1)
     readonly property color hitColor: mix(theme.background, theme.foreground, 0.6)
