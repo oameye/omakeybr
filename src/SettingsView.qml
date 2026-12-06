@@ -252,23 +252,36 @@ FocusScope {
         implicitHeight: 2 * root.rem
         activeFocusOnTab: true
         opacity: enabled ? 1 : 0.7
+        // keybr's checkbox icon: a 1.5rem rounded outline in a 2rem box,
+        // with a thin check inside when it is on.
         Rectangle {
             id: box
-            width: 1.4 * root.rem
+            width: 1.5 * root.rem
             height: width
-            x: 0.3 * root.rem
+            x: 0.2 * root.rem
             y: (parent.height - height) / 2
             radius: 0.2 * root.rem
             color: "transparent"
             border.color: theme.accent
-            border.width: Math.max(1, Math.round(0.15 * root.rem))
-            Text {
-                anchors.centerIn: parent
+            border.width: Math.max(1, Math.round(0.17 * root.rem))
+            Canvas {
+                id: tick
+                anchors.fill: parent
                 visible: check.checked
-                text: "✓"
-                color: theme.accent
-                font.pixelSize: Math.round(1.1 * root.rem)
-                font.bold: true
+                property color tint: theme.accent
+                onTintChanged: requestPaint()
+                onWidthChanged: requestPaint()
+                onPaint: {
+                    const c = getContext("2d"), w = width
+                    c.reset()
+                    c.strokeStyle = tint
+                    c.lineWidth = box.border.width
+                    c.beginPath()
+                    c.moveTo(w * 0.22, w * 0.5)
+                    c.lineTo(w * 0.42, w * 0.7)
+                    c.lineTo(w * 0.8, w * 0.3)
+                    c.stroke()
+                }
             }
             FocusRing { target: check }
         }
@@ -295,7 +308,7 @@ FocusScope {
     component Check: KCheck {
         property string key
         objectName: key
-        checked: root.v[key]
+        checked: !!root.v[key]
         onToggled: on => settings.set(key, on)
     }
 
@@ -854,10 +867,12 @@ FocusScope {
     component TextProcessing: ColumnLayout {
         id: processing
         property string prefix
+        // The custom text's third box, in the same row as keybr has it.
+        property bool shuffle: false
         Layout.fillWidth: true
         spacing: root.rem
         RowLayout {
-            spacing: 2 * root.rem
+            spacing: root.rem
             Check {
                 key: processing.prefix + ".lettersOnly"
                 text: qsTr("Remove punctuation characters")
@@ -865,6 +880,11 @@ FocusScope {
             Check {
                 key: processing.prefix + ".lowercase"
                 text: qsTr("Transform to lowercase")
+            }
+            Check {
+                visible: processing.shuffle
+                key: processing.shuffle ? processing.prefix + ".randomize" : ""
+                text: qsTr("Shuffle words")
             }
         }
     }
@@ -977,6 +997,8 @@ FocusScope {
                     TextArea {
                         objectName: "wordListText"
                         readOnly: true
+                        topInset: 0
+                        bottomInset: 0
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
                         color: root.fg
@@ -1147,40 +1169,55 @@ FocusScope {
             // Custom text.
             ColumnLayout {
                 Layout.fillWidth: true
+                // It ends in a row of fields, which keybr follows by 1rem,
+                // not the 2rem after an explanation.
+                Layout.bottomMargin: -root.rem
                 visible: root.lessonType === "custom"
                 spacing: root.rem
-                Flow {
+                // keybr's Para: "Examples:" and the titles as link buttons,
+                // underlined in the text color and parted by commas.
+                Text {
+                    objectName: "customExamples"
                     Layout.fillWidth: true
-                    spacing: root.rem
-                    Txt {
-                        text: qsTr("Examples:")
-                        color: root.secondary
-                    }
-                    Repeater {
-                        model: catalog.customExamples
-                        delegate: Txt {
-                            required property var modelData
-                            text: modelData.title
-                            color: theme.accent
-                            font.underline: exampleHover.hovered
-                            HoverHandler { id: exampleHover; cursorShape: Qt.PointingHandCursor }
-                            TapHandler { onTapped: settings.set("lesson.customText.content", modelData.content) }
-                        }
-                    }
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.StyledText
+                    color: root.fg
+                    linkColor: root.fg
+                    font.pixelSize: root.labelSize
+                    text: qsTr("Examples:") + " " + catalog.customExamples.map((e, i) => "<a href=\"" + i + "\">" + root.escapeHtml(e.title) + "</a>").join(", ")
+                    onLinkActivated: link => settings.set("lesson.customText.content", catalog.customExamples[Number(link)].content)
+                    HoverHandler { cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor }
                 }
+                // The same textarea as the word list's, editable.
                 ScrollView {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 160
+                    Layout.preferredHeight: Math.round(10 * 0.85 * root.rem)
                     TextArea {
                         id: customText
                         objectName: "lesson.customText.content"
-                        placeholderText: qsTr("Custom text")
+                        // A plain placeholder: Material's floats up as a label.
+                        Text {
+                            x: customText.leftPadding
+                            y: customText.topPadding
+                            visible: customText.length === 0 && !customText.preeditText
+                            text: qsTr("Custom text")
+                            color: root.faint
+                            font: customText.font
+                        }
+                        topInset: 0
+                        bottomInset: 0
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
                         color: root.fg
-                        font.family: root.monoFamily
-                        font.pixelSize: root.labelSize
-                        background: Rectangle { color: root.surface; border.color: root.line }
+                        font.pixelSize: Math.round(0.85 * root.rem)
+                        leftPadding: root.rem
+                        rightPadding: root.rem
+                        topPadding: Math.round(0.5 * root.rem)
+                        bottomPadding: Math.round(0.5 * root.rem)
+                        background: Rectangle {
+                            color: theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.02)
+                            border.color: theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05)
+                        }
                         text: root.v["lesson.customText.content"]
                         // A lesson is made from every committed text, so wait for a pause in typing.
                         onTextChanged: {
@@ -1204,24 +1241,21 @@ FocusScope {
                         }
                     }
                 }
-                Txt {
-                    text: qsTr("%1 of %2").arg(customText.length.toLocaleString(Qt.locale(), 'f', 0)).arg((10000).toLocaleString(Qt.locale(), 'f', 0))
-                    font.pixelSize: 12
-                    color: root.secondary
-                }
-                Flow {
+                // keybr's FieldList: a 2rem row with the values centered in it.
+                Item {
                     Layout.fillWidth: true
-                    spacing: 2 * root.rem
+                    implicitHeight: Math.max(2 * root.rem, customStats.implicitHeight)
+                Flow {
+                    id: customStats
+                    width: parent.width
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: root.rem
                     Stat { name: qsTr("All words:"); value: catalog.customStats.count.toLocaleString(Qt.locale(), 'f', 0) }
                     Stat { name: qsTr("Unique words:"); value: catalog.customStats.unique.toLocaleString(Qt.locale(), 'f', 0) }
                     Stat { name: qsTr("Average word length:"); value: catalog.customStats.average.toLocaleString(Qt.locale(), 'f', 2) }
                 }
-                TextProcessing { prefix: "lesson.customText" }
-                Check {
-                    key: "lesson.customText.randomize"
-                    text: qsTr("Shuffle words")
                 }
-                Help { text: qsTr("Put words from the custom text in a random order.") }
+                TextProcessing { prefix: "lesson.customText"; shuffle: true }
             }
 
             // Source code.
@@ -1261,6 +1295,9 @@ FocusScope {
             // Numbers.
             ColumnLayout {
                 Layout.fillWidth: true
+                // A checkbox row is 0.2rem shorter than the range rows the
+                // fieldset's padding is measured against.
+                Layout.bottomMargin: -0.2 * root.rem
                 visible: root.lessonType === "numbers"
                 spacing: root.rem
                 Check {
@@ -1357,6 +1394,8 @@ FocusScope {
                         }
                     }
                     RowLayout {
+                        // As tall with the key as without it, as keybr's row is.
+                        Layout.minimumHeight: previewFocusKey.implicitHeight
                         Layout.fillWidth: true
                         spacing: root.rem
                         Txt {
@@ -1367,6 +1406,7 @@ FocusScope {
                             elide: Text.ElideRight
                         }
                         PreviewKey {
+                            id: previewFocusKey
                             visible: catalog.previewFocus !== ""
                             key: ({ label: catalog.previewFocus, included: true, focused: true, forced: false, confidence: -1 })
                         }
