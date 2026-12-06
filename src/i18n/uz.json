@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Harflarni shunday saralangki, avval asosiy qatordagi harflar, so‘ng yuqori qatordagi harflar, oxirida qolgan barcha harflar kelsin. Asosiy qator — CapsLock tugmali qator. Yuqori qator — Tab tugmali qator. Barmoqlar asosiy qatordan uzoqlashmasa, terish osonroq va tezroq bo‘ladi. Bu xususiyat Dvorak yoki Colemak kabi optimallashtirilgan terilmalarda eng yaxshi ishlaydi. Qwerty terilmasida asosiy qatordagi yagona unli — A, bu so‘z tanlovini keskin cheklaydi va algoritm odatdagidan ko‘proq soxta so‘zlardan foydalanadi.",
   "Sort letters in the order of keyboard keys": "Harflarni klaviatura tugmalari tartibida saralash",
   "Sound theme:": "Tovush mavzusi:",
-  "Sounds": "Tovushlar",
   "Source code": "Manba kodi",
   "Space skips words": "Probel so‘zlarni o‘tkazib yuboradi",
   "Speed": "Tezlik",

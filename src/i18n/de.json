@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Ordnen Sie die Buchstaben so, dass die Buchstaben aus der Startzeile zuerst kommen, dann die Buchstaben aus der oberen Reihe und schließlich alle verbleibenden Buchstaben. Die Startzeile ist die Reihe mit der Feststelltaste. Die obere Reihe ist die Reihe mit der Tabulatortaste. Es ist einfacher und schneller zu tippen, wenn Ihre Finger nicht von der Startzeile weg bewegt werden müssen. Diese Funktion funktioniert am besten mit optimierten Layouts wie Dvorak oder Colemak. Im Qwerty-Layout ist das einzige Vokal in der Startzeile das A, was die Auswahl an Wörtern stark einschränkt, und der Algorithmus wird mehr Pseudowörter als üblich verwenden.",
   "Sort letters in the order of keyboard keys": "Sortiere Buchstaben in der Reihenfolge der Tastaturtasten",
   "Sound theme:": "Soundthema:",
-  "Sounds": "Sounds",
   "Source code": "Quellcode",
   "Space skips words": "Wörter mit Leertaste überspringen",
   "Speed": "Geschwindigkeit",

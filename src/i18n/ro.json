@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Sortați literele astfel încât literele din rândul de bază să vină primele, apoi literele din rândul de sus și, în final, toate celelalte litere. Rândul de bază este rândul cu tasta CapsLock. Rândul de sus este rândul cu tasta Tab. Se tastează mai ușor și mai repede când degetele nu trebuie să se depărteze de rândul de bază. Această funcție funcționează cel mai bine cu aranjamente optimizate, precum Dvorak sau Colemak. În aranjamentul Qwerty, singura vocală din rândul de bază este A, ceea ce limitează sever alegerea cuvintelor, iar algoritmul va folosi mai multe pseudocuvinte decât de obicei.",
   "Sort letters in the order of keyboard keys": "Sortează literele în ordinea tastelor tastaturii",
   "Sound theme:": "Temă de sunete:",
-  "Sounds": "Sunete",
   "Source code": "Cod sursă",
   "Space skips words": "Spațiul sare peste cuvinte",
   "Speed": "Viteză",

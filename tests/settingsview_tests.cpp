@@ -218,6 +218,51 @@ private slots:
         }
     }
 
+    void lessonPreviewFollowsTheSettings() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        SettingsCatalog catalog(&settings);
+        QSignalSpy spy(&catalog, &SettingsCatalog::previewChanged);
+
+        // Guided: the first letters in lesson, one focused, and a text.
+        const QString guided = catalog.previewText();
+        QVERIFY(guided.size() > 20);
+        QVERIFY(!catalog.previewKeys().isEmpty());
+        QVERIFY(!catalog.previewFocus().isEmpty());
+        QCOMPARE(catalog.previewText(), guided); // A fixed seed.
+
+        // A lesson setting changes the text, and says so.
+        QVERIFY(settings.set("lesson.guided.naturalWords", false));
+        QVERIFY(spy.count() >= 1);
+        QVERIFY(catalog.previewText() != guided);
+        QVERIFY(settings.set("lesson.guided.naturalWords", true));
+        QCOMPARE(catalog.previewText(), guided);
+        const QString before = catalog.previewText();
+        QVERIFY(settings.set("lesson.length", 1.0));
+        QVERIFY(catalog.previewText().size() > before.size());
+        QVERIFY(settings.set("lesson.length", 0.0));
+        QVERIFY(settings.set("lesson.capitals", 1.0));
+        QVERIFY(catalog.previewText() != before);
+        QVERIFY(settings.set("lesson.capitals", 0.0));
+
+        // Another lesson type, another text and key set.
+        QVERIFY(settings.set("lesson.type", "numbers"));
+        QVERIFY(catalog.previewText() != guided);
+        QVERIFY(catalog.previewText().at(0).isDigit());
+        QVERIFY(settings.set("lesson.type", "wordlist"));
+        QVERIFY(catalog.wordListStats().value("count").toInt() > 100);
+        QVERIFY(catalog.wordListText().contains(", "));
+        QVERIFY(settings.set("lesson.wordList.wordListSize", 50));
+        QCOMPARE(catalog.wordListStats().value("count").toInt(), 50);
+
+        // The custom text's statistics.
+        QVERIFY(settings.set("lesson.customText.content", "The cat and the hat."));
+        const QVariantMap stats = catalog.customStats();
+        QCOMPARE(stats.value("count").toInt(), 5);
+        QCOMPARE(stats.value("unique").toInt(), 4);
+        QCOMPARE(stats.value("average").toDouble(), 3.0 + 0.0);
+    }
+
     void catalogKnowsBooksAndCode() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));
@@ -541,6 +586,16 @@ private slots:
         for (const char c : QByteArray("hello there"))
             QTest::keyClick(app.window, c);
         QTRY_COMPARE(app.settings.text("lesson.customText.content"), QString("hello there"));
+
+        // The preview follows the lesson options.
+        app.click("lesson.type:guided");
+        QTRY_COMPARE(app.settings.text("lesson.type"), QString("guided"));
+        QQuickItem *previewText = app.find("previewText");
+        QVERIFY(previewText);
+        const QString shown = previewText->property("text").toString();
+        QVERIFY(!shown.isEmpty());
+        QVERIFY(app.settings.set("lesson.guided.naturalWords", false));
+        QTRY_VERIFY(previewText->property("text").toString() != shown);
 
         // The explanations can be hidden.
         QVERIFY(app.settings.boolean("prefs.settings.explain"));

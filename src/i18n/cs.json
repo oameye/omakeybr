@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Písmena jsou seřazena tak, aby na prvním místě byla písmena ze základní řady, poté písmena z horní řady a nakonec všechna zbývající písmena. Základní řada je řádek s klávesou CapsLock. Horní řada je řádek s klávesou Tab. Je snazší a rychlejší psát, když se vaše prsty nemusí opustit základní řadu. Tato funkce funguje nejlépe s optimalizovanými rozvrženími, jako je Dvorak nebo Colemak. V rozložení Qwerty je jedinou samohláskou na základní řadě A, takže to výrazně omezuje výběr slov a algoritmus bude používat více pseudoslov než obvykle.",
   "Sort letters in the order of keyboard keys": "Seřadit písmena v pořadí klávesnice",
   "Sound theme:": "Zvukový motiv:",
-  "Sounds": "Zvuky",
   "Source code": "Zdrojový Kód",
   "Space skips words": "Mezera přeskakuje slova",
   "Speed": "Rychlost psaní",

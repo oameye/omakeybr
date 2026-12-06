@@ -222,7 +222,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Sórtáil litreacha sa chaoi is go dtagann na litreacha ón tsraith bhaile ar dtús, ansin na litreacha ón tsraith uachtarach, agus ar deireadh na litreacha go léir atá fágtha. Is í an tsraith bhaile an tsraith leis an eochair CapsLock. Is é an tsraith uachtarach an tsraith leis an eochair Cluaisín. Tá sé níos éasca agus níos tapúla clóscríobh a dhéanamh nuair nach gá do mhéara bogadh ar shiúl ón tsraith bhaile. Is fearr a oibríonn an ghné seo le leagan amach optamaithe, cosúil le Dvorak nó Colemak. I leagan amach Qwerty, is é A an t-aon ghuta ar an tsraith bhaile, agus mar sin cuireann sé teorainn mhór ar rogha na bhfocal, agus úsáidfidh an algartam níos mó focail bhréige ná mar is gnách.",
   "Sort letters in the order of keyboard keys": "Sórtáil litreacha in ord eochracha méarchláir",
   "Sound theme:": "Téama fuaime:",
-  "Sounds": "Fuaimeanna",
   "Source code": "Cód Foinse",
   "Space skips words": "Scipeann spás focail",
   "Speed": "Luas",

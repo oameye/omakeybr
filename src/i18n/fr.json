@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Trier les lettres en prenant d’abord la rangée de repos, puis celles de la rangée du haut, puis les lettres restantes. La rangée de repos est celle qui contient la touche Verr. Maj. La rangée du haut est celle qui contient la touche Tab. Il est plus facile de taper quand les doigts tappent seulement sur les touches de la rangée de repos. Cette fonctionalité est particulièrement efficace avec les dispositions optimisées, par exemple Dvorak ou Colemak. Sur une disposition Qwerty standard, la seule voyelle de la rangée de repos est le A, ce qui limite les mots possibles, et force l’algorithme a utiliser plus de pseudo-mots.",
   "Sort letters in the order of keyboard keys": "Trier les lettres selon l’ordre du clavier",
   "Sound theme:": "Thème sonore:",
-  "Sounds": "Sons",
   "Source code": "Code source",
   "Space skips words": "L’espace saute les mots",
   "Speed": "Vitesse",

@@ -194,7 +194,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Sắp xếp các chữ cái sao cho chữ ở hàng cơ sở đứng trước, rồi đến hàng trên, và cuối cùng là tất cả các chữ còn lại. Hàng cơ sở là hàng có phím CapsLock. Hàng trên là hàng có phím Tab. Gõ dễ hơn và nhanh hơn khi các ngón tay không phải rời hàng cơ sở. Tính năng này hoạt động tốt nhất với các bố cục tối ưu như Dvorak hoặc Colemak. Trong bố cục Qwerty, nguyên âm duy nhất ở hàng cơ sở là A, nên việc chọn từ bị hạn chế nặng và thuật toán sẽ dùng nhiều từ giả hơn bình thường.",
   "Sort letters in the order of keyboard keys": "Sắp xếp chữ cái theo thứ tự các phím trên bàn phím",
   "Sound theme:": "Chủ đề âm thanh:",
-  "Sounds": "Âm thanh",
   "Source code": "Mã nguồn",
   "Space skips words": "Phím cách bỏ qua từ",
   "Speed": "Tốc độ",

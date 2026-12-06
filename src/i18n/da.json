@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Sortér bogstaverne, så bogstaverne fra hjemmerækken kommer først, derefter dem fra øverste række og til sidst alle de øvrige. Hjemmerækken er rækken med Caps Lock-tasten. Øverste række er rækken med Tab-tasten. Det er lettere og hurtigere at skrive, når fingrene ikke skal forlade hjemmerækken. Funktionen virker bedst med optimerede layouts som Dvorak eller Colemak. I Qwerty er A det eneste vokalbogstav på hjemmerækken, så udvalget af ord bliver meget lille, og algoritmen bruger flere pseudo-ord end ellers.",
   "Sort letters in the order of keyboard keys": "Sortér bogstaver efter tasternes rækkefølge",
   "Sound theme:": "Lydtema:",
-  "Sounds": "Lyde",
   "Source code": "Kildekode",
   "Space skips words": "Mellemrum springer ord over",
   "Speed": "Hastighed",

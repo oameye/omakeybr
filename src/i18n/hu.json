@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Rendezze a betűket olyan módon, hogy a home row betűi jönnek először, aztán a felső sorból a betűk, és végül az összes kimaradt betű. A home row az a sor a CapsLock billentyűvel. A felső sor az a sor a Tab billentyűvel. Könnyebb és gyorsabb gépelni, mikor az ujjainak nem kell elmozdulnia a home row-ról. Ez a funkció legjobban az optimalizált kiosztásoknál működik, mint Dvorak vagy Colemak. A Qwerty kiosztásban, az egyetlen magánhangzó a home row-n az A, szóval ez nagyban korlátozza a szavak választékát, és az algoritmus az átlagosnál több álszót fog használni.",
   "Sort letters in the order of keyboard keys": "Betűk a billentyűzeti billentyű sorrendbe rendezése",
   "Sound theme:": "Hang téma:",
-  "Sounds": "Hangok",
   "Source code": "Forráskód",
   "Space skips words": "A szóköz kihagyja a szavakat",
   "Speed": "Sebesség",

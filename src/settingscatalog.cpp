@@ -2,10 +2,17 @@
 
 #include <QLocale>
 #include <QRegularExpression>
+#include <QSet>
+#include <QTextBoundaryFinder>
+
+#include <algorithm>
 
 #include "code.h"
 #include "content.h"
+#include "keyboard.h"
 #include "layout.h"
+#include "lessons.h"
+#include "rng.h"
 #include "phoneticmodel.h"
 #include "settings.h"
 #include "translator.h"
@@ -63,6 +70,10 @@ QString SettingsCatalog::layoutName(const QString &name) {
 SettingsCatalog::SettingsCatalog(Settings *settings, Translator *translator, QObject *parent)
     : QObject(parent), m_settings(settings) {
     connect(m_settings, &Settings::changed, this, [this](const QString &key) {
+        if (key.startsWith(QLatin1String("keyboard.")) || key.startsWith(QLatin1String("lesson."))) {
+            m_previewValid = false;
+            emit previewChanged();
+        }
         if (key.startsWith(QLatin1String("keyboard.")))
             emit keyboardChanged();
         else if (key.startsWith(QLatin1String("lesson.books.")) || key == QLatin1String("lesson.code.syntax"))
@@ -73,6 +84,8 @@ SettingsCatalog::SettingsCatalog(Settings *settings, Translator *translator, QOb
             emit namesChanged();
             emit keyboardChanged();
             emit lessonChanged();
+            m_previewValid = false;
+            emit previewChanged();
         });
 }
 
@@ -259,6 +272,116 @@ QString SettingsCatalog::paragraphPreview() const {
         return {};
     const QString text = all.at(index);
     return text.size() > 600 ? text.left(600) + QStringLiteral("…") : text;
+}
+
+void SettingsCatalog::buildPreview() const {
+    m_previewValid = true;
+    m_previewKeys.clear();
+    m_previewFocus.clear();
+    m_previewText.clear();
+    m_wordListText.clear();
+    m_wordListStats = {{"count", 0}, {"average", 0.0}};
+    const LessonSettings lessonSettings = m_settings->lessonSettings();
+    const KeyboardOptions opts = options();
+    // As Backend::rebuild: the keyboard's letters, and a book's own language.
+    const Keyboard keyboard(opts.keyboard());
+    const WeightedCodePointSet codePoints = keyboard.getCodePoints();
+    QSet<CodePoint> typeable;
+    QHash<CodePoint, int> weights;
+    for (CodePoint c : codePoints.codePoints()) {
+        typeable.insert(c);
+        weights.insert(c, codePoints.weight(c));
+    }
+    typeable.insert(0x20);
+    QString languageId = opts.language().id;
+    if (lessonSettings.type == LessonType::Books)
+        if (const Book *book = findBook(lessonSettings.book))
+            languageId = book->languageId;
+    const Language language = Language::find(languageId).value_or(Language{languageId});
+    auto model = PhoneticModel::load(language);
+    if (!model)
+        return;
+    const auto lesson = makeLesson(lessonSettings, model, loadWordList(language.id), typeable);
+    if (!lesson)
+        return;
+    if (const auto *words = dynamic_cast<const WordListLesson *>(lesson.get())) {
+        m_wordListText = words->wordList().join(QStringLiteral(", "));
+        qsizetype length = 0;
+        for (const QString &word : words->wordList())
+            length += word.size();
+        const qsizetype n = words->wordList().size();
+        m_wordListStats = {{"count", static_cast<int>(n)}, {"average", n > 0 ? double(length) / n : 0.0}};
+    }
+    lesson->setKeyWeights(weights);
+    const LessonKeys keys = lesson->update(KeyStatsMap(lesson->letters()));
+    for (const LessonKey &k : keys.keys())
+        m_previewKeys << QVariantMap{{"label", k.letter.label},
+                                     {"codePoint", static_cast<int>(k.letter.codePoint)},
+                                     {"included", k.included},
+                                     {"focused", k.focused},
+                                     {"forced", k.forced},
+                                     {"confidence", k.confidence.value_or(-1)}};
+    if (const LessonKey *focused = keys.focused())
+        m_previewFocus = focused->letter.label;
+    Lcg rng(123);
+    m_previewText = lesson->generate(keys, rng);
+}
+
+QVariantList SettingsCatalog::previewKeys() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_previewKeys;
+}
+
+QString SettingsCatalog::previewFocus() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_previewFocus;
+}
+
+QString SettingsCatalog::previewText() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_previewText;
+}
+
+QString SettingsCatalog::wordListText() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_wordListText;
+}
+
+QVariantMap SettingsCatalog::wordListStats() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_wordListStats;
+}
+
+// `textStatsOf` in textstats.ts: words are the word-like segments, lowercased,
+// their length counted in graphemes.
+QVariantMap SettingsCatalog::customStats() const {
+    const QString text = m_settings->text("lesson.customText.content").normalized(QString::NormalizationForm_C);
+    const QLocale locale(options().language().id.left(2));
+    QSet<QString> unique;
+    int words = 0;
+    qsizetype letters = 0;
+    QTextBoundaryFinder finder(QTextBoundaryFinder::Word, text);
+    for (qsizetype start = 0, end; (end = finder.toNextBoundary()) != -1; start = end) {
+        const QString segment = text.mid(start, end - start);
+        const bool wordLike = std::any_of(segment.cbegin(), segment.cend(), [](QChar c) { return c.isLetterOrNumber(); });
+        if (!wordLike)
+            continue;
+        ++words;
+        const QString word = locale.toLower(segment);
+        unique.insert(word);
+        QTextBoundaryFinder graphemes(QTextBoundaryFinder::Grapheme, word);
+        int length = 0;
+        while (graphemes.toNextBoundary() != -1)
+            ++length;
+        letters += length;
+    }
+    return {{"count", words}, {"unique", static_cast<int>(unique.size())},
+            {"average", words > 0 ? double(letters) / words : 0.0}};
 }
 
 void SettingsCatalog::apply(const KeyboardOptions &options) {
