@@ -12,6 +12,9 @@
 #include "keyboard.h"
 #include "layout.h"
 #include "lessons.h"
+#include "resultio_ids.h"
+#include "resultstats.h"
+#include "resultstore.h"
 #include "rng.h"
 #include "phoneticmodel.h"
 #include "settings.h"
@@ -68,8 +71,13 @@ QString SettingsCatalog::layoutName(const QString &name) {
     return out + name.mid(last);
 }
 
-SettingsCatalog::SettingsCatalog(Settings *settings, Translator *translator, QObject *parent)
-    : QObject(parent), m_settings(settings) {
+SettingsCatalog::SettingsCatalog(Settings *settings, Translator *translator, ResultStore *store, QObject *parent)
+    : QObject(parent), m_settings(settings), m_store(store) {
+    if (m_store)
+        connect(m_store, &ResultStore::resultsChanged, this, [this] {
+            m_previewValid = false;
+            emit previewChanged();
+        });
     connect(m_settings, &Settings::changed, this, [this](const QString &key) {
         if (key.startsWith(QLatin1String("keyboard.")) || key.startsWith(QLatin1String("lesson."))) {
             m_previewValid = false;
@@ -329,7 +337,19 @@ void SettingsCatalog::buildPreview() const {
         m_wordListStats = {{"count", static_cast<int>(n)}, {"average", n > 0 ? double(length) / n : 0.0}};
     }
     lesson->setKeyWeights(weights);
-    const LessonKeys keys = lesson->update(KeyStatsMap(lesson->letters()));
+    // `Lesson.filter` in upstream: the results of this layout family, repaired
+    // as Backend::rebuild does, so the preview shows the lesson practice would.
+    KeyStatsMap keyStats(lesson->letters());
+    if (m_store) {
+        const QString family = layoutFamily(opts.layout().id);
+        std::vector<Result> sameFamily;
+        for (const Result &r : m_store->results())
+            if (layoutFamily(r.layout) == family)
+                sameFamily.push_back(r);
+        for (const Result &r : recoverResults(sameFamily))
+            keyStats.append(r);
+    }
+    const LessonKeys keys = lesson->update(keyStats);
     for (const LessonKey &k : keys.keys())
         m_previewKeys << QVariantMap{{"label", k.letter.label},
                                      {"codePoint", static_cast<int>(k.letter.codePoint)},

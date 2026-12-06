@@ -185,6 +185,57 @@ private slots:
         QCOMPARE(model.layoutId(), QString("en-us"));
     }
 
+    void layoutAndKeyAreAnnouncedWhenTheyMove() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        for (int i = 0; i < 3; ++i)
+            QVERIFY(store.append(makeResult(i, dayOf(i), "en-dvorak")));
+        Backend backend(&settings, &store, nullptr, 1.0);
+        ProfileModel model(&backend, &store);
+        model.setActive(true);
+        QSignalSpy layoutSpy(&model, &ProfileModel::layoutChanged);
+        QSignalSpy keySpy(&model, &ProfileModel::selectedKeyChanged);
+
+        // The first read pins the only layout with results, not the configured one.
+        QCOMPARE(model.layoutId(), QString("en-dvorak"));
+        // A pinned layout stays when another one gains results.
+        QVERIFY(store.append(makeResult(3, dayOf(3), "en-us")));
+        QCOMPARE(model.layoutId(), QString("en-dvorak"));
+        QCOMPARE(layoutSpy.count(), 0);
+
+        // A class with other keys moves the effective key, which is announced.
+        const int letter = model.selectedKey();
+        model.setCharacterClass("digits");
+        QCOMPARE(keySpy.count(), 1);
+        QVERIFY(model.selectedKey() != letter);
+        model.setCharacterClass("letters");
+        QCOMPARE(keySpy.count(), 2);
+        QCOMPARE(model.selectedKey(), letter);
+
+        // A layout switch moves the key of the letters when the models differ,
+        // and always announces the layout.
+        model.setLayoutId("en-us");
+        QCOMPARE(layoutSpy.count(), 1);
+        QCOMPARE(model.layoutId(), QString("en-us"));
+    }
+
+    void layoutMovesWhenItsResultsAreGone() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 1.0);
+        ProfileModel model(&backend, &store);
+        model.setActive(true);
+        QSignalSpy layoutSpy(&model, &ProfileModel::layoutChanged);
+        // No results: the configured layout stands in and is pinned.
+        const QString configured = model.layoutId();
+        QVERIFY(store.append(makeResult(0, dayOf(0), "en-dvorak")));
+        // The pin lost its place among the layouts with results: re-pinned.
+        QCOMPARE(model.layoutId(), QString("en-dvorak"));
+        QCOMPARE(layoutSpy.count(), configured == "en-dvorak" ? 0 : 1);
+    }
+
     void keyNumbersMatchTheSamples() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));

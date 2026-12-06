@@ -244,7 +244,8 @@ void ChartItem::paintReport(QPainter *painter) {
     const QRectF area = reportArea();
     if (area.width() <= 0 || area.height() <= 0)
         return;
-    const bool empty = m_kind == "histogram" ? m_bars.isEmpty() : m_rolling.value("points").toList().size() < 4;
+    // RollingSpeedChart draws from the second character, which is one point.
+    const bool empty = m_kind == "histogram" ? m_bars.isEmpty() : m_rolling.value("points").toList().size() < 2;
     if (empty) {
         painter->setPen(m_textColor);
         painter->drawText(boundingRect(), Qt::AlignCenter, m_emptyText);

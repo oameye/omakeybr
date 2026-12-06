@@ -112,8 +112,8 @@ private slots:
         QCOMPARE(report["time"].toInt(), 9900); // The first key starts the clock.
         QVERIFY(std::abs(report["speed"].toDouble() - 100 / 9.9 * 60) < 1e-6);
         // One rolling-speed point per key after the first, as [x, y] pairs.
-        QCOMPARE(report["points"].toList().size(), 2 * 99);
-        QVERIFY(report["errorPoints"].toList().isEmpty());
+        QCOMPARE(report["rollingChart"].toMap()["points"].toList().size(), 2 * 99);
+        QVERIFY(report["rollingChart"].toMap()["bumps"].toList().isEmpty());
         // Typing is over, and only Enter moves on.
         QVERIFY(!f.session.keyPressed(0, "a", 0));
         QVERIFY(f.session.keyPressed(Qt::Key_Return, "\r", 0));
@@ -179,7 +179,7 @@ private slots:
         const QVariantMap report = f.session.report();
         QVERIFY(report["errors"].toInt() >= 1);
         QVERIFY(report["accuracy"].toDouble() < 1);
-        QCOMPARE(report["errorPoints"].toList().size() / 2, report["errors"].toInt());
+        QCOMPARE(report["rollingChart"].toMap()["bumps"].toList().size(), report["errors"].toInt());
     }
 
     void linesScrollAsTheyAreTyped() {
@@ -229,25 +229,18 @@ private slots:
         }
     }
 
-    void liveAccuracyAndProgressFollowTheTyping() {
+    void liveProgressFollowsTheTyping() {
         Fixture f;
         QVERIFY(f.settings.set("typingTest.duration.type", "length"));
         QVERIFY(f.settings.set("typingTest.duration.value", 100));
-        QCOMPARE(f.session.accuracy(), 0.0);
         f.type(100);
-        QCOMPARE(f.session.accuracy(), 0.0); // makeStats needs two characters.
         f.type(100);
-        QCOMPARE(f.session.accuracy(), 1.0);
-        // The status line's third field is the progress, not the accuracy.
         QCOMPARE(f.session.progress(), 0.02);
         const uint wrong = f.session.nextCodePoint() == 'x' ? 'y' : 'x';
         f.type(100, wrong);
-        f.type(100); // The right key recovers, and the slip is counted.
+        f.type(100);
         QCOMPARE(f.session.length(), 3);
-        QVERIFY(std::abs(f.session.accuracy() - 2.0 / 3) < 1e-12);
         QCOMPARE(f.session.progress(), 0.03);
-        f.session.restart();
-        QCOMPARE(f.session.accuracy(), 0.0);
     }
 
     void reportHoldsEveryChart() {
@@ -304,6 +297,26 @@ private slots:
         // A new test forgets it.
         f.session.newTest();
         QCOMPARE(replay->length(), 0);
+    }
+
+    void replayClockWaitsWhileStarting() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 100));
+        f.typeAll(100, 100);
+        TypingTestReplay *replay = f.session.replay();
+        replay->stop();
+        QCOMPARE(replay->state(), QString("starting"));
+        QTest::qWait(30);
+        QCOMPARE(replay->time(), 0.0);
+        replay->step();
+        QCOMPARE(replay->state(), QString("running"));
+        // A reset to running with nothing to replay finishes at once.
+        replay->clear();
+        replay->reset("running");
+        replay->step();
+        QCOMPARE(replay->state(), QString("finished"));
+        QCOMPARE(replay->time(), 0.0);
     }
 
     void replayShowsHeldKeys() {

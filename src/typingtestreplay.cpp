@@ -92,6 +92,10 @@ QList<int> TypingTestReplay::chars() const {
 // `ReplayProgress.time`: the time of the last typed character, running on
 // with the clock until the next one.
 double TypingTestReplay::time() const {
+    // ReplayProgress.tsx resets to zero on every state change and reads the
+    // clock only while running or finished, so the wait before a run shows 0.
+    if (m_state == State::Starting)
+        return m_last = 0;
     if (m_index == static_cast<int>(m_steps.size()))
         return m_last = m_elapsed;
     return m_last = std::max(m_last, m_elapsed + static_cast<double>(m_progressTimer.nsecsElapsed()) / 1e6);
@@ -103,9 +107,9 @@ std::unique_ptr<TextInput> TypingTestReplay::makeInput() const {
 }
 
 void TypingTestReplay::bump() {
-    const Step &head = m_steps.front();
     if (m_index >= static_cast<int>(m_steps.size()))
         return;
+    const Step &head = m_steps.front();
     const Step &curr = m_steps[static_cast<size_t>(m_index)];
     ++m_index;
     m_elapsed = curr.timeStamp - head.timeStamp;
@@ -155,6 +159,13 @@ void TypingTestReplay::step() {
         return;
     case State::Running:
         break;
+    }
+    // Running with nothing left to replay (a reset to running with no events)
+    // has nowhere to read from, so it just finishes.
+    if (m_eventIndex >= static_cast<int>(m_events.size())) {
+        m_state = State::Finished;
+        emit changed();
+        return;
     }
     const ReplayEvent &event = m_events[static_cast<size_t>(m_eventIndex)];
     switch (event.kind) {

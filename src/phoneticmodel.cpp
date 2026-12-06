@@ -147,15 +147,24 @@ std::vector<std::pair<CodePoint, double>> TransitionTable::ngram1() const {
 }
 
 std::vector<TransitionTable::Pair> TransitionTable::ngram2() const {
-    // Segment i follows the letter at i modulo the alphabet size, as toNgram2 walks it.
-    std::vector<Pair> out;
+    // Segment i follows the letter at i modulo the alphabet size, as toNgram2
+    // walks it. A letter pair recurs across segments, so the frequencies are
+    // summed into one alphabet by alphabet matrix, as Ngram2.add does.
+    const size_t size = m_alphabet.size();
+    std::vector<double> matrix(size * size, 0.0);
     size_t at = 0;
     for (const Segment &segment : m_segments) {
         for (const Entry &e : segment)
-            out.push_back({m_alphabet[at], e.codePoint, static_cast<double>(e.frequency)});
-        if (++at == m_alphabet.size())
+            if (const int j = index(e.codePoint); j >= 0)
+                matrix[at * size + static_cast<size_t>(j)] += e.frequency;
+        if (++at == size)
             at = 0;
     }
+    std::vector<Pair> out;
+    for (size_t i = 0; i < size; ++i)
+        for (size_t j = 0; j < size; ++j)
+            if (matrix[i * size + j] > 0)
+                out.push_back({m_alphabet[i], m_alphabet[j], matrix[i * size + j]});
     return out;
 }
 

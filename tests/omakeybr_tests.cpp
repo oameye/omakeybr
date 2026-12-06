@@ -253,6 +253,25 @@ private slots:
         QCOMPARE(letters.front().label, QString("E"));
     }
 
+    void ngram2SumsEachPairOnce() {
+        const auto model = PhoneticModel::load(Language{"en"});
+        QVERIFY(model);
+        const auto pairs = model->table().ngram2();
+        QVERIFY(!pairs.empty());
+        // One entry per pair, as the cells of Ngram2 are.
+        QSet<QPair<CodePoint, CodePoint>> seen;
+        QMap<CodePoint, double> bySecond;
+        for (const auto &pair : pairs) {
+            QVERIFY(pair.frequency > 0);
+            QVERIFY(!seen.contains({pair.first, pair.second}));
+            seen.insert({pair.first, pair.second});
+            bySecond[pair.second] += pair.frequency;
+        }
+        // Summed over the first letter, a column is the letter's own count.
+        for (const auto &[codePoint, f] : model->table().ngram1())
+            QCOMPARE(bySecond.value(codePoint), f);
+    }
+
     void pseudoWordsMatchUpstream() {
         const auto model = PhoneticModel::load(Language{"en"});
         const QJsonObject focused = fixtures()["focusedWords"].toObject();
@@ -417,7 +436,9 @@ private slots:
         MutableStreakList streaks;
         QCOMPARE(text(streaks), QString("No accuracy streaks."));
         streaks.append(lessonWithErrors(0));
-        QCOMPARE(text(streaks), QString("One lesson with 100% accuracy."));
+        // No translator here, so Qt shows the source text with %Ln filled in;
+        // the catalogs hold the singular.
+        QCOMPARE(text(streaks), QString("1 lessons with 100% accuracy."));
         streaks.append(lessonWithErrors(0));
         QCOMPARE(text(streaks), QString("2 lessons with 100% accuracy."));
         // A lesson at 97% ends the perfect streak, which the next level takes over.
@@ -427,6 +448,24 @@ private slots:
         QCOMPARE(text(streaks), QString("4 lessons with 95% accuracy."));
         streaks.append(lessonWithErrors(10));
         QCOMPARE(text(streaks), QString("No accuracy streaks."));
+        QLocale::setDefault(QLocale::c());
+    }
+
+    void countedIndicatorTextsTakeThePluralForm() {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QTemporaryDir dir;
+        QVERIFY(write(dir.path() + "/language", "ru\n"));
+        QVERIFY(write(dir.path() + "/ru.json",
+                      R"({"%Ln lessons with %1 accuracy.": {"one": "%Ln урок, точность %1.", "few": "%Ln урока, точность %1.",
+                                                             "many": "%Ln уроков, точность %1.", "other": "%Ln урока, точность %1."}})"));
+        Translator translator(dir.path() + "/language", dir.path());
+        QCoreApplication::installTranslator(&translator);
+        MutableStreakList streaks;
+        for (int i = 0; i < 21; ++i)
+            streaks.append(lessonWithErrors(0));
+        const QString text = streakListText({streaks.streak1(), streaks.streak2(), streaks.streak3()});
+        QCOMPARE(text, QString("21 урок, точность 100%."));
+        QCoreApplication::removeTranslator(&translator);
         QLocale::setDefault(QLocale::c());
     }
 
@@ -456,7 +495,7 @@ private slots:
         QVERIFY(rate.remainingLessons() > 0);
         QCOMPARE(learningRateDescription(0.4, rate),
                  QString("Approximately %1 lessons remaining to unlock the next letter (%2 certainty).")
-                     .arg(rate.remainingLessons())
+                     .arg(static_cast<int>(std::ceil(rate.remainingLessons())))
                      .arg(formatPercents(rate.certainty())));
         QLocale::setDefault(QLocale::c());
     }

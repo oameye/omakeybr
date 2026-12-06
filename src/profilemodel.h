@@ -140,10 +140,16 @@ private:
     void invalidate();
     void notify();
     void resetSelection();
+    // Emits layoutChanged and selectedKeyChanged when the effective values moved
+    // since the last call, which a change of results or character class can do.
+    void announceIdentity();
 
     Backend *m_backend;
     ResultStore *m_store;
-    std::optional<QString> m_layoutId;
+    // Pinned on first read, as ResultGrouper's useState is.
+    mutable std::optional<QString> m_layoutId;
+    mutable std::optional<QString> m_notifiedLayout;
+    mutable std::optional<int> m_notifiedKey;
     QString m_characterClass = "letters";
     bool m_active = false;
     bool m_stale = false;
