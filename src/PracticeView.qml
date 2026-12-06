@@ -258,16 +258,26 @@ FocusScope {
         property int trend: 0
         property string tip
         property string deltaTip: qsTr("The difference from the average value.")
-        spacing: 0.4 * root.rem
+        // gauges.tsx: "{name} {value} ({delta})", the spaces and brackets in
+        // the interface font and only the values in the monospace one.
+        // A space, and NameValue's 0.2rem before a value.
+        spacing: 0
         width: Math.max(5 * root.rem, implicitWidth)
+        FontMetrics { id: spaceMetrics; font.pixelSize: root.smallText }
         Text { id: figName; text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
-        Text { anchors.baseline: figName.baseline; text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText }
-        Text {
-            anchors.baseline: figName.baseline
-            text: "(" + fig.delta + ")"
-            font.family: win.monoFamily
-            font.pixelSize: root.smallText
-            color: fig.trend > 0 ? win.moreColor : fig.trend < 0 ? win.lessColor : win.valueColor
+        Text { anchors.baseline: figName.baseline; leftPadding: spaceMetrics.advanceWidth(" ") + 0.2 * root.rem; text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText }
+        Row {
+            leftPadding: spaceMetrics.advanceWidth(" ")
+            Text { id: openParen; text: "("; font.pixelSize: root.smallText; color: deltaText.color }
+            Text {
+                id: deltaText
+                anchors.baseline: openParen.baseline
+                text: fig.delta
+                font.family: win.monoFamily
+                font.pixelSize: root.smallText
+                color: fig.trend > 0 ? win.moreColor : fig.trend < 0 ? win.lessColor : win.valueColor
+            }
+            Text { anchors.baseline: openParen.baseline; text: ")"; font.pixelSize: root.smallText; color: deltaText.color }
         }
         HoverHandler { id: figHover }
         ToolTip.visible: figHover.hovered
