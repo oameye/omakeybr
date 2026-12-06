@@ -79,14 +79,45 @@ def write_qrc(files: list[str]) -> None:
     (DATA / "data.qrc").write_text("\n".join(lines))
 
 
+def import_books(src: Path) -> list[str]:
+    """Each book's chapters as [title, [paragraphs]], as keybr-content-books keeps them."""
+    return ["books/" + n for n in copy_glob(src / "packages/keybr-content-books/lib/data", "*.json", DATA / "books")]
+
+
+def import_quotes(src: Path) -> list[str]:
+    shutil.copyfile(src / "packages/keybr-content-quotes/lib/data/quotes.json", DATA / "quotes.json")
+    return ["quotes.json"]
+
+
+GRAMMAR_PREFIX = "export default "
+GRAMMAR_SUFFIX = " as Rules;"
+
+
+def import_code(src: Path) -> list[str]:
+    """The rules of every keybr-code grammar file, which upstream generates from its .g files."""
+    rules = {}
+    for path in sorted((src / "packages/keybr-code/lib/syntax").glob("*.ts")):
+        if path.name == "grammars.ts":
+            continue
+        text = path.read_text()
+        body = text[text.index(GRAMMAR_PREFIX) + len(GRAMMAR_PREFIX) : text.rindex(GRAMMAR_SUFFIX)]
+        rules[path.stem] = json.loads(body)
+    (DATA / "code").mkdir()
+    (DATA / "code/grammars.json").write_text(json.dumps(rules, ensure_ascii=False, separators=(",", ":")))
+    return ["code/grammars.json"]
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1]).resolve()
     pkgs = src / "packages"
-    if DATA.exists():
-        shutil.rmtree(DATA)
-    DATA.mkdir()
+    # sounds/ and sounds.qrc belong to scripts/import-sounds.
+    DATA.mkdir(exist_ok=True)
+    for old in DATA.iterdir():
+        if old.name in ("sounds", "sounds.qrc"):
+            continue
+        shutil.rmtree(old) if old.is_dir() else old.unlink()
 
     files: list[str] = []
     files += ["models/" + n for n in copy_glob(pkgs / "keybr-phonetic-model/assets", "model-*.data", DATA / "models")]
@@ -99,6 +130,12 @@ def main() -> None:
     compact_json(DATA / "blacklist")
     import_unicode(src)
     files.append("unicode.json")
+    (DATA / "books").mkdir(exist_ok=True)
+    files += import_books(src)
+    compact_json(DATA / "books")
+    files += import_quotes(src)
+    compact_json(DATA)
+    files += import_code(src)
 
     commit = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (DATA / "KEYBR_COMMIT").write_text(commit + "\n")

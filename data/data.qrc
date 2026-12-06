@@ -86,5 +86,13 @@
         <file alias="blacklist/blacklist-tr.json">blacklist/blacklist-tr.json</file>
         <file alias="blacklist/blacklist-uk.json">blacklist/blacklist-uk.json</file>
         <file alias="unicode.json">unicode.json</file>
+        <file alias="books/de-alice-wonderland.json">books/de-alice-wonderland.json</file>
+        <file alias="books/en-alice-wonderland.json">books/en-alice-wonderland.json</file>
+        <file alias="books/en-call-wild.json">books/en-call-wild.json</file>
+        <file alias="books/en-jekyll-hyde.json">books/en-jekyll-hyde.json</file>
+        <file alias="books/es-marianela.json">books/es-marianela.json</file>
+        <file alias="books/fr-alice-wonderland.json">books/fr-alice-wonderland.json</file>
+        <file alias="quotes.json">quotes.json</file>
+        <file alias="code/grammars.json">code/grammars.json</file>
     </qresource>
 </RCC>

@@ -1,0 +1,1046 @@
+{
+ "filterText": [
+  {
+   "extra": "abc",
+   "input": "Hello,   World!\n\n  Next\tline ",
+   "output": "Hello, World!\nNext line"
+  },
+  {
+   "extra": "abc",
+   "input": "It’s a “quote” — dash… café naïve Über",
+   "output": "It’s a “quote” — dash... cafe naive Uber"
+  },
+  {
+   "extra": "abc",
+   "input": "¿Qué tal?  Fine  done\u0001end ́x é",
+   "output": "¿Que tal? Fine\ndone end x e"
+  },
+  {
+   "extra": "äöüß",
+   "input": "Grüße aus München, Ärger Öl Übung æ",
+   "output": "Grüße aus München, Arger Ol Ubung ae"
+  },
+  {
+   "extra": "",
+   "input": "   \n\t ",
+   "output": ""
+  },
+  {
+   "extra": "",
+   "input": "ab  cd\n\n\nef",
+   "output": "ab cd\nef"
+  },
+  {
+   "extra": "",
+   "input": "œuvre Æther ß ﬁx ① ½",
+   "output": "oeuvre AEther ss fix"
+  }
+ ],
+ "wordlist": [
+  {
+   "language": "en",
+   "seed": 11,
+   "settings": {
+    "wordListSize": 50,
+    "longWordsOnly": true,
+    "capitals": 0.3,
+    "punctuators": 0.3,
+    "length": 0.5,
+    "repeatWords": 2
+   },
+   "texts": [
+    "Them Them Could Could away away back back When, When, Here: Here: will will something something face face still still away away down down Than! Than! 'Back' 'Back' Them Them head head",
+    "looked looked Again Again Still Still something something over over Head Head 'this' 'this' were were Something Something that. that. Into Into eyes eyes said said hand hand face",
+    "Were, Were, again. again. just just Will. Will. about. about. than than with with then, then, looked looked still still looked. looked. would would only only They They them, them,"
+   ]
+  },
+  {
+   "language": "en",
+   "seed": 12,
+   "settings": {
+    "wordListSize": 1000,
+    "longWordsOnly": false,
+    "capitals": 0,
+    "punctuators": 0,
+    "length": 0,
+    "repeatWords": 1
+   },
+   "texts": [
+    "clean moving sit he or you must wrong led ice now simple expression heavy voice hey bathroom front several until wanting",
+    "lay clothe wet were reason step anger baby stomach pleasure never pain too life seemed shouted laughed how each heart onto",
+    "round pressed trees his exactly cheeks time slowly watched see wind keeping walls do catch straight huge smiled wall party"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "book": "en-alice-wonderland",
+   "extra": "",
+   "settings": {
+    "paragraphIndex": 5,
+    "booksLettersOnly": false,
+    "booksLowercase": false,
+    "length": 0
+   },
+   "texts": [
+    "Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder",
+    "what was going to happen next. First, she tried to look down and make out what she was coming to, but it was too dark to see anything;",
+    "then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there",
+    "she saw maps and pictures hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled “ORANGE"
+   ]
+  },
+  {
+   "book": "en-alice-wonderland",
+   "extra": "",
+   "settings": {
+    "paragraphIndex": 100,
+    "booksLettersOnly": true,
+    "booksLowercase": true,
+    "length": 1
+   },
+   "texts": [
+    "by this time she had found her way into a tidy little room with a table in the window and on it as she had hoped a fan and two or three pairs of tiny white kid gloves she took up the fan and a pair of the gloves and was just going to leave the room when her eye",
+    "fell upon a little bottle that stood near the looking glass there was no label this time with the words drink me but nevertheless she uncorked it and put it to her lips i know something interesting is sure to happen she said to herself whenever i",
+    "eat or drink anything so i ll just see what this bottle does i do hope it ll make me grow large again for really i m quite tired of being such a tiny little thing it did so indeed and much sooner than she had expected before she had drunk half the bottle",
+    "she found her head pressing against the ceiling and had to stoop to save her neck from being broken she hastily put down the bottle saying to herself that s quite enough i hope i shan t grow any more as it is i can t get out at the door i do wish i hadn t drunk"
+   ]
+  },
+  {
+   "book": "en-jekyll-hyde",
+   "extra": "",
+   "settings": {
+    "paragraphIndex": 0,
+    "booksLettersOnly": false,
+    "booksLowercase": true,
+    "length": 0.3
+   },
+   "texts": [
+    "mr. utterson the lawyer was a man of a rugged countenance that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment;",
+    "lean, long, dusty, dreary and yet somehow lovable. at friendly meetings, and when the wine was to his taste, something eminently human beaconed from his eye;",
+    "something indeed which never found its way into his talk, but which spoke not only in these silent symbols of the after-dinner face, but more often and loudly",
+    "in the acts of his life. he was austere with himself; drank gin when he was alone, to mortify a taste for vintages; and though he enjoyed the theatre, had not crossed"
+   ]
+  },
+  {
+   "book": "de-alice-wonderland",
+   "extra": "äöüß",
+   "settings": {
+    "paragraphIndex": 3,
+    "booksLettersOnly": true,
+    "booksLowercase": true,
+    "length": 0.5
+   },
+   "texts": [
+    "den nächsten augenblick war sie ihm nach in das loch hineingesprungen ohne zu bedenken wie in aller welt sie wieder herauskommen könnte der eingang zum kaninchenbau lief erst geradeaus",
+    "wie ein tunnel und ging dann plötzlich abwärts ehe alice noch den gedanken fassen konnte sich schnell festzuhalten fühlte sie schon daß sie fiel wie es schien in einen tiefen tiefen",
+    "brunnen entweder mußte der brunnen sehr tief sein oder sie fiel sehr langsam denn sie hatte zeit genug sich beim fallen umzusehen und sich zu wundern was nun wohl geschehen würde zuerst",
+    "versuchte sie hinunter zu sehen um zu wissen wohin sie käme aber es war zu dunkel etwas zu erkennen da besah sie die wände des brunnens und bemerkte daß sie mit küchenschränken und bücherbrettern"
+   ]
+  },
+  {
+   "book": "es-marianela",
+   "extra": "áéíóúñ",
+   "settings": {
+    "paragraphIndex": 2,
+    "booksLettersOnly": false,
+    "booksLowercase": false,
+    "length": 0.2
+   },
+   "texts": [
+    "Detúvose, y mirando a todo el círculo del horizonte, parecía impaciente y desasosegado. Sin duda no tenía gran confianza en la exactitud de su itinerario",
+    "y aguardaba el paso de algún aldeano que le diese buenos informes topográficos para llegar pronto y derechamente a su destino. –No puedo equivocarme–murmuró–.",
+    "Me dijeron que atravesara el río por la pasadera... así lo hice. Después que marchara adelante, siempre adelante. En efecto, allá, detrás de mí",
+    "queda esa apreciable villa, a quien yo llamaría Villafangosa por el buen surtido de lodos que hay en sus calles y caminos.... De modo que por aquí,"
+   ]
+  }
+ ],
+ "customtext": [
+  {
+   "extra": "",
+   "seed": 21,
+   "settings": {
+    "customContent": "The quick brown fox jumps over the lazy dog. It’s café time — naïve Über!\n\nSecond paragraph, with   spaces.",
+    "customLettersOnly": true,
+    "customLowercase": true,
+    "randomize": false,
+    "length": 0
+   },
+   "texts": [
+    "the quick brown fox jumps over the lazy dog it s cafe time naive uber second paragraph with spaces the quick brown fox jumps",
+    "over the lazy dog it s cafe time naive uber second paragraph with spaces the quick brown fox jumps over the lazy dog it s cafe",
+    "time naive uber second paragraph with spaces the quick brown fox jumps over the lazy dog it s cafe time naive uber second paragraph"
+   ]
+  },
+  {
+   "extra": "",
+   "seed": 22,
+   "settings": {
+    "customContent": "The quick brown fox jumps over the lazy dog. It’s café time — naïve Über!\n\nSecond paragraph, with   spaces.",
+    "customLettersOnly": false,
+    "customLowercase": false,
+    "randomize": false,
+    "length": 0
+   },
+   "texts": [
+    "The quick brown fox jumps over the lazy dog. It’s cafe time — naive Uber! Second paragraph, with spaces. The quick brown fox",
+    "jumps over the lazy dog. It’s cafe time — naive Uber! Second paragraph, with spaces. The quick brown fox jumps over the lazy",
+    "dog. It’s cafe time — naive Uber! Second paragraph, with spaces. The quick brown fox jumps over the lazy dog. It’s cafe time"
+   ]
+  },
+  {
+   "extra": "",
+   "seed": 23,
+   "settings": {
+    "customContent": "The quick brown fox jumps over the lazy dog. It’s café time — naïve Über!\n\nSecond paragraph, with   spaces.",
+    "customLettersOnly": false,
+    "customLowercase": true,
+    "randomize": true,
+    "length": 0.5,
+    "capitals": 0,
+    "punctuators": 0
+   },
+   "texts": [
+    "the jumps brown paragraph, second over dog. uber! spaces. uber! over naive fox over it’s time lazy second spaces. over second lazy the naive paragraph, cafe dog. fox uber! with it’s",
+    "uber! jumps fox jumps time cafe with brown naive fox with uber! jumps cafe with fox — the time lazy paragraph, — fox time spaces. the jumps spaces. second uber! the — the paragraph, quick",
+    "jumps second dog. over brown time uber! lazy cafe naive spaces. with naive time it’s lazy time uber! quick paragraph, dog. it’s over naive quick the time naive it’s time with it’s naive"
+   ]
+  },
+  {
+   "extra": "",
+   "seed": 24,
+   "settings": {
+    "customContent": "",
+    "customLettersOnly": true,
+    "customLowercase": true,
+    "randomize": true,
+    "length": 0
+   },
+   "texts": [
+    "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+    "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+    "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?"
+   ]
+  },
+  {
+   "extra": "äöüß",
+   "seed": 25,
+   "settings": {
+    "customContent": "Grüße aus München, Ärger Öl",
+    "customLettersOnly": true,
+    "customLowercase": true,
+    "randomize": false,
+    "length": 0
+   },
+   "texts": [
+    "grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen",
+    "arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße",
+    "aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger ol grüße aus münchen arger"
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "seed": 31,
+   "benford": true,
+   "texts": [
+    "910 253 2106 182567 251413 758 696826 156070 214967 252970 14795",
+    "218 847146 413870 9210 797942 496 2040 1780 908 2095 28363 345717",
+    "372980 134907 14742 3053 2093 520375 184 302675 548 6518 3642",
+    "10653 951 1893 589 294157 1204 140205 951 49757 109043 916 18658"
+   ]
+  },
+  {
+   "seed": 32,
+   "benford": false,
+   "texts": [
+    "9138 40714 2536 5475 4989 7275 393421 2573 387 8372 530548 4123",
+    "329595 347543 49859 82651 285918 640827 3815 7879 80202 834",
+    "5498 54645 5694 284987 6268 7202 173230 423 69872 50426 753 2024",
+    "418 86043 138697 65120 957 415024 401828 3484 750195 261464"
+   ]
+  }
+ ],
+ "code": [
+  {
+   "syntax": "cpp",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 41,
+   "texts": [
+    "char len(void** &ptr_good_data) { return acc++ ? (*p_x)-- : root++; } int strcmp(void* t, short* len) { if ((config--) <= h) { input((*p_last_out)++ ? next_item-- : (*ptr_expected)++); } } char add_",
+    "short** memmove(char* &p_result[], void** &ptr_output_shape[], short &next_layer) { save((*p_image)--, (c++) <= op); } long** abort(char &n[]) { if ((*p_my_file)-- ? f->s : (*w)--) { call(ptr_config++"
+   ]
+  },
+  {
+   "syntax": "cpp",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 42,
+   "texts": [
+    "long function_wrapper(int** &ptr_k, char* &p_count) { if (v->ctx) { std::strlen((*h)++ ? op->c : (*ptr_image_file)--); } } long** strcmp(int &ptr_v) { return (max_inner_height--) * ctx; } long bsearch",
+    "short std::strcmp(long** m[], short* &c, long &ptr_u[]) { return next_node++ ? (*p_mask)-- : max_height->k; } char strcmp(short* &config, int** &k, void &buffer) { create(root++, ((*m)--) & input, p_z"
+   ]
+  },
+  {
+   "syntax": "cpp",
+   "flags": [],
+   "seed": 43,
+   "texts": [
+    "void* strlen(char** &p_x[], long* &ctx[], char mask) { if (first_layer->height) { create_config(((*count)++) * y); } } char** find_config(long &ptr_z) { if ((iter++) + y) { realloc((*v)->k); } } long",
+    "short std::bsearch(char image_file[]) { handle_request((*mask)-- ? actual->ptr_a : (*input)--, (s++) << u, (*p_j)->root); } void qsort(char req, long &img) { store_state(((*d)->ptr_min_outer_width) *"
+   ]
+  },
+  {
+   "syntax": "cpp_fproto",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 44,
+   "texts": [
+    "long* std::abort(void** &c[], char* &height[], long count[]); long* std::malloc(char ptr_image); void* std::malloc(short** &min_outer_height[]); short** std::calloc(char** &out[]); short** push_layer(",
+    "void* read(int &iter); void** strcmp(long &mask); void** free(char v[]); short** push(char &prev_value[]); char strcat(long* ptr_prev_node, char d[]); short** create(long** &p_h, char** &actual[]);"
+   ]
+  },
+  {
+   "syntax": "cpp_fproto",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 45,
+   "texts": [
+    "void printf(long p_actual[], char &ptr_t); char* std::exit(short h); long build(char* op, void &i[], short** p_d[]); void std::fopen(int p_result); void** std::bsearch(int &d[], void p_res, short &req",
+    "char** memcpy(int iter[]); long std::strcmp(void* p_m[]); int load_state(short** &good_data); long** process__userinput(char* &map, int &ptr_layer_shape[], short &j); long* pop(int d); char* memmove("
+   ]
+  },
+  {
+   "syntax": "cpp_fproto",
+   "flags": [],
+   "seed": 46,
+   "texts": [
+    "long* std::memmove(void p_height, short** &ptr_k); int qsort(void** a[], short* ptr_actual[]); short std::fflush(int &shape, long &expected[]); char len(long** first_node[]); void** malloc(char &t[],",
+    "long update_layer(int &k[]); int process_file(void y, int* m); char** handle_request(int p_x[]); long* fclose(char &index, void &next_idx, char p_root[]); long append(void root, short* &next_index);"
+   ]
+  },
+  {
+   "syntax": "cpp_stmt",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 47,
+   "texts": [
+    "return (*index)++ ? n-- : (*req)++; return bad_data->ptr_index ? (*req)-- : max_inner_size++; char* k = img->d ? (*p_b)-- : image->prev_idx; std::strlen(((*ptr_out)++) != initial_data); if ((*i)-- ? b",
+    "if ((outer_size--) == max_height) { push_node((*b)->shape ? prev_idx-- : (*k)->x); } return ((*input)++) >> s; long f = (expected--) | z; short* p_i = ((*ptr_map)->iter) - u; handle_req((*max_value)->"
+   ]
+  },
+  {
+   "syntax": "cpp_stmt",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 48,
+   "texts": [
+    "void* prev_item = (*y)++ ? actual-- : (*op)++; long z = (*k)--; store_config(actual++ ? (*d)-- : p_w->ptr_f, ((*img)++) / j, entry_name->p_prev_value ? (*ctx)-- : next_key->ctx); return w++ ? (*p_x)--",
+    "if (((*z)++) >= i) { memmove(f->ptr_file, (*min_index)-- ? p_len->root : (*ctx)++); } if (ptr_height->input) { add(((*p_min_height)++) != d, ptr_saved_out->idx ? (*prev_node)++ : p_expected--, ((*u)++"
+   ]
+  },
+  {
+   "syntax": "cpp_stmt",
+   "flags": [],
+   "seed": 49,
+   "texts": [
+    "if (op-- ? (*n)->output_shape : res--) { load_node(((*height)++) | next_key, p_n--, (*root)++ ? input-- : (*w)->ptr_res); } std::calloc((*name)--, (k->first_layer) & d, (*out)++ ? n->p_file : (*min_",
+    "return d++; return ((*ptr_first_node)->inner_height) * res; long p_root = (ptr_max_value--) - i; call(ptr_next_item->y ? (*p_w)++ : ptr_x->op); if (((*m)++) / j) { std::qsort(size--); } std::strcpy((*"
+   ]
+  },
+  {
+   "syntax": "csharp",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 50,
+   "texts": [
+    "using System.Collections.Generic; sealed class string { } char SetValue ( Entry[] x ) { } float< Listener[] > err; // Load selected image file double Main ( Client[] data , string< string > err ) { }",
+    "Job[] z; interface Loader { } string data; protected string x { get { } set { using System.Collections.Generic; bool< Session > SetValue ( string< Worker[] > input , bool[] y ) { } } } Item< void >"
+   ]
+  },
+  {
+   "syntax": "csharp",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 51,
+   "texts": [
+    "readonly string y; int[] ToString ( ) { interface int { } } interface Connection { } protected int< Observer[] > input; abstract class bool { } Registry[] data; interface Store { } class Texture :",
+    "const int[] z = null; char input { get { } set { const Loader[] z = result; } } using System.Collections.Generic; public class Task { } const string[] data = \"OK\"; protected Error Equals ( double[] z"
+   ]
+  },
+  {
+   "syntax": "csharp",
+   "flags": [],
+   "seed": 52,
+   "texts": [
+    "namespace System.Collections.Generic { } using MyApp; Factory< float > input; Watcher y; using System.Collections.Generic; using MyApp; const bool< bool > val = z ( false , data ( ) ); float< void[] >",
+    "using System.Collections.Generic; using System; int val { set { const string result = z; ListNode[] x { get { } } } set { } } object y = false; const float err = input ( ); private Client x; public"
+   ]
+  },
+  {
+   "syntax": "css",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 53,
+   "texts": [
+    ".row-sm > .header { left: var(--x, gray); max-width: unset; right: #ebd; } .color-red > .footer:invalid { right: var(--x); box-sizing: inherit; flex: var(--color, black); } #bg-blue:optional + .main {",
+    "#main:valid { right: #daf; height: revert; color: var(--y, black); } #main { color: revert; right: url(footer.svg); inset-block-end: unset; } #header::backdrop { right: url(serif.woff); bottom: unset"
+   ]
+  },
+  {
+   "syntax": "css",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 54,
+   "texts": [
+    "#col-sm::before > .footer:required { min-inline-size: url(hero.svg); right: revert; left: var(--x); } .color-red { right: silver; flex-grow: revert; left: #cac; } .footer:optional { right: var(--y,",
+    "#article > .row-lg { flex-grow: var(--color); inset-inline-end: unset; max-inline-size: silver; } .footer { inset: url(img.png); height: revert; flex-wrap: url(serif.woff); } .row-lg:optional + ."
+   ]
+  },
+  {
+   "syntax": "css",
+   "flags": [],
+   "seed": 55,
+   "texts": [
+    ".header:focus { box-sizing: red; max-block-size: var(--y, #bab); box-sizing: url(mono.woff); } .header::backdrop { bottom: unset; inset-block-start: url(mono.ttf); block-size: var(--x, #ace); } .",
+    ".aside:invalid { inset: url(sans-serif.ttf); min-width: initial; max-inline-size: #fda; } #nav > .main::before { flex-direction: #eab; top: url(img.svg); color: var(--x); } #bg-blue:invalid { max-"
+   ]
+  },
+  {
+   "syntax": "go",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 56,
+   "texts": [
+    "func ( err int16 ) init ( ) { const input = result ( val ( y ( ) && result , input ( 7 ) ) / x >> z || result ( ) ) != err , nil /* Parse function definition */ } import ( val \"Debug\" ) type Table",
+    "import ( val \"b\" ) var data , val func ( struct { } ) func ( ) = \"y\" , err package encoding/json y := val % false , result ( input , <- result ( ) >> input ) func ( map [ [] <- chan complex128 ] [] ["
+   ]
+  },
+  {
+   "syntax": "go",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 57,
+   "texts": [
+    "const input <- chan map [ chan <- rune ] [] [ \"z\" ] * map [ * uint ] map [ string ] [ <- nil < & val ] map [ interface { } ] [ false ^ input ] map [ [ ! nil ] map [ chan [] struct { val * <- chan int",
+    "import \"error\" type string struct { err func ( bool , struct { y , result [ z ( ) ] func ( y , x * struct { data , x string \"Debug\" } , input , val struct { } ) rune y , err map [ struct { } ] map ["
+   ]
+  },
+  {
+   "syntax": "go",
+   "flags": [],
+   "seed": 58,
+   "texts": [
+    "import \"Error\" import \"x\" type Table interface { } type bool struct { } type int func ( input , val [ true || data << y ( nil ) ] * string , [ z ] chan * interface { } ) ( func ( [ x ( ) ] map [ <-",
+    "package os import x \"\" type float64 struct { val , z func ( [ data ] interface { Close ( ) ( struct { } ) Write ( ) } ) * int \"config.json\" z , result * func ( ) \"Output\" } func setValue ( ) ( func ("
+   ]
+  },
+  {
+   "syntax": "html",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 59,
+   "texts": [
+    "<p class=\"bg-silver\" style=\"inline-size: unset\"/> &amp; <my-em id=\"nav\"/> &nbsp; <strong id=\"header\"/> &lt; <ns:em id=\"footer\" style=\"top: initial\"/> &apos; <ns:em class=\"aside\" style=\"left: unset\"/>",
+    "<span class=\"article\" style=\"flex-direction: url(img.png)\"/> &apos; <my-em id=\"color-white\"/> &gt; <ns:p style=\"flex-flow: initial\"/> &amp; <div id=\"aside\" class=\"article\" style=\"min-width: url(footer"
+   ]
+  },
+  {
+   "syntax": "html",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 60,
+   "texts": [
+    "<ns:span id=\"header\"/> &gt; <ns:strong class=\"main\" style=\"inset: gray\"/> &gt; <p class=\"footer\" style=\"left: #ecb\"/> &apos; <my-strong id=\"main\" style=\"top: initial\"/> &gt; <span class=\"main\"/> &lt;",
+    "<p style=\"right: var(--color)\"/> &amp; <em id=\"col-md\" style=\"color: black\"/> &nbsp; <ns:em id=\"footer\" class=\"row-sm\"/> &gt; <span id=\"col-md\" class=\"nav\" style=\"box-sizing: var(--y, #cbc)\"/> &nbsp;"
+   ]
+  },
+  {
+   "syntax": "html",
+   "flags": [],
+   "seed": 61,
+   "texts": [
+    "<span style=\"flex: url(sans-serif.ttf)\"/> &amp; <ns:div id=\"footer\" style=\"color: initial\"/> &lt; <p id=\"main\" class=\"aside\" style=\"top: url(footer.png)\"/> &lt; <ns:strong id=\"nav\"/> &apos; <div id=\"",
+    "<p style=\"inset: #fdc\"/> &amp; <span/> &gt; <span id=\"nav\"/> &amp; <ns:span id=\"main\"/> &nbsp; <my-p id=\"color-green\" style=\"max-block-size: silver\"/> &apos; <ns:p/> &nbsp; <my-div/> &apos; <my-strong"
+   ]
+  },
+  {
+   "syntax": "java",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 62,
+   "texts": [
+    "@Query class Plugin { final T headers = null; static void process(Thread z); } // Append to existing file interface Client<T> { void update(T container, Item[] body, Object connection); T getResult();",
+    "// Parse file contents class Registry { protected final float headers; @Path(\"Value\") static T container; private static final void update(Builder result) {} @Service(\"pending\") final T serialize(); }"
+   ]
+  },
+  {
+   "syntax": "java",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 63,
+   "texts": [
+    "enum Registry { headers } enum GraphNode { service } enum Connection { query } @Id class Mutex<T> { @Inject protected static T result = response; public static short x = true; private final T handle(",
+    "enum Pool { headers, response, service } interface Handler<T> { void accept(short input); Controller[] setValue(); } class Encoder { protected static final T input = new Module(System.setValue(false),"
+   ]
+  },
+  {
+   "syntax": "java",
+   "flags": [],
+   "seed": 64,
+   "texts": [
+    "enum OutputStream { input, result, query } class Node<T extends Error<T>> { final T input = null; public final long db; @Component private static T getResult(Result[] data) {} @Before public final",
+    "abstract class Vector<T> { @Inject static Channel request = null; @Named static long data; public static final void setValue(); T main(char query) { return component; } } @Component final class Range"
+   ]
+  },
+  {
+   "syntax": "javascript_exp",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 65,
+   "texts": [
+    "let value = { [path]: filter((i = keys({ err: [{ [x]: [{ id: false }] }] }), path) => { [char]: [null] }, { key: map({ [pos]: filter(\"config.toml\", [every([null, [path = { length: (x, y, ...end) => {",
+    "const b = \"y\"; const end = \"Name\"; let line = [{ [i]: [{ map: (name = [path => entries([(item, str) => 4.8])], char, ...str) => { [event]: [filter([name => { j: find((key = [{ [i]: entries(line = [{ j"
+   ]
+  },
+  {
+   "syntax": "javascript_exp",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 66,
+   "texts": [
+    "const str = { [j]: `abc=${map}` }; const name = [(end, c = entries({ name: null }, line = [(y, length = true) => { [char]: `abc=${value}` }, values([\"z\", { id: [{ [path]: err = false => (str, b = {",
+    "let str = keys([`abc=${j}`]); let item = { [name]: false }; let path = has(null); let start = null; let c = entries(\"Message\"); const event = [false, { [str]: entries(null, [{ event: (b = \"Success\", i"
+   ]
+  },
+  {
+   "syntax": "javascript_exp",
+   "flags": [],
+   "seed": 67,
+   "texts": [
+    "let event = all({ err: (a = [every(null, { [length]: keys(name => includes([(x = { key: keys({ [start]: end => false }, (map, x = { map: c = null => find([has((start, x = { [end]: item = [true] => (",
+    "const list = pos = null => { y: [true, map([{ [end]: [values(null, [(i = { pos: [find([false, char = null => [{ [c]: has({ event: keys({ [map]: [true, [size((length = includes({ value: map([null], { ["
+   ]
+  },
+  {
+   "syntax": "php",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 68,
+   "texts": [
+    "namespace Controller; fn() => [\"email\" => $arr?->create()] foreach ($value as $x => $id) { } $item = $result?->get(); fn($key, $value) => null if ($id > [$name ?? $val?->update(), [\"value\" => \"status\"",
+    "User::getValue() namespace Http; $result = true; if ($value !== $val?->get()) { $key = 0; } $result = []; $arr = [\"value\" => []]; $this->create($result) function process() { return [\"name\" => $id ?? ["
+   ]
+  },
+  {
+   "syntax": "php",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 69,
+   "texts": [
+    "if ($x === null) { $val = [\"id\" => $this?->update()]; } namespace Http\\App; if ($this === $val?->set()) { use Http\\Request; } namespace App\\Http; namespace Service\\Http; function getValue() { return",
+    "use App\\Http; if ($result >= false) { function process() { return $user ?? $id; } } $this = [[\"status\" => $item ?? $val, \"key\" => $arr ?? \"status\"], fn($user) => $arr ?? $this->status = $x ?? $item];"
+   ]
+  },
+  {
+   "syntax": "php",
+   "flags": [],
+   "seed": 70,
+   "texts": [
+    "namespace Request; use Http\\Controller; foreach ($key as $id => $data) { } if ($id <= $this->value) { function create() { return fn() => Post::find(); } } foreach ($data as $x => $result) { }",
+    "foreach ($val as $data => $user) { } $this->status $item = [\"name\" => []]; use App; use Request\\App; function create() { return fn() => $user->getName(); } $name = [Request::getValue(), $user ?? fn($"
+   ]
+  },
+  {
+   "syntax": "php_laravel",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 71,
+   "texts": [
+    "Post::findOrFail()->orderBy() use Request; $result->update([fn() => $key->delete($id)]) Route::get(\"email\", [Request::class, \"name\"]) Post::create([]) {{ $this->name }} $user->update([$name ?? $this->",
+    "$data->has(\"value\") Model::first(null)->with() {{ $x->data }} foreach ($x as $item => $result) { } Post::create([\"name\" => fn($data, $result) => $id ?? null]) foreach ($value as $x => $arr) { }"
+   ]
+  },
+  {
+   "syntax": "php_laravel",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 72,
+   "texts": [
+    "Route::get(\"value\", [User::class, \"name\"]) Route::put(\"value\", [Controller::class, \"key\"]) Route::post(\"id\", [Request::class, \"name\"]) Post::create([$user ?? fn() => $key ?? \"value\", $value?->find()])",
+    "Route::post(\"status\", [Controller::class, \"id\"]) @extends('layouts.app') Route::post(\"name\", [User::class, \"id\"]) $val->file(\"status\") use Service\\Controller; $x->update([]) fn($value, $result) => 60"
+   ]
+  },
+  {
+   "syntax": "php_laravel",
+   "flags": [],
+   "seed": 73,
+   "texts": [
+    "@section('title') Route::patch(\"status\", [User::class, \"active\"]) use Http; Model::findOrFail(fn() => $x->find())->paginate($user ?? $x) $x->validate() $name->file(\"name\") if ($value < null) { foreach",
+    "use Service; $key->input(\"email\") $name->validated(\"status\") Controller::create([\"status\" => $x ?? 1, \"value\" => $item ?? true]) {{ $item->status }} @yield('scripts') {{ $id->name }} $val = [\"active\""
+   ]
+  },
+  {
+   "syntax": "python",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 74,
+   "texts": [
+    "def create(first_layer: ServerResponse, my_file: dict[float, str], max_result: Encoder) -> Layer: t = ['''Output''', {True: len(res = [([(~{None: (not (call(max_len = \"\"\"success\"\"\", config = ([False,",
+    "max_idx = [not 10] - ([None] | ([search_entry(len = {True: ~{29: read_node(x = None, input_shape = [1, [False ^ [(call(t = None), append(min_size = [(~{270.7: ([{\"\"\"Success\"\"\": ([None]) >= [(run(i = {"
+   ]
+  },
+  {
+   "syntax": "python",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 75,
+   "texts": [
+    "return 'x' expected = handle_res(input_shape = ~None == {'''y''': True} is not None return None iter = None y = ((not [True, [push(min_width = (not len(my_image_file = None), n = {'''error''': False}",
+    "input_shape = (save_config(image = None & [~__exit__(m = 'data'] is not None) return [copy(k = ~\"b\"] return {'''OK''': ([(floor(saved_out = {True: configure(image = {\"config.toml\": not [~[None ^ {"
+   ]
+  },
+  {
+   "syntax": "python",
+   "flags": [],
+   "seed": 76,
+   "texts": [
+    "return None output_shape = remove_config(max_layer = None > ~(False) // [((not {None: __iter__(f = True | len(k = {None: ({False: [{None: {True: ~None, False: [(None - configure(map = ({True: {None:",
+    "return {False: read_node(saved_out = (~{None: ({True: len(z = None}), False: not {None: ~{True: not ([{None: False}] - ~None) <= ([(True % {None: not configure(iter = {False: None} * ~True ^ (None)}),"
+   ]
+  },
+  {
+   "syntax": "regex",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 77,
+   "texts": [
+    "/(?:\\n)?/i /^\\s|[-.a-z]*/ /(?:[^\\na-f])*/i /^[.\\ta-z]|\\d?/ /(?:cf)?/ig /(?<email>.)+$/ig /[^.a-z]|.*$/ig /(?:[.a-z])?/i /[^a-z]|\\d+/ /[-.a-z]|eae?$/g /(?:.)*/ /^(.)+$/ /(\\s)+$/g /(\\s)*/ /(?:[^a-z])?$/",
+    "/\\t|[^.a-z]+/ig /^(f)+$/ /^\\P{Z}|[.\\ta-f]*$/ /^(bac)?/ /^([\\ta-z])?/g /(?:[.\\na-z])*/i /\\d|[.\\na-f]+/ /^([-a-z])*$/ig /^(\\s)*/g /^[^.\\ta-z]|\\d+/i /[^a-z]|\\p{Ll}?$/g /(\\p{L})+/i /^(?:a)+/ig /(.)+/g /("
+   ]
+  },
+  {
+   "syntax": "regex",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 78,
+   "texts": [
+    "/([.\\na-f])?$/i /[.a-z]|e*/ /^ece|[-.\\ta-z]?$/ /^(?<id>da)*/g /[a-z]|.+$/ /\\n|[^-.a-z]?$/ /[^a-f]|ced*$/ig /^[^\\na-z]|\\t?$/g /^(\\p{Lt})?/ig /^(\\P{Z})?$/ /(?:[^\\na-f])*$/g /(b)?/i /^[-\\na-f]|\\s+/ /^\\p{",
+    "/^[^-\\na-z]|.?$/ig /(\\t)?$/ /^(\\n)?$/g /[^-.a-z]|.*$/ig /\\s|[^\\na-f]*/i /^[a-z]|\\s?/ig /^[.\\ta-z]|\\n*/ /[-a-f]|.?/ /^.|[^.a-f]*/g /^a|[-.\\na-z]?$/ig /([^-\\na-f])*$/ig /^(b)+$/g /^(?:[\\ta-f])*/ig /^\\n|"
+   ]
+  },
+  {
+   "syntax": "regex",
+   "flags": [],
+   "seed": 79,
+   "texts": [
+    "/^[-.a-z]|\\d*/ /(?:[^-a-z])*$/ig /[^a-z]|\\s+/g /(?:[^a-f])?$/i /^[^-a-z]|\\s?/i /^(\\s)*/ig /([-.a-z])?/ /^([^a-f])*$/g /(\\t)*$/ig /([-\\na-z])*$/ /^\\t|[^-\\na-f]?/i /\\s|[.\\na-f]?$/i /^\\s|[a-f]+/i /(\\s)*/",
+    "/^.|[^-.a-z]+$/g /^\\n|[^.a-f]?$/g /^\\d|[.a-z]+$/g /^.|[.a-f]+/ig /^\\s|[^-.a-f]+$/g /^(?:\\p{Lt})?$/ig /\\s|[^.\\ta-f]+/ig /(.)?/i /[^.a-f]|d*/i /^[.\\ta-z]|\\p{Z}*/ig /^[^.\\ta-z]|.*/i /^[^-\\na-f]|\\s*/i /("
+   ]
+  },
+  {
+   "syntax": "rust",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 80,
+   "texts": [
+    "return ((add()) < 'z'); let s: &mut char = -Channel { max_len: \"Test\", prev_index: !Watcher { ctx: get maxsize(), i: Context { root: (['_' % *([!save()]); 0]), bad_data: (Manager { inner_height: *",
+    "let inner_size = (run_job()); struct Cache { return load(); /* Benchmark performance */ let img: &([[[isize <&usize <(u64) <[&mut f32; 15] <(Body)>, [&mut [([(&[(usize); 8], (String, (&[(&(i32 <&"
+   ]
+  },
+  {
+   "syntax": "rust",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 81,
+   "texts": [
+    "fn function_wrapper(z: (&&mut bool <(usize <(String, &(bool <&mut String <(&(isize <(&mut (&mut (char, &mut str <&mut (&&mut ((usize <((&&mut (&mut String, (((isize) <(&mut str <&Error, &((&(&mut (&(&",
+    "fn process(h: (isize, &mut usize <Watcher <usize <&mut str <&(isize, (&mut &mut (&String, (((isize, (&mut char) <&mut (&&&usize <&mut &mut (String, char <&mut String, (&mut bool <&Adapter, bool <(str"
+   ]
+  },
+  {
+   "syntax": "rust",
+   "flags": [],
+   "seed": 82,
+   "texts": [
+    "let prev_value = (Kernel { shape: [Provider { ctx: [Session { res: (len(Dispatcher { iter: [(*[Loader { input_shape: remove(-&true == run(false) <= Range { min_len: (true) }) }])] | [[-false, *true]",
+    "fn configure(last_key: ((&(bool <&isize>)) <(bool, str <&bool>)>, &mut Cache)){ return false; let min_outer_height: (str) = pop() || [append(), &(true) <= build(false)]; let img: &char = call(Encoder"
+   ]
+  },
+  {
+   "syntax": "shell",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 83,
+   "texts": [
+    "du -d --in=.env *.{err,txt} >> /dev/null; uname -d -v --file=/dev/null --quiet \"${host}\"; du -a --version ${shell} | git -l; rm -l --help --log=/opt/c.js /dev/null | uniq; mkdir -a --quiet \"${b}\" |",
+    "echo -e --dump=/dev/null --quiet *.{lib,txt}; unzip -c -f --list=/dev/null --home=/var/log/hosts.c \"${b}\" | tar; mkdir -b --in=~/.cache/users.c --version \"${path}\"; kill -b -d --null --conf=/dev/null"
+   ]
+  },
+  {
+   "syntax": "shell",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 84,
+   "texts": [
+    "rm -d --out=/dev/null --quiet \"${root}\"; docker -e -c --help $(pwd) > /usr/include/write.txt; ps -a --in=.env --version \"${ext}\"; rm -c --out=~/.config/users.lib *.h; kill -l -f --version \"${env}\" >>",
+    "gzip -v -d --dump=/home/users.log --in=/dev/null .env | node -a; nmap -d -l --conf=.env --version /dev/null; cp -h -b --dump=/dev/null *.{json,sh} | mkdir -c; nmap -c -d --home=/dev/null --quiet $("
+   ]
+  },
+  {
+   "syntax": "shell",
+   "flags": [],
+   "seed": 85,
+   "texts": [
+    "df -l --log=/dev/null --list=.env \"${b}\"; npm -c --null --out=/var/tmp/read.py /dev/null >> .env; make -v -c --file=/dev/null --version .env | pwd -b; docker -c -f --version $(pwd); npm -d -v --out=",
+    "gcc -f --color /usr/include/output.ts >> /dev/null; echo -a -b --null /dev/null; node -v -h --log=/dev/null --quiet *.out >> .env; time -d --in=.env --dir=/dev/null /usr/hosts.log; zip -e --null"
+   ]
+  },
+  {
+   "syntax": "typescript",
+   "flags": [
+    "capitals",
+    "comments",
+    "defs",
+    "numbers",
+    "strings",
+    "types"
+   ],
+   "seed": 86,
+   "texts": [
+    "function NonNullable () ; type Omit <UserData extends never | ({ readonly [EventData extends () => { ThisType: [{ [Extract = any in [(, ...Parameters: { readonly \"user_token\": Callback<{ K?: ({ - [",
+    "interface U { \"pending\"?: { ApiResponse?: () => (() => { + [R in Required | [{ \"a\": null }][] & ([{ [V extends () => (ConstructorParameters<[{ - [Readonly in bigint]?: () => UserData }] extends ({"
+   ]
+  },
+  {
+   "syntax": "typescript",
+   "flags": [
+    "strings",
+    "types"
+   ],
+   "seed": 87,
+   "texts": [
+    "interface Required <ThisType extends number = UserData<{ [EventData extends never & [{ + [ThisType = Props<{ \"pending\"?: { -readonly [Required = { Pick: ({ \"OK\"?: ({ readonly Result?: [() => Record |",
+    "interface Parameters { Props?: [(InstanceType)] | [{ readonly \"\": undefined }, never extends ({ + [Props = () => { U?: () => NonNullable } extends (...ApiResponse: { \"Input\": (State: Readonly) => {"
+   ]
+  },
+  {
+   "syntax": "typescript",
+   "flags": [],
+   "seed": 88,
+   "texts": [
+    "function R <Parameters extends ({ -readonly [Extract = Config<bigint> in { readonly U?: () => ((Extract?: { readonly \"api_key\"?: (, ...UserData: undefined[]) => { readonly [EventData extends bigint",
+    "interface Exclude <UserData extends () => boolean extends { readonly ConstructorParameters?: [(Parameters<([(U?: Parameters) => ({ readonly \"Test\": [never]; readonly Result?: { \"Message\": { -readonly"
+   ]
+  }
+ ],
+ "commonWords": {
+  "seed": 51,
+  "wordListSize": 200,
+  "first": [
+   "first",
+   "see",
+   "until",
+   "the",
+   "do",
+   "could",
+   "well",
+   "look",
+   "door",
+   "of"
+  ],
+  "next": [
+   "i",
+   "little",
+   "while",
+   "there",
+   "here"
+  ],
+  "again": [
+   "i",
+   "little",
+   "while",
+   "there",
+   "here"
+  ]
+ },
+ "pseudoWords": {
+  "seed": 52,
+  "language": "en",
+  "words": [
+   "being",
+   "word",
+   "stop",
+   "stand",
+   "total",
+   "how",
+   "his",
+   "hour",
+   "orgers",
+   "cup",
+   "carried",
+   "threaut",
+   "get",
+   "blookind",
+   "said",
+   "chees",
+   "the",
+   "smug",
+   "with",
+   "see",
+   "unatince",
+   "ever",
+   "upon",
+   "edge",
+   "wated",
+   "bothe",
+   "weapolisten",
+   "than",
+   "sking",
+   "but"
+  ],
+  "example": "and ask ching you him fine you knot sens how des toward",
+  "after": [
+   "and",
+   "ask",
+   "ching"
+  ]
+ },
+ "bookWords": {
+  "book": "en-alice-wonderland",
+  "paragraphIndex": 7,
+  "first": [
+   "Down,",
+   "down,",
+   "down.",
+   "Would",
+   "the",
+   "fall",
+   "never",
+   "come",
+   "to",
+   "an",
+   "end?",
+   "“I",
+   "wonder",
+   "how",
+   "many",
+   "miles",
+   "I’ve",
+   "fallen",
+   "by",
+   "this",
+   "time?”",
+   "she",
+   "said",
+   "aloud.",
+   "“I",
+   "must",
+   "be",
+   "getting",
+   "somewhere",
+   "near",
+   "the",
+   "centre",
+   "of",
+   "the",
+   "earth.",
+   "Let",
+   "me",
+   "see:",
+   "that",
+   "would"
+  ],
+  "mark": {
+   "paragraphIndex": 7,
+   "wordIndex": 40
+  },
+  "next": [
+   "be",
+   "four",
+   "thousand"
+  ],
+  "again": [
+   "be",
+   "four",
+   "thousand"
+  ]
+ },
+ "lines": {
+  "seed": 53,
+  "numCols": 40,
+  "lines": [
+   "minute bottom time against lady ",
+   "actually such truck blood showed hit ",
+   "cut red anything guard probably must ",
+   "because wife one hair follow ill stare ",
+   "family hers maybe saw waited low noise "
+  ]
+ },
+ "randomSamples": {
+  "seed": 54,
+  "list": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "size": 7,
+  "sample": [
+   1,
+   15,
+   18,
+   7,
+   3,
+   0,
+   4
+  ],
+  "next": 0.0787225067615509
+ },
+ "quotes": {
+  "seed": 55,
+  "count": 4351,
+  "texts": [
+   "I propose that the government should get out of the business of marrying people and, instead, only give legal status to civil unions. Tony Campolo",
+   "Sectional football games have the glory and the despair of war, and when a Texas team takes the field against a foreign state, it is an army with banners. John Steinbeck",
+   "The good things of prosperity are to be wished but the good things that belong to adversity are to be admired. Lucius Annaeus Seneca",
+   "Anger: an acid that can do more harm to the vessel in which it is stored than to anything on which it is poured. Lucius Annaeus Seneca"
+  ]
+ }
+}
