@@ -539,10 +539,10 @@ FocusScope {
             font.italic: catalog.textFont.italic
             font.pixelSize: Math.round((root.view === "compact" ? 3 : root.view === "bare" ? 4 : 2) * root.rem)
             lineHeight: 1.2
-            textColor: win.valueColor
+            textColor: theme.foreground // --textinput__color, keybr's --secondary.
             hitColor: win.hitColor
             missColor: win.errorColor
-            caretColor: win.valueColor
+            caretColor: theme.foreground
             caretTextColor: theme.background
             whitespaceColor: win.specialColor
             caretShape: ["block", "box", "line", "underline"].indexOf(root.prefs["textDisplay.caretShapeStyle"]) + 1
