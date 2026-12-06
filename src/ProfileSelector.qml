@@ -17,23 +17,23 @@ Rectangle {
 
     implicitWidth: win.rem * 20
     implicitHeight: win.rem * 2
-    color: theme.light ? Qt.darker(theme.background, 1.6) : win.mix(theme.background, theme.foreground, 0.25)
+    color: theme.accent
 
     Label {
         anchors.left: parent.left
         anchors.leftMargin: win.rem * 1.4
         anchors.verticalCenter: parent.verticalCenter
         text: root.text
-        font.pixelSize: win.rem * 0.9
-        color: theme.light ? theme.background : theme.foreground
+        font.pixelSize: win.rem
+        color: theme.accentForeground
     }
     Label {
         anchors.right: parent.right
         anchors.rightMargin: win.rem * 1.4
         anchors.verticalCenter: parent.verticalCenter
-        text: popup.opened ? "▼" : "▶"
-        font.pixelSize: win.rem * 0.6
-        color: theme.light ? theme.background : theme.foreground
+        text: popup.opened ? "▾" : "▸"
+        font.pixelSize: win.rem
+        color: theme.accentForeground
     }
     MouseArea {
         anchors.fill: parent
@@ -69,9 +69,9 @@ Rectangle {
                     anchors.leftMargin: win.rem * 1.4
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.name
-                    font.pixelSize: win.rem * 0.9
+                    font.pixelSize: win.rem
                     font.bold: modelData.id === root.current
-                    color: theme.light ? theme.background : theme.foreground
+                    color: theme.accentForeground
                 }
                 HoverHandler { id: hover }
                 TapHandler {

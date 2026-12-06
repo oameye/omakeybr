@@ -8,6 +8,8 @@ Rectangle {
     id: root
     property string title
     property string description
+    // Explanation shown straight under the title (keybr's Figure.Description).
+    property string lead
     // Whether the explanations are shown.
     property bool explain: true
     default property alias content: body.data
@@ -15,22 +17,36 @@ Rectangle {
     implicitHeight: column.implicitHeight + win.rem * 2
     color: "transparent"
     border.width: 1
-    border.color: win.separatorColor
+    border.color: win.darken(theme.background, 0.05)
 
     ColumnLayout {
         id: column
         anchors.fill: parent
         anchors.margins: win.rem
-        spacing: win.rem
+        spacing: 0
 
         Label {
             text: root.title
+            Layout.bottomMargin: win.rem
+            Layout.preferredHeight: win.rem * 1.5
+            verticalAlignment: Text.AlignVCenter
             visible: text !== ""
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             font.pixelSize: win.rem
             color: win.valueColor
             elide: Text.ElideRight
+        }
+        Label {
+            text: root.lead
+            visible: root.explain && root.lead !== ""
+            Layout.fillWidth: true
+            Layout.topMargin: -win.rem * 0.5
+            Layout.bottomMargin: win.rem
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            font.pixelSize: win.rem * 0.9
+            color: win.mix(theme.background, theme.foreground, 0.8)
         }
         ColumnLayout {
             id: body
@@ -43,8 +59,10 @@ Rectangle {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            font.pixelSize: win.rem * 0.8
-            color: win.nameColor
+            Layout.topMargin: win.rem * 0.5
+            Layout.bottomMargin: win.rem * 0.5
+            font.pixelSize: win.rem * 0.9
+            color: win.mix(theme.background, theme.foreground, 0.8)
         }
     }
 }
