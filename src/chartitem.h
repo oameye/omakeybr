@@ -43,6 +43,27 @@ class ChartItem : public QQuickPaintedItem {
     // Vertical lines over a bar chart: [{ position (0 to 1 of the width), label, color }].
     Q_PROPERTY(QVariantList markers MEMBER m_markers NOTIFY changed)
 
+    // The kinds "histogram" and "rolling" draw keybr's report charts
+    // (SpeedHistogram, RollingSpeedChart and kin of keybr-chart): a frame in
+    // `gridColor` 5 lines each way inside margins of `lineHeight` pixels,
+    // pixel-exact as upstream paints it, with `ticks` under it, `leftTicks`
+    // and `rightTicks` beside it as lists of five labels.
+    // Histogram: `bars` as [{value, overlay}] (both 0 to 1 of the height,
+    // the overlay a cumulative curve in `thresholdColor`) and `thresholds`
+    // as [{x (0 to 1 across, negative for none), label, y (0 to 1 up), yLabel}].
+    // Rolling: `rolling` as {points: [x0, y0, ...], bumps: [x, ...], xMin,
+    // xMax, yMin, yMax, average, averageLabel}.
+    Q_PROPERTY(QStringList ticks MEMBER m_ticks NOTIFY changed)
+    Q_PROPERTY(QStringList leftTicks MEMBER m_leftTicks NOTIFY changed)
+    Q_PROPERTY(QStringList rightTicks MEMBER m_rightTicks NOTIFY changed)
+    Q_PROPERTY(QVariantList thresholds MEMBER m_thresholds NOTIFY changed)
+    Q_PROPERTY(QVariantMap rolling MEMBER m_rolling NOTIFY changed)
+    Q_PROPERTY(double lineHeight MEMBER m_lineHeight NOTIFY changed)
+    Q_PROPERTY(QColor speedColor MEMBER m_speedColor NOTIFY changed)
+    Q_PROPERTY(QColor thresholdColor MEMBER m_thresholdColor NOTIFY changed)
+    Q_PROPERTY(QColor accuracyColor MEMBER m_accuracyColor NOTIFY changed)
+    Q_PROPERTY(QColor valueColor MEMBER m_valueColor NOTIFY changed)
+
 public:
     explicit ChartItem(QQuickItem *parent = nullptr);
     static void registerQmlType();
@@ -58,6 +79,12 @@ private:
     void paintRightAxis(QPainter *painter, const QRectF &plot);
     void paintXTicks(QPainter *painter, const QRectF &plot, double lo, double hi);
     QRectF plotRect() const;
+    QRectF reportArea() const;
+    void paintReport(QPainter *painter);
+    void paintReportFrame(QPainter *painter, const QRectF &area);
+    void paintReportTicks(QPainter *painter, const QRectF &area);
+    void paintHistogram(QPainter *painter, const QRectF &area);
+    void paintRolling(QPainter *painter, const QRectF &area);
 
     QVariantList m_series;
     QVariantList m_bars;
@@ -76,4 +103,9 @@ private:
     double m_barRatio = 0.7;
     QColor m_overlayColor = Qt::gray;
     QVariantList m_markers;
+    QStringList m_ticks, m_leftTicks, m_rightTicks;
+    QVariantList m_thresholds;
+    QVariantMap m_rolling;
+    double m_lineHeight = 16;
+    QColor m_speedColor = Qt::yellow, m_thresholdColor = Qt::gray, m_accuracyColor = Qt::red, m_valueColor = Qt::white;
 };
