@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Kārtot burtus tā, lai vispirms būtu burti no sākuma rindas, tad burti no augšējās rindas un visbeidzot visi pārējie burti. Sākuma rinda ir rinda ar CapsLock taustiņu. Augšējā rinda ir rinda ar Tab taustiņu. Rakstīt ir vieglāk un ātrāk, kad pirkstiem nav jāattālinās no sākuma rindas. Šī funkcija vislabāk darbojas ar optimizētiem izkārtojumiem, piemēram, Dvorak vai Colemak. Qwerty izkārtojumā vienīgais patskanis sākuma rindā ir A, tāpēc vārdu izvēle ir ļoti ierobežota, un algoritms izmantos vairāk pseidovārdu nekā parasti.",
   "Sort letters in the order of keyboard keys": "Kārtot burtus tastatūras taustiņu secībā",
   "Sound theme:": "Skaņu tēma:",
-  "Sounds": "Skaņas",
   "Source code": "Pirmkods",
   "Space skips words": "Atstarpe izlaiž vārdus",
   "Speed": "Ātrums",

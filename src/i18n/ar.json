@@ -229,7 +229,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "فرز الحروف بطريقة تجعل الحروف من الصف الارتكازي تأتي أولاً، ثم الحروف من الصف العلوي، وأخيراً جميع الحروف المتبقية. الصف الارتكازي هو الصف الذي يحتوي على مفتاح CapsLock. الصف العلوي هو الصف الذي يحتوي على مفتاح Tab. الكتابة أسهل وأسرع عندما لا تحتاج أصابعك إلى الابتعاد عن الصف الارتكازي. تعمل هذه الميزة بشكل أفضل مع التخطيطات المحسنة، مثل دفوراك أو كولماك. في تخطيط Qwerty، يكون الحرف المتحرك الوحيد في الصف الارتكازي هو A، لذلك فهو يحد بشدة من اختيار الكلمات، وستستخدم الخوارزمية كلمات زائفة أكثر من المعتاد.",
   "Sort letters in the order of keyboard keys": "فرز الأحرف حسب ترتيب مفاتيح لوحة المفاتيح",
   "Sound theme:": "سمة الصوت:",
-  "Sounds": "الأصوات",
   "Source code": "شفرة المصدر",
   "Space skips words": "مفتاح المسافة يتخطى الكلمات",
   "Speed": "سرعة الكتابة",

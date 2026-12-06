@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Ταξινομήστε τα γράμματα με τέτοιο τρόπο ώστε να έρχονται πρώτα τα γράμματα από την αρχική σειρά, μετά τα γράμματα από την επάνω σειρά και τέλος όλα τα υπόλοιπα γράμματα. Η αρχική σειρά είναι η σειρά με το πλήκτρο CapsLock. Η επάνω σειρά είναι η σειρά με το πλήκτρο Tab. Είναι ευκολότερο και πιο γρήγορο να πληκτρολογείτε όταν τα δάχτυλά σας δεν χρειάζεται να απομακρυνθούν από την αρχική σειρά. Αυτή η δυνατότητα λειτουργεί καλύτερα με βελτιστοποιημένες διατάξεις, όπως το Dvorak ή το Colemak. Στη διάταξη Qwerty, το μόνο φωνήεν στην αρχική σειρά είναι το A, επομένως περιορίζει σοβαρά την επιλογή λέξεων και ο αλγόριθμος θα χρησιμοποιεί περισσότερες ψευδολέξεις από το συνηθισμένο.",
   "Sort letters in the order of keyboard keys": "Ταξινομήστε τα γράμματα με τη σειρά των πλήκτρων του πληκτρολογίου",
   "Sound theme:": "Ηχητικό Θέμα:",
-  "Sounds": "Ήχοι",
   "Source code": "Πηγαίος Κώδικας",
   "Space skips words": "Η μπάρα κενού παραλείπει λέξεις",
   "Speed": "Ταχύτητα πληκτρολόγησης",

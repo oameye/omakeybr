@@ -194,7 +194,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Susun huruf supaya huruf dari baris utama datang dahulu, kemudian huruf dari baris atas, dan akhir sekali semua huruf lain. Baris utama ialah baris dengan kekunci CapsLock. Baris atas ialah baris dengan kekunci Tab. Menaip lebih mudah dan pantas apabila jari tidak perlu bergerak jauh dari baris utama. Ciri ini berfungsi paling baik dengan susun atur yang dioptimumkan, seperti Dvorak atau Colemak. Dalam susun atur Qwerty, satu-satunya vokal pada baris utama ialah A, jadi pilihan perkataan sangat terhad, dan algoritma akan menggunakan lebih banyak pseudo-perkataan daripada biasa.",
   "Sort letters in the order of keyboard keys": "Susun huruf mengikut urutan kekunci papan kekunci",
   "Sound theme:": "Tema bunyi:",
-  "Sounds": "Bunyi",
   "Source code": "Kod sumber",
   "Space skips words": "Ruang melangkau perkataan",
   "Speed": "Kelajuan",

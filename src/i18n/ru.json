@@ -215,7 +215,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Сортировать буквы так, чтобы сначала шли буквы домашнего ряда, затем буквы верхнего ряда и в конце все остальные. Домашний ряд — это ряд с клавишей CapsLock. Верхний ряд — это ряд с клавишей Tab. Печатать проще и быстрее, когда пальцам не нужно уходить с домашнего ряда. Эта функция лучше всего работает с оптимизированными раскладками, такими как Dvorak или Colemak. В раскладке Qwerty единственная гласная в домашнем ряду — A, поэтому выбор слов сильно ограничен, и алгоритм будет использовать больше псевдослов, чем обычно.",
   "Sort letters in the order of keyboard keys": "Сортировать буквы в порядке клавиш клавиатуры",
   "Sound theme:": "Звуковая тема:",
-  "Sounds": "Звуки",
   "Source code": "Исходный код",
   "Space skips words": "Пробел пропускает слова",
   "Speed": "Скорость",

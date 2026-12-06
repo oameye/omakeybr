@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Сортирајте слова тако да прво иду слова из почетног реда, затим слова из горњег реда и на крају сва остала. Почетни ред је ред са тастером CapsLock. Горњи ред је ред са тастером Tab. Лакше је и брже куцати када прсти не морају да напуштају почетни ред. Ова функција најбоље ради са оптимизованим распоредима, као што су Dvorak или Colemak. У распореду Qwerty једини самогласник у почетном реду је A, што озбиљно ограничава избор речи, па ће алгоритам користити више псеудо-речи него обично.",
   "Sort letters in the order of keyboard keys": "Сортирај слова редом тастера на тастатури",
   "Sound theme:": "Тема звукова:",
-  "Sounds": "Звукови",
   "Source code": "Изворни код",
   "Space skips words": "Размак прескаче речи",
   "Speed": "Брзина",

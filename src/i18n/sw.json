@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Panga herufi ili za safu ya nyumbani zianze, kisha za safu ya juu, na mwishowe zilizobaki zote. Safu ya nyumbani ni safu yenye kitufe cha CapsLock. Safu ya juu ni safu yenye kitufe cha Tab. Ni rahisi na haraka kuchapa vidole vyako visipohitaji kuondoka kwenye safu ya nyumbani. Kipengele hiki hufanya kazi vizuri zaidi na mipangilio iliyoboreshwa, kama Dvorak au Colemak. Katika mpangilio wa Qwerty, irabu pekee kwenye safu ya nyumbani ni A, hivyo huzuia sana uchaguzi wa maneno, na algoriti itatumia maneno bandia zaidi kuliko kawaida.",
   "Sort letters in the order of keyboard keys": "Panga herufi kwa mpangilio wa funguo za kibodi",
   "Sound theme:": "Mandhari ya sauti:",
-  "Sounds": "Sauti",
   "Source code": "Msimbo chanzo",
   "Space skips words": "Nafasi huruka maneno",
   "Speed": "Kasi",

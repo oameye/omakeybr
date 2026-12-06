@@ -194,7 +194,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "ホーム行の文字、一番上の行の文字、残りの文字の順に並べます。ホーム行はCapsLockキーのある行です。一番上の行はTabキーのある行です。指がホーム行から離れる必要がない方が、入力が簡単で速くなります。この機能は、DvorakやColemakのような最適化されたレイアウトで最も効果的です。Qwertyレイアウトでは、ホーム行の母音はAだけなので、単語の選択肢が大幅に制限され、アルゴリズムは通常よりも多くの擬似単語を使用します。",
   "Sort letters in the order of keyboard keys": "キーボードのキー順に文字を並べ替える",
   "Sound theme:": "サウンドテーマ:",
-  "Sounds": "サウンド",
   "Source code": "ソースコード",
   "Space skips words": "スペースで単語をスキップする",
   "Speed": "速さ",

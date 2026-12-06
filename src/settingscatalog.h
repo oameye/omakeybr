@@ -4,6 +4,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVariantList>
+#include <QVariantMap>
 
 #include "keyboardoptions.h"
 
@@ -53,6 +54,18 @@ class SettingsCatalog : public QObject {
     Q_PROPERTY(int paragraphCount READ paragraphCount NOTIFY lessonChanged)
     Q_PROPERTY(QString paragraphPreview READ paragraphPreview NOTIFY lessonChanged)
 
+    // keybr's lesson preview: the lesson the current settings make, from empty
+    // key statistics, as upstream's does. The letters in lesson order with
+    // their state, the focused one's label, and the text with a fixed seed.
+    Q_PROPERTY(QVariantList previewKeys READ previewKeys NOTIFY previewChanged)
+    Q_PROPERTY(QString previewFocus READ previewFocus NOTIFY previewChanged)
+    Q_PROPERTY(QString previewText READ previewText NOTIFY previewChanged)
+    // The word list lesson's words, and the count and mean length of the words
+    // of it or of the custom text: {count, unique, average}.
+    Q_PROPERTY(QString wordListText READ wordListText NOTIFY previewChanged)
+    Q_PROPERTY(QVariantMap wordListStats READ wordListStats NOTIFY previewChanged)
+    Q_PROPERTY(QVariantMap customStats READ customStats NOTIFY previewChanged)
+
 public:
     // Follows `translator`, when given, to rename everything on a language switch.
     explicit SettingsCatalog(Settings *settings, Translator *translator = nullptr, QObject *parent = nullptr);
@@ -81,6 +94,12 @@ public:
     QStringList syntaxFlags() const;
     int paragraphCount() const;
     QString paragraphPreview() const;
+    QVariantList previewKeys() const;
+    QString previewFocus() const;
+    QString previewText() const;
+    QString wordListText() const;
+    QVariantMap wordListStats() const;
+    QVariantMap customStats() const;
 
     // Each writes the keyboard settings that the choice changes. An unknown
     // id, or one that does not fit the rest, changes nothing.
@@ -99,6 +118,7 @@ signals:
     void keyboardChanged();
     void namesChanged();
     void lessonChanged();
+    void previewChanged();
 
 private:
     KeyboardOptions options() const;
@@ -106,7 +126,16 @@ private:
     // The book's paragraphs, kept until another book is chosen.
     const QStringList &paragraphs() const;
 
+    // Builds the preview once per change of the lesson or keyboard settings.
+    void buildPreview() const;
+
     Settings *m_settings;
+    mutable bool m_previewValid = false;
+    mutable QVariantList m_previewKeys;
+    mutable QString m_previewFocus;
+    mutable QString m_previewText;
+    mutable QString m_wordListText;
+    mutable QVariantMap m_wordListStats;
     mutable QString m_bookId;
     mutable QStringList m_paragraphs;
 };

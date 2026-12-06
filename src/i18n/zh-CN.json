@@ -194,7 +194,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "对字母排序，使主行字母排在最前，其次是上排字母，最后是所有其余字母。主行是带有 CapsLock 键的一行。上排是带有 Tab 键的一行。手指无需离开主行时，打字更轻松、更快。此功能最适合 Dvorak 或 Colemak 等优化布局。在 Qwerty 布局中，主行唯一的元音字母是 A，这会严重限制单词的选择，算法将使用比平时更多的伪单词。",
   "Sort letters in the order of keyboard keys": "按键盘按键顺序排列字母",
   "Sound theme:": "声音主题：",
-  "Sounds": "声音",
   "Source code": "源代码",
   "Space skips words": "空格跳过单词",
   "Speed": "速度",

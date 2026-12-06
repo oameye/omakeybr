@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Ordena las letras de tal manera que las letras de la fila inicial vayan primero, luego las letras de la fila superior y finalmente todas las letras restantes. La fila de inicio es la fila con la tecla Bloq Mayús. La fila superior es la fila con la tecla Tab. Es más fácil y rápido escribir cuando no es necesario que los dedos se alejen de la fila de inicio. Esta característica funciona mejor con diseños optimizados, como Dvorak o Colemak. En el diseño Qwerty, la única vocal en la fila principal es la A, por lo que limita severamente la elección de palabras y el algoritmo utilizará más pseudopalabras de lo habitual.",
   "Sort letters in the order of keyboard keys": "Ordena letras en el orden de las teclas del teclado",
   "Sound theme:": "Tema de sonido:",
-  "Sounds": "Sonidos",
   "Source code": "Código fuente",
   "Space skips words": "El espacio se salta las palabras",
   "Speed": "Velocidad",

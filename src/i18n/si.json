@@ -201,7 +201,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "මූලික පේළියේ අකුරු මුලින්ම, ඉන්පසු ඉහළ පේළියේ අකුරු, අවසානයේ ඉතිරි සියලු අකුරු එන සේ අකුරු පෙළගස්වන්න. මූලික පේළිය යනු CapsLock යතුර ඇති පේළියයි. ඉහළ පේළිය යනු Tab යතුර ඇති පේළියයි. ඇඟිලි මූලික පේළියෙන් ඉවතට යාමට අවශ්‍ය නොවන විට ටයිප් කිරීම පහසු සහ වේගවත්ය. මෙම ලක්ෂණය Dvorak හෝ Colemak වැනි ප්‍රශස්ත කළ පිරිසැලසුම් සමඟ වඩාත් හොඳින් ක්‍රියා කරයි. Qwerty පිරිසැලසුමේ මූලික පේළියේ ඇති එකම ස්වරය A වන බැවින්, එය වචන තේරීම දැඩි ලෙස සීමා කරන අතර ඇල්ගොරිතම සාමාන්‍යයට වඩා ව්‍යාජ වචන භාවිත කරයි.",
   "Sort letters in the order of keyboard keys": "යතුරුපුවරු යතුරුවල අනුපිළිවෙලට අකුරු පෙළගස්වන්න",
   "Sound theme:": "ශබ්ද තේමාව:",
-  "Sounds": "ශබ්ද",
   "Source code": "මූල කේතය",
   "Space skips words": "හිස්තැන වචන මඟ හරියි",
   "Speed": "වේගය",

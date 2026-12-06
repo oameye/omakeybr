@@ -77,6 +77,45 @@ FocusScope {
         elide: Text.ElideRight
     }
 
+    // keybr's NameValue: a muted name beside its value.
+    component Stat: Row {
+        property string name
+        property string value
+        spacing: 0.5 * root.rem
+        Txt { text: parent.name; color: root.dim }
+        Txt { text: parent.value }
+    }
+
+    // keybr's lesson Key: a square per letter, crossed out while locked.
+    component PreviewKey: Rectangle {
+        id: box
+        property var key
+        property bool current: false
+        width: Math.round(1.5 * root.rem)
+        height: width
+        color: key.included && !current ? "transparent" : root.line
+        border.width: current ? Math.max(2, Math.round(root.rem * 0.2)) : key.focused || key.forced ? 1 : 0
+        border.color: current || key.focused ? root.fg : root.dim
+        z: current ? 1 : 0
+        clip: true
+        Rectangle {
+            visible: !box.key.included
+            anchors.centerIn: parent
+            width: parent.width * 1.42
+            height: 1
+            rotation: -45
+            color: root.dim
+        }
+        Text {
+            anchors.centerIn: parent
+            text: box.key.label
+            font.family: root.monoFamily
+            font.pixelSize: root.smallSize
+            font.underline: box.key.forced && box.key.included
+            color: box.key.included ? root.fg : root.dim
+        }
+    }
+
     // keybr's FieldSet: a hairline box with its legend set into the top edge.
     component FieldSet: Item {
         id: fieldSet
@@ -720,11 +759,16 @@ FocusScope {
             width: Math.min(page.width - 2 * root.rem, 70 * root.rem)
             spacing: root.rem
 
-            Check {
-                objectName: "explain"
-                key: "prefs.settings.explain"
-                text: qsTr("Explain settings")
-                onToggled: on => settings.set("prefs.settings.explain", on)
+            // keybr's ExplainSettings: a button at the right edge.
+            RowLayout {
+                Layout.fillWidth: true
+                Item { Layout.fillWidth: true }
+                KButton {
+                    objectName: "explain"
+                    text: (root.v["prefs.settings.explain"] ? "\u25BC " : "\u25BA ")
+                          + (root.v["prefs.settings.explain"] ? qsTr("Hide explanations") : qsTr("Explain settings"))
+                    onClicked: settings.set("prefs.settings.explain", !root.v["prefs.settings.explain"])
+                }
             }
 
             Heading { text: qsTr("Lessons") }
@@ -764,6 +808,27 @@ FocusScope {
                         key: "lesson.wordList.longWordsOnly"
                         text: qsTr("Long words only")
                     }
+                }
+                ScrollView {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 100
+                    TextArea {
+                        objectName: "wordListText"
+                        readOnly: true
+                        wrapMode: TextEdit.Wrap
+                        selectByMouse: true
+                        color: root.fg
+                        font.family: root.monoFamily
+                        font.pixelSize: root.labelSize
+                        background: Rectangle { color: root.surface; border.color: root.line }
+                        text: catalog.wordListText
+                    }
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 2 * root.rem
+                    Stat { name: qsTr("Unique words:"); value: catalog.wordListStats.count.toLocaleString(Qt.locale(), 'f', 0) }
+                    Stat { name: qsTr("Average word length:"); value: catalog.wordListStats.average.toLocaleString(Qt.locale(), 'f', 2) }
                 }
             }
 
@@ -879,6 +944,13 @@ FocusScope {
                     font.pixelSize: 12
                     color: root.secondary
                 }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 2 * root.rem
+                    Stat { name: qsTr("All words:"); value: catalog.customStats.count.toLocaleString(Qt.locale(), 'f', 0) }
+                    Stat { name: qsTr("Unique words:"); value: catalog.customStats.unique.toLocaleString(Qt.locale(), 'f', 0) }
+                    Stat { name: qsTr("Average word length:"); value: catalog.customStats.average.toLocaleString(Qt.locale(), 'f', 2) }
+                }
                 TextProcessing { prefix: "lesson.customText" }
                 Check {
                     key: "lesson.customText.randomize"
@@ -986,6 +1058,70 @@ FocusScope {
 
             }
 
+            // keybr's LessonPreview: the key set, the focused key and a sample text.
+            FieldSet {
+                legend: qsTr("Lesson preview")
+                objectName: "lessonPreview"
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0.4 * root.rem
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: root.rem
+                        Txt {
+                            Layout.preferredWidth: 10 * root.rem - root.rem
+                            horizontalAlignment: Text.AlignRight
+                            text: qsTr("All keys:")
+                            color: root.dim
+                            elide: Text.ElideRight
+                        }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 1
+                            Repeater {
+                                objectName: "previewKeys"
+                                model: catalog.previewKeys
+                                delegate: PreviewKey {
+                                    required property var modelData
+                                    key: modelData
+                                }
+                            }
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: root.rem
+                        Txt {
+                            Layout.preferredWidth: 10 * root.rem - root.rem
+                            horizontalAlignment: Text.AlignRight
+                            text: qsTr("Current key:")
+                            color: root.dim
+                            elide: Text.ElideRight
+                        }
+                        PreviewKey {
+                            visible: catalog.previewFocus !== ""
+                            current: true
+                            key: ({ label: catalog.previewFocus, included: true, focused: true, forced: false, confidence: -1 })
+                        }
+                        Txt {
+                            Layout.fillWidth: true
+                            objectName: "previewFocus"
+                            elide: Text.ElideRight
+                            text: catalog.previewFocus !== "" ? qsTr("Not calibrated, need more samples.") : qsTr("All keys are unlocked.")
+                        }
+                    }
+                    Txt {
+                        Layout.fillWidth: true
+                        Layout.topMargin: root.rem
+                        objectName: "previewText"
+                        text: catalog.previewText
+                        wrapMode: Text.WordWrap
+                        font.family: root.monoFamily
+                        font.pixelSize: root.labelSize
+                    }
+                }
+            }
+
             FieldSet {
                 legend: qsTr("Daily goal")
             FieldRow {
@@ -1041,21 +1177,62 @@ FocusScope {
                 label: qsTr("Practice view:")
                 Radios { key: "prefs.practice.view"; entries: catalog.practiceViews }
             }
-
-            }
-
-            FieldSet {
-                legend: qsTr("Interface options")
             FieldRow {
-                label: qsTr("Measure typing speed in:")
-                Combo {
-                    objectName: "ui.speedUnit"
-                    entries: catalog.speedUnits
-                    current: root.v["ui.speedUnit"]
-                    onPicked: id => settings.set("ui.speedUnit", id)
+                label: qsTr("Play sounds:")
+                Radios { key: "textInput.playSounds"; entries: catalog.playSoundsModes }
+            }
+            FieldRow {
+                label: qsTr("Volume:")
+                enabled: root.soundsOn
+                SliderField {
+                    key: "textInput.soundVolume"
+                    factor: 100
+                    valueText: qsTr("%1%").arg(Math.round(root.v["textInput.soundVolume"] * 100).toLocaleString(Qt.locale(), 'f', 0))
                 }
             }
-            Help { text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
+
+            FieldRow {
+                label: qsTr("Sound theme:")
+                enabled: root.soundsOn
+                Combo {
+                    objectName: "textInput.soundTheme"
+                    entries: catalog.soundThemes
+                    current: root.v["textInput.soundTheme"]
+                    onPicked: id => settings.set("textInput.soundTheme", id)
+                }
+                KButton {
+                    objectName: "soundPreview"
+                    text: qsTr("Play")
+                    onClicked: preview.click()
+                }
+            }
+            // Qt Multimedia starts only while sounds are on, as in the practice view.
+            Loader {
+                id: preview
+                active: root.soundsOn
+                // Untyped, so that it needs no more than a play() to sound.
+                property var player: item
+                function click() { if (player) player.play(0) }
+                sourceComponent: SoundPlayer {
+                    soundTheme: root.v["textInput.soundTheme"]
+                    volume: root.v["textInput.soundVolume"]
+                    mode: "all"
+                }
+            }
+            // A new theme needs a moment to load its samples before it can sound.
+            Timer {
+                id: previewDelay
+                interval: 80
+                onTriggered: preview.click()
+            }
+            Connections {
+                target: settings
+                function onChanged(key) {
+                    if (key === "textInput.soundTheme" || key === "textInput.playSounds")
+                        previewDelay.restart()
+                }
+            }
+
             }
 
             Heading { text: qsTr("Keyboard") }
@@ -1166,69 +1343,21 @@ FocusScope {
             Help { text: qsTr("Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well.") }
             }
 
-            Heading { text: qsTr("Sounds") }
+            Heading { text: qsTr("Miscellaneous") }
 
             FieldSet {
-                legend: qsTr("Sounds")
+                legend: qsTr("Interface options")
             FieldRow {
-                label: qsTr("Play sounds:")
-                Radios { key: "textInput.playSounds"; entries: catalog.playSoundsModes }
-            }
-            FieldRow {
-                label: qsTr("Sound theme:")
-                enabled: root.soundsOn
+                label: qsTr("Measure typing speed in:")
                 Combo {
-                    objectName: "textInput.soundTheme"
-                    entries: catalog.soundThemes
-                    current: root.v["textInput.soundTheme"]
-                    onPicked: id => settings.set("textInput.soundTheme", id)
-                }
-                KButton {
-                    objectName: "soundPreview"
-                    text: qsTr("Play")
-                    onClicked: preview.click()
+                    objectName: "ui.speedUnit"
+                    entries: catalog.speedUnits
+                    current: root.v["ui.speedUnit"]
+                    onPicked: id => settings.set("ui.speedUnit", id)
                 }
             }
-            FieldRow {
-                label: qsTr("Volume:")
-                enabled: root.soundsOn
-                SliderField {
-                    key: "textInput.soundVolume"
-                    factor: 100
-                    valueText: qsTr("%1%").arg(Math.round(root.v["textInput.soundVolume"] * 100).toLocaleString(Qt.locale(), 'f', 0))
-                }
+            Help { text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
             }
-
-            // Qt Multimedia starts only while sounds are on, as in the practice view.
-            Loader {
-                id: preview
-                active: root.soundsOn
-                // Untyped, so that it needs no more than a play() to sound.
-                property var player: item
-                function click() { if (player) player.play(0) }
-                sourceComponent: SoundPlayer {
-                    soundTheme: root.v["textInput.soundTheme"]
-                    volume: root.v["textInput.soundVolume"]
-                    mode: "all"
-                }
-            }
-            // A new theme needs a moment to load its samples before it can sound.
-            Timer {
-                id: previewDelay
-                interval: 80
-                onTriggered: preview.click()
-            }
-            Connections {
-                target: settings
-                function onChanged(key) {
-                    if (key === "textInput.soundTheme" || key === "textInput.playSounds")
-                        previewDelay.restart()
-                }
-            }
-
-            }
-
-            Heading { text: qsTr("Miscellaneous") }
 
             FieldSet {
                 legend: qsTr("Data")

@@ -208,7 +208,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Išrikiuoti raides taip, kad pirmiausia eitų raidės iš pagrindinės eilės, tada – iš viršutinės, o pabaigoje – visos likusios. Pagrindinė eilė yra ta, kurioje yra „CapsLock“ klavišas. Viršutinė eilė yra ta, kurioje yra „Tab“ klavišas. Rašyti yra lengviau ir greičiau, kai pirštams nereikia iš pagrindinės eilės. Ši funkcija geriausiai veikia su optimizuotais klaviatūros išdėstymais, pavyzdžiui, Dvorak ar Colemak. QWERTY išdėstyme vienintelė balsė pagrindinėje eilėje yra A, todėl tai stipriai apriboja žodžių pasirinkima, o algoritmas naudos daugiau pseudožodžių nei įprastai.",
   "Sort letters in the order of keyboard keys": "Išrikiuoti raides pagal klaviatūros klavišų tvarką",
   "Sound theme:": "Garso tema:",
-  "Sounds": "Garsai",
   "Source code": "Išeities kodas",
   "Space skips words": "Tarpas praleidžia žodžius",
   "Speed": "Greitis",

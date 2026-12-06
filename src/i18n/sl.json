@@ -215,7 +215,6 @@
   "Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.": "Razvrsti črke tako, da so najprej črke iz osnovne vrstice, nato črke iz zgornje vrstice in nazadnje vse preostale. Osnovna vrstica je vrstica s tipko CapsLock. Zgornja vrstica je vrstica s tipko Tab. Tipkanje je lažje in hitrejše, kadar prstov ni treba odmikati od osnovne vrstice. Ta funkcija najbolje deluje z optimiziranimi razporeditvami, kot sta Dvorak ali Colemak. V razporeditvi Qwerty je edini samoglasnik v osnovni vrstici A, kar močno omejuje izbiro besed, algoritem pa bo uporabil več psevdobesed kot običajno.",
   "Sort letters in the order of keyboard keys": "Razvrsti črke po vrstnem redu tipk na tipkovnici",
   "Sound theme:": "Tema zvokov:",
-  "Sounds": "Zvoki",
   "Source code": "Izvorna koda",
   "Space skips words": "Preslednica preskoči besede",
   "Speed": "Hitrost",
