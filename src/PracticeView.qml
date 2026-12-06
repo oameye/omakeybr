@@ -22,7 +22,7 @@ FocusScope {
         const v = cpm * speedFactor
         return v.toLocaleString(Qt.locale(), 'f', v < 10 ? 1 : 0)
     }
-    function speedWithUnit(cpm) { return qsTr("%1 %2").arg(speedText(cpm)).arg(speedUnit) }
+    function speedWithUnit(cpm) { return qsTr("%1%2").arg(speedText(cpm)).arg(speedUnit) }
     function percent(v) { return backend.percentText(v, 0) }
     // keybr's gauge delta: an arrow and a plus sign for a gain.
     function signed(text, delta) { return delta > 0 ? "\u2191+" + text : delta < 0 ? "\u2193" + text : text }

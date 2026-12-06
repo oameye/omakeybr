@@ -410,7 +410,6 @@
   "cps": "cps",
   "fast": "rapide",
   "hit count": "nombre de succès",
-  "learning rate fit": "ajustement du taux d’apprentissage",
   "miss count": "nombre d’erreurs",
   "miss/hit ratio (relative miss frequency)": "ratio erreurs/succès (fréquence relative des erreurs)",
   "number of keys in the lessons": "nombre de touches dans les leçons",

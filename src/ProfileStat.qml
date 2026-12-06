@@ -12,7 +12,8 @@ Rectangle {
     Layout.fillWidth: true
     Layout.preferredWidth: 1
     // keybr: 1rem padding, a 1rem name and a 2rem value, all at line height 1.5.
-    implicitHeight: win.rem * (1.5 + root.valueSize * 1.5 + 2)
+    // Plus the 1px border on either side, outside the padding.
+    implicitHeight: win.rem * (1.5 + root.valueSize * 1.5 + 2) + 2
     color: "transparent"
     border.width: 1
     border.color: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))

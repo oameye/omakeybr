@@ -390,7 +390,6 @@
   "cps": "cps",
   "fast": "เร็ว",
   "hit count": "จำนวนที่กดถูก",
-  "learning rate fit": "ความสอดคล้องของอัตราการเรียนรู้",
   "miss count": "จำนวนที่กดพลาด",
   "miss/hit ratio (relative miss frequency)": "อัตราส่วนพลาด/ถูก (ความถี่การพลาดสัมพัทธ์)",
   "number of keys in the lessons": "จำนวนปุ่มในบทเรียน",

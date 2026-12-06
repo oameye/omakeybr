@@ -9,7 +9,10 @@ Label {
     property var items: []
     property string prefix
     readonly property string rich: {
-        const parts = items.map(i => "<font color=\"" + i.color + "\">&#9632;</font> – " + i.text.replace(/&/g, "&amp;").replace(/</g, "&lt;"))
+        // keybr's Marker is a 1rem square; the square glyph is drawn larger
+        // than the text around it to come out that size.
+        const square = "<span style=\"font-size:" + Math.round(win.rem * 1.4) + "px\"><font color=\"%1\">&#9632;</font></span>"
+        const parts = items.map(i => square.arg(i.color) + " – " + i.text.replace(/&/g, "&amp;").replace(/</g, "&lt;"))
         return prefix.replace(/&/g, "&amp;").replace(/</g, "&lt;") + " " + parts.join(", ") + "."
     }
 

@@ -390,7 +390,6 @@
   "cps": "cps",
   "fast": "빠름",
   "hit count": "적중 횟수",
-  "learning rate fit": "학습률 근사",
   "miss count": "실수 횟수",
   "miss/hit ratio (relative miss frequency)": "실수/적중 비율(상대 실수 빈도)",
   "number of keys in the lessons": "레슨의 키 개수",

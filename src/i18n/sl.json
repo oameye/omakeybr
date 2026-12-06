@@ -420,7 +420,6 @@
   "cps": "cps",
   "fast": "hitro",
   "hit count": "število zadetkov",
-  "learning rate fit": "prileganje hitrosti učenja",
   "miss count": "število zgreškov",
   "miss/hit ratio (relative miss frequency)": "razmerje zgreškov in zadetkov (relativna pogostost zgreškov)",
   "number of keys in the lessons": "število tipk v lekcijah",

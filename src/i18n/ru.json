@@ -420,7 +420,6 @@
   "cps": "cps",
   "fast": "быстро",
   "hit count": "число попаданий",
-  "learning rate fit": "аппроксимация скорости обучения",
   "miss count": "число промахов",
   "miss/hit ratio (relative miss frequency)": "отношение промахов к попаданиям (относительная частота промахов)",
   "number of keys in the lessons": "число клавиш в уроках",

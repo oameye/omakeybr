@@ -31,7 +31,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: win.rem * 1.4
         anchors.verticalCenter: parent.verticalCenter
-        text: popup.opened ? "▾" : "▸"
+        text: popup.opened ? "\u25BC" : "\u25B6"
         font.pixelSize: win.rem
         color: theme.accentForeground
     }

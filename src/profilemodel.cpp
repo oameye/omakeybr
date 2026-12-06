@@ -491,7 +491,6 @@ QVariantMap ProfileModel::keyDetails() const {
     return out;
 }
 
-// KeySpeedChart.tsx, with the learning rate fit of KeyDetails drawn over it.
 // ProgressOverviewChart.tsx: a row per letter, with the confidence of the
 // letter's time to type in each lesson it appeared in.
 QVariantMap ProfileModel::keyProgress() const {
@@ -540,19 +539,6 @@ QVariantMap ProfileModel::keyChart() const {
         const Polynomial trend = linearRegression(index, speed);
         QVariantList list;
         list << series("speed", points, true, rSpeed.min * f, rSpeed.max * f);
-        // The fit runs over the key's latest session, whose samples are
-        // numbered by lesson, so it is placed at their place in the chart.
-        if (const auto rate = LearningRate::from(s->samples(), target); rate && rate->certainty() >= 0.5) {
-            std::vector<double> fit;
-            for (double lesson : rate->indices()) {
-                for (size_t i = 0; i < s->samples().size(); ++i)
-                    if (s->samples()[i].index + 1 == lesson) {
-                        fit.insert(fit.end(), {static_cast<double>(i + 1), rate->model().eval(lesson) * f});
-                        break;
-                    }
-            }
-            list << series("fit", fit, false, rSpeed.min * f, rSpeed.max * f, 3);
-        }
         list << series("trend", segment(index.front(), index.back(), trend, f), false, rSpeed.min * f, rSpeed.max * f);
         list << series("target", {index.front(), target.targetSpeed * f, index.back(), target.targetSpeed * f}, false,
                        rSpeed.min * f, rSpeed.max * f, 1);

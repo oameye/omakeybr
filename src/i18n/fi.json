@@ -400,7 +400,6 @@
   "cps": "cps",
   "fast": "nopea",
   "hit count": "osumien määrä",
-  "learning rate fit": "oppimisnopeuden sovitus",
   "miss count": "huteja",
   "miss/hit ratio (relative miss frequency)": "huti/osuma-suhde (suhteellinen hutien esiintyvyys)",
   "number of keys in the lessons": "näppäinten määrä harjoituksissa",

@@ -366,7 +366,8 @@ private slots:
         QVERIFY(details["calibrated"].toBool());
         QVERIFY(details["hasLearningRate"].toBool());
         QVERIFY(details["learningRate"].toDouble() > 0);
-        QVERIFY(keys.contains("fit"));
+        // keybr charts the trend only, not the learning rate fit.
+        QVERIFY(!keys.contains("fit"));
 
         // Choosing another key charts it.
         model.setSelectedKey('c');

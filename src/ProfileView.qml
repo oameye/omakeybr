@@ -20,8 +20,10 @@ FocusScope {
     readonly property color muted: Qt.alpha(theme.foreground, 0.55)
     // What each series of a chart is drawn in.
     readonly property var tones: ({
-        speed: win.chartColor(theme.accent), trend: win.chartColor(theme.accent), accuracy: win.chartColor(theme.colors.green), complexity: win.chartColor(theme.colors.magenta),
-        fit: win.chartColor(theme.colors.orange), target: win.chartColor(theme.colors.yellow)
+        // keybr's chart palette by hue: speed green, accuracy red, complexity
+        // purple (the theme's blue), the target pink (the theme's magenta).
+        speed: win.chartColor(theme.colors.green), trend: win.chartColor(theme.colors.green), accuracy: win.chartColor(theme.colors.red),
+        complexity: win.chartColor(theme.colors.blue), target: win.chartColor(theme.colors.magenta)
     })
     property string speedPeriod: "average"
     property string accuracyPeriod: "average"
@@ -34,7 +36,7 @@ FocusScope {
     Binding { target: profile; property: "speedFactor"; value: root.speedFactor }
 
     function speedText(value) { return value.toLocaleString(Qt.locale(), 'f', decimals) }
-    function withUnit(value) { return qsTr("%1 %2").arg(speedText(value)).arg(speedUnit) }
+    function withUnit(value) { return qsTr("%1%2").arg(speedText(value)).arg(speedUnit) } // keybr writes "35.0wpm".
     function percent(fraction, digits) { return qsTr("%1%").arg((fraction * 100).toLocaleString(Qt.locale(), 'f', digits)) }
     function integer(value) { return Math.round(value).toLocaleString(Qt.locale(), 'f', 0) }
     function clock(ms) {
@@ -209,12 +211,17 @@ FocusScope {
                     description: qsTr("Above are listed the longest continuous sequences of lessons with accuracy above a given threshold, along with statistics about every such sequence. The longer the sequence of lessons, the better.")
 
                     Label {
+                        id: noStreaks
                         visible: profile.streaks.length === 0
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
                         color: win.valueColor
                         font.pixelSize: win.rem
+                        // keybr's Para: a 1.5rem line.
+                        topPadding: Math.max(0, (win.rem * 1.5 - noStreaksMetrics.height) / 2)
+                        bottomPadding: topPadding
+                        FontMetrics { id: noStreaksMetrics; font: noStreaks.font }
                         text: qsTr("You don’t have any accuracy streaks. Consider completing a lesson with a highest accuracy possible, regardless of typing speed.")
                     }
                     Repeater {
@@ -365,16 +372,13 @@ FocusScope {
                         RowLayout {
                             Layout.fillWidth: true
                             Item { Layout.fillWidth: true }
-                            RadioButton {
-                                font.pixelSize: win.rem * 0.9
-                                focusPolicy: Qt.NoFocus
+                            ProfileRadio {
                                 text: histogram.speed ? qsTr("Average speed") : qsTr("Average accuracy")
                                 checked: histogram.period === "average"
                                 onClicked: if (histogram.speed) root.speedPeriod = "average"; else root.accuracyPeriod = "average"
                             }
-                            RadioButton {
-                                font.pixelSize: win.rem * 0.9
-                                focusPolicy: Qt.NoFocus
+                            ProfileRadio {
+                                Layout.leftMargin: win.rem
                                 text: histogram.speed ? qsTr("Top speed") : qsTr("Top accuracy")
                                 checked: histogram.period === "top"
                                 onClicked: if (histogram.speed) root.speedPeriod = "top"; else root.accuracyPeriod = "top"
@@ -558,7 +562,6 @@ FocusScope {
                         prefix: qsTr("Horizontal axis: lesson number. Vertical axis:")
                         items: [
                             { color: root.tones.speed, text: qsTr("typing speed for the currently selected key") },
-                            { color: root.tones.fit, text: qsTr("learning rate fit") },
                             { color: root.tones.target, text: qsTr("target typing speed") }
                         ]
                     }
@@ -577,6 +580,8 @@ FocusScope {
                         Layout.rightMargin: -win.rem
                         Layout.preferredHeight: win.rem * 18
                         kind: "bar"
+                        // The letter axis, which keybr draws under the empty frame too.
+                        letters: profile.keyProgress.letters
                         bars: profile.keySpeedHistogram.bars.map(b => Object.assign({}, b, { color: root.tones.speed }))
                         yMin: 0
                         yMax: profile.keySpeedHistogram.yMax
@@ -625,9 +630,9 @@ FocusScope {
                     }
                     Repeater {
                         model: [
-                            { data: profile.keyHits, color: win.chartColor(theme.colors.green), decimals: 0 },
+                            { data: profile.keyHits, color: win.chartColor(theme.colors.blue), decimals: 0 },
                             { data: profile.keyMisses, color: win.chartColor(theme.colors.red), decimals: 0 },
-                            { data: profile.keyRatios, color: win.chartColor(theme.colors.yellow), decimals: 2 }
+                            { data: profile.keyRatios, color: win.chartColor(theme.colors.magenta), decimals: 2 }
                         ]
                         delegate: Item {
                             id: frequency
@@ -661,9 +666,9 @@ FocusScope {
                         Layout.fillWidth: true
                         prefix: qsTr("Bar color:")
                         items: [
-                            { color: win.chartColor(theme.colors.green), text: qsTr("hit count") },
+                            { color: win.chartColor(theme.colors.blue), text: qsTr("hit count") },
                             { color: win.chartColor(theme.colors.red), text: qsTr("miss count") },
-                            { color: win.chartColor(theme.colors.yellow), text: qsTr("miss/hit ratio (relative miss frequency)") }
+                            { color: win.chartColor(theme.colors.magenta), text: qsTr("miss/hit ratio (relative miss frequency)") }
                         ]
                     }
                 }
@@ -690,7 +695,7 @@ FocusScope {
                         missHeatmap: profile.missHeatmap
                         splitHeatmap: true
                         normalizeHeatmap: true
-                        heatmapColor: Qt.alpha(win.chartColor(theme.colors.green), 0.8)
+                        heatmapColor: Qt.alpha(win.chartColor(theme.colors.blue), 0.8)
                         missColor: Qt.alpha(win.chartColor(theme.colors.red), 0.8)
                         font.pixelSize: 12
                         // The keyboard in keybr's keyboard colors (theme.less),
@@ -705,7 +710,7 @@ FocusScope {
                         Layout.fillWidth: true
                         prefix: qsTr("Circle color:")
                         items: [
-                            { color: win.chartColor(theme.colors.green), text: qsTr("hit count") },
+                            { color: win.chartColor(theme.colors.blue), text: qsTr("hit count") },
                             { color: win.chartColor(theme.colors.red), text: qsTr("miss count") }
                         ]
                     }
@@ -812,6 +817,48 @@ FocusScope {
     }
 
     // keybr's accent button with a glyph and capitals, 2rem high.
+    // keybr's RadioBox, as on the settings page: an accent ring, filled
+    // while checked, beside its label.
+    component ProfileRadio: Item {
+        id: radio
+        property bool checked
+        property string text
+        signal clicked
+        implicitWidth: ring.width + 0.5 * win.rem + radioLabel.implicitWidth
+        implicitHeight: 2 * win.rem
+        Rectangle {
+            id: ring
+            width: 1.4 * win.rem
+            height: width
+            y: (parent.height - height) / 2
+            radius: width / 2
+            color: "transparent"
+            border.color: theme.accent
+            border.width: Math.max(1, Math.round(0.15 * win.rem))
+            Rectangle {
+                anchors.centerIn: parent
+                width: 0.7 * win.rem
+                height: width
+                radius: width / 2
+                color: theme.accent
+                visible: radio.checked
+            }
+        }
+        Label {
+            id: radioLabel
+            x: ring.width + 0.5 * win.rem
+            anchors.verticalCenter: parent.verticalCenter
+            text: radio.text
+            font.pixelSize: win.rem
+            color: theme.foreground
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: radio.clicked()
+        }
+    }
+
     component ProfileButton: Rectangle {
         id: button
         property string text
