@@ -9,6 +9,7 @@
 #include <memory>
 #include <optional>
 
+#include "keyinput.h"
 #include "learning.h"
 #include "lesson.h"
 #include "resultstats.h"
@@ -80,7 +81,7 @@ public:
     double dailyGoal() const { return m_dailyGoal.goal; }
     double dailyGoalProgress() const { return m_dailyGoal.value; }
     QString error() const { return m_error; }
-    QStringList depressedKeys() const { return m_depressed; }
+    QStringList depressedKeys() const { return m_keys.depressed(); }
     int nextCodePoint() const;
     QString layoutId() const { return m_layoutId; }
     QString geometryId() const { return m_geometryId; }
@@ -121,8 +122,7 @@ signals:
 
 private:
     double now() const;
-    double measureTimeToType(double timeStamp);
-    void input(double timeStamp, CodePoint codePoint);
+    void input(double timeStamp, CodePoint codePoint, double timeToType);
     void finishLesson(double timeStamp);
     void appendResult(const Result &result, bool announce);
     void rebuild();
@@ -137,7 +137,7 @@ private:
     std::unique_ptr<KeyEmulator> m_emulator;
     QSet<CodePoint> m_codePoints;
     QString m_layoutId, m_geometryId, m_zonesId, m_languageId;
-    QStringList m_depressed;
+    KeyInput m_keys;
     std::unique_ptr<Lesson> m_lesson;
     KeyStatsMap m_keyStats;
     LessonKeys m_lessonKeys;
@@ -152,6 +152,4 @@ private:
 
     QElapsedTimer m_clock;
     double m_clockBase = 0;
-    double m_lastInput = 0;
-    QHash<int, double> m_modifiersDown; // Key to the time it went down.
 };
