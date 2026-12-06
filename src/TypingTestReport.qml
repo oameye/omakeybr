@@ -48,7 +48,7 @@ Flickable {
     function names(text, values) {
         // "%1" in the text become the values, set apart in the value color.
         let out = text
-        values.forEach((v, i) => out = out.replace("%" + (i + 1), "<font color=\"" + win.valueColor + "\">" + v + "</font>"))
+        values.forEach((v, i) => out = out.replace("%" + (i + 1), "<font color=\"" + win.valueColor + "\" face=\"" + win.monoFamily + "\">" + v + "</font>"))
         return out
     }
 
@@ -58,16 +58,19 @@ Flickable {
         property string value
         property string unit
         Layout.preferredWidth: 20 * win.rem
+        Layout.minimumWidth: 20 * win.rem
+        Layout.maximumWidth: 20 * win.rem
         spacing: 0
         Item {
             Layout.fillWidth: true
-            Layout.preferredHeight: valueText.implicitHeight
+            Layout.preferredHeight: valueText.implicitHeight + 0.4 * win.rem
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 Text {
                     id: valueText
                     text: indicator.value
                     color: win.valueColor
+                    font.family: win.monoFamily
                     font.pixelSize: Math.round(5 * win.rem)
                     font.bold: true
                 }
@@ -75,6 +78,7 @@ Flickable {
                     anchors.baseline: valueText.baseline
                     text: indicator.unit
                     color: win.valueColor
+                    font.family: win.monoFamily
                     font.pixelSize: Math.round(2 * win.rem)
                 }
             }
@@ -93,18 +97,26 @@ Flickable {
         }
     }
 
-    component NameValue: Row {
+    // Upstream's name and value, 0.2rem apart on one baseline, as the value's
+    // monospace font is taller than the name's.
+    component NameValue: Item {
         property string name
         property string value
-        spacing: 0.4 * win.rem
+        implicitWidth: nameText.width + 0.2 * win.rem + valueText.width
+        implicitHeight: Math.max(nameText.height, valueText.height)
         Text {
+            id: nameText
             text: parent.name
             color: win.nameColor
             font.pixelSize: Math.round(win.rem)
         }
         Text {
+            id: valueText
+            anchors.baseline: nameText.baseline
+            x: nameText.width + 0.2 * win.rem
             text: parent.value
             color: win.valueColor
+            font.family: win.monoFamily
             font.pixelSize: Math.round(win.rem)
         }
     }
@@ -115,7 +127,8 @@ Flickable {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         textFormat: Text.StyledText
-        color: win.nameColor
+        // Upstream's Para is the body text color; its Name spans are dimmer.
+        color: theme.foreground
         font.pixelSize: Math.round(win.rem)
     }
 
@@ -123,37 +136,38 @@ Flickable {
         Layout.alignment: Qt.AlignHCenter
         Layout.preferredWidth: Math.min(45 * win.rem, root.width - 2 * win.rem)
         Layout.preferredHeight: 15 * win.rem
-        font.pixelSize: Math.round(0.9 * win.rem)
+        // Upstream's chart palette (palettes.less), taken from the theme's
+        // green, magenta and red, and its 0.7rem value font.
+        font.family: win.monoFamily
+        font.pixelSize: Math.round(0.7 * win.rem)
         lineHeight: Math.round(win.rem)
         textColor: win.nameColor
         gridColor: win.separatorColor
         valueColor: win.valueColor
-        speedColor: Qt.alpha(theme.accent, 0.8)
-        thresholdColor: theme.colors.yellow || theme.accent
-        accuracyColor: win.errorColor
+        speedColor: theme.colors.green || theme.accent
+        thresholdColor: theme.colors.magenta || theme.accent
+        accuracyColor: theme.colors.red || win.errorColor
         emptyText: qsTr("Not enough data")
     }
 
     ColumnLayout {
         id: column
         width: Math.min(root.width - 2 * win.rem, 58 * win.rem)
-        x: Math.round((root.width - width) / 2)
-        y: 2 * win.rem
-        spacing: win.rem
+        // Shifted left by 1.2rem as the test page is, to sit where upstream's column does.
+        x: Math.round((root.width - width) / 2 - 1.2 * win.rem)
+        y: 1.7 * win.rem
+        spacing: 1.1 * win.rem
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: win.rem
+            // Upstream's separator has no height in its flex row, so only its
+            // 1rem margins remain between the indicators.
+            spacing: 2 * win.rem
             Indicator {
                 objectName: "speedIndicator"
                 name: qsTr("Speed")
                 value: root.view.speedText(root.report.speed ?? 0)
                 unit: root.view.speedUnit
-            }
-            Rectangle {
-                Layout.preferredWidth: 1
-                Layout.preferredHeight: 8 * win.rem
-                color: win.separatorColor
             }
             Indicator {
                 objectName: "accuracyIndicator"
@@ -165,7 +179,7 @@ Flickable {
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: 2 * win.rem
+            spacing: 0.4 * win.rem
             NameValue { name: qsTr("Characters:"); value: root.view.number(root.report.length ?? 0, 0) }
             NameValue { name: qsTr("Errors:"); value: root.view.number(root.report.errors ?? 0, 0) }
             NameValue { name: qsTr("Time:"); value: root.view.duration(root.report.time ?? 0) }
@@ -182,6 +196,7 @@ Flickable {
         }
         Para {
             objectName: "speedBeats"
+            color: win.nameColor
             text: root.names(qsTr("Faster than %1 of all other people."), [root.view.percent(root.report.speedBeats ?? 0)])
                 + " " + root.names(qsTr("You are in the top %1."), [root.view.percent(root.topShare(root.report.speedBeats ?? 0))])
         }
@@ -197,6 +212,7 @@ Flickable {
         }
         Para {
             objectName: "accuracyBeats"
+            color: win.nameColor
             text: root.names(qsTr("More accurate than %1 of all other people."), [root.view.percent(root.report.accuracyBeats ?? 0)])
                 + " " + root.names(qsTr("You are in the top %1."), [root.view.percent(root.topShare(root.report.accuracyBeats ?? 0))])
         }
@@ -229,7 +245,7 @@ Flickable {
 
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 2 * win.rem
+                spacing: 0.4 * win.rem
                 NameValue {
                     objectName: "replayProgress"
                     name: qsTr("Progress:")
@@ -270,14 +286,14 @@ Flickable {
                 zonesId: backend.zonesId
                 depressedKeys: root.replay.depressedKeys
                 font.pixelSize: Math.round(0.9 * win.rem)
-                frameColor: win.surfaceColor
-                keyColor: win.mix(theme.background, theme.foreground, 0.12)
+                // theme.less: the frame is --primary-d1, the keys --primary with
+                // --secondary symbols, and a depressed key the two swapped.
+                frameColor: win.darken(theme.background, 0.05)
+                keyColor: theme.background
                 keyTextColor: theme.foreground
-                deadTextColor: theme.colors.red
-                ligatureTextColor: theme.colors.blue
-                accentColor: win.mix(theme.background, theme.foreground, 0.75)
-                accentTextColor: theme.background
-                depressedColor: win.mix(theme.background, theme.foreground, 0.5)
+                deadTextColor: theme.colors.red || "#cc0000"
+                ligatureTextColor: theme.colors.blue || "#6666ff"
+                depressedColor: theme.foreground
                 depressedTextColor: theme.background
             }
         }
@@ -290,19 +306,32 @@ Flickable {
             text: qsTr("Next test")
             highlighted: true
             focusPolicy: Qt.NoFocus
-            Material.roundedScale: theme.radius
+            topInset: 0
+            bottomInset: 0
+            topPadding: 0
+            bottomPadding: 0
+            implicitHeight: 2 * win.rem
             onClicked: typingTest.newTest()
-            // Material colors a highlighted caption by its own rule, unreadable on some accents.
+            // keybr's accent button: 0.85rem capitals in a 2rem box at least
+            // 10rem wide.
             contentItem: Label {
-                text: parent.text
+                text: "\u25B6\uFE0E| " + parent.text.toUpperCase()
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: theme.accentForeground
+                font.pixelSize: Math.round(0.85 * win.rem)
+            }
+            background: Rectangle {
+                implicitWidth: 10 * win.rem
+                implicitHeight: 2 * win.rem
+                color: parent.down ? Qt.darker(theme.accent, 1.2) : parent.hovered ? Qt.lighter(theme.accent, 1.12) : theme.accent
+                radius: 0.25 * win.rem
             }
         }
         Para {
             objectName: "enterHint"
-            text: qsTr("Press %1 to start a new test.").arg("<font color=\"" + win.valueColor + "\">Enter</font>")
+            textFormat: Text.RichText
+            text: qsTr("Press %1 to start a new test.").arg("<span style=\"color: " + win.valueColor + "; background-color: " + win.darken(theme.background, 0.05) + ";\">&nbsp;Enter&nbsp;</span>")
         }
     }
 }
