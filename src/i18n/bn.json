@@ -61,7 +61,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "পাঠ্যটিতে শব্দের সংখ্যা সামঞ্জস্য করুন। পাঠগুলি দীর্ঘতর করা আপনার শিক্ষাকে উন্নত করতে পারে।",
   "All files": "সব ফাইল",
   "All sounds": "সমস্ত শব্দ",
-  "All time statistics": "সর্বকালের পরিসংখ্যান",
   "Average accuracy": "গড় নির্ভুলতা",
   "Average speed": "গড় গতি",
   "Bar whitespace": "বার হোয়াইটস্পেস",
@@ -222,7 +221,6 @@
   "Start the next typing test, after a report": "রিপোর্টের পর পরবর্তী টাইপিং পরীক্ষা শুরু করুন",
   "Start this text over": "এই লেখা নতুন করে শুরু করুন",
   "Start typing to begin": "শুরু করতে টাইপ করুন",
-  "Statistics for today": "আজকের পরিসংখ্যান",
   "Stop cursor on error": "ত্রুটিতে কার্সার থামান",
   "Symmetric": "প্রতিসম",
   "Syntax:": "সিনট্যাক্স:",
@@ -277,7 +275,6 @@
   "Your all time average speed beats %1 of all other people.": "আপনার সর্বকালের গড় গতি অন্য সব মানুষের %1-কে ছাড়িয়ে গেছে।",
   "Your all time top accuracy beats %1 of all other people.": "আপনার সর্বকালের সর্বোচ্চ নির্ভুলতা অন্য সব মানুষের %1-কে ছাড়িয়ে গেছে।",
   "Your all time top speed beats %1 of all other people.": "আপনার সর্বকালের সর্বোচ্চ গতি অন্য সব মানুষের %1-কে ছাড়িয়ে গেছে।",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "আপনার প্রোফাইল খালি। অনুশীলন পাতায় (Ctrl+1) একটি পাঠ শেষ করুন, তাহলে আপনার পরিসংখ্যান, চার্ট ও কিবোর্ড হিটম্যাপ এখানে দেখা যাবে।",
   "Zones:": "জোন:",
   "about %Ln lessons to go": {
     "one": "আরও প্রায় %Ln পাঠ বাকি",

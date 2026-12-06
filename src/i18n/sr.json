@@ -69,7 +69,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Подесите број речи у тексту лекције. Дуже лекције могу побољшати учење.",
   "All files": "Све датотеке",
   "All sounds": "Сви звукови",
-  "All time statistics": "Статистика за све време",
   "Average accuracy": "Просечна тачност",
   "Average speed": "Просечна брзина",
   "Bar whitespace": "Размак као црта",
@@ -231,7 +230,6 @@
   "Start the next typing test, after a report": "Покрени следећи тест куцања, после извештаја",
   "Start this text over": "Почни овај текст испочетка",
   "Start typing to begin": "Почните да куцате да бисте започели",
-  "Statistics for today": "Статистика за данас",
   "Stop cursor on error": "Заустави курсор при грешци",
   "Symmetric": "Симетрично",
   "Syntax:": "Синтакса:",
@@ -286,7 +284,6 @@
   "Your all time average speed beats %1 of all other people.": "Ваша просечна брзина за све време надмашује %1 свих осталих људи.",
   "Your all time top accuracy beats %1 of all other people.": "Ваша врхунска тачност за све време надмашује %1 свих осталих људи.",
   "Your all time top speed beats %1 of all other people.": "Ваша врхунска брзина за све време надмашује %1 свих осталих људи.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Ваш профил је празан. Завршите лекцију на страници Вежбање (Ctrl+1) и ваша статистика, графикони и топлотна мапа тастатуре појавиће се овде.",
   "Zones:": "Зоне:",
   "about %Ln lessons to go": {
     "few": "још око %Ln лекције",

@@ -77,7 +77,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Налаштуйте кількість слів у тексті уроку. Довші уроки можуть покращити навчання.",
   "All files": "Усі файли",
   "All sounds": "Усі звуки",
-  "All time statistics": "Статистика за весь час",
   "Average accuracy": "Середня точність",
   "Average speed": "Середня швидкість",
   "Bar whitespace": "Пробіл-риска",
@@ -240,7 +239,6 @@
   "Start the next typing test, after a report": "Почати наступний тест друку після звіту",
   "Start this text over": "Почати цей текст спочатку",
   "Start typing to begin": "Почніть друкувати, щоб розпочати",
-  "Statistics for today": "Статистика за сьогодні",
   "Stop cursor on error": "Зупиняти курсор при помилці",
   "Symmetric": "Симетрична",
   "Syntax:": "Синтаксис:",
@@ -295,7 +293,6 @@
   "Your all time average speed beats %1 of all other people.": "Ваша середня швидкість за весь час перевершує %1 інших людей.",
   "Your all time top accuracy beats %1 of all other people.": "Ваша найкраща точність за весь час перевершує %1 інших людей.",
   "Your all time top speed beats %1 of all other people.": "Ваша найвища швидкість за весь час перевершує %1 інших людей.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Ваш профіль порожній. Завершіть урок на сторінці тренування (Ctrl+1), і тут з’являться ваша статистика, графіки та теплова карта клавіатури.",
   "Zones:": "Зони:",
   "about %Ln lessons to go": {
     "few": "ще приблизно %Ln уроки",

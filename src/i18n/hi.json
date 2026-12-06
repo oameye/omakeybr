@@ -61,7 +61,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "पाठ में शब्दों की संख्या समायोजित करें। लंबे पाठ आपकी सीख को बेहतर बना सकते हैं।",
   "All files": "सभी फ़ाइलें",
   "All sounds": "सभी ध्वनियाँ",
-  "All time statistics": "सर्वकालिक आँकड़े",
   "Average accuracy": "औसत सटीकता",
   "Average speed": "औसत गति",
   "Bar whitespace": "बार रिक्त स्थान",
@@ -222,7 +221,6 @@
   "Start the next typing test, after a report": "रिपोर्ट के बाद अगला टाइपिंग परीक्षण शुरू करें",
   "Start this text over": "इस पाठ को फिर से शुरू करें",
   "Start typing to begin": "शुरू करने के लिए टाइप करना शुरू करें",
-  "Statistics for today": "आज के आँकड़े",
   "Stop cursor on error": "त्रुटि पर कर्सर रोकें",
   "Symmetric": "सममित",
   "Syntax:": "सिंटैक्स:",
@@ -277,7 +275,6 @@
   "Your all time average speed beats %1 of all other people.": "आपकी सर्वकालिक औसत गति अन्य सभी लोगों के %1 से बेहतर है।",
   "Your all time top accuracy beats %1 of all other people.": "आपकी सर्वकालिक सर्वोच्च सटीकता अन्य सभी लोगों के %1 से बेहतर है।",
   "Your all time top speed beats %1 of all other people.": "आपकी सर्वकालिक सर्वोच्च गति अन्य सभी लोगों के %1 से बेहतर है।",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "आपकी प्रोफ़ाइल खाली है। अभ्यास पृष्ठ (Ctrl+1) पर एक पाठ पूरा करें और आपके आँकड़े, चार्ट और कीबोर्ड हीटमैप यहाँ दिखाई देंगे।",
   "Zones:": "ज़ोन:",
   "about %Ln lessons to go": {
     "one": "लगभग %Ln पाठ बाकी",

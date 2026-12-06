@@ -53,7 +53,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "ปรับจำนวนคำในข้อความบทเรียน บทเรียนที่ยาวขึ้นช่วยให้เรียนรู้ได้ดีขึ้น",
   "All files": "ทุกไฟล์",
   "All sounds": "ทุกเสียง",
-  "All time statistics": "สถิติตลอดเวลา",
   "Average accuracy": "ความแม่นยำเฉลี่ย",
   "Average speed": "ความเร็วเฉลี่ย",
   "Bar whitespace": "ช่องว่างแบบแถบ",
@@ -213,7 +212,6 @@
   "Start the next typing test, after a report": "เริ่มการทดสอบการพิมพ์ครั้งถัดไปหลังจากรายงาน",
   "Start this text over": "เริ่มข้อความนี้ใหม่",
   "Start typing to begin": "เริ่มพิมพ์เพื่อเริ่มต้น",
-  "Statistics for today": "สถิติวันนี้",
   "Stop cursor on error": "หยุดเคอร์เซอร์เมื่อผิดพลาด",
   "Symmetric": "สมมาตร",
   "Syntax:": "ไวยากรณ์:",
@@ -268,7 +266,6 @@
   "Your all time average speed beats %1 of all other people.": "ความเร็วเฉลี่ยตลอดเวลาของคุณดีกว่า %1 ของคนอื่นทั้งหมด",
   "Your all time top accuracy beats %1 of all other people.": "ความแม่นยำสูงสุดตลอดเวลาของคุณดีกว่า %1 ของคนอื่นทั้งหมด",
   "Your all time top speed beats %1 of all other people.": "ความเร็วสูงสุดตลอดเวลาของคุณดีกว่า %1 ของคนอื่นทั้งหมด",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "โปรไฟล์ของคุณยังว่างเปล่า เรียนบทเรียนให้จบในหน้าฝึกฝน (Ctrl+1) แล้วสถิติ กราฟ และแผนที่ความร้อนของแป้นพิมพ์จะปรากฏที่นี่",
   "Zones:": "โซน:",
   "about %Ln lessons to go": {
     "other": "อีกประมาณ %Ln บทเรียน"

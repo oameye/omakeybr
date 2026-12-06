@@ -53,7 +53,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Laraskan bilangan perkataan dalam teks pelajaran. Pelajaran yang lebih panjang boleh meningkatkan pembelajaran.",
   "All files": "Semua fail",
   "All sounds": "Semua bunyi",
-  "All time statistics": "Statistik sepanjang masa",
   "Average accuracy": "Ketepatan purata",
   "Average speed": "Kelajuan purata",
   "Bar whitespace": "Ruang sebagai palang",
@@ -213,7 +212,6 @@
   "Start the next typing test, after a report": "Mulakan ujian menaip seterusnya, selepas laporan",
   "Start this text over": "Mulakan teks ini semula",
   "Start typing to begin": "Mula menaip untuk bermula",
-  "Statistics for today": "Statistik hari ini",
   "Stop cursor on error": "Hentikan kursor semasa ralat",
   "Symmetric": "Simetri",
   "Syntax:": "Sintaks:",
@@ -268,7 +266,6 @@
   "Your all time average speed beats %1 of all other people.": "Kelajuan purata sepanjang masa anda mengatasi %1 orang lain.",
   "Your all time top accuracy beats %1 of all other people.": "Ketepatan tertinggi sepanjang masa anda mengatasi %1 orang lain.",
   "Your all time top speed beats %1 of all other people.": "Kelajuan tertinggi sepanjang masa anda mengatasi %1 orang lain.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Profil anda kosong. Selesaikan satu pelajaran di halaman Latihan (Ctrl+1) dan statistik, carta serta peta haba papan kekunci anda akan muncul di sini.",
   "Zones:": "Zon:",
   "about %Ln lessons to go": {
     "other": "kira-kira %Ln pelajaran lagi"

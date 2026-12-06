@@ -69,7 +69,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Ajusta el número de palabras en el texto. Lecciones más largas pueden mejorar tu aprendizaje.",
   "All files": "Todos los archivos",
   "All sounds": "Todos los sonidos",
-  "All time statistics": "Estadísticas de todo el tiempo",
   "Average accuracy": "Precisión media",
   "Average speed": "Velocidad media",
   "Bar whitespace": "Guión bajo",
@@ -231,7 +230,6 @@
   "Start the next typing test, after a report": "Iniciar la siguiente prueba de mecanografía, después de un informe",
   "Start this text over": "Reiniciar este texto",
   "Start typing to begin": "Empieza a escribir para comenzar",
-  "Statistics for today": "Estadísticas de hoy",
   "Stop cursor on error": "Detener el cursor cuando se produce un error",
   "Symmetric": "Simétrico",
   "Syntax:": "Sintaxis:",
@@ -286,7 +284,6 @@
   "Your all time average speed beats %1 of all other people.": "Tu velocidad promedio de todo el tiempo supera a la del %1 de las demás personas.",
   "Your all time top accuracy beats %1 of all other people.": "Tu mejor exactitud de todo el tiempo supera a la del %1 de las demás personas.",
   "Your all time top speed beats %1 of all other people.": "Tu mejor velocidad de todo el tiempo supera a la del %1 de las demás personas.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Tu perfil está vacío. Termina una lección en la página Práctica (Ctrl+1) y aquí aparecerán tus estadísticas, gráficos y el mapa de calor del teclado.",
   "Zones:": "Zonas:",
   "about %Ln lessons to go": {
     "many": "faltan aproximadamente %Ln de lecciones",

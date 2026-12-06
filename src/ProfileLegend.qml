@@ -23,8 +23,8 @@ Flow {
             }
             Label {
                 text: entry.modelData.text
-                font.pixelSize: 12
-                color: Qt.alpha(theme.foreground, 0.55)
+                font.pixelSize: win.rem * 0.8
+                color: win.nameColor
             }
         }
     }

@@ -61,7 +61,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Dars matnidagi so‘zlar sonini sozlang. Uzunroq darslar o‘rganishni yaxshilashi mumkin.",
   "All files": "Barcha fayllar",
   "All sounds": "Barcha tovushlar",
-  "All time statistics": "Butun vaqt statistikasi",
   "Average accuracy": "O‘rtacha aniqlik",
   "Average speed": "O‘rtacha tezlik",
   "Bar whitespace": "Chiziqli bo‘shliq",
@@ -222,7 +221,6 @@
   "Start the next typing test, after a report": "Hisobotdan keyin keyingi terish testini boshlash",
   "Start this text over": "Shu matnni qaytadan boshlash",
   "Start typing to begin": "Boshlash uchun terishni boshlang",
-  "Statistics for today": "Bugungi statistika",
   "Stop cursor on error": "Xatoda kursorni to‘xtatish",
   "Symmetric": "Simmetrik",
   "Syntax:": "Sintaksis:",
@@ -277,7 +275,6 @@
   "Your all time average speed beats %1 of all other people.": "Sizning butun vaqt o‘rtacha tezligingiz boshqa odamlarning %1 qismidan yuqori.",
   "Your all time top accuracy beats %1 of all other people.": "Sizning butun vaqtdagi eng yuqori aniqligingiz boshqa odamlarning %1 qismidan yuqori.",
   "Your all time top speed beats %1 of all other people.": "Sizning butun vaqtdagi eng yuqori tezligingiz boshqa odamlarning %1 qismidan yuqori.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Profilingiz bo‘sh. Mashq sahifasida (Ctrl+1) darsni tugating, statistika, grafiklar va klaviatura issiqlik xaritangiz shu yerda paydo bo‘ladi.",
   "Zones:": "Zonalar:",
   "about %Ln lessons to go": {
     "one": "taxminan %Ln ta dars qoldi",

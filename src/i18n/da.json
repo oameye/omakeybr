@@ -61,7 +61,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Juster antallet af ord i lektionsteksten. Længere lektioner kan forbedre din indlæring.",
   "All files": "Alle filer",
   "All sounds": "Alle lyde",
-  "All time statistics": "Statistik for al tid",
   "Average accuracy": "Gennemsnitlig nøjagtighed",
   "Average speed": "Gennemsnitlig hastighed",
   "Bar whitespace": "Mellemrum som streg",
@@ -222,7 +221,6 @@
   "Start the next typing test, after a report": "Start næste skrivetest efter en rapport",
   "Start this text over": "Start teksten forfra",
   "Start typing to begin": "Begynd at skrive for at starte",
-  "Statistics for today": "Statistik for i dag",
   "Stop cursor on error": "Stands markøren ved fejl",
   "Symmetric": "Symmetrisk",
   "Syntax:": "Syntaks:",
@@ -278,7 +276,6 @@
   "Your all time average speed beats %1 of all other people.": "Din gennemsnitlige hastighed gennem tiden er højere end hos %1 af alle andre.",
   "Your all time top accuracy beats %1 of all other people.": "Din topnøjagtighed gennem tiden er bedre end hos %1 af alle andre.",
   "Your all time top speed beats %1 of all other people.": "Din tophastighed gennem tiden er højere end hos %1 af alle andre.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Din profil er tom. Gennemfør en lektion på siden Øvelse (Ctrl+1), så vises din statistik, dine diagrammer og tastaturets varmekort her.",
   "Zones:": "Zoner:",
   "about %Ln lessons to go": {
     "one": "cirka %Ln lektion tilbage",

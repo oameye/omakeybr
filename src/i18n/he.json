@@ -69,7 +69,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "התאם את מספר המילים בטקסט השיעור. הארכת השיעורים יכולה לשפר את הלמידה שלך.",
   "All files": "כל הקבצים",
   "All sounds": "כל הצלילים",
-  "All time statistics": "סטטיסטיקה לכל הזמנים",
   "Average accuracy": "דיוק ממוצע",
   "Average speed": "מהירות ממוצעת",
   "Bar whitespace": "רווח לבן בסרגל",
@@ -231,7 +230,6 @@
   "Start the next typing test, after a report": "התחלת מבחן ההקלדה הבא, אחרי דוח",
   "Start this text over": "התחלת הטקסט הזה מחדש",
   "Start typing to begin": "התחילו להקליד כדי להתחיל",
-  "Statistics for today": "סטטיסטיקה להיום",
   "Stop cursor on error": "עצור את הסמן על שגיאה",
   "Symmetric": "סימטרי",
   "Syntax:": "תחביר:",
@@ -286,7 +284,6 @@
   "Your all time average speed beats %1 of all other people.": "המהירות הממוצעת שלכם בכל הזמנים עולה על זו של %1 מכל שאר האנשים.",
   "Your all time top accuracy beats %1 of all other people.": "הדיוק הגבוה ביותר שלכם בכל הזמנים עולה על זה של %1 מכל שאר האנשים.",
   "Your all time top speed beats %1 of all other people.": "המהירות הגבוהה ביותר שלכם בכל הזמנים עולה על זו של %1 מכל שאר האנשים.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "הפרופיל שלכם ריק. סיימו שיעור בעמוד התרגול (Ctrl+1) והסטטיסטיקה, התרשימים ומפת החום של המקלדת יופיעו כאן.",
   "Zones:": "אזורים:",
   "about %Ln lessons to go": {
     "one": "עוד כ-%Ln שיעור",

@@ -69,7 +69,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "Keiskite žodžių skaičių pamokos tekste. Ilgesnės pamokos gali pagerinti mokymąsi.",
   "All files": "Visi failai",
   "All sounds": "Visi garsai",
-  "All time statistics": "Visų laikų statistika",
   "Average accuracy": "Vidutinis tikslumas",
   "Average speed": "Vidutinis greitis",
   "Bar whitespace": "Tarpas su juosta",
@@ -231,7 +230,6 @@
   "Start the next typing test, after a report": "Pradėti kitą spausdinimo testą po ataskaitos",
   "Start this text over": "Pradėti šį tekstą iš naujo",
   "Start typing to begin": "Pradėkite spausdinti, kad pradėtumėte",
-  "Statistics for today": "Šiandienos statistika",
   "Stop cursor on error": "Sustabdyti žymeklį ties klaida",
   "Symmetric": "Simetrinė",
   "Syntax:": "Sintaksė:",
@@ -286,7 +284,6 @@
   "Your all time average speed beats %1 of all other people.": "Jūsų visų laikų vidutinis greitis pranoksta %1 visų kitų žmonių.",
   "Your all time top accuracy beats %1 of all other people.": "Jūsų visų laikų geriausias tikslumas pranoksta %1 visų kitų žmonių.",
   "Your all time top speed beats %1 of all other people.": "Jūsų visų laikų geriausias greitis pranoksta %1 visų kitų žmonių.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Jūsų profilis tuščias. Baikite pamoką Treniruotės puslapyje (Ctrl+1) ir čia atsiras jūsų statistika, diagramos ir klaviatūros šilumos žemėlapis.",
   "Zones:": "Zonos:",
   "about %Ln lessons to go": {
     "few": "liko apie %Ln pamokos",

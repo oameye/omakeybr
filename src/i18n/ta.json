@@ -61,7 +61,6 @@
   "Adjust the number of words in the lesson text. Making lessons longer can improve your learning.": "பாட உரையில் உள்ள சொற்களின் எண்ணிக்கையைச் சரிசெய்யுங்கள். பாடங்களை நீளமாக்குவது கற்றலை மேம்படுத்தும்.",
   "All files": "அனைத்துக் கோப்புகள்",
   "All sounds": "அனைத்து ஒலிகள்",
-  "All time statistics": "எல்லா நேரப் புள்ளிவிவரங்கள்",
   "Average accuracy": "சராசரி துல்லியம்",
   "Average speed": "சராசரி வேகம்",
   "Bar whitespace": "கோட்டு இடைவெளி",
@@ -222,7 +221,6 @@
   "Start the next typing test, after a report": "அறிக்கைக்குப் பிறகு அடுத்த தட்டச்சுச் சோதனையைத் தொடங்கு",
   "Start this text over": "இந்த உரையை மீண்டும் தொடங்கு",
   "Start typing to begin": "தொடங்க தட்டச்சு செய்யுங்கள்",
-  "Statistics for today": "இன்றைய புள்ளிவிவரங்கள்",
   "Stop cursor on error": "பிழையில் சுட்டியை நிறுத்து",
   "Symmetric": "சமச்சீர்",
   "Syntax:": "தொடரியல்:",
@@ -277,7 +275,6 @@
   "Your all time average speed beats %1 of all other people.": "உங்கள் எல்லா நேர சராசரி வேகம் மற்ற அனைவரில் %1 பேரை விஞ்சுகிறது.",
   "Your all time top accuracy beats %1 of all other people.": "உங்கள் எல்லா நேர உச்சத் துல்லியம் மற்ற அனைவரில் %1 பேரை விஞ்சுகிறது.",
   "Your all time top speed beats %1 of all other people.": "உங்கள் எல்லா நேர உச்ச வேகம் மற்ற அனைவரில் %1 பேரை விஞ்சுகிறது.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "உங்கள் சுயவிவரம் காலியாக உள்ளது. பயிற்சிப் பக்கத்தில் (Ctrl+1) ஒரு பாடத்தை முடித்தால் உங்கள் புள்ளிவிவரங்கள், வரைபடங்கள், விசைப்பலகை வெப்பவரைபடம் இங்கே தோன்றும்.",
   "Zones:": "மண்டலங்கள்:",
   "about %Ln lessons to go": {
     "one": "இன்னும் சுமார் %Ln பாடம்",
