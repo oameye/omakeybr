@@ -216,7 +216,7 @@ ArticlePage {
     ArticleText { kind: "h1"; text: qsTr("Learn to type faster") }
     ArticleText { kind: "h2"; text: qsTr("Touch typing") }
     ArticleText {
-        text: qsTr("This application will help you to learn <em>touch typing</em>, which means typing through muscle memory without using your eyesight to find the keys on the keyboard. It can improve your typing speed and accuracy dramatically. The opposite is <em>hunt-and-peck typing</em>, a method of typing in which you look at the keyboard instead of the screen, and use only the index fingers.")
+        text: qsTr("This web application will help you to learn <em>touch typing</em>, which means typing through muscle memory without using your eyesight to find the keys on the keyboard. It can improve your typing speed and accuracy dramatically. The opposite is <em>hunt-and-peck typing</em>, a method of typing in which you look at the keyboard instead of the screen, and use only the index fingers.")
     }
 
     ArticleText { kind: "h2"; text: qsTr("The teaching method") }
