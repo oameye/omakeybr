@@ -18,6 +18,10 @@
     "one": "%Ln पाठ",
     "other": "%Ln पाठ"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln पाठ, %1 सटीकता के साथ।",
+    "other": "%Ln पाठ, %1 सटीकता के साथ।"
+  },
   "%Ln minutes": {
     "one": "%Ln मिनट",
     "other": "%Ln मिनट"
@@ -68,6 +72,10 @@
   "All sounds": "सभी ध्वनियाँ",
   "All words:": "सभी शब्द:",
   "Alphabet:": "वर्णमाला:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "अगला अक्षर अनलॉक करने के लिए लगभग %Ln पाठ शेष है (%1 निश्चितता)।",
+    "other": "अगला अक्षर अनलॉक करने के लिए लगभग %Ln पाठ शेष हैं (%1 निश्चितता)।"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "जैसे ही आप बनाए गए शब्द टाइप करना शुरू करते हैं, कंप्यूटर आपके टाइपिंग आँकड़े इकट्ठा करता है। संकेतकों का रंग लाल से हरे में बदलने लगता है। लाल रंग का मतलब है कि उस कुंजी की टाइपिंग गति धीमी है, और हरा रंग इसका उलटा बताता है। इस चरण में आपका लक्ष्य अपनी गति सुधारकर सभी अक्षरों को हरा करना है। ध्यान दें कि इस उदाहरण में अक्षर ‘<em>T</em>’ हाइलाइट है क्योंकि उसकी गति सबसे खराब है, इसलिए वह लक्ष्य अक्षर बन जाता है। लक्ष्य अक्षर हर बनाए गए शब्द में शामिल होता है, और यह जानना बहुत ज़रूरी है। इसका मतलब है कि किसी भी समय आप ठीक उसी कुंजी का अभ्यास कर रहे होते हैं जो आपको सबसे ज़्यादा परेशान करती है।",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "टाइप करते समय एल्गोरिदम आपके टाइपिंग आँकड़े इकट्ठा करता है, जैसे हर कुंजी के लिए टाइप करने में लगा समय। अंत में इन आँकड़ों से पहले चरण के लिए शब्दों की अगली सूची बनाई जाती है।",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "हर चरण में आप बस दी गई शब्द सूचियाँ टाइप करते हैं, बाकी काम कंप्यूटर करता है।",

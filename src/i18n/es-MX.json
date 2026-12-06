@@ -19,6 +19,11 @@
     "one": "%Ln lección",
     "other": "%Ln lecciones"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lección con %1 de exactitud.",
+    "many": "%Ln de lecciones con %1 de exactitud.",
+    "other": "%Ln lecciones con %1 de exactitud."
+  },
   "%Ln minutes": {
     "many": "%Ln de minutos",
     "one": "%Ln minuto",
@@ -74,6 +79,11 @@
   "All sounds": "Todos los sonidos",
   "All words:": "Todas las palabras:",
   "Alphabet:": "Alfabeto:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Aproximadamente %Ln lección restante hasta desbloquear esta letra (%1 de certeza).",
+    "many": "Aproximadamente %Ln de lecciones restantes hasta desbloquear esta letra (%1 de certeza).",
+    "other": "Aproximadamente %Ln lecciones restantes hasta desbloquear esta letra (%1 de certeza)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "A medida que empiezas a teclear las palabras generadas, el ordenador recoge tus estadísticas de escritura. Los indicadores comienzan a cambiar sus colores de rojo a verde. El color rojo indica que la velocidad de escritura para esa tecla concreta es lenta, y el color verde muestra lo contrario. En esta etapa tu objetivo es hacer que todas las letras sean verdes mejorando tu velocidad de mecanografiado. Ten en cuenta que, en este ejemplo, la letra «<em>T</em>» está resaltada porque tiene la peor métrica de velocidad de mecanografía, por lo que se convierte en la letra objetivo. La letra objetivo se incluye en cada palabra generada y este es un dato crucial que hay que conocer. Esto significa que en cualquier momento practicas la tecla exacta que te ofrece más problemas.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "A medida que escribes, el algoritmo recoge tus estadísticas de mecanografía, como la métrica del tiempo de escritura de cada tecla. Al final, estas estadísticas se utilizan para generar la siguiente lista de palabras para el paso uno.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "En cada etapa solo tienes que teclear las listas de palabras proporcionadas y el ordenador hará el resto.",

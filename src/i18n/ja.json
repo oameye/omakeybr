@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln レッスン"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "%Lnレッスン、精度%1。"
+  },
   "%Ln minutes": {
     "other": "%Ln 分"
   },
@@ -62,6 +65,9 @@
   "All sounds": "すべてのサウンド",
   "All words:": "すべての単語:",
   "Alphabet:": "アルファベット:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "次の文字をアンロックするまで、あと約%Lnレッスン(確実性%1)。"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "生成された単語を入力し始めると、コンピューターが入力統計を収集します。インジケーターの色は赤から緑に変わり始めます。赤はそのキーの入力速度が遅いことを、緑はその逆を表します。この段階の目標は、入力速度を上げてすべての文字を緑にすることです。この例では、文字‘<em>T</em>’が最も遅いため強調表示され、ターゲット文字になっています。ターゲット文字は生成されるすべての単語に含まれます。これは重要なポイントで、常に最も苦手なキーをちょうど練習していることになります。",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "入力中、アルゴリズムは各キーの入力時間などの入力統計を収集します。最後に、この統計を使って最初のステップ用の次の単語リストを生成します。",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "各段階では、提示された単語リストを入力するだけで、残りはコンピューターが行います。",

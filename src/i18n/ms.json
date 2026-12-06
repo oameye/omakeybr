@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln pelajaran"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "%Ln pelajaran dengan ketepatan %1."
+  },
   "%Ln minutes": {
     "other": "%Ln minit"
   },
@@ -62,6 +65,9 @@
   "All sounds": "Semua bunyi",
   "All words:": "Semua perkataan:",
   "Alphabet:": "Abjad:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "Lebih kurang %Ln pelajaran lagi untuk membuka kunci huruf seterusnya (kepastian %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Apabila anda mula menaip perkataan yang dijana, komputer mengumpul statistik menaip anda. Penunjuk mula bertukar warna daripada merah kepada hijau. Warna merah bermakna kelajuan menaip bagi kekunci itu perlahan, dan warna hijau menunjukkan sebaliknya. Pada peringkat ini, matlamat anda ialah menjadikan semua huruf hijau dengan meningkatkan kelajuan menaip. Sila ambil perhatian bahawa dalam contoh ini, huruf ‘<em>T</em>’ diserlahkan kerana ia mempunyai metrik kelajuan menaip yang paling teruk, jadi ia menjadi huruf sasaran. Huruf sasaran dimasukkan dalam setiap perkataan yang dijana dan ini maklumat penting untuk diketahui. Ini bermakna pada bila-bila masa anda berlatih kekunci yang paling menyukarkan anda.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Semasa anda menaip, algoritma mengumpul statistik menaip anda, seperti metrik masa menaip bagi setiap kekunci. Pada akhirnya, statistik ini digunakan untuk menjana senarai perkataan seterusnya untuk langkah pertama.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Pada setiap peringkat anda hanya menaip senarai perkataan yang diberikan, dan komputer melakukan selebihnya.",

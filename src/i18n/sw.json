@@ -18,6 +18,10 @@
     "one": "somo %Ln",
     "other": "masomo %Ln"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "somo %Ln lenye usahihi wa %1.",
+    "other": "masomo %Ln yenye usahihi wa %1."
+  },
   "%Ln minutes": {
     "one": "dakika %Ln",
     "other": "dakika %Ln"
@@ -68,6 +72,10 @@
   "All sounds": "Sauti zote",
   "All words:": "Maneno yote:",
   "Alphabet:": "Alfabeti:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Takriban somo %Ln limesalia ili kufungua herufi inayofuata (uhakika wa %1).",
+    "other": "Takriban masomo %Ln yamesalia ili kufungua herufi inayofuata (uhakika wa %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Unapoanza kuchapa maneno yaliyozalishwa, kompyuta hukusanya takwimu za kuchapa kwako. Viashiria huanza kubadilisha rangi kutoka nyekundu hadi kijani. Rangi nyekundu humaanisha kuwa kasi ya kuchapa ufunguo huo ni ndogo, na kijani huonyesha kinyume chake. Katika hatua hii lengo lako ni kufanya herufi zote ziwe za kijani kwa kuboresha kasi yako ya kuchapa. Tafadhali kumbuka kuwa katika mfano huu herufi ‘<em>T</em>’ imeangaziwa kwa sababu ina kipimo duni zaidi cha kasi, kwa hiyo inakuwa herufi lengwa. Herufi lengwa huwemo katika kila neno linalozalishwa na hili ni jambo muhimu kujua. Linamaanisha kuwa wakati wowote unafanyia mazoezi ufunguo unaokupa shida zaidi.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Unapochapa, algoriti hukusanya takwimu zako za kuchapa, kama vile kipimo cha muda wa kuchapa kila ufunguo. Mwishoni, takwimu hizi hutumika kuzalisha orodha inayofuata ya maneno kwa hatua ya kwanza.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Katika kila hatua unachapa tu orodha za maneno ulizopewa, na kompyuta hufanya mengine yote.",

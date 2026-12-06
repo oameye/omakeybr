@@ -18,6 +18,10 @@
     "one": "%Ln aralin",
     "other": "%Ln aralin"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln aralin na may %1 katumpakan.",
+    "other": "%Ln aralin na may %1 katumpakan."
+  },
   "%Ln minutes": {
     "one": "%Ln minuto",
     "other": "%Ln minuto"
@@ -68,6 +72,10 @@
   "All sounds": "Lahat ng tunog",
   "All words:": "Lahat ng salita:",
   "Alphabet:": "Alpabeto:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Humigit-kumulang %Ln aralin pa bago ma-unlock ang susunod na titik (%1 katiyakan).",
+    "other": "Humigit-kumulang %Ln aralin pa bago ma-unlock ang susunod na titik (%1 katiyakan)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Habang sinisimulan mong i-type ang mga nabuong salita, kinokolekta ng computer ang iyong mga estadistika sa pagta-type. Nagsisimulang magbago ang kulay ng mga indicator mula pula patungong berde. Ang pula ay nangangahulugang mabagal ang bilis ng pagta-type para sa partikular na key na iyon, at ang berde ay ang kabaligtaran. Sa yugtong ito, layunin mong gawing berde ang lahat ng titik sa pamamagitan ng pagpapabilis ng iyong pagta-type. Pansinin na sa halimbawang ito, naka-highlight ang titik ‘<em>T</em>’ dahil ito ang may pinakamasamang sukat ng bilis ng pagta-type, kaya ito ang nagiging target na titik. Kasama ang target na titik sa bawat nabuong salita at mahalagang malaman ito. Ibig sabihin, sa anumang oras ay sinasanay mo ang mismong key na pinakamahirap para sa iyo.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Habang nagta-type ka, kinokolekta ng algorithm ang iyong mga estadistika sa pagta-type, gaya ng sukat ng oras sa pag-type para sa bawat key. Sa dulo, ginagamit ang mga estadistikang ito para buuin ang susunod na listahan ng mga salita para sa unang hakbang.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Sa bawat yugto, i-type mo lang ang mga ibinigay na listahan ng salita, at ang computer na ang bahala sa iba.",

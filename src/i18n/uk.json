@@ -20,6 +20,12 @@
     "one": "%Ln урок",
     "other": "%Ln уроку"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln урок із точністю %1.",
+    "few": "%Ln уроки із точністю %1.",
+    "many": "%Ln уроків із точністю %1.",
+    "other": "%Ln уроку із точністю %1."
+  },
   "%Ln minutes": {
     "few": "%Ln хвилини",
     "many": "%Ln хвилин",
@@ -80,6 +86,12 @@
   "All sounds": "Усі звуки",
   "All words:": "Усі слова:",
   "Alphabet:": "Абетка:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Залишився приблизно %Ln урок до розблокування наступної літери (достовірність %1).",
+    "few": "Залишилося приблизно %Ln уроки до розблокування наступної літери (достовірність %1).",
+    "many": "Залишилося приблизно %Ln уроків до розблокування наступної літери (достовірність %1).",
+    "other": "Залишилося приблизно %Ln уроку до розблокування наступної літери (достовірність %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Як тільки ви починаєте друкувати згенеровані слова, комп’ютер починає збирати вашу статистику друку. Індикатори змінять свої кольори з червоного на зелений. Червоний колір означає, що швидкість друку для конкретної клавіші занадто повільна, а зелений, навпаки, свідчить про високу швидкість. На цьому етапі ваше завдання — зробити всі літери зеленими, поступово підвищуючи свою швидкість друку. Зверніть увагу, що в цьому прикладі літера «<em>T</em>» виділена, оскільки має найгірший показник швидкості друку. Вона стає цільовою літерою, яка включається в кожне згенероване слово. Це важливий момент: ви завжди практикуєте саме ту клавішу, яка створює для вас найбільше труднощів.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Під час друку алгоритм збирає статистику про те, як ви натискаєте клавіші. Наприклад, швидкість друку для кожної окремої клавіші. Наприкінці зібрані дані використовуються для створення наступного списку слів з першого пункту.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "На кожному етапі ви просто друкуєте надані слова, а комп’ютер робить усе інше.",

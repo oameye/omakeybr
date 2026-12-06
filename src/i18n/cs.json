@@ -19,6 +19,11 @@
     "one": "%Ln lekce",
     "other": "%Ln lekcí"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lekce s přesností %1.",
+    "few": "%Ln lekce s přesností %1.",
+    "other": "%Ln lekcí s přesností %1."
+  },
   "%Ln minutes": {
     "few": "%Ln minuty",
     "one": "%Ln minuta",
@@ -74,6 +79,11 @@
   "All sounds": "Všechny zvuky",
   "All words:": "Všechna slova:",
   "Alphabet:": "Abeceda:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "K odemčení tohoto písmene zbývá přibližně %Ln lekce (jistota %1).",
+    "few": "K odemčení tohoto písmene zbývají přibližně %Ln lekce (jistota %1).",
+    "other": "K odemčení tohoto písmene zbývá přibližně %Ln lekcí (jistota %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Když začnete psát generovaná slova, počítač shromažďuje statistiky psaní. Indikátory začnou měnit své barvy z červené na zelenou. Červená barva znamená, že rychlost psaní pro danou jednotlivou klávesu je pomalá, a zelená barva značí opak. V této fázi je vaším cílem dosáhnout toho, aby všechna písmena byla zelená, a to zlepšením rychlosti psaní. Všimněte si, že v tomto příkladu je zvýrazněno písmeno „<em>T</em>“, protože má nejhorší metriku rychlosti psaní, takže se stává cílovým písmenem. Cílové písmeno je obsaženo v každém vygenerovaném slově a je to zásadní informace, kterou je třeba znát. Znamená to, že v každém okamžiku procvičujete přesně tu klávesu, která vám dělá největší potíže.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Při psaní algoritmus shromažďuje statistiky psaní, například metriku času potřebného k napsání každé jednotlivé klávesy. Na konci jsou tyto statistiky použity k vygenerování dalšího seznamu slov pro první krok.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "V každé fázi pouze napíšete poskytnuté seznamy slov a počítač se postará o zbytek.",

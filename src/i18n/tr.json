@@ -18,6 +18,10 @@
     "one": "%Ln ders",
     "other": "%Ln ders"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%1 doğrulukla %Ln ders.",
+    "other": "%1 doğrulukla %Ln ders."
+  },
   "%Ln minutes": {
     "one": "%Ln dakika",
     "other": "%Ln dakika"
@@ -68,6 +72,10 @@
   "All sounds": "Tüm sesler",
   "All words:": "Tüm kelimeler:",
   "Alphabet:": "Alfabe:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Sonraki harfin kilidini açmak için yaklaşık %Ln ders kaldı (%1 kesinlik).",
+    "other": "Sonraki harfin kilidini açmak için yaklaşık %Ln ders kaldı (%1 kesinlik)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Üretilmiş kelimeleri yazmaya başladığın an, bilgisayar sizin yazma verilerinizi toplar. İşaretler kırmızıdan yeşile doğru değişmeye başlayacaktır. Kırmızı renk, belirtilen harf için hızınızın yavaş olduğunu, yeşil ise tam tersini yani hızlı olduğunu gösterir. Haliyle de hedefiniz yazma hızınızı arttırarak tüm işaretleri yeşile boyamak. Yukarıdaki örneğe bakacak olursak, ‘<em>T</em>’ harfi en yavaş yazılan harf olarak gösterilmiş. Bu da onun ‘hedef harf’ olması anlamına geliyor. Hedef harf, üretilen her kelimede yer alır ve bu algoritma için çok önemlidir. Bu, her an en çok zorlandığınız tuşu pratik ettiğinizçalıştığınız anlamına gelir.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Siz yazdıkça algoritma, her bir harfi yazma süresinin ölçümü gibi verileri toplar ve birinci adımdaki işlemleri yapmak için bu verileri işler.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Her kısımda siz sadece kelimeleri yazmaya çalışın ve gerisini bilgisayarların karmaşık işlemlerine bırakın.",

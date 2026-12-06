@@ -19,6 +19,11 @@
     "few": "%Ln lecții",
     "other": "%Ln de lecții"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lecție cu acuratețe de %1.",
+    "few": "%Ln lecții cu acuratețe de %1.",
+    "other": "%Ln de lecții cu acuratețe de %1."
+  },
   "%Ln minutes": {
     "one": "%Ln minut",
     "few": "%Ln minute",
@@ -74,6 +79,11 @@
   "All sounds": "Toate sunetele",
   "All words:": "Toate cuvintele:",
   "Alphabet:": "Alfabet:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Aproximativ %Ln lecție rămasă pentru a debloca litera următoare (certitudine %1).",
+    "few": "Aproximativ %Ln lecții rămase pentru a debloca litera următoare (certitudine %1).",
+    "other": "Aproximativ %Ln de lecții rămase pentru a debloca litera următoare (certitudine %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Pe măsură ce începeți să tastați cuvintele generate, calculatorul colectează statisticile dvs. de tastare. Indicatorii încep să-și schimbe culorile din roșu în verde. Culoarea roșie înseamnă că viteza de tastare pentru tasta respectivă este mică, iar culoarea verde indică opusul. În această etapă, scopul dvs. este să faceți toate literele verzi, îmbunătățindu-vă viteza de tastare. Rețineți că, în acest exemplu, litera ‘<em>T</em>’ este evidențiată deoarece are cea mai slabă viteză de tastare, devenind astfel litera țintă. Litera țintă este inclusă în fiecare cuvânt generat și este o informație esențială de știut. Înseamnă că, în orice moment, exersați exact tasta care vă dă cele mai multe probleme.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Pe măsură ce tastați, algoritmul colectează statisticile de tastare, cum ar fi timpul de tastare pentru fiecare tastă în parte. La final, aceste statistici sunt folosite pentru a genera următoarea listă de cuvinte pentru pasul unu.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "La fiecare etapă tastați doar listele de cuvinte furnizate, iar calculatorul face restul.",

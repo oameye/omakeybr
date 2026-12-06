@@ -18,6 +18,10 @@
     "one": "%Ln سبق",
     "other": "%Ln اسباق"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%1 درستگی کے ساتھ %Ln سبق۔",
+    "other": "%1 درستگی کے ساتھ %Ln اسباق۔"
+  },
   "%Ln minutes": {
     "one": "%Ln منٹ",
     "other": "%Ln منٹ"
@@ -68,6 +72,10 @@
   "All sounds": "تمام آوازیں",
   "All words:": "تمام الفاظ:",
   "Alphabet:": "حروفِ تہجی:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "اگلا حرف ان لاک کرنے کے لیے تقریباً %Ln سبق باقی ہے (%1 یقین)۔",
+    "other": "اگلا حرف ان لاک کرنے کے لیے تقریباً %Ln اسباق باقی ہیں (%1 یقین)۔"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "جب آپ تیار کردہ الفاظ ٹائپ کرنا شروع کرتے ہیں تو کمپیوٹر آپ کے ٹائپنگ کے اعداد و شمار جمع کرتا ہے۔ اشاریے اپنا رنگ سرخ سے سبز میں بدلنا شروع کر دیتے ہیں۔ سرخ رنگ کا مطلب ہے کہ اس انفرادی کی کی ٹائپنگ رفتار سست ہے، اور سبز رنگ اس کے برعکس ظاہر کرتا ہے۔ اس مرحلے پر آپ کا مقصد ٹائپنگ کی رفتار بہتر بنا کر تمام حروف کو سبز کرنا ہے۔ نوٹ کریں کہ اس مثال میں حرف ‘<em>T</em>’ نمایاں ہے کیونکہ اس کی ٹائپنگ رفتار کا پیمانہ سب سے خراب ہے، اس لیے یہ ہدفی حرف بن جاتا ہے۔ ہدفی حرف ہر تیار کردہ لفظ میں شامل ہوتا ہے اور یہ جاننا بہت اہم ہے۔ اس کا مطلب ہے کہ کسی بھی وقت آپ بالکل اسی کی کی مشق کر رہے ہوتے ہیں جو آپ کو سب سے زیادہ مشکل میں ڈالتی ہے۔",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "جب آپ ٹائپ کرتے ہیں تو الگورتھم آپ کے ٹائپنگ کے اعداد و شمار جمع کرتا ہے، جیسے ہر انفرادی کی کے لیے ٹائپ کرنے کے وقت کا پیمانہ۔ آخر میں یہ اعداد و شمار پہلے مرحلے کے لیے الفاظ کی اگلی فہرست بنانے میں استعمال ہوتے ہیں۔",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "ہر مرحلے پر آپ صرف دی گئی الفاظ کی فہرستیں ٹائپ کرتے ہیں، باقی سب کچھ کمپیوٹر کرتا ہے۔",

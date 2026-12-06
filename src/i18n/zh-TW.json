@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln 次課程"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "%Ln 堂課程，正確率 %1。"
+  },
   "%Ln minutes": {
     "other": "%Ln 分鐘"
   },
@@ -62,6 +65,9 @@
   "All sounds": "所有音效",
   "All words:": "所有單字：",
   "Alphabet:": "字母：",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "還需約 %Ln 堂課程即可解鎖下一個字母（確定度 %1）。"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "當您開始輸入生成的單字時，電腦會收集您的打字統計數據。指標的顏色會開始從紅色漸變為綠色。紅色表示該字母的打字速度較慢，而綠色則表示速度較快。在這個階段，您的目標是通過提高打字速度，讓所有字母變成綠色。請注意，在這個範例中，字母‘<em>T</em>’被突顯出來，是因為它是您打最慢的字母，所以它成為目標字母。目標字母會出現在每個生成的單字中。這意味著在任何給定的時候，您都在練習那個最困難的字母。",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "在您打字的過程中，演算法會收集您的打字速度及準確度。最後，這些統計資料會用來生成下一輪練習單字清單。",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "在每次練習，您只需要打字。其他工作交由電腦完成。",

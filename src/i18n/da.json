@@ -18,6 +18,10 @@
     "one": "%Ln lektion",
     "other": "%Ln lektioner"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lektion med %1 nøjagtighed.",
+    "other": "%Ln lektioner med %1 nøjagtighed."
+  },
   "%Ln minutes": {
     "one": "%Ln minut",
     "other": "%Ln minutter"
@@ -68,6 +72,10 @@
   "All sounds": "Alle lyde",
   "All words:": "Alle ord:",
   "Alphabet:": "Alfabet:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Der er cirka %Ln lektion tilbage til at låse op for dette bogstav (%1 sikkerhed).",
+    "other": "Der er cirka %Ln lektioner tilbage til at låse op for dette bogstav (%1 sikkerhed)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Når du begynder at skrive de genererede ord, indsamler computeren dine indtastningsstatistikker. Indikatorerne begynder at ændre deres farver fra rød til grøn. Farven rød betyder, at skrivehastigheden for den enkelte tast er langsom, og den grønne farve indikerer det modsatte. På dette stadium er dit mål at gøre alle bogstaverne grønne ved at forbedre din skrivehastighed. Bemærk venligst, at i dette eksempel er bogstavet »<em>T</em>« fremhævet, da det har den dårligste skrivehastighedsmetrik, så det bliver målbogstavet. Målbogstavet er inkluderet i hvert genereret ord, og dette er en vigtig information at kende. Det betyder, at du på ethvert givet tidspunkt øver den nøjagtige nøgle, der giver dig mest besvær.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Når du skriver, indsamler algoritmen dine indtastningsstatistikker, såsom time-to-type-metrikken for hver enkelt nøgle. Til sidst bruges disse statistikker til at generere den næste liste med ord til trin et.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "På hvert trin skriver du bare de medfølgende ordlister, og computeren klarer resten.",

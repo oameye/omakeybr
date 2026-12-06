@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln บทเรียน"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "%Ln บทเรียน ด้วยความแม่นยำ %1"
+  },
   "%Ln minutes": {
     "other": "%Ln นาที"
   },
@@ -62,6 +65,9 @@
   "All sounds": "ทุกเสียง",
   "All words:": "คำทั้งหมด:",
   "Alphabet:": "ตัวอักษร:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "เหลืออีกประมาณ %Ln บทเรียน ก่อนปลดล็อกตัวอักษรถัดไป (ความแน่นอน %1)"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "เมื่อคุณเริ่มพิมพ์คำที่สร้างขึ้น คอมพิวเตอร์จะเก็บสถิติการพิมพ์ของคุณ ตัวบ่งชี้จะเริ่มเปลี่ยนสีจากสีแดงเป็นสีเขียว สีแดงหมายความว่าความเร็วในการพิมพ์ของคีย์นั้นยังช้าอยู่ ส่วนสีเขียวหมายถึงาความเร็วในการพิมพ์ทีเร็วขึ้นแล้ว ในขั้นตอนนี้ เป้าหมายของคุณคือทำให้ตัวอักษรทั้งหมดเป็นสีเขียวโดยการเพิ่มความเร็วในการพิมพ์ของคุณ โปรดทราบว่าในตัวอย่างนี้ ตัวอักษร ‘<em>T</em>’ ถูกเน้นเนื่องจากมีตัวชี้วัดความเร็วในการพิมพ์ที่แย่ที่สุด ดังนั้นจึงกลายเป็นตัวอักษรเป้าหมายซึ่งก็จะถูกเอาไปรวมอยู่ในคำที่สร้างขึ้น หมายความว่าคุณจะได้ฝึกฝนคีย์ที่ทำให้คุณมีปัญหามากที่สุดอยู่เสมอนั่นเอง",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "ในขณะที่คุณพิมพ์ อัลกอริธึมจะรวบรวมสถิติการพิมพ์ของคุณ เช่น เวลาในการกดแต่ละคีย์ เมื่อสิ้นสุดสถิติเหล่านี้จะถูกใช้ในการสร้างรายการคำถัดไปสำหรับขั้นตอนที่หนึ่ง",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "ในแต่ละขั้นตอน คุณเพียงแค่พิมพ์รายการคำที่ให้มา และคอมพิวเตอร์จะจัดการส่วนที่เหลือให้",

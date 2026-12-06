@@ -18,6 +18,10 @@
     "one": "%Ln урок",
     "other": "%Ln урока"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln урок с прецизност %1.",
+    "other": "%Ln урока с прецизност %1."
+  },
   "%Ln minutes": {
     "one": "%Ln минута",
     "other": "%Ln минути"
@@ -68,6 +72,10 @@
   "All sounds": "Всички звуци",
   "All words:": "Всички думи:",
   "Alphabet:": "Азбука:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Остава приблизително %Ln урок за отключване на тази буква (%1 сигурност).",
+    "other": "Остават приблизително %Ln урока за отключване на тази буква (%1 сигурност)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Когато започнете да въвеждате генерираните думи, компютърът събира статистически ви данни за въвеждането им. Индикаторите започват да променят цвета си от червено на зелено. Червеният цвят означава, че скоростта на писане за този отделен клавиш е бавна, а зеленият цвят показва обратното. На този етап целта ви е да направите всички букви зелени, като подобрите скоростта си на писане. Моля, имайте предвид, че в този пример буквата „<em>T</em>“ е маркирана, тъй като има най-лош показател за скорост на писане, така че става целевата буква. Целевата буква е включена във всяка генерирана дума и това е важна информация, която трябва да знаете. Това означава, че във всеки един момент вие практикувате точния клавиш, който ви създава най-много проблеми.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Докато пишете, алгоритъмът събира статистически данни за въвеждането ви, като например показателя за времето за въвеждане за всеки отделен клавиш. Накрая тези статистически данни се използват за генериране на следващия списък с думи за стъпка едно.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "На всеки етап просто въвеждате предоставените списъци с думи и компютърът върши останалото.",

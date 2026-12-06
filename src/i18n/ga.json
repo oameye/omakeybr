@@ -21,6 +21,13 @@
     "other": "%Ln ceacht",
     "two": "%Ln cheacht"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln ceacht le cruinneas de %1.",
+    "two": "%Ln cheacht le cruinneas de %1.",
+    "few": "%Ln cheacht le cruinneas de %1.",
+    "many": "%Ln gceacht le cruinneas de %1.",
+    "other": "%Ln ceacht le cruinneas de %1."
+  },
   "%Ln minutes": {
     "few": "%Ln nóiméad",
     "many": "%Ln nóiméad",
@@ -86,6 +93,13 @@
   "All sounds": "Gach Fuaimeanna",
   "All words:": "Gach focal:",
   "Alphabet:": "Aibítir:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Thart ar %Ln ceacht fágtha chun an chéad litir eile a dhíghlasáil (deimhneacht %1).",
+    "two": "Thart ar %Ln cheacht fágtha chun an chéad litir eile a dhíghlasáil (deimhneacht %1).",
+    "few": "Thart ar %Ln cheacht fágtha chun an chéad litir eile a dhíghlasáil (deimhneacht %1).",
+    "many": "Thart ar %Ln gceacht fágtha chun an chéad litir eile a dhíghlasáil (deimhneacht %1).",
+    "other": "Thart ar %Ln ceacht fágtha chun an chéad litir eile a dhíghlasáil (deimhneacht %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Nuair a thosaíonn tú ag clóscríobh na bhfocal ginte, bailíonn an ríomhaire do staitisticí clóscríbhneoireachta. Tosaíonn na táscairí ag athrú dath ó dhearg go glas. Ciallaíonn dearg go bhfuil luas na heochrach sin mall, agus léiríonn glas a mhalairt. Ag an gcéim seo is é do sprioc gach litir a dhéanamh glas trí do luas a fheabhsú. Tabhair faoi deara go bhfuil an litir ‘<em>T</em>’ aibhsithe sa sampla seo toisc go bhfuil an luas is measa aici, mar sin is í an litir sprice í. Tá an litir sprice i ngach focal ginte, agus is píosa eolais ríthábhachtach é sin: ciallaíonn sé go bhfuil tú, i gcónaí, ag cleachtadh na heochrach is deacra duit.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Agus tú ag clóscríobh, bailíonn an algartam do staitisticí clóscríbhneoireachta, mar shampla an t-am a thógann gach eochair. Ag an deireadh, úsáidtear na staitisticí seo chun an chéad liosta focal eile a ghiniúint don chéad chéim.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Ag gach céim ní dhéanann tú ach na liostaí focal a thugtar duit a chlóscríobh, agus déanann an ríomhaire an chuid eile.",

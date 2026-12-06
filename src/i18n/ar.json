@@ -22,6 +22,14 @@
     "two": "%Ln درسان",
     "zero": "%Ln درس"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "zero": "%Ln دروس بدقة %1.",
+    "one": "%Ln درس بدقة %1.",
+    "two": "%Ln درسان بدقة %1.",
+    "few": "%Ln دروس بدقة %1.",
+    "many": "%Ln درسًا بدقة %1.",
+    "other": "%Ln درس بدقة %1."
+  },
   "%Ln minutes": {
     "few": "%Ln دقائق",
     "many": "%Ln دقيقة",
@@ -92,6 +100,14 @@
   "All sounds": "جميع الأصوات",
   "All words:": "كل الكلمات:",
   "Alphabet:": "الأبجدية:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "zero": "يتبقى حوالي %Ln دروس لفتح هذا الحرف (%1 تأكد).",
+    "one": "يتبقى حوالي %Ln درس لفتح هذا الحرف (%1 تأكد).",
+    "two": "يتبقى حوالي %Ln درسان لفتح هذا الحرف (%1 تأكد).",
+    "few": "يتبقى حوالي %Ln دروس لفتح هذا الحرف (%1 تأكد).",
+    "many": "يتبقى حوالي %Ln درسًا لفتح هذا الحرف (%1 تأكد).",
+    "other": "يتبقى حوالي %Ln درس لفتح هذا الحرف (%1 تأكد)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "عند بدء كتابة الكلمات المولَّدة، يجمع الحاسوب إحصاءات كتابتك. تبدأ المؤشرات بتغيير ألوانها من الأحمر إلى الأخضر. يعني اللون الأحمر أن سرعة الكتابة لذلك المفتاح بطيئة، ويدل الأخضر على العكس. هدفك في هذه المرحلة أن تجعل جميع الحروف خضراء بتحسين سرعتك. لاحظ أن الحرف ‘<em>T</em>’ في هذا المثال مميَّز لأن مقياس سرعته هو الأسوأ، فيصبح الحرف المستهدف. يدخل الحرف المستهدف في كل كلمة مولَّدة، وهذه معلومة مهمة: ففي أي لحظة تتدرب على المفتاح الذي يسبب لك أكبر قدر من المتاعب.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "أثناء الكتابة، تجمع الخوارزمية إحصائيات الكتابة الخاصة بك، مثل مقياس مدة الكتابة لكل مفتاح بشكل منفرد. في النهاية، تُستخدم هذه الإحصائيات لإنشاء قائمة الكلمات التالية للخطوة الأولى.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "في كل مرحلة، ما عليك سوى كتابة قوائم الكلمات المقدمة، ويقوم الحاسوب بالباقي.",

@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln 레슨"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "레슨 %Ln개, 정확도 %1."
+  },
   "%Ln minutes": {
     "other": "%Ln분"
   },
@@ -62,6 +65,9 @@
   "All sounds": "모든 소리",
   "All words:": "모든 단어:",
   "Alphabet:": "알파벳:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "다음 글자를 잠금 해제하려면 약 %Ln개의 레슨이 남았습니다(확실도 %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "생성된 단어를 입력하기 시작하면 컴퓨터가 타자 통계를 수집합니다. 표시기의 색이 빨강에서 초록으로 바뀌기 시작합니다. 빨강은 해당 키의 타자 속도가 느리다는 뜻이고, 초록은 그 반대입니다. 이 단계에서의 목표는 속도를 높여 모든 글자를 초록으로 만드는 것입니다. 이 예시에서는 글자 ‘<em>T</em>’가 속도 지표가 가장 나쁘기 때문에 강조 표시되어 목표 글자가 됩니다. 목표 글자는 생성되는 모든 단어에 포함되며, 이는 꼭 알아야 할 중요한 정보입니다. 즉, 언제나 가장 어려운 키를 정확히 연습하고 있다는 뜻입니다.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "입력하는 동안 알고리즘은 각 키의 입력 시간 같은 타자 통계를 수집합니다. 마지막에는 이 통계를 사용해 첫 번째 단계를 위한 다음 단어 목록을 생성합니다.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "각 단계에서는 제공된 단어 목록을 입력하기만 하면 되고, 나머지는 컴퓨터가 처리합니다.",

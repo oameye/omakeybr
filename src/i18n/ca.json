@@ -19,6 +19,11 @@
     "one": "%Ln lliçó",
     "other": "%Ln lliçons"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lliçó amb una precisió del %1.",
+    "many": "%Ln de lliçons amb una precisió del %1.",
+    "other": "%Ln lliçons amb una precisió del %1."
+  },
   "%Ln minutes": {
     "many": "%Ln de minuts",
     "one": "%Ln minut",
@@ -74,6 +79,11 @@
   "All sounds": "Tots els sons",
   "All words:": "Totes les paraules:",
   "Alphabet:": "Alfabet:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Aproximadament, queda %Ln lliçó per desbloquejar la lletra següent (%1 de certesa).",
+    "many": "Aproximadament, queden %Ln de lliçons per desbloquejar la lletra següent (%1 de certesa).",
+    "other": "Aproximadament, queden %Ln lliçons per desbloquejar la lletra següent (%1 de certesa)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "A mesura que comenceu a escriure les paraules generades, l’ordinador recopila les vostres estadístiques d’escriptura. Els indicadors comencen a canviar els seus colors de vermell a verd. El color vermell significa que la velocitat d’escriptura d’aquesta tecla individual és lenta i el color verd indica el contrari. En aquesta etapa, el vostre objectiu és fer verdes totes les lletres millorant la vostra velocitat d’escriptura. Tingueu en compte que en aquest exemple, la lletra ’<em>T</em>’ es destaca perquè té la pitjor mètrica de velocitat d’escriptura, de manera que es converteix en la lletra objectiu. La lletra objectiu s’inclou a cada paraula generada, informació important de saber. Vol dir que en un moment donat estàs practicant la tecla que et genera més problemes.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "A mesura que escriviu, l’algoritme recopila les vostres estadístiques d’escriptura, com ara la mètrica de temps per escriure per a cada tecla individual. Al final, aquestes estadístiques s’utilitzen per generar la següent llista de paraules per al primer pas.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "En cada pas, només heu d’escriure les llistes de paraules proporcionades i l’ordinador fa la resta.",

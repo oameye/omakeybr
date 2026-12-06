@@ -19,6 +19,11 @@
     "other": "%Ln שיעורים",
     "two": "%Ln שיעורים"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln שיעור עם דיוק של %1.",
+    "two": "%Ln שיעורים עם דיוק של %1.",
+    "other": "%Ln שיעורים עם דיוק של %1."
+  },
   "%Ln minutes": {
     "one": "%Ln דקה",
     "other": "%Ln דקות",
@@ -74,6 +79,11 @@
   "All sounds": "כל הצלילים",
   "All words:": "כל המילים:",
   "Alphabet:": "אלפבית:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "בערך %Ln שיעור נותר כדי לפתוח את האות הבאה (ודאות של %1).",
+    "two": "בערך %Ln שיעורים נותרו כדי לפתוח את האות הבאה (ודאות של %1).",
+    "other": "בערך %Ln שיעורים נותרו כדי לפתוח את האות הבאה (ודאות של %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "כשאתה מתחיל להקליד את המילים שנוצרו, המחשב אוסף סטטיסטיקות הקלדה. הצבעים של המחוונים מתחילים להשתנות מאדום לירוק. אדום פירושו שמהירות ההקלדה של המקש הזה איטית, וירוק מציין את ההפך. בשלב זה המטרה שלך היא להפוך את כל האותיות לירוקות על ידי שיפור המהירות. שים לב שבדוגמה הזו האות ‘<em>T</em>’ מודגשת כי יש לה מדד המהירות הגרוע ביותר, ולכן היא הופכת לאות היעד. אות היעד נכללת בכל מילה שנוצרת, וזה מידע חשוב מאוד: בכל רגע נתון אתה מתרגל בדיוק את המקש שמקשה עליך הכי הרבה.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "בזמן שאתה מקליד, האלגוריתם אוסף סטטיסטיקות הקלדה, כמו זמן ההקלדה של כל מקש. בסוף, הסטטיסטיקות האלה משמשות ליצירת רשימת המילים הבאה לשלב הראשון.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "בכל שלב אתה רק מקליד את רשימות המילים שמוצגות, והמחשב עושה את השאר.",

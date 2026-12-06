@@ -18,6 +18,10 @@
     "one": "%Ln পাঠ",
     "other": "%Ln পাঠ"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Lnটি পাঠ, নির্ভুলতা %1।",
+    "other": "%Lnটি পাঠ, নির্ভুলতা %1।"
+  },
   "%Ln minutes": {
     "one": "%Ln মিনিট",
     "other": "%Ln মিনিট"
@@ -68,6 +72,10 @@
   "All sounds": "সমস্ত শব্দ",
   "All words:": "সমস্ত শব্দ:",
   "Alphabet:": "বর্ণমালা:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "পরবর্তী অক্ষরটি (%1 নিশ্চিততা) আনলক করতে প্রায় %Lnটি পাঠ বাকি আছে।",
+    "other": "পরবর্তী অক্ষরটি (%1 নিশ্চিততা) আনলক করতে প্রায় %Lnটি পাঠ বাকি আছে।"
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "আপনি যখন তৈরি করা শব্দগুলি টাইপ করা শুরু করেন, তখন কম্পিউটার আপনার টাইপিং পরিসংখ্যান সংগ্রহ করে। নির্দেশকগুলি তাদের রঙ লাল থেকে সবুজতে পরিবর্তন করতে শুরু করে। লাল রঙ মানে সেই নির্দিষ্ট কী-এর টাইপিং গতি ধীর, এবং সবুজ রঙ এর বিপরীত নির্দেশ করে। এই পর্যায়ে আপনার লক্ষ্য হল টাইপিং গতি উন্নত করে সমস্ত অক্ষরকে সবুজ করা। দয়া করে মনে রাখবেন যে এই উদাহরণে, '<em>T</em>' অক্ষরটি হাইলাইট করা হয়েছে কারণ এটির টাইপিং গতি সবচেয়ে খারাপ, তাই এটি লক্ষ্য অক্ষর হয়ে ওঠে। লক্ষ্য অক্ষরটি প্রতিটি তৈরি করা শব্দের মধ্যে অন্তর্ভুক্ত থাকে এবং এটি জানার জন্য একটি গুরুত্বপূর্ণ তথ্য। এর অর্থ হল যে কোনো নির্দিষ্ট সময়ে আপনি সেই নির্দিষ্ট কীটি অনুশীলন করছেন যা আপনাকে সবচেয়ে বেশি সমস্যা দেয়।",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "আপনি টাইপ করার সময়, অ্যালগরিদম আপনার টাইপিং পরিসংখ্যান সংগ্রহ করে, যেমন প্রতিটি পৃথক কী-এর জন্য সময়-থেকে-টাইপ মেট্রিক। শেষে, এই পরিসংখ্যানগুলি প্রথম ধাপের জন্য শব্দের পরবর্তী তালিকা তৈরি করতে ব্যবহৃত হয়।",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "প্রতিটি পর্যায়ে আপনি কেবল প্রদত্ত শব্দের তালিকা টাইপ করেন এবং কম্পিউটার বাকি কাজ করে।",

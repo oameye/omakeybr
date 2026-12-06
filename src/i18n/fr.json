@@ -19,6 +19,11 @@
     "one": "%Ln leçon",
     "other": "%Ln leçons"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln leçon avec %1 de précision.",
+    "many": "%Ln de leçons avec %1 de précision.",
+    "other": "%Ln leçons avec %1 de précision."
+  },
   "%Ln minutes": {
     "many": "%Ln de minutes",
     "one": "%Ln minute",
@@ -74,6 +79,11 @@
   "All sounds": "Tous les sons",
   "All words:": "Tous les mots:",
   "Alphabet:": "Alphabet:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Environ %Ln leçon restante pour déverrouiller la lettre suivante (certitude de %1).",
+    "many": "Environ %Ln de leçons restantes pour déverrouiller la lettre suivante (certitude de %1).",
+    "other": "Environ %Ln leçons restantes pour déverrouiller la lettre suivante (certitude de %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Dès que vous commencez à taper les mots générés, l’ordinateur collecte vos statistiques de frappe. Les indicateurs passent progressivement du rouge au vert. Le rouge signifie que la vitesse de frappe de cette touche est lente, et le vert indique le contraire. À ce stade, votre objectif est de rendre toutes les lettres vertes en améliorant votre vitesse. Notez que dans cet exemple, la lettre ‘<em>T</em>’ est mise en évidence car elle a la pire vitesse de frappe : elle devient la lettre cible. La lettre cible figure dans chaque mot généré, ce qui est une information essentielle : à tout moment, vous vous entraînez exactement sur la touche qui vous pose le plus de difficultés.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Pendant que vous tapez, l’algorithme collecte vos statistiques de frappe, comme le temps de frappe de chaque touche. À la fin, ces statistiques servent à générer la prochaine liste de mots pour la première étape.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "À chaque étape, vous tapez simplement les listes de mots fournies, et l’ordinateur fait le reste.",

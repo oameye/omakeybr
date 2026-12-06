@@ -19,6 +19,11 @@
     "one": "%Ln lekcija",
     "other": "%Ln lekcija"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lekcija s točnošću od %1.",
+    "few": "%Ln lekcije s točnošću od %1.",
+    "other": "%Ln lekcija s točnošću od %1."
+  },
   "%Ln minutes": {
     "few": "%Ln minute",
     "one": "%Ln minuta",
@@ -74,6 +79,11 @@
   "All sounds": "Svi zvukovi",
   "All words:": "Sve riječi:",
   "Alphabet:": "Abeceda:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Preostala je otprilike %Ln lekcija do otključavanja sljedećeg slova (sigurnost %1).",
+    "few": "Preostale su otprilike %Ln lekcije do otključavanja sljedećeg slova (sigurnost %1).",
+    "other": "Preostalo je otprilike %Ln lekcija do otključavanja sljedećeg slova (sigurnost %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Kad počnete tipkati generirane riječi, računalo prikuplja vašu statistiku tipkanja. Pokazatelji počinju mijenjati boju iz crvene u zelenu. Crvena znači da je brzina tipkanja te tipke spora, a zelena označava suprotno. U ovoj fazi vaš je cilj poboljšati brzinu i učiniti sva slova zelenima. Primijetite da je u ovom primjeru slovo ‘<em>T</em>’ istaknuto jer ima najlošiju brzinu pa postaje ciljno slovo. Ciljno slovo uključeno je u svaku generiranu riječ, a to je ključna informacija: u svakom trenutku vježbate upravo onu tipku koja vam zadaje najviše problema.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Dok tipkate, algoritam prikuplja vašu statistiku tipkanja, poput vremena tipkanja za svaku pojedinu tipku. Na kraju se ta statistika koristi za generiranje sljedećeg popisa riječi za prvi korak.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "U svakoj fazi samo tipkate ponuđene popise riječi, a računalo radi ostalo.",

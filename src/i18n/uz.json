@@ -18,6 +18,10 @@
     "one": "%Ln ta dars",
     "other": "%Ln ta dars"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "Aniqligi %1 bo‘lgan %Ln ta dars.",
+    "other": "Aniqligi %1 bo‘lgan %Ln ta dars."
+  },
   "%Ln minutes": {
     "one": "%Ln daqiqa",
     "other": "%Ln daqiqa"
@@ -68,6 +72,10 @@
   "All sounds": "Barcha tovushlar",
   "All words:": "Barcha so‘zlar:",
   "Alphabet:": "Alifbo:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Keyingi harfni ochish uchun taxminan %Ln ta dars qoldi (ishonchlilik %1).",
+    "other": "Keyingi harfni ochish uchun taxminan %Ln ta dars qoldi (ishonchlilik %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Yaratilgan so‘zlarni terishni boshlaganingizda kompyuter terish statistikangizni to‘playdi. Ko‘rsatkichlar rangini qizildan yashilga o‘zgartira boshlaydi. Qizil rang shu tugmaning terish tezligi past ekanini, yashil rang esa buning aksini bildiradi. Bu bosqichda maqsadingiz terish tezligini oshirib, barcha harflarni yashil qilishdir. Shuni unutmangki, bu misolda ‘<em>T</em>’ harfi terish tezligi ko‘rsatkichi eng yomon bo‘lgani uchun ajratib ko‘rsatilgan va u maqsad harfga aylanadi. Maqsad harf har bir yaratilgan so‘zga kiritiladi va buni bilish juda muhim. Bu har qanday vaqtda aynan sizga eng ko‘p qiyinchilik tug‘diradigan tugmada mashq qilayotganingizni anglatadi.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Terayotganingizda algoritm terish statistikangizni, masalan, har bir tugmani terish vaqti ko‘rsatkichini to‘playdi. Oxirida bu statistika birinchi bosqich uchun so‘zlarning keyingi ro‘yxatini yaratishda ishlatiladi.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Har bir bosqichda siz faqat berilgan so‘zlar ro‘yxatini terasiz, qolganini kompyuter bajaradi.",

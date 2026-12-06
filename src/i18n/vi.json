@@ -17,6 +17,9 @@
   "%Ln lessons": {
     "other": "%Ln bài học"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "other": "%Ln bài học với độ chính xác %1."
+  },
   "%Ln minutes": {
     "other": "%Ln phút"
   },
@@ -62,6 +65,9 @@
   "All sounds": "Tất cả âm thanh",
   "All words:": "Tất cả các từ:",
   "Alphabet:": "Bảng chữ cái:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "other": "Còn khoảng %Ln bài học nữa để mở khóa chữ cái tiếp theo (độ chắc chắn %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Khi bạn bắt đầu gõ các từ được tạo ra, máy tính sẽ thu thập số liệu thống kê về việc gõ của bạn. Các chỉ báo bắt đầu đổi màu từ đỏ sang xanh lá cây. Màu đỏ có nghĩa là tốc độ gõ của từng phím chậm, còn màu xanh lá cây biểu thị điều ngược lại. Ở giai đoạn này, mục tiêu của bạn là làm cho tất cả các chữ cái chuyển sang màu xanh lá cây bằng cách cải thiện tốc độ gõ của bạn. Xin lưu ý rằng trong ví dụ này, chữ cái ‘<em>T</em>’ được tô sáng vì nó có số liệu về tốc độ gõ tệ nhất, do đó nó trở thành chữ cái mục tiêu. Chữ cái mục tiêu được bao gồm trong mọi từ được tạo ra và đây là thông tin quan trọng cần biết. Điều này có nghĩa là tại bất kỳ thời điểm nào, bạn đang luyện tập chính xác phím gây cho bạn nhiều rắc rối nhất.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Khi gõ, thuật toán thu thập các số liệu thống kê về việc gõ của bạn, chẳng hạn như thời gian để gõ cho từng phím riêng lẻ. Khi kết thúc, các số liệu này được dùng để tạo ra danh sách từ tiếp theo cho bước một.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Ở mỗi giai đoạn, bạn chỉ cần gõ danh sách từ được cung cấp, và máy tính sẽ xử lý phần còn lại.",

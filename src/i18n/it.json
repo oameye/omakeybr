@@ -19,6 +19,11 @@
     "one": "%Ln lezione",
     "other": "%Ln lezioni"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lezione con precisione del %1.",
+    "many": "%Ln di lezioni con precisione del %1.",
+    "other": "%Ln lezioni con precisione del %1."
+  },
   "%Ln minutes": {
     "many": "%Ln di minuti",
     "one": "%Ln minuto",
@@ -74,6 +79,11 @@
   "All sounds": "Tutti i Suoni",
   "All words:": "Tutte le parole:",
   "Alphabet:": "Alfabeto:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Circa %Ln lezione rimanente per sbloccare la lettera successiva (certezza del %1).",
+    "many": "Circa %Ln di lezioni rimanenti per sbloccare la lettera successiva (certezza del %1).",
+    "other": "Circa %Ln lezioni rimanenti per sbloccare la lettera successiva (certezza del %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Quando inizi a digitare le parole generate, il computer raccoglie le tue statistiche di digitazione. Gli indicatori cambiano colore dal rosso al verde. Il rosso indica che la velocità su quel tasto è bassa, il verde indica il contrario. In questa fase il tuo obiettivo è rendere verdi tutte le lettere migliorando la velocità. Nota che in questo esempio la lettera ‘<em>T</em>’ è evidenziata perché ha la velocità peggiore, quindi diventa la lettera bersaglio. La lettera bersaglio è inclusa in ogni parola generata, e questo è un dato cruciale: significa che in ogni momento ti stai esercitando proprio sul tasto che ti dà più problemi.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "Mentre digiti, l’algoritmo raccoglie le tue statistiche, come il tempo di digitazione di ogni singolo tasto. Alla fine, queste statistiche servono a generare il prossimo elenco di parole per il primo passo.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "A ogni fase digiti semplicemente gli elenchi di parole forniti, e il computer fa il resto.",

@@ -20,6 +20,12 @@
     "many": "%Ln lekcji",
     "other": "%Ln lekcji"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lekcja z dokładnością %1.",
+    "few": "%Ln lekcje z dokładnością %1.",
+    "many": "%Ln lekcji z dokładnością %1.",
+    "other": "%Ln lekcji z dokładnością %1."
+  },
   "%Ln minutes": {
     "one": "%Ln minuta",
     "few": "%Ln minuty",
@@ -80,6 +86,12 @@
   "All sounds": "Wszystkie dźwięki",
   "All words:": "Wszystkie słowa:",
   "Alphabet:": "Alfabet:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Pozostała około %Ln lekcja do odblokowania tej litery (pewność %1).",
+    "few": "Pozostały około %Ln lekcje do odblokowania tej litery (pewność %1).",
+    "many": "Pozostało około %Ln lekcji do odblokowania tej litery (pewność %1).",
+    "other": "Pozostało około %Ln lekcji do odblokowania tej litery (pewność %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "W miarę wpisywania wygenerowanych słów komputer sporządza statystyki dotyczące pisania na klawiaturze. Wskaźniki zaczynają zmieniać swoje kolory od czerwonego do zielonego. Kolor czerwony oznacza, że tempo wpisywania dla danego klawisza jest niska, natomiast kolor zielony oznacza przeciwny stan rzeczy. Na tym etapie twoim celem jest uzyskanie zielonego koloru wszystkich liter poprzez poprawę tempa pisania. W tym przykładzie litera „<em>T</em>” jest zaznaczona, ponieważ jej statystyki tempa pisania są najgorsze, dlatego staje się literą docelową. Litera docelowa będzie znajdować się w każdym wygenerowanym słowie i jest to bardzo ważna informacja. Oznacza to, że zawsze ćwiczysz ten klawisz, który sprawia ci najwięcej problemów.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "W miarę pisania algorytm gromadzi statystyki dotyczące pisania na klawiaturze, takie jak czas do naciśnięcia każdego klawisza. Na końcu te statystyki są używane do generowania kolejnej listy słów dla kroku pierwszego.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "Na każdym etapie użytkownik wpisuje wyświetloną listę słów, a komputer zajmuje się resztą.",

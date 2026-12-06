@@ -18,6 +18,10 @@
     "one": "%Ln درس",
     "other": "%Ln درس"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln درس با دقت %1.",
+    "other": "%Ln درس با دقت %1."
+  },
   "%Ln minutes": {
     "one": "%Ln دقیقه",
     "other": "%Ln دقیقه"
@@ -68,6 +72,10 @@
   "All sounds": "همه صداها",
   "All words:": "تمام واژگان:",
   "Alphabet:": "الفبا:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "تقریباً %Ln درس باقی مانده است تا حرف بعدی باز شود (با اطمینان %1).",
+    "other": "تقریباً %Ln درس باقی مانده است تا حرف بعدی باز شود (با اطمینان %1)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "همانطور که شروع به تایپ کلمات تولید شده می‌کنید، کامپیوتر آمار تایپ شما را جمع‌آوری می‌کند. نشانگرها شروع به تغییر رنگ از قرمز به سبز می‌کنند. رنگ قرمز به معنای سرعت تایپ کند برای آن کلید خاص است و رنگ سبز نشان‌دهنده عکس آن است. در این مرحله هدف شما این است که با بهبود سرعت تایپ، تمام حروف را سبز کنید. لطفا توجه داشته باشید که در این مثال، حرف ‘<em>T</em>’ به عنوان بدترین معیار سرعت تایپ برجسته شده است، بنابراین به عنوان حرف هدف انتخاب می‌شود. حرف هدف در هر کلمه تولید شده گنجانده شده و این یک قطعه اطلاعاتی حیاتی برای دانستن است. این به این معنی است که در هر زمان مشخص، شما در حال تمرین کلیدی هستید که بیشترین مشکل را برای شما ایجاد می‌کند.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "در حین تایپ، الگوریتم آمار تایپ شما، مانند معیار زمان تایپ برای هر کلید خاص، را جمع‌آوری می‌کند. در پایان، این آمار برای ایجاد لیست بعدی کلمات برای مرحله اول استفاده می‌شود.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "در هر مرحله شما فقط لیست‌های کلمات ارائه شده را تایپ می‌کنید و کامپیوتر بقیه کارها را انجام می‌دهد.",

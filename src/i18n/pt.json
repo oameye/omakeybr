@@ -19,6 +19,11 @@
     "many": "%Ln de lições",
     "other": "%Ln lições"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lição com %1 de precisão.",
+    "many": "%Ln de lições com %1 de precisão.",
+    "other": "%Ln lições com %1 de precisão."
+  },
   "%Ln minutes": {
     "one": "%Ln minuto",
     "many": "%Ln de minutos",
@@ -74,6 +79,11 @@
   "All sounds": "Todos os sons",
   "All words:": "Todas as palavras:",
   "Alphabet:": "Alfabeto:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Resta aproximadamente %Ln lição para desbloquear esta letra (%1 de certeza).",
+    "many": "Restam aproximadamente %Ln de lições para desbloquear esta letra (%1 de certeza).",
+    "other": "Restam aproximadamente %Ln lições para desbloquear esta letra (%1 de certeza)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "Quando começa a escrever as palavras geradas, o computador recolhe as suas estatisticas de escrita. Os indicadores começam a mudar a sua cor de vermelho para verde. A cor vermelha significa que a sua velocidade de escrita para aquela letra é lenta, e a cor verde indica o oposto. Neste nível o seu objectivo é tornar todas as letras verdes ao melhorar a velocidade de escrita. Tome nota que neste exemplo, a palavra ‘<em>T</em>’ está demarcada como tem a pior métrica de velocidade de escrita, por isso torna-se a letra alvo. A letra alvo é incluída em todas as palavras geradas e este é um pedaço de informação crucial a saber. Significa que a qualquer momento está a praticar aquela letra que tem mais dificuldades.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "À medida que escreve, o algoritmo recolhe as estatísticas, tais como métrica de tempo de escrita para cada tecla individual. No fim, estas estatísticas são utilizadas para gerar a nova lista de palavras para o passo um.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "A cada estágio você apenas escreve a lista gerada de palavras, e o computador faz o resto.",

@@ -18,6 +18,10 @@
     "one": "පාඩම් %Ln",
     "other": "පාඩම් %Ln"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln පාඩම %1 නිරවද්‍යතාවයෙන්.",
+    "other": "%Ln පාඩම් %1 නිරවද්‍යතාවයෙන්."
+  },
   "%Ln minutes": {
     "one": "මිනිත්තු %Ln",
     "other": "මිනිත්තු %Ln"
@@ -68,6 +72,10 @@
   "All sounds": "සියලුම ශබ්ද",
   "All words:": "සියලු වචන:",
   "Alphabet:": "අකුරු මාලාව:",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "ඊළඟ අකුර අගුළු හැරීමට ආසන්න වශයෙන් පාඩම් %Lnක් ඉතිරිව ඇත (%1 විශ්වාසයකින්).",
+    "other": "ඊළඟ අකුර අගුළු හැරීමට ආසන්න වශයෙන් පාඩම් %Lnක් ඉතිරිව ඇත (%1 විශ්වාසයකින්)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "ජනනය කළ වචන ටයිප් කිරීමට ඔබ පටන් ගත් විට, පරිගණකය ඔබේ ටයිපින් සංඛ්‍යාලේඛන එකතු කරයි. දර්ශක තම වර්ණ රතු සිට කොළ දක්වා වෙනස් කිරීමට පටන් ගනී. රතු වර්ණයෙන් අදහස් වන්නේ එම යතුරේ ටයිපින් වේගය අඩු බවත්, කොළ වර්ණයෙන් ඊට ප්‍රතිවිරුද්ධ දේ දැක්වෙන බවත්‍ය. මෙම අවස්ථාවේදී ඔබේ ඉලක්කය වන්නේ ටයිපින් වේගය වැඩි දියුණු කිරීමෙන් සියලුම අකුරු කොළ කිරීමයි. මෙම උදාහරණයේ ‘<em>T</em>’ අකුර ඉස්මතු කර ඇත්තේ එහි ටයිපින් වේග මිනුම නරකම බැවින් එය ඉලක්ක අකුර වන බව සලකන්න. ඉලක්ක අකුර සෑම ජනනය කළ වචනයකම ඇතුළත් වන අතර මෙය දැනගත යුතු වැදගත් කරුණකි. එයින් අදහස් වන්නේ ඕනෑම මොහොතක ඔබට වැඩිම අපහසුව ගෙන දෙන යතුරම ඔබ පුහුණු වන බවයි.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "ඔබ ටයිප් කරන විට, ඇල්ගොරිතමය සෑම යතුරකටම ටයිප් කිරීමට ගත වූ කාලය වැනි ඔබේ ටයිපින් සංඛ්‍යාලේඛන එකතු කරයි. අවසානයේ, මෙම සංඛ්‍යාලේඛන පළමු පියවර සඳහා ඊළඟ වචන ලැයිස්තුව ජනනය කිරීමට භාවිත කෙරේ.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "සෑම අදියරකදීම ඔබ කළ යුත්තේ ලබා දෙන වචන ලැයිස්තු ටයිප් කිරීම පමණි, ඉතිරිය පරිගණකය කරයි.",
