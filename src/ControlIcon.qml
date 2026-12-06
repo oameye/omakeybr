@@ -53,6 +53,20 @@ Canvas {
             c.lineTo(11 * u, 16 * u)
             c.closePath()
             c.fill()
+        } else if (kind === "skipNext" || kind === "skipPrevious") {
+            if (kind === "skipPrevious") {
+                c.translate(s, 0)
+                c.scale(-1, 1)
+            }
+            // A triangle pointing at a bar, in a 24 unit box.
+            const u = s / 24
+            c.beginPath()
+            c.moveTo(6 * u, 18 * u)
+            c.lineTo(14.5 * u, 12 * u)
+            c.lineTo(6 * u, 6 * u)
+            c.closePath()
+            c.fill()
+            c.fillRect(16 * u, 6 * u, 2 * u, 12 * u)
         } else if (kind === "aspect") {
             // A frame with corner marks inside, top left and bottom right.
             const m = s * 0.12, h = s * 0.62

@@ -195,6 +195,8 @@ FocusScope {
         Layout.fillWidth: true
         visible: root.v["prefs.settings.explain"]
         wrapMode: Text.WordWrap
+        // typography.less justifies every paragraph.
+        horizontalAlignment: Text.AlignJustify
         font.pixelSize: root.smallSize
         lineHeightMode: Text.FixedHeight
         lineHeight: 1.5 * root.rem
@@ -421,9 +423,11 @@ FocusScope {
         property bool plain: false
         // A simple glyph before the text, as keybr's footer buttons have an icon.
         property string glyph
+        // A drawn icon in place of the text, for a plain button.
+        property string icon
         property bool visualFocus: activeFocus && !hover.hovered
         signal clicked
-        implicitWidth: plain ? label.implicitWidth + 0.5 * root.rem : Math.max(compact ? 2 * root.rem : 10 * root.rem, label.implicitWidth + 3 * root.rem)
+        implicitWidth: icon !== "" ? 2 * root.rem : plain ? label.implicitWidth + 0.5 * root.rem : Math.max(compact ? 2 * root.rem : 10 * root.rem, label.implicitWidth + 3 * root.rem)
         implicitHeight: 2 * root.rem
         activeFocusOnTab: true
         opacity: enabled ? 1 : 0.7
@@ -433,8 +437,16 @@ FocusScope {
             visible: !button.plain
             color: button.visualFocus || (hover.hovered && button.enabled) ? root.accentL2 : theme.accent
         }
+        ControlIcon {
+            anchors.centerIn: parent
+            visible: button.icon !== ""
+            kind: button.icon
+            size: 1.8 * root.rem
+            color: hover.hovered && button.enabled ? root.accentL2 : theme.accent
+        }
         Text {
             id: label
+            visible: button.icon === ""
             anchors.centerIn: parent
             width: button.plain ? implicitWidth : Math.min(implicitWidth, parent.width - root.rem)
             elide: Text.ElideRight
@@ -586,6 +598,9 @@ FocusScope {
             id: slider
             objectName: field.key
             Layout.preferredWidth: field.sliderWidth
+            // The range input's own 2px margin on each side.
+            Layout.leftMargin: 0.2 * root.rem
+            Layout.rightMargin: 0.2 * root.rem
             // keybr's Range row is 2.4rem tall, more than a checkbox row.
             Layout.preferredHeight: 2.4 * root.rem
             padding: 0
@@ -617,8 +632,9 @@ FocusScope {
         Txt {
             text: field.valueText
             visible: field.valueText !== ""
+            // NameValue's value: 1rem, in the value color.
+            color: win.valueColor
             font.family: root.monoFamily
-            font.pixelSize: Math.round(0.85 * root.rem)
         }
     }
 
@@ -753,26 +769,29 @@ FocusScope {
                 to: 750
             }
             // Steps to the next multiple of five characters per minute, as keybr's buttons do.
-            KButton {
-                objectName: "targetSpeedDown"
-                text: "|◀"
-                compact: true
-                plain: true
-                enabled: root.v["lesson.targetSpeed"] > 75
-                onClicked: settings.set("lesson.targetSpeed", Math.ceil(root.v["lesson.targetSpeed"] / 5) * 5 - 5)
-            }
-            KButton {
-                objectName: "targetSpeedUp"
-                text: "▶|"
-                compact: true
-                plain: true
-                enabled: root.v["lesson.targetSpeed"] < 750
-                onClicked: settings.set("lesson.targetSpeed", Math.floor(root.v["lesson.targetSpeed"] / 5) * 5 + 5)
+            // keybr's two icon buttons share one field, side by side.
+            Row {
+                KButton {
+                    objectName: "targetSpeedDown"
+                    icon: "skipPrevious"
+                    compact: true
+                    plain: true
+                    enabled: root.v["lesson.targetSpeed"] > 75
+                    onClicked: settings.set("lesson.targetSpeed", Math.ceil(root.v["lesson.targetSpeed"] / 5) * 5 - 5)
+                }
+                KButton {
+                    objectName: "targetSpeedUp"
+                    icon: "skipNext"
+                    compact: true
+                    plain: true
+                    enabled: root.v["lesson.targetSpeed"] < 750
+                    onClicked: settings.set("lesson.targetSpeed", Math.floor(root.v["lesson.targetSpeed"] / 5) * 5 + 5)
+                }
             }
             Txt {
                 text: root.speedText(root.v["lesson.targetSpeed"])
+                color: win.valueColor
                 font.family: root.monoFamily
-                font.pixelSize: Math.round(0.85 * root.rem)
             }
         }
         Help { text: qsTr("The target speed is used to measure the confidence level and the color of a letter. The closer to the target speed, the greener. In the guided mode a letter is only unlocked when you pass a target speed threshold. When you unlock all letters, you can increase the target speed to go back to the learning mode and unlock the letters again, this time with a higher speed threshold. We recommend to increase the target speed in modest steps only when you have all letters above the target speed.") }
@@ -1029,21 +1048,24 @@ FocusScope {
                         to: Math.max(1, catalog.paragraphCount - 1)
                         sliderWidth: 32 * root.rem // keybr's Range size={32}.
                     }
-                    KButton {
-                        objectName: "paragraphPrevious"
-                        text: "|◀"
-                        compact: true
-                        plain: true
-                        enabled: root.v["lesson.books.paragraphIndex"] > 0
-                        onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) - 1)
-                    }
-                    KButton {
-                        objectName: "paragraphNext"
-                        text: "▶|"
-                        compact: true
-                        plain: true
-                        enabled: root.v["lesson.books.paragraphIndex"] < catalog.paragraphCount - 1
-                        onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) + 1)
+                    // keybr's two icon buttons share one field, side by side.
+                    Row {
+                        KButton {
+                            objectName: "paragraphPrevious"
+                            icon: "skipPrevious"
+                            compact: true
+                            plain: true
+                            enabled: root.v["lesson.books.paragraphIndex"] > 0
+                            onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) - 1)
+                        }
+                        KButton {
+                            objectName: "paragraphNext"
+                            icon: "skipNext"
+                            compact: true
+                            plain: true
+                            enabled: root.v["lesson.books.paragraphIndex"] < catalog.paragraphCount - 1
+                            onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) + 1)
+                        }
                     }
                 }
                 // keybr's ParagraphPreview: one elided italic line per
@@ -1267,7 +1289,6 @@ FocusScope {
                         key: "lesson.guided.alphabetSize"
                         factor: 100
                         from: 1
-                        valueText: qsTr("%1%").arg(Math.max(1, Math.round(root.v["lesson.guided.alphabetSize"] * 100)).toLocaleString(Qt.locale(), 'f', 0))
                     }
                 }
                 Help { text: qsTr("Manually unlock the remaining letters. Use this option if want a greater variety of words. We recommend using this option sparingly and stick to the algorithm to unlock letters for you.") }
