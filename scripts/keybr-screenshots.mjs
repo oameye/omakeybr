@@ -53,6 +53,9 @@ const send = (method, params = {}) =>
 const evaluate = (expression) => send("Runtime.evaluate", { expression, awaitPromise: true });
 
 await send("Page.enable");
+// A headless page never has focus unless told to, and keybr draws some
+// things (the next key's pointer) only on a focused page.
+await send("Emulation.setFocusEmulationEnabled", { enabled: true });
 await send("Emulation.setDeviceMetricsOverride", {
   width: Number(width),
   height: Number(height),
@@ -97,6 +100,19 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
       await sleep(60);
     }
     await sleep(1500);
+  }
+  // The practice page as it is typed on: its text input focused, which shows
+  // the pointer on the next key, as the app's lesson always has the keyboard.
+  if (name === "practice") {
+    const at = (
+      await evaluate(
+        `JSON.stringify((() => { const r = [...document.querySelectorAll("[class*=TextLines]")][0]?.getBoundingClientRect(); return r ? [r.x + r.width / 2, r.y + r.height / 2] : [600, 170]; })())`,
+      )
+    ).result.result.value;
+    const [x, y] = JSON.parse(at);
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 1, y: 1 });
   }
   if (process.env.KEYBR_CLICK) {
     await sleep(500);

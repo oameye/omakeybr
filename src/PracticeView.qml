@@ -573,7 +573,8 @@ FocusScope {
             geometryId: backend.geometryId
             zonesId: backend.zonesId
             depressedKeys: backend.depressedKeys
-            nextCodePoint: root.prefs["keyboard.pointers"] ? backend.nextCodePoint : 0
+            // As keybr, only while the lesson has the keyboard.
+            nextCodePoint: root.activeFocus && root.prefs["keyboard.pointers"] ? backend.nextCodePoint : 0
             showZones: root.prefs["keyboard.colors"]
             zoneColors: win.zoneColors
             font.pixelSize: Math.round(0.9 * root.rem)
