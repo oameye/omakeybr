@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const [dir, width, height, ...pages] = process.argv.slice(2);
-const port = 9334;
+const port = Number(process.env.KEYBR_CDP_PORT ?? 9334);
 const profile = mkdtempSync(join(tmpdir(), "keybr-shots-"));
 const chrome = spawn(
   "chromium",
@@ -75,6 +75,9 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
   const shot = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(`${dir}/${name}-keybr.png`, Buffer.from(shot.result.data, "base64"));
 }
+// Chromium writes to its profile until it has exited.
+const exited = new Promise((r) => chrome.once("exit", r));
 chrome.kill();
-rmSync(profile, { recursive: true, force: true });
+await exited;
+rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 process.exit(0);

@@ -8,7 +8,8 @@
 # <keybr url> is a keybr server, such as a local build at
 # http://localhost:3000 (see keybr's docs/getting_started.md). Pages are
 # practice, test, profile, help, layouts and settings; all by default.
-# Needs chromium, node and ImageMagick.
+# Needs chromium, node and ImageMagick. KEYBR_CDP_PORT picks the DevTools
+# port (9334), so that several comparisons can run at once.
 set -euo pipefail
 
 url=${1:?keybr url}
