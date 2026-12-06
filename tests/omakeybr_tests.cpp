@@ -546,6 +546,9 @@ private slots:
         for (const QFileInfo &file : QDir(folder).entryInfoList({"*.json"}, QDir::Files)) {
             const QString code = file.completeBaseName();
             const QJsonObject catalog = readCatalog(file.filePath());
+            // A catalog left out of resources.qrc is never loaded.
+            if (!QFile::exists(":/i18n/" + file.fileName()))
+                problems << code + ": not compiled in by resources.qrc";
             if (catalog.isEmpty())
                 problems << code + ": not a JSON object, or empty";
             // Some languages reach a form only at a million ("many" in French).
