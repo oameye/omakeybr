@@ -11,6 +11,12 @@ can be typed and keybr's phonetic pseudo-words when not. The lesson generator,
 the forgiving text input and the per-letter statistics are ported from keybr.
 Seeded output is tested against upstream's own code.
 
+The typing test is keybr's: pick 15 seconds, 30 seconds, a minute or a number
+of characters, and a text source (common words, pseudo-words, a book or
+quotes). The first key starts the clock, and a report follows with speed,
+accuracy, errors and the speed over time. Like upstream, it does not add to the
+lessons' results.
+
 ## Shortcuts
 
 | Keys | Action |

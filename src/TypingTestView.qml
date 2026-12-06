@@ -197,7 +197,8 @@ FocusScope {
                             textColor: theme.foreground
                             hitColor: Qt.alpha(theme.foreground, 0.35)
                             missColor: theme.colors.red
-                            caretColor: theme.accent
+                            // A board without a cursor character parks its caret at the end, so only the line being typed shows one.
+                            caretColor: index === typingTest.activeLine ? theme.accent : "transparent"
                             caretTextColor: theme.accentForeground
                             whitespaceColor: Qt.alpha(theme.foreground, 0.25)
                             caretShape: ["block", "box", "line", "underline"].indexOf(root.prefs["textDisplay.caretShapeStyle"]) + 1
@@ -376,6 +377,7 @@ FocusScope {
                     contentItem: Label {
                         text: parent.text
                         horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
                         color: theme.accentForeground
                     }
                 }
