@@ -10,6 +10,9 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 DBus Test)
+# ICU names languages and regions in the interface language, as keybr's
+# Intl.DisplayNames does; Qt itself depends on it.
+find_package(ICU REQUIRED COMPONENTS uc)
 
 # Everything but main.cpp, shared by the app and the tests, so each source
 # compiles once and a new file in src/ needs no line here.
@@ -18,7 +21,7 @@ list(REMOVE_ITEM omakeybr_sources ${CMAKE_SOURCE_DIR}/src/main.cpp)
 add_library(omakeybr_core STATIC ${omakeybr_sources})
 target_include_directories(omakeybr_core PUBLIC src)
 target_link_libraries(omakeybr_core PUBLIC
-  Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus)
+  Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus ICU::uc)
 target_compile_options(omakeybr_core PUBLIC -Wall -Wextra)
 
 # data/ holds keybr's language models and word lists (scripts/import-keybr.py).

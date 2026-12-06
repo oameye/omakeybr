@@ -1,5 +1,7 @@
 #include "settingscatalog.h"
 
+#include <unicode/uloc.h>
+
 #include <QLocale>
 #include <QRegularExpression>
 #include <QSet>
@@ -31,12 +33,31 @@ QString capitalized(QString text) {
     return text;
 }
 
-// `Intl.DisplayNames` for a region: Qt has English names only, so a layout
-// reads "Germany" whatever the language of the interface is.
+// The interface language as ICU spells it ("pt_BR"), from the default
+// locale the Translator sets on every language switch.
+QByteArray displayLocale() { return QLocale().name().toLatin1(); }
+
+// `Intl.DisplayNames` for a region, through ICU, which carries the same CLDR
+// names the browser uses, so a layout reads "Deutschland" in German.
 QString territoryName(const QString &code) {
     // keybr writes the United Kingdom as UK, which ISO 3166 spells GB.
-    const QLocale::Territory territory = QLocale::codeToTerritory(code == QLatin1String("UK") ? QStringLiteral("GB") : code);
-    return territory == QLocale::AnyTerritory ? code : QLocale::territoryToString(territory);
+    const QByteArray region = "und_" + (code == QLatin1String("UK") ? QByteArray("GB") : code.toLatin1());
+    UChar buffer[128];
+    UErrorCode status = U_ZERO_ERROR;
+    const int32_t length = uloc_getDisplayCountry(region.constData(), displayLocale().constData(), buffer, 128, &status);
+    if (U_FAILURE(status) || length <= 0)
+        return code;
+    return QString::fromUtf16(reinterpret_cast<const char16_t *>(buffer), length);
+}
+
+// `Intl.DisplayNames` for a language, in the interface language.
+QString displayLanguage(const QString &code) {
+    UChar buffer[128];
+    UErrorCode status = U_ZERO_ERROR;
+    const int32_t length = uloc_getDisplayLanguage(code.toLatin1().constData(), displayLocale().constData(), buffer, 128, &status);
+    if (U_FAILURE(status) || length <= 0)
+        return code;
+    return capitalized(QString::fromUtf16(reinterpret_cast<const char16_t *>(buffer), length));
 }
 
 } // namespace
@@ -46,15 +67,9 @@ QString SettingsCatalog::languageName(const QString &id) {
     const QLocale::Language language = QLocale::codeToLanguage(parts.first());
     if (language == QLocale::AnyLanguage)
         return id;
-    QString name = QLocale::languageToString(language);
+    QString name = displayLanguage(parts.first());
     if (parts.size() > 1)
         return QStringLiteral("%1 (%2)").arg(name, territoryName(parts.at(1)));
-    // The language's own name beside the English one, so a user can find
-    // theirs in either.
-    const QString native = capitalized(QLocale(language).nativeLanguageName());
-    // Qt names English "American English", which adds nothing.
-    if (!native.isEmpty() && !native.contains(name, Qt::CaseInsensitive))
-        name = QStringLiteral("%1 (%2)").arg(name, native);
     return name;
 }
 
