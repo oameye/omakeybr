@@ -63,7 +63,6 @@
   "All at target": "Mind a célnál",
   "All files": "Minden fájl",
   "All sounds": "Minden hang",
-  "All time statistics": "Összesített statisztika",
   "Average accuracy": "Átlag pontosság",
   "Average speed": "Az átlagos sebesség",
   "Bar whitespace": "Sáv szóköz",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "A következő gépelési teszt indítása jelentés után",
   "Start this text over": "A szöveg újrakezdése",
   "Start typing to begin": "Kezdjen el gépelni az induláshoz",
-  "Statistics for today": "A mai statisztika",
   "Stop cursor on error": "A kurzor megállítása hiba esetén",
   "Symmetric": "Szimmetrikus",
   "Syntax:": "Szintaxis:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Az összes többi ember %1 részét felülmúlja az összesített átlagos sebességével.",
   "Your all time top accuracy beats %1 of all other people.": "Az összes többi ember %1 részét felülmúlja az összesített legjobb pontosságával.",
   "Your all time top speed beats %1 of all other people.": "Az összes többi ember %1 részét felülmúlja az összesített legjobb sebességével.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "A profilja üres. Fejezzen be egy leckét a Gyakorlás oldalon (Ctrl+1), és itt megjelennek a statisztikák, a diagramok és a billentyűzet hőtérképe.",
   "Zones:": "Zónák:",
   "about %Ln lessons to go": {
     "one": "még kb. %Ln lecke van hátra",

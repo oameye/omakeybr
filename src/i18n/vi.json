@@ -55,7 +55,6 @@
   "All at target": "Tất cả đạt mục tiêu",
   "All files": "Tất cả tệp",
   "All sounds": "Tất cả âm thanh",
-  "All time statistics": "Thống kê mọi thời gian",
   "Average accuracy": "Độ chính xác trung bình",
   "Average speed": "Tốc độ trung bình",
   "Bar whitespace": "Khoảng trắng dạng thanh",
@@ -217,7 +216,6 @@
   "Start the next typing test, after a report": "Bắt đầu bài kiểm tra gõ tiếp theo, sau khi có báo cáo",
   "Start this text over": "Bắt đầu lại văn bản này",
   "Start typing to begin": "Bắt đầu gõ để bắt đầu",
-  "Statistics for today": "Thống kê hôm nay",
   "Stop cursor on error": "Dừng con trỏ khi gõ sai",
   "Symmetric": "Đối xứng",
   "Syntax:": "Cú pháp:",
@@ -272,7 +270,6 @@
   "Your all time average speed beats %1 of all other people.": "Tốc độ trung bình mọi thời gian của bạn vượt %1 số người khác.",
   "Your all time top accuracy beats %1 of all other people.": "Độ chính xác cao nhất mọi thời gian của bạn vượt %1 số người khác.",
   "Your all time top speed beats %1 of all other people.": "Tốc độ cao nhất mọi thời gian của bạn vượt %1 số người khác.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Hồ sơ của bạn đang trống. Hoàn thành một bài học ở trang Luyện tập (Ctrl+1) và thống kê, biểu đồ cùng bản đồ nhiệt bàn phím của bạn sẽ hiện ở đây.",
   "Zones:": "Vùng:",
   "about %Ln lessons to go": {
     "other": "còn khoảng %Ln bài học"

@@ -71,7 +71,6 @@
   "All at target": "Tout à l’objectif",
   "All files": "Tous les fichiers",
   "All sounds": "Tous les sons",
-  "All time statistics": "Statistiques de tous les temps",
   "Average accuracy": "Précision moyenne",
   "Average speed": "Vitesse moyenne",
   "Bar whitespace": "Tiret bas",
@@ -235,7 +234,6 @@
   "Start the next typing test, after a report": "Démarrer le test de frappe suivant, après un rapport",
   "Start this text over": "Recommencer ce texte",
   "Start typing to begin": "Commencez à taper pour démarrer",
-  "Statistics for today": "Statistiques du jour",
   "Stop cursor on error": "Arrêter le curseur lorsqu’une erreur se produit",
   "Symmetric": "Symétrique",
   "Syntax:": "Syntaxe:",
@@ -290,7 +288,6 @@
   "Your all time average speed beats %1 of all other people.": "Votre vitesse moyenne de tous les temps dépasse celle de %1 des autres personnes.",
   "Your all time top accuracy beats %1 of all other people.": "Votre meilleure précision de tous les temps dépasse celle de %1 des autres personnes.",
   "Your all time top speed beats %1 of all other people.": "Votre meilleure vitesse de tous les temps dépasse celle de %1 des autres personnes.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Votre profil est vide. Terminez une leçon sur la page Entraînement (Ctrl+1) et vos statistiques, graphiques et carte thermique du clavier apparaîtront ici.",
   "Zones:": "Zones :",
   "about %Ln lessons to go": {
     "many": "environ %Ln de leçons restantes",

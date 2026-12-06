@@ -63,7 +63,6 @@
   "All at target": "Alle på målet",
   "All files": "Alle filer",
   "All sounds": "Alle lyder",
-  "All time statistics": "Statistikk for hele tiden",
   "Average accuracy": "Gjennomsnittlig nøyaktighet",
   "Average speed": "Gjennomsnittlig hastighet",
   "Bar whitespace": "Strek som mellomrom",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Start neste skrivetest etter en rapport",
   "Start this text over": "Start denne teksten på nytt",
   "Start typing to begin": "Begynn å skrive for å starte",
-  "Statistics for today": "Statistikk for i dag",
   "Stop cursor on error": "Stopp markøren ved feil",
   "Symmetric": "Symmetrisk",
   "Syntax:": "Syntaks:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Din gjennomsnittlige hastighet gjennom tidene er bedre enn hos %1 av alle andre.",
   "Your all time top accuracy beats %1 of all other people.": "Din toppnøyaktighet gjennom tidene er bedre enn hos %1 av alle andre.",
   "Your all time top speed beats %1 of all other people.": "Din tophastighet gjennom tidene er bedre enn hos %1 av alle andre.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Profilen din er tom. Fullfør en leksjon på Øving-siden (Ctrl+1), så vises statistikken, diagrammene og tastaturvarmekartet ditt her.",
   "Zones:": "Soner:",
   "about %Ln lessons to go": {
     "one": "omtrent %Ln leksjon igjen",

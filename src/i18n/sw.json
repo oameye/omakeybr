@@ -63,7 +63,6 @@
   "All at target": "Zote ziko kwenye lengo",
   "All files": "Faili zote",
   "All sounds": "Sauti zote",
-  "All time statistics": "Takwimu za muda wote",
   "Average accuracy": "Usahihi wa wastani",
   "Average speed": "Kasi ya wastani",
   "Bar whitespace": "Nafasi ya upau",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Anza jaribio linalofuata la kuchapa, baada ya ripoti",
   "Start this text over": "Anza maandishi haya upya",
   "Start typing to begin": "Anza kuchapa ili kuanza",
-  "Statistics for today": "Takwimu za leo",
   "Stop cursor on error": "Simamisha kielekezi kwenye kosa",
   "Symmetric": "Linganifu",
   "Syntax:": "Sintaksia:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Kasi yako ya wastani ya muda wote inawashinda %1 ya watu wengine wote.",
   "Your all time top accuracy beats %1 of all other people.": "Usahihi wako wa juu wa muda wote unawashinda %1 ya watu wengine wote.",
   "Your all time top speed beats %1 of all other people.": "Kasi yako ya juu ya muda wote inawashinda %1 ya watu wengine wote.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Wasifu wako ni tupu. Maliza somo kwenye ukurasa wa Mazoezi (Ctrl+1) na takwimu, chati na ramani ya joto ya kibodi yako zitaonekana hapa.",
   "Zones:": "Kanda:",
   "about %Ln lessons to go": {
     "one": "takriban somo %Ln limebaki",

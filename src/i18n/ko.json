@@ -55,7 +55,6 @@
   "All at target": "모두 목표 달성",
   "All files": "모든 파일",
   "All sounds": "모든 소리",
-  "All time statistics": "전체 기간 통계",
   "Average accuracy": "평균 정확도",
   "Average speed": "평균 속도",
   "Bar whitespace": "막대 공백",
@@ -217,7 +216,6 @@
   "Start the next typing test, after a report": "리포트 이후 다음 타자 테스트 시작",
   "Start this text over": "이 텍스트 처음부터 다시 시작",
   "Start typing to begin": "입력을 시작하세요",
-  "Statistics for today": "오늘의 통계",
   "Stop cursor on error": "오류 시 커서 정지",
   "Symmetric": "대칭",
   "Syntax:": "구문:",
@@ -272,7 +270,6 @@
   "Your all time average speed beats %1 of all other people.": "전체 기간 평균 속도가 다른 모든 사람의 %1보다 빠릅니다.",
   "Your all time top accuracy beats %1 of all other people.": "전체 기간 최고 정확도가 다른 모든 사람의 %1보다 높습니다.",
   "Your all time top speed beats %1 of all other people.": "전체 기간 최고 속도가 다른 모든 사람의 %1보다 빠릅니다.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "프로필이 비어 있습니다. 연습 페이지(Ctrl+1)에서 레슨을 끝내면 통계, 차트, 키보드 히트맵이 여기에 표시됩니다.",
   "Zones:": "영역:",
   "about %Ln lessons to go": {
     "other": "약 %Ln개 레슨 남음"

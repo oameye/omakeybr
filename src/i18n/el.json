@@ -63,7 +63,6 @@
   "All at target": "Όλα στον στόχο",
   "All files": "Όλα τα αρχεία",
   "All sounds": "Όλοι οι Ήχοι",
-  "All time statistics": "Στατιστικά όλων των εποχών",
   "Average accuracy": "Μέσος όρος ακρίβειας",
   "Average speed": "Μέση ταχύτητα",
   "Bar whitespace": "Κενό διάστημα γραμμής",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Έναρξη του επόμενου τεστ πληκτρολόγησης, μετά από αναφορά",
   "Start this text over": "Επανεκκίνηση αυτού του κειμένου",
   "Start typing to begin": "Ξεκινήστε να πληκτρολογείτε",
-  "Statistics for today": "Στατιστικά σημερινής ημέρας",
   "Stop cursor on error": "Διακοπή δρομέα σε σφάλμα",
   "Symmetric": "Συμμετρική",
   "Syntax:": "Σύνταξη:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Η μέση ταχύτητά σας όλων των εποχών ξεπερνά το %1 των υπολοίπων.",
   "Your all time top accuracy beats %1 of all other people.": "Η κορυφαία ακρίβειά σας όλων των εποχών ξεπερνά το %1 των υπολοίπων.",
   "Your all time top speed beats %1 of all other people.": "Η κορυφαία ταχύτητά σας όλων των εποχών ξεπερνά το %1 των υπολοίπων.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Το προφίλ σας είναι κενό. Ολοκληρώστε ένα μάθημα στη σελίδα Εξάσκηση (Ctrl+1) και τα στατιστικά, τα γραφήματα και ο θερμικός χάρτης του πληκτρολογίου θα εμφανιστούν εδώ.",
   "Zones:": "Ζώνες:",
   "about %Ln lessons to go": {
     "one": "απομένει περίπου %Ln μάθημα",

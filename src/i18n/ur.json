@@ -63,7 +63,6 @@
   "All at target": "سب ہدف پر",
   "All files": "تمام فائلیں",
   "All sounds": "تمام آوازیں",
-  "All time statistics": "تمام وقت کے اعداد و شمار",
   "Average accuracy": "اوسط درستگی",
   "Average speed": "اوسط رفتار",
   "Bar whitespace": "بار خالی جگہ",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "رپورٹ کے بعد اگلا ٹائپنگ ٹیسٹ شروع کریں",
   "Start this text over": "یہ متن دوبارہ شروع کریں",
   "Start typing to begin": "شروع کرنے کے لیے ٹائپ کرنا شروع کریں",
-  "Statistics for today": "آج کے اعداد و شمار",
   "Stop cursor on error": "غلطی پر کرسر روک دیں",
   "Symmetric": "ہم آہنگ",
   "Syntax:": "نحو:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "آپ کی تمام وقت کی اوسط رفتار باقی تمام لوگوں میں سے %1 سے بہتر ہے۔",
   "Your all time top accuracy beats %1 of all other people.": "آپ کی تمام وقت کی بہترین درستگی باقی تمام لوگوں میں سے %1 سے بہتر ہے۔",
   "Your all time top speed beats %1 of all other people.": "آپ کی تمام وقت کی بہترین رفتار باقی تمام لوگوں میں سے %1 سے بہتر ہے۔",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "آپ کا پروفائل خالی ہے۔ مشق کے صفحے (Ctrl+1) پر کوئی سبق مکمل کریں تو آپ کے اعداد و شمار، چارٹس اور کی بورڈ ہیٹ میپ یہاں نظر آئیں گے۔",
   "Zones:": "زونز:",
   "about %Ln lessons to go": {
     "one": "تقریباً %Ln سبق باقی",

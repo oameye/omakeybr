@@ -95,7 +95,6 @@
   "All at target": "الكل عند الهدف",
   "All files": "كل الملفات",
   "All sounds": "جميع الأصوات",
-  "All time statistics": "إحصائيات كل الأوقات",
   "Average accuracy": "متوسط الدقة",
   "Average speed": "متوسط السرعة",
   "Bar whitespace": "مسافة بيضاء شريطية",
@@ -262,7 +261,6 @@
   "Start the next typing test, after a report": "بدء اختبار الكتابة التالي بعد التقرير",
   "Start this text over": "ابدأ هذا النص من جديد",
   "Start typing to begin": "ابدأ الكتابة للبدء",
-  "Statistics for today": "إحصائيات اليوم",
   "Stop cursor on error": "إيقاف المؤشر عند الخطأ",
   "Symmetric": "متماثل",
   "Syntax:": "بناء الجملة:",
@@ -317,7 +315,6 @@
   "Your all time average speed beats %1 of all other people.": "متوسط سرعتك عبر كل الأوقات يتفوق على %1 من الآخرين.",
   "Your all time top accuracy beats %1 of all other people.": "أعلى دقة لك عبر كل الأوقات تتفوق على %1 من الآخرين.",
   "Your all time top speed beats %1 of all other people.": "أعلى سرعة لك عبر كل الأوقات تتفوق على %1 من الآخرين.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "ملفك الشخصي فارغ. أنهِ درسًا في صفحة الممارسة (Ctrl+1) وستظهر هنا إحصائياتك ومخططاتك والخريطة الحرارية للوحة المفاتيح.",
   "Zones:": "المناطق:",
   "about %Ln lessons to go": {
     "few": "نحو %Ln دروس متبقٍ",

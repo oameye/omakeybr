@@ -71,7 +71,6 @@
   "All at target": "Sve na cilju",
   "All files": "Sve datoteke",
   "All sounds": "Svi zvukovi",
-  "All time statistics": "Statistika svih vremena",
   "Average accuracy": "Prosečna tačnost",
   "Average speed": "Prosječna brzina",
   "Bar whitespace": "Razmak trake",
@@ -235,7 +234,6 @@
   "Start the next typing test, after a report": "Pokreni sljedeći test tipkanja, nakon izvješća",
   "Start this text over": "Počni ovaj tekst ispočetka",
   "Start typing to begin": "Počnite tipkati za početak",
-  "Statistics for today": "Statistika za danas",
   "Stop cursor on error": "Zaustavi pokazivač na pogrešku",
   "Symmetric": "Simetrično",
   "Syntax:": "Sintaksa:",
@@ -290,7 +288,6 @@
   "Your all time average speed beats %1 of all other people.": "Vaša prosječna brzina svih vremena nadmašuje brzinu %1 svih ostalih ljudi.",
   "Your all time top accuracy beats %1 of all other people.": "Vaša najbolja točnost svih vremena nadmašuje točnost %1 svih ostalih ljudi.",
   "Your all time top speed beats %1 of all other people.": "Vaša najbolja brzina svih vremena nadmašuje brzinu %1 svih ostalih ljudi.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Vaš je profil prazan. Završite lekciju na stranici Vježba (Ctrl+1) i ovdje će se pojaviti vaša statistika, grafikoni i toplinska karta tipkovnice.",
   "Zones:": "Zone:",
   "about %Ln lessons to go": {
     "few": "još oko %Ln lekcije",

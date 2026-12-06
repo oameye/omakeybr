@@ -87,7 +87,6 @@
   "All at target": "Gach ceann ag an sprioc",
   "All files": "Gach comhad",
   "All sounds": "Gach Fuaimeanna",
-  "All time statistics": "Staitisticí ó thosach",
   "Average accuracy": "Meán cruinnis",
   "Average speed": "Meánluas",
   "Bar whitespace": "Spás bán barra",
@@ -253,7 +252,6 @@
   "Start the next typing test, after a report": "Tosaigh an chéad tástáil clóscríbhneoireachta eile, tar éis tuarascála",
   "Start this text over": "Tosaigh an téacs seo as an nua",
   "Start typing to begin": "Tosaigh ag clóscríobh chun tosú",
-  "Statistics for today": "Staitisticí an lae inniu",
   "Stop cursor on error": "Stop an cúrsóir ar earráid",
   "Symmetric": "Siméadrach",
   "Syntax:": "Comhréir:",
@@ -308,7 +306,6 @@
   "Your all time average speed beats %1 of all other people.": "Is fearr do luas meánach riamh ná %1 de na daoine eile ar fad.",
   "Your all time top accuracy beats %1 of all other people.": "Is fearr do chruinneas is airde riamh ná %1 de na daoine eile ar fad.",
   "Your all time top speed beats %1 of all other people.": "Is fearr do luas is airde riamh ná %1 de na daoine eile ar fad.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Tá do phróifíl folamh. Críochnaigh ceacht ar an leathanach Cleachtadh (Ctrl+1) agus beidh do staitisticí, do chairteacha agus do theasmhap méarchláir le feiceáil anseo.",
   "Zones:": "Criosanna:",
   "about %Ln lessons to go": {
     "few": "thart ar %Ln cheacht le dul",

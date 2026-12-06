@@ -63,7 +63,6 @@
   "All at target": "Hepsi hedefte",
   "All files": "Tüm dosyalar",
   "All sounds": "Tüm sesler",
-  "All time statistics": "Tüm zamanların istatistikleri",
   "Average accuracy": "Ortalama doğruluk",
   "Average speed": "Ortalama hız",
   "Bar whitespace": "Çubuk boşluk",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Rapordan sonra bir sonraki yazma testini başlat",
   "Start this text over": "Bu metni baştan başlat",
   "Start typing to begin": "Başlamak için yazmaya başlayın",
-  "Statistics for today": "Bugünün istatistikleri",
   "Stop cursor on error": "Hatada imleci durdur",
   "Symmetric": "Simetrik",
   "Syntax:": "Sözdizimi:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Tüm zamanların ortalama hızınız diğer insanların %1 kadarını geride bırakıyor.",
   "Your all time top accuracy beats %1 of all other people.": "Tüm zamanların en yüksek doğruluğunuz diğer insanların %1 kadarını geride bırakıyor.",
   "Your all time top speed beats %1 of all other people.": "Tüm zamanların en yüksek hızınız diğer insanların %1 kadarını geride bırakıyor.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Profiliniz boş. Alıştırma sayfasında (Ctrl+1) bir ders bitirin; istatistikleriniz, grafikleriniz ve klavye ısı haritanız burada görünür.",
   "Zones:": "Bölgeler:",
   "about %Ln lessons to go": {
     "one": "yaklaşık %Ln ders kaldı",

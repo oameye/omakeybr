@@ -63,7 +63,6 @@
   "All at target": "සියල්ල ඉලක්කයේ",
   "All files": "සියලුම ගොනු",
   "All sounds": "සියලුම ශබ්ද",
-  "All time statistics": "සියලු කාලයේ සංඛ්‍යාලේඛන",
   "Average accuracy": "සාමාන්‍ය නිරවද්‍යතාව",
   "Average speed": "සාමාන්‍ය වේගය",
   "Bar whitespace": "තීරු හිස්තැන",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "වාර්තාවකින් පසු ඊළඟ ටයිපින් පරීක්ෂණය අරඹන්න",
   "Start this text over": "මෙම පෙළ නැවත ආරම්භ කරන්න",
   "Start typing to begin": "ආරම්භ කිරීමට ටයිප් කිරීම අරඹන්න",
-  "Statistics for today": "අද සඳහා සංඛ්‍යාලේඛන",
   "Stop cursor on error": "දෝෂයකදී කර්සරය නවත්වන්න",
   "Symmetric": "සමමිතික",
   "Syntax:": "වාක්‍ය ව්‍යුහය:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "ඔබේ සියලු කාලයේ සාමාන්‍ය වේගය අනෙක් සියලු දෙනාගෙන් %1 ක් අභිබවයි.",
   "Your all time top accuracy beats %1 of all other people.": "ඔබේ සියලු කාලයේ ඉහළම නිරවද්‍යතාව අනෙක් සියලු දෙනාගෙන් %1 ක් අභිබවයි.",
   "Your all time top speed beats %1 of all other people.": "ඔබේ සියලු කාලයේ ඉහළම වේගය අනෙක් සියලු දෙනාගෙන් %1 ක් අභිබවයි.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "ඔබේ පැතිකඩ හිස්ය. පුහුණුව පිටුවේ (Ctrl+1) පාඩමක් නිම කරන්න, එවිට ඔබේ සංඛ්‍යාලේඛන, ප්‍රස්තාර සහ යතුරුපුවරු තාප සිතියම මෙහි පෙනේ.",
   "Zones:": "කලාප:",
   "about %Ln lessons to go": {
     "one": "තව පාඩම් %Ln ක් පමණ ඉතිරිය",

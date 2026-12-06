@@ -63,7 +63,6 @@
   "All at target": "Kaikki tavoitteessa",
   "All files": "Kaikki tiedostot",
   "All sounds": "Kaikki äänet",
-  "All time statistics": "Kaikkien aikojen tilastot",
   "Average accuracy": "Keskimääräinen tarkkuus",
   "Average speed": "Keskinopeus",
   "Bar whitespace": "Palkkivälit",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Aloita seuraava kirjoitustesti raportin jälkeen",
   "Start this text over": "Aloita tämä teksti alusta",
   "Start typing to begin": "Aloita kirjoittamalla",
-  "Statistics for today": "Tämän päivän tilastot",
   "Stop cursor on error": "Pysäytä osoitin virheen kohdalla",
   "Symmetric": "Symmetrinen",
   "Syntax:": "Syntaksi:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Kaikkien aikojen keskinopeutesi on parempi kuin %1 kaikista muista.",
   "Your all time top accuracy beats %1 of all other people.": "Kaikkien aikojen paras tarkkuutesi on parempi kuin %1 kaikista muista.",
   "Your all time top speed beats %1 of all other people.": "Kaikkien aikojen huippunopeutesi on parempi kuin %1 kaikista muista.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Profiilisi on tyhjä. Suorita harjoitus Harjoittelu-sivulla (Ctrl+1), niin tilastosi, kaaviosi ja näppäimistön lämpökartta näkyvät tässä.",
   "Zones:": "Alueet:",
   "about %Ln lessons to go": {
     "one": "noin %Ln harjoitus jäljellä",

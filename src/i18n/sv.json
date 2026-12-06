@@ -63,7 +63,6 @@
   "All at target": "Alla på målet",
   "All files": "Alla filer",
   "All sounds": "Alla ljud",
-  "All time statistics": "Statistik för all tid",
   "Average accuracy": "Genomsnittlig noggrannhet",
   "Average speed": "Genomsnittlig hastighet",
   "Bar whitespace": "Mellanrum som stapel",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Starta nästa skrivtest efter en rapport",
   "Start this text over": "Börja om med den här texten",
   "Start typing to begin": "Börja skriva för att starta",
-  "Statistics for today": "Statistik för idag",
   "Stop cursor on error": "Stoppa markören vid fel",
   "Symmetric": "Symmetrisk",
   "Syntax:": "Syntax:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Din genomsnittliga hastighet genom tiderna slår %1 av alla andra.",
   "Your all time top accuracy beats %1 of all other people.": "Din högsta noggrannhet genom tiderna slår %1 av alla andra.",
   "Your all time top speed beats %1 of all other people.": "Din tophastighet genom tiderna slår %1 av alla andra.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Din profil är tom. Slutför en lektion på övningssidan (Ctrl+1) så visas din statistik, dina diagram och tangentbordets värmekarta här.",
   "Zones:": "Zoner:",
   "about %Ln lessons to go": {
     "one": "ungefär %Ln lektion kvar",

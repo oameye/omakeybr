@@ -63,7 +63,6 @@
   "All at target": "Всички на целта",
   "All files": "Всички файлове",
   "All sounds": "Всички звуци",
-  "All time statistics": "Статистика за цялото време",
   "Average accuracy": "Прецизност — средна",
   "Average speed": "Средна скорост",
   "Bar whitespace": "Лента за празно пространство",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Започни следващия тест за писане след отчета",
   "Start this text over": "Започни този текст отначало",
   "Start typing to begin": "Започнете да пишете, за да почнете",
-  "Statistics for today": "Статистика за днес",
   "Stop cursor on error": "Спрете курсора при грешка",
   "Symmetric": "Симетрична",
   "Syntax:": "Синтаксис:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Средната ви скорост за цялото време надминава тази на %1 от всички останали.",
   "Your all time top accuracy beats %1 of all other people.": "Най-високата ви точност за цялото време надминава тази на %1 от всички останали.",
   "Your all time top speed beats %1 of all other people.": "Най-високата ви скорост за цялото време надминава тази на %1 от всички останали.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Профилът ви е празен. Завършете урок на страницата Практика (Ctrl+1) и статистиките, графиките и топлинната карта на клавиатурата ще се появят тук.",
   "Zones:": "Зони:",
   "about %Ln lessons to go": {
     "one": "остава около %Ln урок",

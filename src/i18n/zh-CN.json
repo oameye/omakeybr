@@ -55,7 +55,6 @@
   "All at target": "全部达标",
   "All files": "所有文件",
   "All sounds": "所有声音",
-  "All time statistics": "全部时间统计",
   "Average accuracy": "平均准确度",
   "Average speed": "平均速度",
   "Bar whitespace": "条形空白",
@@ -217,7 +216,6 @@
   "Start the next typing test, after a report": "报告之后开始下一次打字测试",
   "Start this text over": "重新开始此文本",
   "Start typing to begin": "开始输入即可开始",
-  "Statistics for today": "今日统计",
   "Stop cursor on error": "出错时停止光标",
   "Symmetric": "对称",
   "Syntax:": "语法：",
@@ -272,7 +270,6 @@
   "Your all time average speed beats %1 of all other people.": "您的历史平均速度超过了其他所有人的 %1。",
   "Your all time top accuracy beats %1 of all other people.": "您的历史最高准确度超过了其他所有人的 %1。",
   "Your all time top speed beats %1 of all other people.": "您的历史最高速度超过了其他所有人的 %1。",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "您的个人资料为空。在练习页面（Ctrl+1）完成一节课后，您的统计数据、图表和键盘热图将显示在此处。",
   "Zones:": "分区：",
   "about %Ln lessons to go": {
     "other": "大约还需 %Ln 节课程"

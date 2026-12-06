@@ -63,7 +63,6 @@
   "All at target": "Kõik sihis",
   "All files": "Kõik failid",
   "All sounds": "Kõik helid",
-  "All time statistics": "Kogu aja statistika",
   "Average accuracy": "Keskmine täpsus",
   "Average speed": "Keskmine kiirus",
   "Bar whitespace": "Riba tühimik",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Alusta järgmist tippimistesti pärast aruannet",
   "Start this text over": "Alusta seda teksti otsast peale",
   "Start typing to begin": "Alustamiseks hakka tippima",
-  "Statistics for today": "Tänane statistika",
   "Stop cursor on error": "Sisestamise peatamine vea puhul",
   "Symmetric": "Sümmeetriline",
   "Syntax:": "Süntaks:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Sinu kogu aja keskmine kiirus ületab %1 kõigist teistest.",
   "Your all time top accuracy beats %1 of all other people.": "Sinu kogu aja parim täpsus ületab %1 kõigist teistest.",
   "Your all time top speed beats %1 of all other people.": "Sinu kogu aja parim kiirus ületab %1 kõigist teistest.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Sinu profiil on tühi. Lõpeta harjutus lehel Harjutamine (Ctrl+1) ja siin ilmuvad sinu statistika, graafikud ja klaviatuuri soojuskaart.",
   "Zones:": "Tsoonid:",
   "about %Ln lessons to go": {
     "one": "jäänud umbes %Ln harjutus",

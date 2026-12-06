@@ -63,7 +63,6 @@
   "All at target": "Lahat ay nasa target",
   "All files": "Lahat ng file",
   "All sounds": "Lahat ng tunog",
-  "All time statistics": "Mga estadistika ng lahat ng panahon",
   "Average accuracy": "Average na katumpakan",
   "Average speed": "Average na bilis",
   "Bar whitespace": "Whitespace na bar",
@@ -226,7 +225,6 @@
   "Start the next typing test, after a report": "Simulan ang susunod na pagsubok sa pagta-type, pagkatapos ng ulat",
   "Start this text over": "Simulan muli ang tekstong ito",
   "Start typing to begin": "Magsimulang mag-type para magsimula",
-  "Statistics for today": "Mga estadistika para sa ngayon",
   "Stop cursor on error": "Ihinto ang cursor kapag may error",
   "Symmetric": "Simetriko",
   "Syntax:": "Syntax:",
@@ -281,7 +279,6 @@
   "Your all time average speed beats %1 of all other people.": "Ang iyong average na bilis sa lahat ng panahon ay higit sa %1 ng lahat ng ibang tao.",
   "Your all time top accuracy beats %1 of all other people.": "Ang iyong pinakamataas na katumpakan sa lahat ng panahon ay higit sa %1 ng lahat ng ibang tao.",
   "Your all time top speed beats %1 of all other people.": "Ang iyong pinakamabilis na bilis sa lahat ng panahon ay higit sa %1 ng lahat ng ibang tao.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Walang laman ang iyong profile. Tapusin ang isang aralin sa pahina ng Pagsasanay (Ctrl+1) at lalabas dito ang iyong mga estadistika, tsart at heatmap ng keyboard.",
   "Zones:": "Mga zone:",
   "about %Ln lessons to go": {
     "one": "humigit-kumulang %Ln aralin pa",

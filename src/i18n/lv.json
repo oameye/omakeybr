@@ -71,7 +71,6 @@
   "All at target": "Visi sasnieguši mērķi",
   "All files": "Visi faili",
   "All sounds": "Visas skaņas",
-  "All time statistics": "Visa laika statistika",
   "Average accuracy": "Vidējā precizitāte",
   "Average speed": "Vidējais ātrums",
   "Bar whitespace": "Atstarpe kā svītra",
@@ -235,7 +234,6 @@
   "Start the next typing test, after a report": "Sākt nākamo rakstīšanas testu pēc pārskata",
   "Start this text over": "Sākt šo tekstu no jauna",
   "Start typing to begin": "Sāciet rakstīt, lai sāktu",
-  "Statistics for today": "Šodienas statistika",
   "Stop cursor on error": "Apturēt kursoru pie kļūdas",
   "Symmetric": "Simetrisks",
   "Syntax:": "Sintakse:",
@@ -290,7 +288,6 @@
   "Your all time average speed beats %1 of all other people.": "Jūsu visa laika vidējais ātrums ir labāks nekā %1 citu cilvēku.",
   "Your all time top accuracy beats %1 of all other people.": "Jūsu visa laika labākā precizitāte ir labāka nekā %1 citu cilvēku.",
   "Your all time top speed beats %1 of all other people.": "Jūsu visa laika labākais ātrums ir labāks nekā %1 citu cilvēku.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Jūsu profils ir tukšs. Pabeidziet nodarbību lapā Treniņš (Ctrl+1), un šeit parādīsies jūsu statistika, diagrammas un tastatūras siltumkarte.",
   "Zones:": "Zonas:",
   "about %Ln lessons to go": {
     "zero": "atlikušas apmēram %Ln nodarbību",

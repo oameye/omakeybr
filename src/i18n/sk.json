@@ -71,7 +71,6 @@
   "All at target": "Všetky na cieli",
   "All files": "Všetky súbory",
   "All sounds": "Všetky zvuky",
-  "All time statistics": "Štatistiky za celé obdobie",
   "Average accuracy": "Priemerná presnosť",
   "Average speed": "Priemerná rýchlosť",
   "Bar whitespace": "Medzera ako čiara",
@@ -235,7 +234,6 @@
   "Start the next typing test, after a report": "Spustiť ďalší test písania po správe",
   "Start this text over": "Začať tento text odznova",
   "Start typing to begin": "Začnite písať",
-  "Statistics for today": "Štatistiky za dnes",
   "Stop cursor on error": "Zastaviť kurzor pri chybe",
   "Symmetric": "Symetrický",
   "Syntax:": "Syntax:",
@@ -290,7 +288,6 @@
   "Your all time average speed beats %1 of all other people.": "Vaša priemerná rýchlosť za celé obdobie je lepšia ako u %1 ostatných ľudí.",
   "Your all time top accuracy beats %1 of all other people.": "Vaša najlepšia presnosť za celé obdobie je lepšia ako u %1 ostatných ľudí.",
   "Your all time top speed beats %1 of all other people.": "Vaša najlepšia rýchlosť za celé obdobie je lepšia ako u %1 ostatných ľudí.",
-  "Your profile is empty. Finish a lesson on the Practice page (Ctrl+1) and your statistics, charts and keyboard heatmap appear here.": "Váš profil je prázdny. Dokončite lekciu na stránke Cvičenie (Ctrl+1) a tu sa zobrazia vaše štatistiky, grafy a teplotná mapa klávesnice.",
   "Zones:": "Zóny:",
   "about %Ln lessons to go": {
     "one": "zostáva približne %Ln lekcia",
