@@ -3,6 +3,7 @@
 #include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QVariantList>
 #include <QVariantMap>
 
@@ -95,8 +96,9 @@ public:
     const Lesson *lesson() const { return m_lesson.get(); }
 
     // Keys from the window. Returns whether the key was the lesson's.
-    Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0);
-    Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0);
+    Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0,
+                                bool isAutoRepeat = false);
+    Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0, bool isAutoRepeat = false);
     // Forgets held keys, as when the window loses focus mid-press.
     Q_INVOKABLE void releaseAllKeys();
     // Starts this text over.
@@ -139,6 +141,7 @@ private:
     std::unique_ptr<Keyboard> m_keyboard;
     std::unique_ptr<KeyEmulator> m_emulator;
     QSet<CodePoint> m_codePoints;
+    QSet<CodePoint> m_seenLetters; // Every letter ever included, grow-only.
     QString m_layoutId, m_geometryId, m_zonesId, m_languageId;
     KeyInput m_keys;
     std::unique_ptr<Lesson> m_lesson;

@@ -2,6 +2,7 @@
 
 #include <QHash>
 
+#include <functional>
 #include <map>
 #include <vector>
 
@@ -81,6 +82,10 @@ public:
     // What to draw: typed, garbage, the cursor, then the rest.
     const std::vector<Char> &chars() const { return m_output; }
 
+    // Called for every step as it is added, and never taken back, unlike
+    // `steps()` which Ctrl+Backspace shortens (`onStep` in textinput.ts).
+    void setStepCallback(std::function<void(const Step &)> callback) { m_onStep = std::move(callback); }
+
     void reset();
     Feedback appendChar(double timeStamp, CodePoint codePoint, double timeToType);
     Feedback clearChar();
@@ -106,6 +111,7 @@ private:
     std::vector<TypedStep> m_garbage;
     bool m_typo = false;
     std::vector<Char> m_output;
+    std::function<void(const Step &)> m_onStep;
 };
 
 // `filterText.normalize`: a look-alike folded to the character keyboards

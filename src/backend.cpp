@@ -98,12 +98,23 @@ void Backend::rebuild() {
     m_dailyGoalAcc = std::make_unique<MutableDailyGoal>(lessonSettings.dailyGoal);
     m_topSpeed = m_topScore = 0;
     const QString family = layoutFamily(m_layoutId);
+    // The stored results are repaired on load and then used as they are, as
+    // `validateResults` in storage.ts and `PracticeScreen` do. The profile
+    // reads the same `m_results`, so it sees the recovered ones too.
+    std::vector<Result> sameFamily;
     for (const Result &r : m_store->results())
-        if (layoutFamily(r.layout) == family && r.validate())
-            appendResult(r, false);
+        if (layoutFamily(r.layout) == family)
+            sameFamily.push_back(r);
+    for (const Result &r : recoverResults(sameFamily))
+        appendResult(r, false);
     m_summary = m_summaryAcc.copy();
     m_dailyGoal = m_dailyGoalAcc->copy();
     m_lessonKeys = m_lesson->update(m_keyStats);
+    // `EventSourceLetter` remembers every letter ever included, so a letter
+    // dropped by `recoverKeys` and included again is not new.
+    m_seenLetters.clear();
+    for (const LessonKey &k : m_lessonKeys.included())
+        m_seenLetters.insert(k.letter.codePoint);
     emit statsChanged();
     emit lessonChanged();
     nextLesson();
@@ -178,11 +189,11 @@ int Backend::nextCodePoint() const {
     return static_cast<int>(m_input->text().toUcs4().value(m_input->pos()));
 }
 
-bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode) {
+bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode, bool isAutoRepeat) {
     if (!m_lesson)
         return false;
     const double timeStamp = now();
-    const KeyInput::Press press = m_keys.press(key, text, modifiers, nativeScanCode, timeStamp);
+    const KeyInput::Press press = m_keys.press(key, text, modifiers, nativeScanCode, timeStamp, isAutoRepeat);
     if (press.depressedChanged)
         emit depressedKeysChanged();
     switch (press.kind) {
@@ -208,8 +219,8 @@ void Backend::releaseAllKeys() {
         emit depressedKeysChanged();
 }
 
-void Backend::keyReleased(int key, int nativeScanCode) {
-    if (m_keys.release(key, nativeScanCode))
+void Backend::keyReleased(int key, int nativeScanCode, bool isAutoRepeat) {
+    if (m_keys.release(key, nativeScanCode, isAutoRepeat))
         emit depressedKeysChanged();
 }
 
@@ -230,10 +241,13 @@ void Backend::typeForTest(const QString &text, double interval) {
 }
 
 void Backend::finishLesson(double timeStamp) {
-    const Result result = Result::fromStats(m_settings->keyboardLayout(), m_lesson->textType(), std::floor(timeStamp),
+    const Result result = Result::fromStats(m_layoutId, m_lesson->textType(), std::floor(timeStamp),
                                             makeStats(m_input->steps()));
     if (result.validate()) {
-        m_store->append(result);
+        // The result still counts in memory, but the user is told it will be
+        // gone after a restart.
+        if (!m_store->append(result))
+            setError(tr("The result could not be saved."));
         appendResult(result, true);
         m_summary = m_summaryAcc.copy();
         m_dailyGoal = m_dailyGoalAcc->copy();
@@ -246,10 +260,6 @@ void Backend::finishLesson(double timeStamp) {
 void Backend::appendResult(const Result &result, bool announce) {
     // The events of page-practice/lib/practice/state: a new letter, a top
     // speed or score after the third lesson, and the daily goal reached.
-    QSet<CodePoint> before;
-    if (announce)
-        for (const LessonKey &k : m_lessonKeys.included())
-            before.insert(k.letter.codePoint);
     const double goalBefore = m_dailyGoalAcc->copy().value;
 
     m_results.push_back(result);
@@ -272,8 +282,10 @@ void Backend::appendResult(const Result &result, bool announce) {
         return;
     m_lessonKeys = m_lesson->update(m_keyStats);
     for (const LessonKey &k : m_lessonKeys.included())
-        if (!before.contains(k.letter.codePoint))
+        if (!m_seenLetters.contains(k.letter.codePoint)) {
+            m_seenLetters.insert(k.letter.codePoint);
             emit newLetter(k.letter.label);
+        }
     if (goalBefore < 1 && m_dailyGoalAcc->copy().value >= 1)
         emit dailyGoalReached();
 }

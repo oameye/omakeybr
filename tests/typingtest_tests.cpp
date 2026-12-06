@@ -121,6 +121,20 @@ private slots:
         QVERIFY(f.session.report().isEmpty());
     }
 
+    void deletedWordsStayCounted() {
+        // Steps are append-only, as upstream collects them through `onStep`.
+        Fixture f;
+        f.type(100);
+        f.type(100);
+        QCOMPARE(f.session.steps().size(), size_t(2));
+        QVERIFY(f.session.keyPressed(Qt::Key_Backspace, QString(), Qt::ControlModifier));
+        QCOMPARE(f.session.steps().size(), size_t(2));
+        f.type(100);
+        f.type(100);
+        QCOMPARE(f.session.steps().size(), size_t(4));
+        QCOMPARE(f.session.length(), 4);
+    }
+
     void timeModeEndsWhenTheTimeIsUp() {
         Fixture f; // 15 seconds by default.
         f.type(0);

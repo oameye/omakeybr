@@ -32,9 +32,9 @@ FocusScope {
 
     Keys.onPressed: event => {
         if (root.typingEnabled)
-            event.accepted = backend.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode)
+            event.accepted = backend.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)
     }
-    Keys.onReleased: event => backend.keyReleased(event.key, event.nativeScanCode)
+    Keys.onReleased: event => backend.keyReleased(event.key, event.nativeScanCode, event.isAutoRepeat)
     onActiveFocusChanged: if (!activeFocus) backend.releaseAllKeys()
 
     Component.onCompleted: forceActiveFocus()

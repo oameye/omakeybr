@@ -20,14 +20,20 @@ double KeyInput::measureTimeToType(double timeStamp) {
     return duration / (held + 1);
 }
 
-KeyInput::Press KeyInput::press(int key, const QString &text, int modifiers, int nativeScanCode, double timeStamp) {
+KeyInput::Press KeyInput::press(int key, const QString &text, int modifiers, int nativeScanCode, double timeStamp,
+                            bool isAutoRepeat) {
     Press out;
+    if (isAutoRepeat) {
+        out.repeat = true;
+        return out;
+    }
     // The physical key, for the virtual keyboard, and the character the
     // layout emulation makes of it (keybr-textinput-events/lib/emulation.ts).
     std::optional<CodePoint> typed;
     if (nativeScanCode > 0 && m_emulator) {
         const KeyEmulator::Result r = m_emulator->process(static_cast<unsigned>(nativeScanCode),
                                                           Qt::KeyboardModifiers(modifiers), text);
+        m_pressedCodes.insert(nativeScanCode, r.code);
         if (!r.code.isEmpty() && !m_depressed.contains(r.code)) {
             m_depressed << r.code;
             out.depressedChanged = true;
@@ -59,10 +65,14 @@ KeyInput::Press KeyInput::press(int key, const QString &text, int modifiers, int
     return out;
 }
 
-bool KeyInput::release(int key, int nativeScanCode) {
+bool KeyInput::release(int key, int nativeScanCode, bool isAutoRepeat) {
+    if (isAutoRepeat)
+        return false;
     bool changed = false;
     if (nativeScanCode > 0 && m_emulator) {
-        const QString code = m_emulator->process(static_cast<unsigned>(nativeScanCode), Qt::NoModifier, QString()).code;
+        // Release what the press chose; reverse emulation remaps the code by
+        // the typed text, which a release does not carry.
+        const QString code = m_pressedCodes.take(nativeScanCode);
         changed = m_depressed.removeAll(code) > 0;
     }
     const auto it = m_modifiersDown.constFind(key);
@@ -76,6 +86,7 @@ bool KeyInput::release(int key, int nativeScanCode) {
 
 bool KeyInput::releaseAll() {
     m_modifiersDown.clear();
+    m_pressedCodes.clear();
     if (m_depressed.isEmpty())
         return false;
     m_depressed.clear();

@@ -354,6 +354,21 @@ private slots:
         QCOMPARE(stats.histogram.get('a')->timeToType, 404);
     }
 
+    void autoRepeatIsNotTyped() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 5.0);
+        const auto c = static_cast<char32_t>(backend.nextCodePoint());
+        const QString text = QString::fromUcs4(&c, 1);
+        QVERIFY(backend.keyPressed(0, text, 0));
+        QVERIFY(backend.typing());
+        const QList<int> before = backend.chars();
+        // The repeat is swallowed, so it is not propagated, but nothing is typed.
+        QVERIFY(backend.keyPressed(0, text, 0, 0, true));
+        QCOMPARE(backend.chars(), before);
+    }
+
     void backendCountsAFinishedLesson() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));

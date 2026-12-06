@@ -91,13 +91,6 @@ int TypingTestSession::nextCodePoint() const {
     return static_cast<int>(m_input->text().toUcs4().value(m_input->pos()));
 }
 
-const std::vector<Step> &TypingTestSession::steps() const {
-    m_steps = m_done;
-    if (m_input)
-        m_steps.insert(m_steps.end(), m_input->steps().begin(), m_input->steps().end());
-    return m_steps;
-}
-
 void TypingTestSession::setError(const QString &error) {
     if (error == m_error)
         return;
@@ -143,7 +136,7 @@ void TypingTestSession::rebuild() {
         setError(tr("The text source is missing from this build."));
         m_lines.clear();
         m_input.reset();
-        m_done.clear();
+        m_steps.clear();
         m_active = 0;
         m_progress = Progress();
         m_report.clear();
@@ -162,7 +155,7 @@ void TypingTestSession::begin(const GeneratorMark &mark) {
     m_startMark = mark;
     m_generator->reset(mark);
     m_lines.clear();
-    m_done.clear();
+    m_steps.clear();
     m_active = 0;
     m_progress = Progress();
     m_report.clear();
@@ -186,6 +179,7 @@ void TypingTestSession::appendLine() {
 
 void TypingTestSession::activateLine() {
     m_input = std::make_unique<TextInput>(m_lines[static_cast<size_t>(m_active)].text, m_inputSettings);
+    m_input->setStepCallback([this](const Step &step) { m_steps.push_back(step); });
 }
 
 void TypingTestSession::restart() {
@@ -198,7 +192,8 @@ void TypingTestSession::newTest() {
         begin(m_generator->mark());
 }
 
-bool TypingTestSession::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode) {
+bool TypingTestSession::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode,
+                                   bool isAutoRepeat) {
     if (!m_generator || !m_input)
         return false;
     const double timeStamp = m_clock();
@@ -209,7 +204,7 @@ bool TypingTestSession::keyPressed(int key, const QString &text, int modifiers, 
         newTest();
         return true;
     }
-    const KeyInput::Press press = m_keys.press(key, text, modifiers, nativeScanCode, timeStamp);
+    const KeyInput::Press press = m_keys.press(key, text, modifiers, nativeScanCode, timeStamp, isAutoRepeat);
     switch (press.kind) {
     case KeyInput::Press::Kind::DeleteWord:
         m_input->clearWord();
@@ -228,7 +223,9 @@ bool TypingTestSession::keyPressed(int key, const QString &text, int modifiers, 
     return press.handled();
 }
 
-void TypingTestSession::keyReleased(int key, int nativeScanCode) { m_keys.release(key, nativeScanCode); }
+void TypingTestSession::keyReleased(int key, int nativeScanCode, bool isAutoRepeat) {
+    m_keys.release(key, nativeScanCode, isAutoRepeat);
+}
 
 void TypingTestSession::releaseAllKeys() { m_keys.releaseAll(); }
 
@@ -244,7 +241,6 @@ void TypingTestSession::input(double timeStamp, CodePoint codePoint, double time
         // down to the third line and from there the lines scroll up.
         Line &line = m_lines[static_cast<size_t>(m_active)];
         line.chars = m_input->chars();
-        m_done.insert(m_done.end(), m_input->steps().begin(), m_input->steps().end());
         if (m_active < numLines - 3) {
             ++m_active;
         } else {

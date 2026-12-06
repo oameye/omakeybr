@@ -66,9 +66,9 @@ FocusScope {
 
     Keys.onPressed: event => {
         if (root.typingEnabled)
-            event.accepted = typingTest.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode)
+            event.accepted = typingTest.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)
     }
-    Keys.onReleased: event => typingTest.keyReleased(event.key, event.nativeScanCode)
+    Keys.onReleased: event => typingTest.keyReleased(event.key, event.nativeScanCode, event.isAutoRepeat)
     onActiveFocusChanged: if (!activeFocus) typingTest.releaseAllKeys()
 
     Connections {

@@ -163,6 +163,8 @@ void TextInput::addStep(const Step &step, Char ch) {
     ch.attr = step.typo ? CharAttr::Miss : CharAttr::Hit;
     m_typed.push_back({step, ch});
     m_steps.push_back(step);
+    if (m_onStep)
+        m_onStep(step);
 }
 
 void TextInput::skipWord(double timeStamp) {

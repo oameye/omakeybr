@@ -83,8 +83,9 @@ public:
     QVariantMap report() const { return m_report; }
 
     // Keys from the window. Returns whether the key was the test's.
-    Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0);
-    Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0);
+    Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0,
+                                bool isAutoRepeat = false);
+    Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0, bool isAutoRepeat = false);
     Q_INVOKABLE void releaseAllKeys();
     // The same text from the start.
     Q_INVOKABLE void restart();
@@ -95,7 +96,7 @@ public:
     Q_INVOKABLE void tick();
 
     // The characters of the test so far, across every line.
-    const std::vector<Step> &steps() const;
+    const std::vector<Step> &steps() const { return m_steps; }
 
 signals:
     void linesChanged();
@@ -141,8 +142,9 @@ private:
     std::vector<Line> m_lines;
     int m_active = 0;
     std::unique_ptr<TextInput> m_input;
-    std::vector<Step> m_done;          // The steps of the lines already completed.
-    mutable std::vector<Step> m_steps; // All steps, rebuilt on demand.
+    // Every step fired by the lines' text inputs, append-only as in upstream:
+    // deleting a word does not un-count its keystrokes.
+    std::vector<Step> m_steps;
     Progress m_progress;
     State m_state = State::Ready;
     QString m_error;
