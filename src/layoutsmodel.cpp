@@ -104,7 +104,8 @@ QVariantMap LayoutsModel::stats(const QString &layoutId, const QString &language
     };
     std::vector<Arc> arcs;
     auto pairs = ngram2;
-    std::sort(pairs.begin(), pairs.end(), [](const auto &a, const auto &b) { return a.frequency > b.frequency; });
+    // Stable, as the JavaScript sort is, so ties keep matrix order.
+    std::stable_sort(pairs.begin(), pairs.end(), [](const auto &a, const auto &b) { return a.frequency > b.frequency; });
     if (pairs.size() > 100)
         pairs.resize(100);
     for (const auto &pair : pairs) {

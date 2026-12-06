@@ -50,15 +50,11 @@ class TypingTestSession : public QObject {
     // The books the test can read, [{id, title, author}].
     Q_PROPERTY(QVariantList books READ books CONSTANT)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
-    // The share of the characters so far that were typed right, as the
-    // `accuracy` of `makeStats` has it: 0 before the second character.
-    Q_PROPERTY(double accuracy READ accuracy NOTIFY progressChanged)
     // The report's replay of the test, started when the test is over.
     Q_PROPERTY(TypingTestReplay *replay READ replay CONSTANT)
     // After the test: speed (characters per minute), accuracy 0..1, time
-    // (milliseconds), errors, length, `points` the rolling speed over the
-    // test as [seconds, cpm, ...] and `errorPoints` the same for the typos,
-    // and the charts of the report screen (testreport.h): `speedChart`,
+    // (milliseconds), errors, length, and the charts of the report screen
+    // (testreport.h): `speedChart`,
     // `accuracyChart`, `timeToTypeChart` and `rollingChart`, with `speedBeats`
     // and `accuracyBeats`, the shares of other people the test beat.
     Q_PROPERTY(QVariantMap report READ report NOTIFY reportChanged)
@@ -85,7 +81,6 @@ public:
     double progress() const { return m_progress.progress; }
     double speed() const { return m_progress.speed; }
     double remaining() const;
-    double accuracy() const { return m_progress.length >= 2 ? m_accuracy : 0; }
     TypingTestReplay *replay() { return &m_replay; }
     QString durationType() const;
     double durationValue() const { return m_duration.value; }
@@ -167,7 +162,6 @@ private:
     std::vector<ReplayEvent> m_events;
     TypingTestReplay m_replay;
     Progress m_progress;
-    double m_accuracy = 0;
     State m_state = State::Ready;
     QString m_error;
     QVariantMap m_report;

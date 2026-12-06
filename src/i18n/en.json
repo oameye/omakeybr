@@ -3,7 +3,6 @@
   "%1 %2": "%1 %2",
   "%1 (%2)": "%1 (%2)",
   "%1 h %2 min": "%1 h %2 min",
-  "%1 lessons with %2 accuracy.": "%1 lessons with %2 accuracy.",
   "%1 min %2 s": "%1 min %2 s",
   "%1 of %2": "%1 of %2",
   "%1 s": "%1 s",
@@ -16,27 +15,31 @@
   "%1: no practice": "%1: no practice",
   "%1: not yet measured": "%1: not yet measured",
   "%Ln lessons": {
-    "one": "%Ln lessons",
+    "one": "%Ln lesson",
     "other": "%Ln lessons"
   },
+  "%Ln lessons with %1 accuracy.": {
+    "one": "%Ln lesson with %1 accuracy.",
+    "other": "%Ln lessons with %1 accuracy."
+  },
   "%Ln minutes": {
-    "one": "%Ln minutes",
+    "one": "%Ln minute",
     "other": "%Ln minutes"
   },
   "%Ln results added.": {
-    "one": "%Ln results added.",
+    "one": "%Ln result added.",
     "other": "%Ln results added."
   },
   "%Ln results exported to %1.": {
-    "one": "%Ln results exported to %1.",
+    "one": "%Ln result exported to %1.",
     "other": "%Ln results exported to %1."
   },
   "%Ln results stored": {
-    "one": "%Ln results stored",
+    "one": "%Ln result stored",
     "other": "%Ln results stored"
   },
   "%Ln results were already stored.": {
-    "one": "%Ln results were already stored.",
+    "one": "%Ln result was already stored.",
     "other": "%Ln results were already stored."
   },
   "100 characters": "100 characters",
@@ -69,7 +72,10 @@
   "All sounds": "All sounds",
   "All words:": "All words:",
   "Alphabet:": "Alphabet:",
-  "Approximately %1 lessons remaining to unlock the next letter (%2 certainty).": "Approximately %1 lessons remaining to unlock the next letter (%2 certainty).",
+  "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).": {
+    "one": "Approximately %Ln lesson remaining to unlock the next letter (%1 certainty).",
+    "other": "Approximately %Ln lessons remaining to unlock the next letter (%1 certainty)."
+  },
   "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.": "As you begin to type the generated words, the computer collects your typing statistics. The indicators start to change their colors from red to green. The color red means the typing speed for that individual key is slow, and the color green indicates the opposite. At this stage your goal is to make all the letters green by improving your typing speed. Please note that in this example, letter ‘<em>T</em>’ is highlighted as it has the worst typing speed metric, so it becomes the target letter. The target letter is included in every generated word and this is a crucial piece of information to know. It means that at any given time you are practicing the exact key that gives you the most trouble.",
   "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.": "As you type, the algorithm collects your typing statistics, such as the time-to-type metric for each individual key. At the end, these statistics are used to generate the next list of words for step one.",
   "At each stage you just type the provided lists of words, and the computer does the rest.": "At each stage you just type the provided lists of words, and the computer does the rest.",
@@ -212,12 +218,11 @@
   "Not set": "Not set",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.",
   "Nothing new: %Ln results were already stored.": {
-    "one": "Nothing new: %Ln results were already stored.",
+    "one": "Nothing new: %Ln result was already stored.",
     "other": "Nothing new: %Ln results were already stored."
   },
   "Numbers": "Numbers",
   "Omakeybr is an offline port of keybr.com, licensed under the GNU AGPL.": "Omakeybr is an offline port of keybr.com, licensed under the GNU AGPL.",
-  "One lesson with %1 accuracy.": "One lesson with %1 accuracy.",
   "Only files on this computer can be imported.": "Only files on this computer can be imported.",
   "Only files on this computer can be written.": "Only files on this computer can be written.",
   "Options": "Options",

@@ -21,6 +21,15 @@ Flickable {
     readonly property var timeChart: report.timeToTypeChart ?? ({})
     readonly property var rollingChart: report.rollingChart ?? ({})
 
+    // The replay loops on timers that repaint the page, so they run only
+    // while the report is on screen, from the start each time it is shown.
+    onVisibleChanged: {
+        if (visible && typingTest.state === "finished")
+            replay.play()
+        else
+            replay.stop()
+    }
+
     contentWidth: width
     contentHeight: column.implicitHeight + 4 * win.rem
     clip: true

@@ -36,7 +36,7 @@ AppContext::AppContext(const Options &options)
       backend(&settings, &store, nullptr, options.seed),
       typingTest(&settings, nullptr, options.seed, options.clock),
       profile(&backend, &store),
-      catalog(&settings, &translator),
+      catalog(&settings, &translator, &store),
       ownPicker(options.picker ? nullptr : std::make_unique<PortalFilePicker>()),
       transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend) {
     // keybr's bundled fonts, before any window asks for one.

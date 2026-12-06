@@ -17,9 +17,6 @@ namespace {
 
 constexpr double tickInterval = 100; // Milliseconds between updates of the clock.
 
-// `computeSpeed` in keybr-textinput/lib/stats.ts, characters per minute.
-double speedOf(int length, double time) { return time > 0 ? length / (time / 1000) * 60 : 0; }
-
 QList<int> pack(const std::vector<Char> &chars) {
     // Packed as the practice session does, so one list of integers repaints.
     QList<int> out;
@@ -188,7 +185,6 @@ void TypingTestSession::rebuild() {
         m_replay.clear();
         m_active = 0;
         m_progress = Progress();
-        m_accuracy = 0;
         m_report.clear();
         setState(State::Ready);
         emit linesChanged();
@@ -210,7 +206,6 @@ void TypingTestSession::begin(const GeneratorMark &mark) {
     m_replay.clear();
     m_active = 0;
     m_progress = Progress();
-    m_accuracy = 0;
     m_report.clear();
     m_keys.forgetModifiers();
     while (static_cast<int>(m_lines.size()) < numLines)
@@ -313,7 +308,6 @@ void TypingTestSession::input(double timeStamp, CodePoint codePoint, double time
         setState(State::Running);
     const ProgressUpdate update = computeProgress(m_duration, steps());
     m_progress = update.progress;
-    m_accuracy = makeStats(steps()).accuracy;
     if (m_input->completed()) {
         // The finished line stays, as typed. Like upstream, the caret moves
         // down to the third line and from there the lines scroll up.
@@ -353,19 +347,8 @@ void TypingTestSession::tick() {
 void TypingTestSession::finish() {
     const std::vector<Step> &all = steps();
     const Stats stats = makeStats(all);
-    QVariantList points, errorPoints;
-    // `RollingSpeedChart`: the speed over the last ten characters.
-    for (size_t i = 1; i < all.size(); ++i) {
-        const int delta = static_cast<int>(std::min<size_t>(10, i));
-        const double speed = speedOf(delta, all[i].timeStamp - all[i - static_cast<size_t>(delta)].timeStamp);
-        const double seconds = (all[i].timeStamp - all.front().timeStamp) / 1000;
-        points << seconds << speed;
-        if (all[i].typo)
-            errorPoints << seconds << speed;
-    }
     m_report = {{"speed", stats.speed},   {"accuracy", stats.accuracy}, {"time", stats.time},
-                {"errors", stats.errors}, {"length", stats.length},     {"points", points},
-                {"errorPoints", errorPoints}};
+                {"errors", stats.errors}, {"length", stats.length}};
     // ReportScreen: where the test lies among all users, and the charts.
     m_report["speedChart"] = speedHistogramChart(stats.speed);
     m_report["accuracyChart"] = accuracyHistogramChart(stats.accuracy);

@@ -8,6 +8,7 @@
 
 #include "keyboardoptions.h"
 
+class ResultStore;
 class Settings;
 class Translator;
 
@@ -62,8 +63,9 @@ class SettingsCatalog : public QObject {
     Q_PROPERTY(int paragraphCount READ paragraphCount NOTIFY lessonChanged)
     Q_PROPERTY(QString paragraphPreview READ paragraphPreview NOTIFY lessonChanged)
 
-    // keybr's lesson preview: the lesson the current settings make, from empty
-    // key statistics, as upstream's does. The letters in lesson order with
+    // keybr's lesson preview: the lesson the current settings make, from the
+    // key statistics of the stored results of this layout family, as
+    // upstream's `LessonPreview` does. The letters in lesson order with
     // their state, the focused one's label, and the text with a fixed seed.
     Q_PROPERTY(QVariantList previewKeys READ previewKeys NOTIFY previewChanged)
     Q_PROPERTY(QString previewFocus READ previewFocus NOTIFY previewChanged)
@@ -76,7 +78,10 @@ class SettingsCatalog : public QObject {
 
 public:
     // Follows `translator`, when given, to rename everything on a language switch.
-    explicit SettingsCatalog(Settings *settings, Translator *translator = nullptr, QObject *parent = nullptr);
+    // `store`, when given, supplies the results the preview's key statistics
+    // are made from and rebuilds the preview when they change.
+    explicit SettingsCatalog(Settings *settings, Translator *translator = nullptr, ResultStore *store = nullptr,
+                             QObject *parent = nullptr);
 
     QVariantList languages() const;
     QVariantList layouts() const;
@@ -142,6 +147,7 @@ private:
     void buildPreview() const;
 
     Settings *m_settings;
+    ResultStore *m_store;
     mutable bool m_previewValid = false;
     mutable QVariantList m_previewKeys;
     mutable QString m_previewFocus;

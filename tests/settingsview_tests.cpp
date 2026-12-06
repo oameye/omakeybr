@@ -221,6 +221,47 @@ private slots:
         }
     }
 
+    void lessonPreviewUsesTheStoredResults() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        SettingsCatalog catalog(&settings, nullptr, &store);
+        QSignalSpy spy(&catalog, &SettingsCatalog::previewChanged);
+        const QVariantList empty = catalog.previewKeys();
+        QVERIFY(!empty.isEmpty());
+        // Without results nothing has a confidence yet.
+        QCOMPARE(empty.first().toMap()["confidence"].toDouble(), -1.0);
+
+        Result r;
+        r.layout = catalog.layoutId();
+        r.length = 100;
+        std::vector<Sample> samples;
+        for (const QVariant &k : empty) {
+            Sample sample;
+            sample.codePoint = static_cast<CodePoint>(k.toMap()["codePoint"].toInt());
+            sample.hitCount = 10;
+            sample.timeToType = 150;
+            samples.push_back(sample);
+        }
+        r.histogram = Histogram(samples);
+        r.time = 150 * 10 * static_cast<int>(samples.size());
+        for (int i = 0; i < 3; ++i) {
+            r.timeStamp = 1.7e12 + i * 60000;
+            QVERIFY(store.append(r));
+        }
+        QCOMPARE(spy.count(), 3); // Each stored result rebuilds the preview.
+        const QVariantMap first = catalog.previewKeys().first().toMap();
+        QVERIFY(first["confidence"].toDouble() > 0);
+
+        // Results of another layout family leave the preview alone.
+        const QVariantList before = catalog.previewKeys();
+        r.layout = "ru-ru";
+        r.timeStamp += 60000;
+        QVERIFY(store.append(r));
+        QCOMPARE(catalog.previewKeys(), before);
+        store.waitForWrites();
+    }
+
     void lessonPreviewFollowsTheSettings() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));

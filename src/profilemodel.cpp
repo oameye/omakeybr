@@ -69,72 +69,6 @@ private:
     int m_n = 0;
 };
 
-// `Distribution` in keybr-math/lib/dist.ts.
-class Distribution {
-public:
-    explicit Distribution(const std::vector<double> &samples) : m_pmf(samples.size()), m_cdf(samples.size()) {
-        double total = 0;
-        for (double v : samples)
-            total += v;
-        double running = 0;
-        for (size_t i = 0; i < samples.size(); ++i) {
-            m_pmf[i] = samples[i] / total;
-            m_cdf[i] = running += samples[i] / total;
-        }
-    }
-    int length() const { return static_cast<int>(m_pmf.size()); }
-    double pmf(int i) const { return i < 0 || i >= length() ? 0 : m_pmf[static_cast<size_t>(i)]; }
-    double cdf(double index) const {
-        const long i = std::lround(index);
-        if (i < 0)
-            return 0;
-        if (i > length() - 1)
-            return 1;
-        return m_cdf[static_cast<size_t>(i)];
-    }
-    // A value in 0..1 to a histogram index.
-    int scale(double value) const { return static_cast<int>(std::clamp<long>(std::lround(value * (length() - 1)), 0, length() - 1)); }
-    double unscale(int index) const { return static_cast<double>(index) / (length() - 1); }
-
-private:
-    std::vector<double> m_pmf, m_cdf;
-};
-
-// `smooth` of keybr-chart/lib/dist/util.ts: a moving average of 2 * wnd + 1.
-std::vector<double> movingAverage(const std::vector<double> &data, int wnd) {
-    std::vector<double> result = data;
-    const int n = static_cast<int>(data.size());
-    for (int i = 0; i < n; ++i) {
-        const int a = std::max(0, i - wnd);
-        const int b = std::min(n, i + wnd + 1);
-        double sum = 0;
-        for (int j = a; j < b; ++j)
-            sum += data[static_cast<size_t>(j)];
-        result[static_cast<size_t>(i)] = sum / (b - a);
-    }
-    return result;
-}
-
-// `bucketize` of the same file: each of `buckets` runs of values takes its mean.
-std::vector<double> bucketize(const std::vector<double> &data, int buckets) {
-    std::vector<double> result = data;
-    const double size = static_cast<double>(data.size()) / buckets;
-    for (int i = 0; i < buckets; ++i) {
-        const int a = static_cast<int>(std::floor(i * size));
-        const int b = static_cast<int>(std::floor((i + 1) * size));
-        double sum = 0;
-        for (int j = a; j < b; ++j)
-            sum += data[static_cast<size_t>(j)];
-        for (int j = a; j < b; ++j)
-            result[static_cast<size_t>(j)] = sum / (b - a);
-    }
-    return result;
-}
-
-// `makeSpeedDistribution` and `makeAccuracyDistribution` of keybr-chart/lib/dist/dist.ts.
-Distribution speedDistribution() { return Distribution(bucketize(movingAverage(movingAverage(movingAverage(rawSpeedCounts(), 5), 5), 5), 150)); }
-Distribution accuracyDistribution() { return Distribution(movingAverage(movingAverage(movingAverage(rawAccuracyCounts(), 5), 5), 5)); }
-
 QVariantList toList(const std::vector<double> &values) {
     QVariantList out;
     out.reserve(static_cast<qsizetype>(values.size()));
@@ -204,6 +138,7 @@ void ProfileModel::invalidate() {
 
 void ProfileModel::notify() {
     m_stale = false;
+    announceIdentity();
     emit resultsChanged();
     emit speedChartChanged();
     emit keyChartChanged();
@@ -250,25 +185,43 @@ void ProfileModel::setKeySmoothness(double value) {
 
 int ProfileModel::selectedKey() const {
     const auto &stats = keyStats().all();
-    if (stats.empty())
-        return 0;
-    if (m_selectedKey)
-        for (const KeyStats &s : stats)
-            if (static_cast<int>(s.letter().codePoint) == *m_selectedKey)
-                return *m_selectedKey;
-    return static_cast<int>(stats.front().letter().codePoint);
+    int key = 0;
+    if (!stats.empty()) {
+        key = static_cast<int>(stats.front().letter().codePoint);
+        if (m_selectedKey)
+            for (const KeyStats &s : stats)
+                if (static_cast<int>(s.letter().codePoint) == *m_selectedKey)
+                    key = *m_selectedKey;
+    }
+    if (!m_notifiedKey)
+        m_notifiedKey = key;
+    return key;
 }
 
 void ProfileModel::setSelectedKey(int codePoint) {
     if (m_selectedKey && *m_selectedKey == codePoint)
         return;
+    selectedKey(); // Seeds the last announced value.
     m_selectedKey = codePoint;
     if (m_cache) {
         m_cache->keyChart.reset();
         m_cache->keyDetails.reset();
     }
-    emit selectedKeyChanged();
+    announceIdentity();
     emit keyChartChanged();
+}
+
+void ProfileModel::announceIdentity() {
+    const QString layout = layoutId();
+    const int key = selectedKey();
+    const bool layoutMoved = m_notifiedLayout && *m_notifiedLayout != layout;
+    const bool keyMoved = m_notifiedKey && *m_notifiedKey != key;
+    m_notifiedLayout = layout;
+    m_notifiedKey = key;
+    if (layoutMoved)
+        emit layoutChanged();
+    if (keyMoved)
+        emit selectedKeyChanged();
 }
 
 void ProfileModel::setToday(const LocalDate &date) {
@@ -292,21 +245,26 @@ const std::vector<QString> &ProfileModel::layoutIds() const {
     return *c.layoutIds;
 }
 
-// The chosen layout while it still has results, else the configured one, else the first.
+// As ResultGrouper: the first read pins the configured layout (else the first
+// with results), and the pin only moves once its layout has no results left.
+// Pinning keeps the page from jumping when the configured layout changes.
 QString ProfileModel::layoutId() const {
     const std::vector<QString> &ids = layoutIds();
     const auto has = [&](const QString &id) { return std::find(ids.begin(), ids.end(), id) != ids.end(); };
-    if (m_layoutId && has(*m_layoutId))
-        return *m_layoutId;
-    return has(m_backend->layoutId()) ? m_backend->layoutId() : ids.front();
+    if (!m_layoutId || !has(*m_layoutId))
+        m_layoutId = has(m_backend->layoutId()) ? m_backend->layoutId() : ids.front();
+    if (!m_notifiedLayout)
+        m_notifiedLayout = *m_layoutId;
+    return *m_layoutId;
 }
 
 void ProfileModel::setLayoutId(const QString &id) {
     if (id == layoutId())
         return;
+    selectedKey(); // Seeds the last announced value.
     m_layoutId = id;
     invalidate();
-    emit layoutChanged();
+    announceIdentity();
 }
 
 // useLayoutOptions in ResultGrouper.tsx: "Language/Layout", sorted by name.
@@ -330,8 +288,11 @@ QVariantList ProfileModel::layouts() const {
 void ProfileModel::setCharacterClass(const QString &id) {
     if (id == m_characterClass || (id != "letters" && id != "digits" && id != "punctuators" && id != "specials"))
         return;
+    layoutId();
+    selectedKey(); // Seeds the last announced values.
     m_characterClass = id;
     invalidate();
+    announceIdentity();
     emit characterClassChanged();
 }
 
@@ -618,15 +579,12 @@ QVariantMap ProfileModel::speedHistogram() const {
     if (c.speedHistogram)
         return *c.speedHistogram;
     const Distribution dist = speedDistribution();
-    std::vector<double> pmf;
-    for (int i = 0; i < dist.length(); ++i)
-        pmf.push_back(dist.pmf(i));
-    const Range rPmf = Range::from(pmf);
+    const Range rPmf = Range::from(dist.pmfs()), rCdf = Range::from(dist.cdfs());
     QVariantList bars;
     for (int i = 0; i < dist.length(); ++i)
         bars << QVariantMap{{"label", i % 150 == 0 ? plainNumber(i * m_speedFactor) : QString()},
                             {"value", rPmf.normalize(dist.pmf(i))},
-                            {"overlay", dist.cdf(i)}};
+                            {"overlay", rCdf.normalize(dist.cdf(i))}};
     if (!c.summary)
         c.summary = makeSummaryStats(results());
     QVariantMap out{{"bars", bars}};
@@ -646,17 +604,14 @@ QVariantMap ProfileModel::accuracyHistogram() const {
     if (c.accuracyHistogram)
         return *c.accuracyHistogram;
     const Distribution dist = accuracyDistribution();
-    std::vector<double> pmf;
-    for (int i = 0; i < dist.length(); ++i)
-        pmf.push_back(dist.pmf(i));
-    const Range rPmf = Range::from(pmf);
+    const Range rPmf = Range::from(dist.pmfs()), rCdf = Range::from(dist.cdfs());
     // keybr shows only the top fifth: 80% to 100%.
     const int from = dist.scale(0.8), to = dist.scale(1.0);
     QVariantList bars;
     for (int i = from; i <= to; ++i)
         bars << QVariantMap{{"label", (i - from) % 40 == 0 ? percentLabel(dist.unscale(i)) : QString()},
                             {"value", rPmf.normalize(dist.pmf(i))},
-                            {"overlay", dist.cdf(i)}};
+                            {"overlay", rCdf.normalize(dist.cdf(i))}};
     if (!c.summary)
         c.summary = makeSummaryStats(results());
     QVariantMap out{{"bars", bars}};

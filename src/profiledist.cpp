@@ -5,6 +5,9 @@
 
 #include "profiledist.h"
 
+#include <algorithm>
+#include <cmath>
+
 namespace {
 const int speedCounts[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -88,3 +91,60 @@ const int accuracyCounts[] = {
 
 std::vector<double> rawSpeedCounts() { return {std::begin(speedCounts), std::end(speedCounts)}; }
 std::vector<double> rawAccuracyCounts() { return {std::begin(accuracyCounts), std::end(accuracyCounts)}; }
+
+Distribution::Distribution(const std::vector<double> &samples) : m_pmf(samples.size()), m_cdf(samples.size()) {
+    double total = 0;
+    for (double v : samples)
+        total += v;
+    double running = 0;
+    for (size_t i = 0; i < samples.size(); ++i) {
+        m_pmf[i] = samples[i] / total;
+        m_cdf[i] = running += samples[i] / total;
+    }
+}
+
+double Distribution::cdf(double index) const {
+    const long i = std::lround(index);
+    if (i < 0)
+        return 0;
+    if (i > length() - 1)
+        return 1;
+    return m_cdf[static_cast<size_t>(i)];
+}
+
+int Distribution::scale(double value) const {
+    return static_cast<int>(std::clamp<long>(std::lround(value * (length() - 1)), 0, length() - 1));
+}
+
+std::vector<double> smooth(const std::vector<double> &data, int wnd) {
+    std::vector<double> result = data;
+    const int n = static_cast<int>(data.size());
+    for (int i = 0; i < n; ++i) {
+        const int a = std::max(0, i - wnd);
+        const int b = std::min(n, i + wnd + 1);
+        double sum = 0;
+        for (int j = a; j < b; ++j)
+            sum += data[static_cast<size_t>(j)];
+        result[static_cast<size_t>(i)] = sum / (b - a);
+    }
+    return result;
+}
+
+std::vector<double> bucketize(const std::vector<double> &data, int buckets) {
+    std::vector<double> result = data;
+    const double size = static_cast<double>(data.size()) / buckets;
+    for (int i = 0; i < buckets; ++i) {
+        const int a = static_cast<int>(std::floor(i * size));
+        const int b = static_cast<int>(std::floor((i + 1) * size));
+        double sum = 0;
+        for (int j = a; j < b; ++j)
+            sum += data[static_cast<size_t>(j)];
+        for (int j = a; j < b; ++j)
+            result[static_cast<size_t>(j)] = sum / (b - a);
+    }
+    return result;
+}
+
+Distribution speedDistribution() { return Distribution(bucketize(smooth(smooth(smooth(rawSpeedCounts(), 5), 5), 5), 150)); }
+
+Distribution accuracyDistribution() { return Distribution(smooth(smooth(smooth(rawAccuracyCounts(), 5), 5), 5)); }

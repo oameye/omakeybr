@@ -120,10 +120,10 @@ QString streakListText(const std::vector<Streak> &streaks) {
     QStringList parts;
     for (const Streak &streak : streaks) {
         const auto length = static_cast<int>(streak.results.size());
-        if (length == 1)
-            parts << Indicators::tr("One lesson with %1 accuracy.").arg(formatPercents(streak.level));
-        else if (length > 1)
-            parts << Indicators::tr("%1 lessons with %2 accuracy.").arg(length).arg(formatPercents(streak.level));
+        // A counted string, so a language with more plural forms than English
+        // picks the right one.
+        if (length >= 1)
+            parts << Indicators::tr("%Ln lessons with %1 accuracy.", nullptr, length).arg(formatPercents(streak.level));
     }
     return parts.isEmpty() ? Indicators::tr("No accuracy streaks.") : parts.join(' ');
 }
@@ -138,7 +138,8 @@ QString learningRateDescription(double bestConfidence, const std::optional<Learn
     if (bestConfidence >= 1)
         return Indicators::tr("This letter is already unlocked.");
     if (rate && rate->remainingLessons() > 0 && rate->certainty() > 0)
-        return Indicators::tr("Approximately %1 lessons remaining to unlock the next letter (%2 certainty).")
-            .arg(QLocale().toString(rate->remainingLessons(), 'f', 0), formatPercents(rate->certainty()));
+        return Indicators::tr("Approximately %Ln lessons remaining to unlock the next letter (%1 certainty).", nullptr,
+                              static_cast<int>(std::min(std::ceil(rate->remainingLessons()), 1e9)))
+            .arg(formatPercents(rate->certainty()));
     return Indicators::tr("Need more data to compute the remaining lessons to unlock this letter.");
 }
