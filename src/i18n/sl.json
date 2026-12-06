@@ -11,18 +11,6 @@
   "%1: best %2, now %3": "%1: najboljše %2, zdaj %3",
   "%1: no practice": "%1: brez vadbe",
   "%1: not yet measured": "%1: še ni izmerjeno",
-  "%Ln characters": {
-    "one": "%Ln znak",
-    "two": "%Ln znaka",
-    "few": "%Ln znaki",
-    "other": "%Ln znakov"
-  },
-  "%Ln characters left": {
-    "one": "Ostaja %Ln znak",
-    "two": "Ostajata %Ln znaka",
-    "few": "Ostajajo %Ln znaki",
-    "other": "Ostaja %Ln znakov"
-  },
   "%Ln lessons": {
     "one": "%Ln lekcija",
     "two": "%Ln lekciji",
@@ -96,7 +84,6 @@
   "Common words": "Pogoste besede",
   "Compact": "Kompakten",
   "Could not listen for the portal file picker response.": "Odziva izbirnika datotek portala ni bilo mogoče počakati.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R znova · Ctrl+N novo besedilo · F1 bližnjice",
   "Cursor movement:": "Premikanje kazalca:",
   "Cursor shape:": "Oblika kazalca:",
   "Custom text": "Lastno besedilo",
@@ -109,7 +96,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Vsaka črka z najboljšo hitrostjo in razdaljo do cilja. Kliknite črko, da jo prikažete na grafu spodaj.",
   "Eliminate noise to see the long-term trend.": "Odstranite šum, da vidite dolgoročni trend.",
   "Emulate layout": "Posnemaj razporeditev",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter naslednji test · Ctrl+R ponovi to besedilo · F1 bližnjice",
   "Error sounds only": "Samo zvoki napak",
   "Errors": "Napake",
   "Every setting returns to its default. Your results are kept.": "Vse nastavitve se vrnejo na privzeto vrednost. Vaši rezultati ostanejo.",
@@ -155,6 +141,7 @@
   "Learning rate": "Hitrost učenja",
   "Lesson options": "Možnosti lekcij",
   "Lessons": "Lekcije",
+  "Letters": "Črke",
   "Line cursor": "Črtni kazalec",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Navedeni so najdaljši neprekinjeni nizi lekcij z natančnostjo nad danim pragom. Daljši kot je niz lekcij, bolje je.",
   "Long words only": "Samo dolge besede",
@@ -238,7 +225,6 @@
   "Start date": "Začetni datum",
   "Start the next typing test, after a report": "Začni naslednji test tipkanja po poročilu",
   "Start this text over": "Začni to besedilo znova",
-  "Start typing to begin": "Začnite tipkati",
   "Stop cursor on error": "Ustavi kazalec ob napaki",
   "Symmetric": "Simetrično",
   "Syntax:": "Skladnja:",

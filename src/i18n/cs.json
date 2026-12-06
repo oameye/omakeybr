@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: nejlepší %2, nyní %3",
   "%1: no practice": "%1: bez cvičení",
   "%1: not yet measured": "%1: zatím neměřeno",
-  "%Ln characters": {
-    "few": "%Ln znaky",
-    "one": "%Ln znak",
-    "other": "%Ln znaků"
-  },
-  "%Ln characters left": {
-    "few": "zbývají %Ln znaky",
-    "one": "zbývá %Ln znak",
-    "other": "zbývá %Ln znaků"
-  },
   "%Ln lessons": {
     "few": "%Ln lekce",
     "one": "%Ln lekce",
@@ -88,7 +78,6 @@
   "Common words": "Běžná Slova",
   "Compact": "Kompaktní",
   "Could not listen for the portal file picker response.": "Nepodařilo se počkat na odpověď výběru souborů z portálu.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R znovu · Ctrl+N nový text · F1 zkratky",
   "Cursor movement:": "Pohyb kurzoru:",
   "Cursor shape:": "Tvar kurzoru:",
   "Custom text": "Vlastní Text",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Každé písmeno s nejlepší rychlostí a vzdáleností od cíle. Kliknutím na písmeno ho zobrazíte v grafu níže.",
   "Eliminate noise to see the long-term trend.": "Eliminujte šum, abyste viděli dlouhodobý trend.",
   "Emulate layout": "Emulovat rozložení",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter další test · Ctrl+R opakovat tento text · F1 zkratky",
   "Error sounds only": "Pouze zvuk chyby",
   "Errors": "Chyby",
   "Every setting returns to its default. Your results are kept.": "Každé nastavení se vrátí na výchozí hodnotu. Vaše výsledky zůstanou zachovány.",
@@ -147,6 +135,7 @@
   "Learning rate": "Rychlost učení",
   "Lesson options": "Možnosti lekce",
   "Lessons": "Lekce",
+  "Letters": "Písmena",
   "Line cursor": "Svislý kurzor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Uvedeny jsou nejdelší souvislé série lekcí s přesností nad zadanou hranicí. Čím delší série, tím lépe.",
   "Long words only": "Pouze dlouhá slova",
@@ -229,7 +218,6 @@
   "Start date": "Datum zahájení",
   "Start the next typing test, after a report": "Spustit další test psaní po zprávě",
   "Start this text over": "Začít tento text znovu",
-  "Start typing to begin": "Začněte psát",
   "Stop cursor on error": "Zastavit kurzor při chybě",
   "Symmetric": "Symetrická",
   "Syntax:": "Syntaxe:",

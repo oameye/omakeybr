@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: بہترین %2، اب %3",
   "%1: no practice": "%1: کوئی مشق نہیں",
   "%1: not yet measured": "%1: ابھی تک ناپا نہیں گیا",
-  "%Ln characters": {
-    "one": "%Ln حرف",
-    "other": "%Ln حروف"
-  },
-  "%Ln characters left": {
-    "one": "%Ln حرف باقی",
-    "other": "%Ln حروف باقی"
-  },
   "%Ln lessons": {
     "one": "%Ln سبق",
     "other": "%Ln اسباق"
@@ -80,7 +72,6 @@
   "Common words": "عام الفاظ",
   "Compact": "مختصر",
   "Could not listen for the portal file picker response.": "پورٹل فائل چننے والے کا جواب سننا ممکن نہیں ہوا۔",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R دوبارہ شروع کریں · Ctrl+N نیا متن · F1 شارٹ کٹس",
   "Cursor movement:": "کرسر کی حرکت:",
   "Cursor shape:": "کرسر کی شکل:",
   "Custom text": "حسبِ ضرورت متن",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "ہر حرف اپنی بہترین رفتار کے ساتھ اور یہ کہ وہ ہدف کے کتنا قریب ہے۔ نیچے چارٹ دیکھنے کے لیے کسی حرف پر کلک کریں۔",
   "Eliminate noise to see the long-term trend.": "طویل مدتی رجحان دیکھنے کے لیے شور ختم کریں۔",
   "Emulate layout": "لے آؤٹ کی نقل کریں",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter اگلا ٹیسٹ · Ctrl+R یہ متن دہرائیں · F1 شارٹ کٹس",
   "Error sounds only": "صرف غلطی کی آوازیں",
   "Errors": "غلطیاں",
   "Every setting returns to its default. Your results are kept.": "ہر سیٹنگ اپنی طے شدہ حالت پر لوٹ آتی ہے۔ آپ کے نتائج محفوظ رہتے ہیں۔",
@@ -139,6 +129,7 @@
   "Learning rate": "سیکھنے کی شرح",
   "Lesson options": "سبق کے اختیارات",
   "Lessons": "اسباق",
+  "Letters": "حروف",
   "Line cursor": "لائن کرسر",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "ان اسباق کے سب سے لمبے مسلسل سلسلے درج ہیں جن کی درستگی دی گئی حد سے اوپر ہے۔ اسباق کا سلسلہ جتنا لمبا ہو، اتنا بہتر ہے۔",
   "Long words only": "صرف لمبے الفاظ",
@@ -220,7 +211,6 @@
   "Start date": "آغاز کی تاریخ",
   "Start the next typing test, after a report": "رپورٹ کے بعد اگلا ٹائپنگ ٹیسٹ شروع کریں",
   "Start this text over": "یہ متن دوبارہ شروع کریں",
-  "Start typing to begin": "شروع کرنے کے لیے ٹائپ کرنا شروع کریں",
   "Stop cursor on error": "غلطی پر کرسر روک دیں",
   "Symmetric": "ہم آہنگ",
   "Syntax:": "نحو:",

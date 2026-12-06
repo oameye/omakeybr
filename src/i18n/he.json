@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: הטוב ביותר %2, כעת %3",
   "%1: no practice": "%1: אין תרגול",
   "%1: not yet measured": "%1: טרם נמדד",
-  "%Ln characters": {
-    "one": "%Ln תו",
-    "other": "%Ln תווים",
-    "two": "%Ln תווים"
-  },
-  "%Ln characters left": {
-    "one": "נותר %Ln תו",
-    "other": "נותרו %Ln תווים",
-    "two": "נותרו %Ln תווים"
-  },
   "%Ln lessons": {
     "one": "%Ln שיעור",
     "other": "%Ln שיעורים",
@@ -88,7 +78,6 @@
   "Common words": "מילים נפוצות",
   "Compact": "קומפקטי",
   "Could not listen for the portal file picker response.": "לא ניתן היה להאזין לתגובת בוחר הקבצים של הפורטל.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R התחלה מחדש · Ctrl+N טקסט חדש · F1 קיצורי דרך",
   "Cursor movement:": "תנועת הסמן:",
   "Cursor shape:": "צורת הסמן:",
   "Custom text": "טקסט מותאם אישית",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "כל אות עם המהירות הטובה ביותר שלה וכמה היא קרובה ליעד. לחצו על אות כדי להציג אותה בתרשים למטה.",
   "Eliminate noise to see the long-term trend.": "הסר רעש כדי לראות את המגמה ארוכת הטווח.",
   "Emulate layout": "חיקוי פריסה",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter למבחן הבא · Ctrl+R חזרה על הטקסט הזה · F1 קיצורי דרך",
   "Error sounds only": "צלילי שגיאה בלבד",
   "Errors": "שגיאות",
   "Every setting returns to its default. Your results are kept.": "כל הגדרה חוזרת לברירת המחדל. התוצאות שלכם נשמרות.",
@@ -147,6 +135,7 @@
   "Learning rate": "קצב למידה",
   "Lesson options": "אפשרויות שיעור",
   "Lessons": "שיעורים",
+  "Letters": "אותיות",
   "Line cursor": "סמן קו",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "מוצגים הרצפים הרציפים הארוכים ביותר של שיעורים עם דיוק מעל סף נתון. ככל שהרצף ארוך יותר, כך טוב יותר.",
   "Long words only": "מילים ארוכות בלבד",
@@ -229,7 +218,6 @@
   "Start date": "תאריך התחלה",
   "Start the next typing test, after a report": "התחלת מבחן ההקלדה הבא, אחרי דוח",
   "Start this text over": "התחלת הטקסט הזה מחדש",
-  "Start typing to begin": "התחילו להקליד כדי להתחיל",
   "Stop cursor on error": "עצור את הסמן על שגיאה",
   "Symmetric": "סימטרי",
   "Syntax:": "תחביר:",

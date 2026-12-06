@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: cel mai bun %2, acum %3",
   "%1: no practice": "%1: fără exersare",
   "%1: not yet measured": "%1: încă nemăsurat",
-  "%Ln characters": {
-    "one": "%Ln caracter",
-    "few": "%Ln caractere",
-    "other": "%Ln de caractere"
-  },
-  "%Ln characters left": {
-    "one": "%Ln caracter rămas",
-    "few": "%Ln caractere rămase",
-    "other": "%Ln de caractere rămase"
-  },
   "%Ln lessons": {
     "one": "%Ln lecție",
     "few": "%Ln lecții",
@@ -88,7 +78,6 @@
   "Common words": "Cuvinte comune",
   "Compact": "Compact",
   "Could not listen for the portal file picker response.": "Nu s-a putut aștepta răspunsul selectorului de fișiere al portalului.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R de la capăt · Ctrl+N text nou · F1 scurtături",
   "Cursor movement:": "Mișcarea cursorului:",
   "Cursor shape:": "Forma cursorului:",
   "Custom text": "Text propriu",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Fiecare literă cu cea mai bună viteză a ei și cât de aproape este de țintă. Faceți clic pe o literă pentru a o afișa în graficul de mai jos.",
   "Eliminate noise to see the long-term trend.": "Eliminați zgomotul pentru a vedea tendința pe termen lung.",
   "Emulate layout": "Emulează aranjamentul",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter testul următor · Ctrl+R repetă acest text · F1 scurtături",
   "Error sounds only": "Doar sunetele de eroare",
   "Errors": "Erori",
   "Every setting returns to its default. Your results are kept.": "Fiecare setare revine la valoarea implicită. Rezultatele dvs. se păstrează.",
@@ -147,6 +135,7 @@
   "Learning rate": "Ritm de învățare",
   "Lesson options": "Opțiuni pentru lecții",
   "Lessons": "Lecții",
+  "Letters": "Litere",
   "Line cursor": "Cursor linie",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Sunt listate cele mai lungi serii continue de lecții cu acuratețea peste un prag dat. Cu cât seria de lecții este mai lungă, cu atât mai bine.",
   "Long words only": "Doar cuvinte lungi",
@@ -229,7 +218,6 @@
   "Start date": "Data de început",
   "Start the next typing test, after a report": "Începe testul de tastare următor, după un raport",
   "Start this text over": "Reia acest text de la început",
-  "Start typing to begin": "Începeți să tastați pentru a începe",
   "Stop cursor on error": "Oprește cursorul la eroare",
   "Symmetric": "Simetric",
   "Syntax:": "Sintaxă:",

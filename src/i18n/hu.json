@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: legjobb %2, most %3",
   "%1: no practice": "%1: nincs gyakorlás",
   "%1: not yet measured": "%1: még nincs mérve",
-  "%Ln characters": {
-    "one": "%Ln karakter",
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "one": "%Ln karakter van hátra",
-    "other": "%Ln karakter van hátra"
-  },
   "%Ln lessons": {
     "one": "%Ln lecke",
     "other": "%Ln lecke"
@@ -80,7 +72,6 @@
   "Common words": "Általános Szavak",
   "Compact": "Kompakt",
   "Could not listen for the portal file picker response.": "Nem sikerült meghallgatni a portál fájlválasztójának válaszát.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R újrakezdés · Ctrl+N új szöveg · F1 gyorsbillentyűk",
   "Cursor movement:": "Kurzor mozgása:",
   "Cursor shape:": "Kurzor alakja:",
   "Custom text": "Saját Szöveg",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Minden betű a legjobb sebességével, és hogy mennyire van közel a célhoz. Kattintson egy betűre, hogy lent diagramon is megjelenjen.",
   "Eliminate noise to see the long-term trend.": "Hibás adatok eltávolítása, ahhoz, hogy jobban lássa a hosszú távú tendenciát.",
   "Emulate layout": "A kiosztás szimulálása",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter következő teszt · Ctrl+R a szöveg ismétlése · F1 gyorsbillentyűk",
   "Error sounds only": "Csak hibahangok",
   "Errors": "Hibák",
   "Every setting returns to its default. Your results are kept.": "Minden beállítás visszaáll az alapértelmezettre. Az eredmények megmaradnak.",
@@ -139,6 +129,7 @@
   "Learning rate": "Tanulási sebesség",
   "Lesson options": "Lecke beállítások",
   "Lessons": "Leckék",
+  "Letters": "Betűk",
   "Line cursor": "Vonal kurzor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "A megadott küszöb feletti pontosságú leckék leghosszabb folyamatos sorozatai láthatók. Minél hosszabb a sorozat, annál jobb.",
   "Long words only": "Csak hosszú szavak",
@@ -220,7 +211,6 @@
   "Start date": "Kezdő dátum",
   "Start the next typing test, after a report": "A következő gépelési teszt indítása jelentés után",
   "Start this text over": "A szöveg újrakezdése",
-  "Start typing to begin": "Kezdjen el gépelni az induláshoz",
   "Stop cursor on error": "A kurzor megállítása hiba esetén",
   "Symmetric": "Szimmetrikus",
   "Syntax:": "Szintaxis:",

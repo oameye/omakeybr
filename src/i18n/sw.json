@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: bora %2, sasa %3",
   "%1: no practice": "%1: hakuna mazoezi",
   "%1: not yet measured": "%1: haijapimwa bado",
-  "%Ln characters": {
-    "one": "herufi %Ln",
-    "other": "herufi %Ln"
-  },
-  "%Ln characters left": {
-    "one": "herufi %Ln zimebaki",
-    "other": "herufi %Ln zimebaki"
-  },
   "%Ln lessons": {
     "one": "somo %Ln",
     "other": "masomo %Ln"
@@ -80,7 +72,6 @@
   "Common words": "Maneno ya kawaida",
   "Compact": "Bana",
   "Could not listen for the portal file picker response.": "Imeshindwa kusikiliza jibu la kichagua faili cha portal.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R anza upya · Ctrl+N maandishi mapya · F1 njia za mkato",
   "Cursor movement:": "Mwendo wa kielekezi:",
   "Cursor shape:": "Umbo la kielekezi:",
   "Custom text": "Maandishi maalum",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Kila herufi na kasi yake bora na ilivyo karibu na lengo. Bofya herufi ili kuiona kwenye chati hapa chini.",
   "Eliminate noise to see the long-term trend.": "Ondoa kelele ili kuona mwelekeo wa muda mrefu.",
   "Emulate layout": "Iga mpangilio",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter jaribio linalofuata · Ctrl+R rudia maandishi haya · F1 njia za mkato",
   "Error sounds only": "Sauti za makosa pekee",
   "Errors": "Makosa",
   "Every setting returns to its default. Your results are kept.": "Kila mpangilio unarudi kwenye chaguomsingi. Matokeo yako yanahifadhiwa.",
@@ -139,6 +129,7 @@
   "Learning rate": "Kasi ya kujifunza",
   "Lesson options": "Chaguo za somo",
   "Lessons": "Masomo",
+  "Letters": "Herufi",
   "Line cursor": "Kielekezi cha mstari",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Zimeorodheshwa mfululizo mrefu zaidi wa masomo yenye usahihi juu ya kiwango fulani. Kadiri mfululizo wa masomo unavyokuwa mrefu, ndivyo bora zaidi.",
   "Long words only": "Maneno marefu pekee",
@@ -220,7 +211,6 @@
   "Start date": "Tarehe ya kuanza",
   "Start the next typing test, after a report": "Anza jaribio linalofuata la kuchapa, baada ya ripoti",
   "Start this text over": "Anza maandishi haya upya",
-  "Start typing to begin": "Anza kuchapa ili kuanza",
   "Stop cursor on error": "Simamisha kielekezi kwenye kosa",
   "Symmetric": "Linganifu",
   "Syntax:": "Sintaksia:",

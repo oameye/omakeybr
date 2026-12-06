@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: najlepšie %2, teraz %3",
   "%1: no practice": "%1: žiadne cvičenie",
   "%1: not yet measured": "%1: ešte nezmerané",
-  "%Ln characters": {
-    "one": "%Ln znak",
-    "few": "%Ln znaky",
-    "other": "%Ln znaku"
-  },
-  "%Ln characters left": {
-    "one": "Zostáva %Ln znak",
-    "few": "Zostávajú %Ln znaky",
-    "other": "Zostáva %Ln znaku"
-  },
   "%Ln lessons": {
     "one": "%Ln lekcia",
     "few": "%Ln lekcie",
@@ -88,7 +78,6 @@
   "Common words": "Bežné slová",
   "Compact": "Kompaktný",
   "Could not listen for the portal file picker response.": "Nepodarilo sa počkať na odpoveď výberu súboru cez portál.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R odznova · Ctrl+N nový text · F1 skratky",
   "Cursor movement:": "Pohyb kurzora:",
   "Cursor shape:": "Tvar kurzora:",
   "Custom text": "Vlastný text",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Každé písmeno s jeho najlepšou rýchlosťou a tým, ako blízko je cieľu. Kliknutím na písmeno ho zobrazíte v grafe nižšie.",
   "Eliminate noise to see the long-term trend.": "Odstráňte šum, aby ste videli dlhodobý trend.",
   "Emulate layout": "Emulovať rozloženie",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter ďalší test · Ctrl+R zopakovať tento text · F1 skratky",
   "Error sounds only": "Iba zvuky chýb",
   "Errors": "Chyby",
   "Every setting returns to its default. Your results are kept.": "Každé nastavenie sa vráti na predvolenú hodnotu. Vaše výsledky sa zachovajú.",
@@ -147,6 +135,7 @@
   "Learning rate": "Rýchlosť učenia",
   "Lesson options": "Možnosti lekcií",
   "Lessons": "Lekcie",
+  "Letters": "Písmená",
   "Line cursor": "Čiarový kurzor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Uvedené sú najdlhšie súvislé série lekcií s presnosťou nad daným prahom. Čím dlhšia séria lekcií, tým lepšie.",
   "Long words only": "Iba dlhé slová",
@@ -229,7 +218,6 @@
   "Start date": "Dátum začiatku",
   "Start the next typing test, after a report": "Spustiť ďalší test písania po správe",
   "Start this text over": "Začať tento text odznova",
-  "Start typing to begin": "Začnite písať",
   "Stop cursor on error": "Zastaviť kurzor pri chybe",
   "Symmetric": "Symetrický",
   "Syntax:": "Syntax:",

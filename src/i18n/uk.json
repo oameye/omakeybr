@@ -11,18 +11,6 @@
   "%1: best %2, now %3": "%1: найкраще %2, зараз %3",
   "%1: no practice": "%1: без тренувань",
   "%1: not yet measured": "%1: ще не виміряно",
-  "%Ln characters": {
-    "few": "%Ln символи",
-    "many": "%Ln символів",
-    "one": "%Ln символ",
-    "other": "%Ln символу"
-  },
-  "%Ln characters left": {
-    "few": "Залишилося %Ln символи",
-    "many": "Залишилося %Ln символів",
-    "one": "Залишився %Ln символ",
-    "other": "Залишилося %Ln символу"
-  },
   "%Ln lessons": {
     "few": "%Ln уроки",
     "many": "%Ln уроків",
@@ -96,7 +84,6 @@
   "Common words": "Поширені слова",
   "Compact": "Компактно",
   "Could not listen for the portal file picker response.": "Не вдалося дочекатися відповіді засобу вибору файлів порталу.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R почати спочатку · Ctrl+N новий текст · F1 скорочення",
   "Cursor movement:": "Рух курсора:",
   "Cursor shape:": "Форма курсора:",
   "Custom text": "Власний текст",
@@ -109,7 +96,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Кожна літера з найкращою швидкістю та тим, наскільки вона близька до цілі. Натисніть літеру, щоб побачити її графік нижче.",
   "Eliminate noise to see the long-term trend.": "Усуньте шум, щоб побачити довгостроковий тренд.",
   "Emulate layout": "Емулювати розкладку",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter наступний тест · Ctrl+R повторити цей текст · F1 скорочення",
   "Error sounds only": "Лише звуки помилок",
   "Errors": "Помилки",
   "Every setting returns to its default. Your results are kept.": "Усі налаштування повернуться до типових. Ваші результати збережуться.",
@@ -155,6 +141,7 @@
   "Learning rate": "Темп навчання",
   "Lesson options": "Параметри уроків",
   "Lessons": "Уроки",
+  "Letters": "Літери",
   "Line cursor": "Курсор-риска",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Наведено найдовші безперервні серії уроків із точністю вище заданого порогу. Чим довша серія уроків, тим краще.",
   "Long words only": "Лише довгі слова",
@@ -238,7 +225,6 @@
   "Start date": "Дата початку",
   "Start the next typing test, after a report": "Почати наступний тест друку після звіту",
   "Start this text over": "Почати цей текст спочатку",
-  "Start typing to begin": "Почніть друкувати, щоб розпочати",
   "Stop cursor on error": "Зупиняти курсор при помилці",
   "Symmetric": "Симетрична",
   "Syntax:": "Синтаксис:",

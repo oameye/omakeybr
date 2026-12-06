@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: најбоље %2, сада %3",
   "%1: no practice": "%1: без вежбања",
   "%1: not yet measured": "%1: још није измерено",
-  "%Ln characters": {
-    "few": "%Ln знака",
-    "one": "%Ln знак",
-    "other": "%Ln знакова"
-  },
-  "%Ln characters left": {
-    "few": "Остала су %Ln знака",
-    "one": "Остао је %Ln знак",
-    "other": "Остало је %Ln знакова"
-  },
   "%Ln lessons": {
     "few": "%Ln лекције",
     "one": "%Ln лекција",
@@ -88,7 +78,6 @@
   "Common words": "Уобичајене речи",
   "Compact": "Збијено",
   "Could not listen for the portal file picker response.": "Није могуће слушати одговор портала за избор датотека.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R почни испочетка · Ctrl+N нови текст · F1 пречице",
   "Cursor movement:": "Кретање курсора:",
   "Cursor shape:": "Облик курсора:",
   "Custom text": "Прилагођени текст",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Свако слово са својом најбољом брзином и колико је близу циља. Кликните на слово да га прикажете на графикону испод.",
   "Eliminate noise to see the long-term trend.": "Уклоните шум да бисте видели дугорочни тренд.",
   "Emulate layout": "Емулирај распоред",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter следећи тест · Ctrl+R понови овај текст · F1 пречице",
   "Error sounds only": "Само звукови грешака",
   "Errors": "Грешке",
   "Every setting returns to its default. Your results are kept.": "Сва подешавања се враћају на подразумевана. Ваши резултати остају.",
@@ -147,6 +135,7 @@
   "Learning rate": "Брзина учења",
   "Lesson options": "Опције лекција",
   "Lessons": "Лекције",
+  "Letters": "Слова",
   "Line cursor": "Курсор линија",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Наведене су најдуже непрекидне серије лекција са тачношћу изнад задатог прага. Што је серија лекција дужа, то боље.",
   "Long words only": "Само дуге речи",
@@ -229,7 +218,6 @@
   "Start date": "Датум почетка",
   "Start the next typing test, after a report": "Покрени следећи тест куцања, после извештаја",
   "Start this text over": "Почни овај текст испочетка",
-  "Start typing to begin": "Почните да куцате да бисте започели",
   "Stop cursor on error": "Заустави курсор при грешци",
   "Symmetric": "Симетрично",
   "Syntax:": "Синтакса:",

@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: melhor %2, agora %3",
   "%1: no practice": "%1: sem prática",
   "%1: not yet measured": "%1: ainda não medido",
-  "%Ln characters": {
-    "one": "%Ln caractere",
-    "many": "%Ln de caracteres",
-    "other": "%Ln caracteres"
-  },
-  "%Ln characters left": {
-    "one": "%Ln caractere restante",
-    "many": "%Ln de caracteres restantes",
-    "other": "%Ln caracteres restantes"
-  },
   "%Ln lessons": {
     "one": "%Ln lição",
     "many": "%Ln de lições",
@@ -88,7 +78,6 @@
   "Common words": "Palavras comuns",
   "Compact": "Compacto",
   "Could not listen for the portal file picker response.": "Não foi possível aguardar a resposta do seletor de arquivos do portal.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R recomeçar · Ctrl+N novo texto · F1 atalhos",
   "Cursor movement:": "Movimento do cursor:",
   "Cursor shape:": "Formato do cursor:",
   "Custom text": "Texto personalizado",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Cada letra com sua melhor velocidade e o quanto ela está próxima da meta. Clique em uma letra para exibi-la no gráfico abaixo.",
   "Eliminate noise to see the long-term trend.": "Elimine o ruído para ver a tendência de longo prazo.",
   "Emulate layout": "Emular layout",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter próximo teste · Ctrl+R repetir este texto · F1 atalhos",
   "Error sounds only": "Somente sons de erro",
   "Errors": "Erros",
   "Every setting returns to its default. Your results are kept.": "Todas as configurações voltam ao padrão. Seus resultados são mantidos.",
@@ -147,6 +135,7 @@
   "Learning rate": "Taxa de aprendizado",
   "Lesson options": "Opções das lições",
   "Lessons": "Lições",
+  "Letters": "Letras",
   "Line cursor": "Cursor de linha",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Estão listadas as sequências contínuas mais longas de lições com precisão acima de um determinado limite. Quanto mais longa a sequência de lições, melhor.",
   "Long words only": "Somente palavras longas",
@@ -229,7 +218,6 @@
   "Start date": "Data de início",
   "Start the next typing test, after a report": "Iniciar o próximo teste de digitação, depois de um relatório",
   "Start this text over": "Recomeçar este texto",
-  "Start typing to begin": "Comece a digitar para iniciar",
   "Stop cursor on error": "Parar o cursor no erro",
   "Symmetric": "Simétrico",
   "Syntax:": "Sintaxe:",

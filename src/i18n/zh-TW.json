@@ -11,12 +11,6 @@
   "%1: best %2, now %3": "%1：最佳 %2，目前 %3",
   "%1: no practice": "%1：尚未練習",
   "%1: not yet measured": "%1：尚未測量",
-  "%Ln characters": {
-    "other": "%Ln 個字元"
-  },
-  "%Ln characters left": {
-    "other": "還剩 %Ln 個字元"
-  },
   "%Ln lessons": {
     "other": "%Ln 次課程"
   },
@@ -72,7 +66,6 @@
   "Common words": "常用單字",
   "Compact": "精簡",
   "Could not listen for the portal file picker response.": "無法監聽入口網站檔案選擇器的回應。",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R 重新開始 · Ctrl+N 新文字 · F1 快速鍵",
   "Cursor movement:": "游標移動：",
   "Cursor shape:": "游標形狀：",
   "Custom text": "自訂文字",
@@ -85,7 +78,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "每個字母的最佳速度及其與目標的接近程度。點擊字母可在下方繪製其圖表。",
   "Eliminate noise to see the long-term trend.": "消除雜訊以查看長期趨勢。",
   "Emulate layout": "模擬排版",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter 下一次測驗 · Ctrl+R 重複此文字 · F1 快速鍵",
   "Error sounds only": "僅錯誤音效",
   "Errors": "錯誤",
   "Every setting returns to its default. Your results are kept.": "所有設定將恢復為預設值。您的成績會保留。",
@@ -131,6 +123,7 @@
   "Learning rate": "學習速率",
   "Lesson options": "課程選項",
   "Lessons": "課程",
+  "Letters": "字母",
   "Line cursor": "直線游標",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "列出正確率高於指定門檻的最長連續課程序列。課程序列越長越好。",
   "Long words only": "僅長單字",
@@ -211,7 +204,6 @@
   "Start date": "開始日期",
   "Start the next typing test, after a report": "報告之後開始下一次打字測驗",
   "Start this text over": "重新開始此文字",
-  "Start typing to begin": "開始輸入即可開始",
   "Stop cursor on error": "出錯時停止游標",
   "Symmetric": "對稱",
   "Syntax:": "語法：",

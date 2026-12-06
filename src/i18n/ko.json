@@ -11,12 +11,6 @@
   "%1: best %2, now %3": "%1: 최고 %2, 현재 %3",
   "%1: no practice": "%1: 연습 없음",
   "%1: not yet measured": "%1: 아직 측정되지 않음",
-  "%Ln characters": {
-    "other": "%Ln 문자"
-  },
-  "%Ln characters left": {
-    "other": "%Ln 문자 남음"
-  },
   "%Ln lessons": {
     "other": "%Ln 레슨"
   },
@@ -72,7 +66,6 @@
   "Common words": "자주 쓰는 단어",
   "Compact": "간결하게",
   "Could not listen for the portal file picker response.": "포털 파일 선택기의 응답을 기다리지 못했습니다.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R 다시 시작 · Ctrl+N 새 텍스트 · F1 단축키",
   "Cursor movement:": "커서 이동:",
   "Cursor shape:": "커서 모양:",
   "Custom text": "사용자 지정 텍스트",
@@ -85,7 +78,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "각 글자의 최고 속도와 목표에 얼마나 가까운지를 보여 줍니다. 글자를 클릭하면 아래 차트에 표시됩니다.",
   "Eliminate noise to see the long-term trend.": "노이즈를 제거해 장기 추세를 확인하세요.",
   "Emulate layout": "레이아웃 에뮬레이션",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter 다음 테스트 · Ctrl+R 이 텍스트 반복 · F1 단축키",
   "Error sounds only": "오류 소리만",
   "Errors": "오류",
   "Every setting returns to its default. Your results are kept.": "모든 설정이 기본값으로 돌아갑니다. 결과는 유지됩니다.",
@@ -131,6 +123,7 @@
   "Learning rate": "학습률",
   "Lesson options": "레슨 옵션",
   "Lessons": "레슨",
+  "Letters": "글자",
   "Line cursor": "라인 커서",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "정확도가 지정한 기준을 넘은 레슨의 가장 긴 연속 기록입니다. 연속 기록이 길수록 좋습니다.",
   "Long words only": "긴 단어만",
@@ -211,7 +204,6 @@
   "Start date": "시작 날짜",
   "Start the next typing test, after a report": "리포트 이후 다음 타자 테스트 시작",
   "Start this text over": "이 텍스트 처음부터 다시 시작",
-  "Start typing to begin": "입력을 시작하세요",
   "Stop cursor on error": "오류 시 커서 정지",
   "Symmetric": "대칭",
   "Syntax:": "구문:",

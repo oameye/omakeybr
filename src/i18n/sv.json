@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: bäst %2, nu %3",
   "%1: no practice": "%1: ingen övning",
   "%1: not yet measured": "%1: inte mätt än",
-  "%Ln characters": {
-    "one": "%Ln tecken",
-    "other": "%Ln tecken"
-  },
-  "%Ln characters left": {
-    "one": "%Ln tecken kvar",
-    "other": "%Ln tecken kvar"
-  },
   "%Ln lessons": {
     "one": "%Ln lektion",
     "other": "%Ln lektioner"
@@ -80,7 +72,6 @@
   "Common words": "Vanliga ord",
   "Compact": "Kompakt",
   "Could not listen for the portal file picker response.": "Det gick inte att lyssna efter svar från portalens filväljare.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R börja om · Ctrl+N ny text · F1 genvägar",
   "Cursor movement:": "Markörrörelse:",
   "Cursor shape:": "Markörform:",
   "Custom text": "Egen text",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Varje bokstav med sin bästa hastighet och hur nära den ligger målet. Klicka på en bokstav för att visa den i diagrammet nedan.",
   "Eliminate noise to see the long-term trend.": "Ta bort bruset för att se den långsiktiga trenden.",
   "Emulate layout": "Emulera layout",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter nästa test · Ctrl+R upprepa den här texten · F1 genvägar",
   "Error sounds only": "Endast felljud",
   "Errors": "Fel",
   "Every setting returns to its default. Your results are kept.": "Alla inställningar återgår till standardvärdena. Dina resultat behålls.",
@@ -139,6 +129,7 @@
   "Learning rate": "Inlärningstakt",
   "Lesson options": "Lektionsalternativ",
   "Lessons": "Lektioner",
+  "Letters": "Bokstäver",
   "Line cursor": "Linjemarkör",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Här listas de längsta sammanhängande serierna av lektioner med noggrannhet över en given gräns. Ju längre serie, desto bättre.",
   "Long words only": "Endast långa ord",
@@ -220,7 +211,6 @@
   "Start date": "Startdatum",
   "Start the next typing test, after a report": "Starta nästa skrivtest efter en rapport",
   "Start this text over": "Börja om med den här texten",
-  "Start typing to begin": "Börja skriva för att starta",
   "Stop cursor on error": "Stoppa markören vid fel",
   "Symmetric": "Symmetrisk",
   "Syntax:": "Syntax:",

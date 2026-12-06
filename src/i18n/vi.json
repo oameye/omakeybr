@@ -11,12 +11,6 @@
   "%1: best %2, now %3": "%1: tốt nhất %2, hiện tại %3",
   "%1: no practice": "%1: chưa luyện tập",
   "%1: not yet measured": "%1: chưa đo",
-  "%Ln characters": {
-    "other": "%Ln ký tự"
-  },
-  "%Ln characters left": {
-    "other": "còn %Ln ký tự"
-  },
   "%Ln lessons": {
     "other": "%Ln bài học"
   },
@@ -72,7 +66,6 @@
   "Common words": "Từ thông dụng",
   "Compact": "Gọn",
   "Could not listen for the portal file picker response.": "Không thể lắng nghe phản hồi của bộ chọn tệp portal.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R bắt đầu lại · Ctrl+N văn bản mới · F1 phím tắt",
   "Cursor movement:": "Chuyển động con trỏ:",
   "Cursor shape:": "Hình dạng con trỏ:",
   "Custom text": "Văn bản tùy chỉnh",
@@ -85,7 +78,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Mỗi chữ cái với tốc độ tốt nhất và mức độ gần mục tiêu. Nhấp vào một chữ cái để vẽ biểu đồ bên dưới.",
   "Eliminate noise to see the long-term trend.": "Loại bỏ nhiễu để thấy xu hướng dài hạn.",
   "Emulate layout": "Giả lập bố cục",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter bài kiểm tra tiếp theo · Ctrl+R lặp lại văn bản này · F1 phím tắt",
   "Error sounds only": "Chỉ âm thanh lỗi",
   "Errors": "Lỗi",
   "Every setting returns to its default. Your results are kept.": "Mọi cài đặt trở về mặc định. Kết quả của bạn được giữ lại.",
@@ -131,6 +123,7 @@
   "Learning rate": "Tốc độ học",
   "Lesson options": "Tùy chọn bài học",
   "Lessons": "Bài học",
+  "Letters": "Chữ cái",
   "Line cursor": "Con trỏ gạch đứng",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Liệt kê các chuỗi bài học liên tiếp dài nhất có độ chính xác trên một ngưỡng nhất định. Chuỗi bài học càng dài càng tốt.",
   "Long words only": "Chỉ từ dài",
@@ -211,7 +204,6 @@
   "Start date": "Ngày bắt đầu",
   "Start the next typing test, after a report": "Bắt đầu bài kiểm tra gõ tiếp theo, sau khi có báo cáo",
   "Start this text over": "Bắt đầu lại văn bản này",
-  "Start typing to begin": "Bắt đầu gõ để bắt đầu",
   "Stop cursor on error": "Dừng con trỏ khi gõ sai",
   "Symmetric": "Đối xứng",
   "Syntax:": "Cú pháp:",

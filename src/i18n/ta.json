@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: சிறந்தது %2, இப்போது %3",
   "%1: no practice": "%1: பயிற்சி இல்லை",
   "%1: not yet measured": "%1: இன்னும் அளக்கப்படவில்லை",
-  "%Ln characters": {
-    "one": "%Ln எழுத்து",
-    "other": "%Ln எழுத்துகள்"
-  },
-  "%Ln characters left": {
-    "one": "%Ln எழுத்து மீதம்",
-    "other": "%Ln எழுத்துகள் மீதம்"
-  },
   "%Ln lessons": {
     "one": "%Ln பாடம்",
     "other": "%Ln பாடங்கள்"
@@ -80,7 +72,6 @@
   "Common words": "பொதுவான சொற்கள்",
   "Compact": "சுருக்கம்",
   "Could not listen for the portal file picker response.": "போர்ட்டல் கோப்புத் தேர்வியின் பதிலைக் கேட்க இயலவில்லை.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R மீண்டும் தொடங்கு · Ctrl+N புதிய உரை · F1 குறுக்குவழிகள்",
   "Cursor movement:": "சுட்டி இயக்கம்:",
   "Cursor shape:": "சுட்டி வடிவம்:",
   "Custom text": "தனிப்பயன் உரை",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "ஒவ்வொரு எழுத்தும் அதன் சிறந்த வேகத்துடனும் அது இலக்குக்கு எவ்வளவு அருகில் உள்ளது என்பதுடனும். கீழே வரைபடமாகப் பார்க்க ஒரு எழுத்தைக் கிளிக் செய்யுங்கள்.",
   "Eliminate noise to see the long-term trend.": "நீண்டகாலப் போக்கைக் காண இரைச்சலை நீக்குங்கள்.",
   "Emulate layout": "அமைப்பைப் பின்பற்று",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter அடுத்த சோதனை · Ctrl+R இந்த உரையை மீண்டும் · F1 குறுக்குவழிகள்",
   "Error sounds only": "பிழை ஒலிகள் மட்டும்",
   "Errors": "பிழைகள்",
   "Every setting returns to its default. Your results are kept.": "ஒவ்வொரு அமைப்பும் இயல்புநிலைக்குத் திரும்பும். உங்கள் முடிவுகள் வைக்கப்படும்.",
@@ -139,6 +129,7 @@
   "Learning rate": "கற்றல் வேகம்",
   "Lesson options": "பாட விருப்பங்கள்",
   "Lessons": "பாடங்கள்",
+  "Letters": "எழுத்துகள்",
   "Line cursor": "கோட்டுச் சுட்டி",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "குறிப்பிட்ட வரம்புக்கு மேல் துல்லியம் கொண்ட மிக நீண்ட தொடர்ச்சியான பாடத் தொடர்கள் பட்டியலிடப்பட்டுள்ளன. பாடத் தொடர் நீளமாக இருந்தால் சிறந்தது.",
   "Long words only": "நீளமான சொற்கள் மட்டும்",
@@ -220,7 +211,6 @@
   "Start date": "தொடக்கத் தேதி",
   "Start the next typing test, after a report": "அறிக்கைக்குப் பிறகு அடுத்த தட்டச்சுச் சோதனையைத் தொடங்கு",
   "Start this text over": "இந்த உரையை மீண்டும் தொடங்கு",
-  "Start typing to begin": "தொடங்க தட்டச்சு செய்யுங்கள்",
   "Stop cursor on error": "பிழையில் சுட்டியை நிறுத்து",
   "Symmetric": "சமச்சீர்",
   "Syntax:": "தொடரியல்:",

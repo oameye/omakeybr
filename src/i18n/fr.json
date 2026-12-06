@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1 : meilleur %2, actuel %3",
   "%1: no practice": "%1 : aucun entraînement",
   "%1: not yet measured": "%1 : pas encore mesuré",
-  "%Ln characters": {
-    "many": "%Ln de caractères",
-    "one": "%Ln caractère",
-    "other": "%Ln caractères"
-  },
-  "%Ln characters left": {
-    "many": "%Ln de caractères restants",
-    "one": "%Ln caractère restant",
-    "other": "%Ln caractères restants"
-  },
   "%Ln lessons": {
     "many": "%Ln de leçons",
     "one": "%Ln leçon",
@@ -88,7 +78,6 @@
   "Common words": "Mots Communs",
   "Compact": "Compact",
   "Could not listen for the portal file picker response.": "Impossible d’attendre la réponse du sélecteur de fichiers du portail.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R recommencer · Ctrl+N nouveau texte · F1 raccourcis",
   "Cursor movement:": "Mouvement du curseur:",
   "Cursor shape:": "Forme du curseur:",
   "Custom text": "Texte Personnalisé",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Chaque lettre avec sa meilleure vitesse et son écart par rapport à l’objectif. Cliquez sur une lettre pour l’afficher dans le graphique ci-dessous.",
   "Eliminate noise to see the long-term trend.": "Éliminez le bruit pour voir la tendance à long terme.",
   "Emulate layout": "Émuler la disposition",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Entrée test suivant · Ctrl+R répéter ce texte · F1 raccourcis",
   "Error sounds only": "Sons d’erreur uniquement",
   "Errors": "Erreurs",
   "Every setting returns to its default. Your results are kept.": "Chaque réglage revient à sa valeur par défaut. Vos résultats sont conservés.",
@@ -147,6 +135,7 @@
   "Learning rate": "Taux d’apprentissage",
   "Lesson options": "Options de leçons",
   "Lessons": "Exercices",
+  "Letters": "Lettres",
   "Line cursor": "Barre verticale",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Voici les plus longues séquences continues de leçons dont la précision dépasse un seuil donné. Plus la séquence est longue, mieux c’est.",
   "Long words only": "Mots longs uniquement",
@@ -229,7 +218,6 @@
   "Start date": "Date de début",
   "Start the next typing test, after a report": "Démarrer le test de frappe suivant, après un rapport",
   "Start this text over": "Recommencer ce texte",
-  "Start typing to begin": "Commencez à taper pour démarrer",
   "Stop cursor on error": "Arrêter le curseur lorsqu’une erreur se produit",
   "Symmetric": "Symétrique",
   "Syntax:": "Syntaxe:",

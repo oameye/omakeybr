@@ -11,18 +11,6 @@
   "%1: best %2, now %3": "%1: лучший %2, сейчас %3",
   "%1: no practice": "%1: нет практики",
   "%1: not yet measured": "%1: ещё не измерено",
-  "%Ln characters": {
-    "one": "%Ln символ",
-    "few": "%Ln символа",
-    "many": "%Ln символов",
-    "other": "%Ln символа"
-  },
-  "%Ln characters left": {
-    "one": "Остался %Ln символ",
-    "few": "Осталось %Ln символа",
-    "many": "Осталось %Ln символов",
-    "other": "Осталось %Ln символа"
-  },
   "%Ln lessons": {
     "one": "%Ln урок",
     "few": "%Ln урока",
@@ -96,7 +84,6 @@
   "Common words": "Распространённые слова",
   "Compact": "Компактный",
   "Could not listen for the portal file picker response.": "Не удалось дождаться ответа от окна выбора файла портала.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R заново · Ctrl+N новый текст · F1 горячие клавиши",
   "Cursor movement:": "Движение курсора:",
   "Cursor shape:": "Форма курсора:",
   "Custom text": "Свой текст",
@@ -109,7 +96,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Каждая буква с её лучшей скоростью и тем, насколько она близка к цели. Нажмите на букву, чтобы показать её на графике ниже.",
   "Eliminate noise to see the long-term trend.": "Уберите шум, чтобы увидеть долгосрочную тенденцию.",
   "Emulate layout": "Эмулировать раскладку",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter следующий тест · Ctrl+R повторить этот текст · F1 горячие клавиши",
   "Error sounds only": "Только звуки ошибок",
   "Errors": "Ошибки",
   "Every setting returns to its default. Your results are kept.": "Все настройки возвращаются к значениям по умолчанию. Ваши результаты сохраняются.",
@@ -155,6 +141,7 @@
   "Learning rate": "Скорость обучения",
   "Lesson options": "Параметры уроков",
   "Lessons": "Уроки",
+  "Letters": "Буквы",
   "Line cursor": "Курсор-линия",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Здесь перечислены самые длинные непрерывные серии уроков с точностью выше заданного порога. Чем длиннее серия уроков, тем лучше.",
   "Long words only": "Только длинные слова",
@@ -238,7 +225,6 @@
   "Start date": "Дата начала",
   "Start the next typing test, after a report": "Начать следующий тест печати после отчёта",
   "Start this text over": "Начать этот текст заново",
-  "Start typing to begin": "Начните печатать, чтобы приступить",
   "Stop cursor on error": "Останавливать курсор при ошибке",
   "Symmetric": "Симметричный",
   "Syntax:": "Синтаксис:",

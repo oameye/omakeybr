@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: parim %2, praegu %3",
   "%1: no practice": "%1: harjutamata",
   "%1: not yet measured": "%1: pole veel mõõdetud",
-  "%Ln characters": {
-    "one": "%Ln märk",
-    "other": "%Ln märki"
-  },
-  "%Ln characters left": {
-    "one": "%Ln märk jäänud",
-    "other": "%Ln märki jäänud"
-  },
   "%Ln lessons": {
     "one": "%Ln harjutus",
     "other": "%Ln harjutust"
@@ -80,7 +72,6 @@
   "Common words": "Üldised Sõnad",
   "Compact": "Kompaktne",
   "Could not listen for the portal file picker response.": "Portaali failivalija vastust ei õnnestunud oodata.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R alusta uuesti · Ctrl+N uus tekst · F1 kiirklahvid",
   "Cursor movement:": "Kursori liikumine:",
   "Cursor shape:": "Kursori kuju:",
   "Custom text": "Kohandatud Tekst",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Iga täht oma parima kiiruse ja sihist kauguse järgi. Klõpsa tähel, et seda allpool graafikul näha.",
   "Eliminate noise to see the long-term trend.": "Kõrvalda müra ja näe pikaajalist suundumust.",
   "Emulate layout": "Paigutuse imiteerimine",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter järgmine test · Ctrl+R korda seda teksti · F1 kiirklahvid",
   "Error sounds only": "Ainult veahääled",
   "Errors": "Vead",
   "Every setting returns to its default. Your results are kept.": "Iga säte läheb tagasi vaikeväärtusele. Sinu tulemused säilivad.",
@@ -139,6 +129,7 @@
   "Learning rate": "Õppimise trend",
   "Lesson options": "Harjutuste valikud",
   "Lessons": "Harutusi",
+  "Letters": "Tähed",
   "Line cursor": "Reakursor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Loetletud on pikimad katkematud harjutuste read, mille täpsus on üle antud läve. Mida pikem rida, seda parem.",
   "Long words only": "Ainult pikad sõnad",
@@ -220,7 +211,6 @@
   "Start date": "Algus kuupäev",
   "Start the next typing test, after a report": "Alusta järgmist tippimistesti pärast aruannet",
   "Start this text over": "Alusta seda teksti otsast peale",
-  "Start typing to begin": "Alustamiseks hakka tippima",
   "Stop cursor on error": "Sisestamise peatamine vea puhul",
   "Symmetric": "Sümmeetriline",
   "Syntax:": "Süntaks:",

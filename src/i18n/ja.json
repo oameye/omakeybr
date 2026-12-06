@@ -11,12 +11,6 @@
   "%1: best %2, now %3": "%1: 最高 %2、現在 %3",
   "%1: no practice": "%1: 練習なし",
   "%1: not yet measured": "%1: 未測定",
-  "%Ln characters": {
-    "other": "%Ln 文字"
-  },
-  "%Ln characters left": {
-    "other": "残り %Ln 文字"
-  },
   "%Ln lessons": {
     "other": "%Ln レッスン"
   },
@@ -72,7 +66,6 @@
   "Common words": "一般単語",
   "Compact": "コンパクト",
   "Could not listen for the portal file picker response.": "ポータルのファイル選択ダイアログの応答を待てませんでした。",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R やり直す · Ctrl+N 新しいテキスト · F1 ショートカット",
   "Cursor movement:": "カーソル移動:",
   "Cursor shape:": "カーソルの形:",
   "Custom text": "カスタムテキスト",
@@ -85,7 +78,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "各文字の最高速度と、目標にどれだけ近いか。文字をクリックすると下のグラフに表示されます。",
   "Eliminate noise to see the long-term trend.": "ノイズを排除して長期的な傾向を確認します。",
   "Emulate layout": "レイアウトをエミュレート",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter 次のテスト · Ctrl+R このテキストを繰り返す · F1 ショートカット",
   "Error sounds only": "エラー音のみ",
   "Errors": "エラー",
   "Every setting returns to its default. Your results are kept.": "すべての設定がデフォルトに戻ります。結果は保持されます。",
@@ -131,6 +123,7 @@
   "Learning rate": "学習率",
   "Lesson options": "レッスンの設定",
   "Lessons": "レッスン",
+  "Letters": "文字",
   "Line cursor": "ライン",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "精度が指定のしきい値を超えたレッスンの最長連続記録を表示します。長いほど良い結果です。",
   "Long words only": "長い単語のみ",
@@ -211,7 +204,6 @@
   "Start date": "開始日",
   "Start the next typing test, after a report": "レポートの後、次のタイピングテストを開始",
   "Start this text over": "このテキストを最初からやり直す",
-  "Start typing to begin": "入力を始めてください",
   "Stop cursor on error": "ミスタイプ時にカーソルを止める",
   "Symmetric": "対称",
   "Syntax:": "構文:",

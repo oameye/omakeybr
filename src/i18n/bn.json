@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: সেরা %2, এখন %3",
   "%1: no practice": "%1: অনুশীলন নেই",
   "%1: not yet measured": "%1: এখনও মাপা হয়নি",
-  "%Ln characters": {
-    "one": "%Ln অক্ষর",
-    "other": "%Ln অক্ষর"
-  },
-  "%Ln characters left": {
-    "one": "%Ln অক্ষর বাকি",
-    "other": "%Ln অক্ষর বাকি"
-  },
   "%Ln lessons": {
     "one": "%Ln পাঠ",
     "other": "%Ln পাঠ"
@@ -80,7 +72,6 @@
   "Common words": "সাধারণ শব্দসমূহ",
   "Compact": "সংক্ষিপ্ত",
   "Could not listen for the portal file picker response.": "পোর্টাল ফাইল পিকারের সাড়ার অপেক্ষা করা যায়নি।",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R আবার শুরু · Ctrl+N নতুন লেখা · F1 শর্টকাট",
   "Cursor movement:": "কার্সার নড়াচড়া:",
   "Cursor shape:": "কার্সার আকৃতি:",
   "Custom text": "কাস্টম টেক্সট",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "প্রতিটি অক্ষর তার সেরা গতি এবং লক্ষ্যের কতটা কাছে তা সহ। নিচে চার্টে দেখতে একটি অক্ষরে ক্লিক করুন।",
   "Eliminate noise to see the long-term trend.": "দীর্ঘমেয়াদী প্রবণতা দেখতে শব্দ দূষণ বাদ দিন।",
   "Emulate layout": "লেআউট অনুকরণ করুন",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter পরবর্তী পরীক্ষা · Ctrl+R এই লেখা আবার · F1 শর্টকাট",
   "Error sounds only": "শুধুমাত্র ত্রুটি শব্দ",
   "Errors": "ত্রুটি",
   "Every setting returns to its default. Your results are kept.": "প্রতিটি সেটিং ডিফল্টে ফিরে যায়। আপনার ফলাফল রাখা হয়।",
@@ -139,6 +129,7 @@
   "Learning rate": "শেখার হার",
   "Lesson options": "পাঠ্য বিকল্প",
   "Lessons": "পাঠ",
+  "Letters": "অক্ষর",
   "Line cursor": "লাইন কার্সার",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "একটি নির্দিষ্ট সীমার ওপরে নির্ভুলতাসহ পাঠের দীর্ঘতম টানা ধারাগুলো তালিকাভুক্ত। ধারা যত দীর্ঘ, তত ভালো।",
   "Long words only": "শুধুমাত্র দীর্ঘ শব্দ",
@@ -220,7 +211,6 @@
   "Start date": "শুরুর তারিখ",
   "Start the next typing test, after a report": "রিপোর্টের পর পরবর্তী টাইপিং পরীক্ষা শুরু করুন",
   "Start this text over": "এই লেখা নতুন করে শুরু করুন",
-  "Start typing to begin": "শুরু করতে টাইপ করুন",
   "Stop cursor on error": "ত্রুটিতে কার্সার থামান",
   "Symmetric": "প্রতিসম",
   "Syntax:": "সিনট্যাক্স:",

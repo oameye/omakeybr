@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: najbolje %2, sada %3",
   "%1: no practice": "%1: nema vježbe",
   "%1: not yet measured": "%1: još nije izmjereno",
-  "%Ln characters": {
-    "few": "%Ln znaka",
-    "one": "%Ln znak",
-    "other": "%Ln znakova"
-  },
-  "%Ln characters left": {
-    "few": "preostala su %Ln znaka",
-    "one": "preostao je %Ln znak",
-    "other": "preostalo je %Ln znakova"
-  },
   "%Ln lessons": {
     "few": "%Ln lekcije",
     "one": "%Ln lekcija",
@@ -88,7 +78,6 @@
   "Common words": "Uobičajene riječi",
   "Compact": "Kompaktno",
   "Could not listen for the portal file picker response.": "Nije moguće slušati odgovor portalnog birača datoteka.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R ponovni početak · Ctrl+N novi tekst · F1 prečaci",
   "Cursor movement:": "Pomicanje pokazivača:",
   "Cursor shape:": "Oblik pokazivača:",
   "Custom text": "Prilagođeni tekst",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Svako slovo s najboljom brzinom i koliko je blizu cilju. Kliknite slovo da ga prikažete na grafikonu ispod.",
   "Eliminate noise to see the long-term trend.": "Uklonite buku kako biste vidjeli dugoročni trend.",
   "Emulate layout": "Oponašaj izgled",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter sljedeći test · Ctrl+R ponovi ovaj tekst · F1 prečaci",
   "Error sounds only": "Samo zvukovi pogreške",
   "Errors": "Greške",
   "Every setting returns to its default. Your results are kept.": "Svaka postavka vraća se na zadanu vrijednost. Vaši rezultati ostaju sačuvani.",
@@ -147,6 +135,7 @@
   "Learning rate": "Stopa učenja",
   "Lesson options": "Mogućnosti lekcije",
   "Lessons": "Lekcije",
+  "Letters": "Slova",
   "Line cursor": "Pokazivač retka",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Navedeni su najdulji neprekinuti nizovi lekcija s točnošću iznad zadanog praga. Što je niz dulji, to bolje.",
   "Long words only": "Samo duge riječi",
@@ -229,7 +218,6 @@
   "Start date": "Datum početka",
   "Start the next typing test, after a report": "Pokreni sljedeći test tipkanja, nakon izvješća",
   "Start this text over": "Počni ovaj tekst ispočetka",
-  "Start typing to begin": "Počnite tipkati za početak",
   "Stop cursor on error": "Zaustavi pokazivač na pogrešku",
   "Symmetric": "Simetrično",
   "Syntax:": "Sintaksa:",

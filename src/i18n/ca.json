@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: millor %2, ara %3",
   "%1: no practice": "%1: sense pràctica",
   "%1: not yet measured": "%1: encara sense mesurar",
-  "%Ln characters": {
-    "many": "%Ln de caràcters",
-    "one": "%Ln caràcter",
-    "other": "%Ln caràcters"
-  },
-  "%Ln characters left": {
-    "many": "%Ln de caràcters restants",
-    "one": "%Ln caràcter restant",
-    "other": "%Ln caràcters restants"
-  },
   "%Ln lessons": {
     "many": "%Ln de lliçons",
     "one": "%Ln lliçó",
@@ -88,7 +78,6 @@
   "Common words": "Paraules comunes",
   "Compact": "Compacte",
   "Could not listen for the portal file picker response.": "No s’ha pogut esperar la resposta del selector de fitxers del portal.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R torna a començar · Ctrl+N text nou · F1 dreceres",
   "Cursor movement:": "Moviment del cursor:",
   "Cursor shape:": "Forma del cursor:",
   "Custom text": "Text personalitzat",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Cada lletra amb la seva millor velocitat i com de a prop és de l’objectiu. Fes clic en una lletra per veure-la al gràfic de sota.",
   "Eliminate noise to see the long-term trend.": "Elimina el soroll per veure la tendència a llarg termini.",
   "Emulate layout": "Emular disposició",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter prova següent · Ctrl+R repeteix aquest text · F1 dreceres",
   "Error sounds only": "Només sons d’error",
   "Errors": "Errors",
   "Every setting returns to its default. Your results are kept.": "Cada opció torna al valor per defecte. Es conserven els teus resultats.",
@@ -147,6 +135,7 @@
   "Learning rate": "Índex d’aprenentatge",
   "Lesson options": "Opcions de la lliçó",
   "Lessons": "Lliçons",
+  "Letters": "Lletres",
   "Line cursor": "Cursor línia",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Es llisten les seqüències contínues de lliçons més llargues amb una precisió per sobre d’un llindar. Com més llarga la seqüència, millor.",
   "Long words only": "Només paraules llargues",
@@ -229,7 +218,6 @@
   "Start date": "Data de començament",
   "Start the next typing test, after a report": "Comença la prova d’escriptura següent, després d’un informe",
   "Start this text over": "Comença aquest text de nou",
-  "Start typing to begin": "Comença a escriure per començar",
   "Stop cursor on error": "Para el cursor en l’error",
   "Symmetric": "Simètric",
   "Syntax:": "Sintaxis:",

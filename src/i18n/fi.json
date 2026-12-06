@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: paras %2, nyt %3",
   "%1: no practice": "%1: ei harjoitusta",
   "%1: not yet measured": "%1: ei vielä mitattu",
-  "%Ln characters": {
-    "one": "%Ln merkki",
-    "other": "%Ln merkkiä"
-  },
-  "%Ln characters left": {
-    "one": "%Ln merkki jäljellä",
-    "other": "%Ln merkkiä jäljellä"
-  },
   "%Ln lessons": {
     "one": "%Ln harjoitus",
     "other": "%Ln harjoitusta"
@@ -80,7 +72,6 @@
   "Common words": "Yleiset sanat",
   "Compact": "Tiivis",
   "Could not listen for the portal file picker response.": "Portaalin tiedostonvalitsimen vastausta ei voitu odottaa.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R aloita alusta · Ctrl+N uusi teksti · F1 pikanäppäimet",
   "Cursor movement:": "Osoittimen liike:",
   "Cursor shape:": "Osoittimen muoto:",
   "Custom text": "Mukautettu teksti",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Jokainen kirjain parhaalla nopeudellaan ja sillä, kuinka lähellä tavoitetta se on. Napsauta kirjainta nähdäksesi sen alla olevassa kaaviossa.",
   "Eliminate noise to see the long-term trend.": "Poista kohina nähdäksesi pitkän aikavälin trendin.",
   "Emulate layout": "Emuloi asettelua",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter seuraava testi · Ctrl+R toista tämä teksti · F1 pikanäppäimet",
   "Error sounds only": "Vain virheäänet",
   "Errors": "Virheet",
   "Every setting returns to its default. Your results are kept.": "Jokainen asetus palautuu oletukseen. Tuloksesi säilyvät.",
@@ -139,6 +129,7 @@
   "Learning rate": "Oppimisnopeus",
   "Lesson options": "Harjoitusvalinnat",
   "Lessons": "Harjoitukset",
+  "Letters": "Kirjaimet",
   "Line cursor": "Viivaosoitin",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Luettelossa ovat pisimmät yhtäjaksoiset harjoitusjaksot, joiden tarkkuus on tietyn rajan yläpuolella. Mitä pidempi jakso, sitä parempi.",
   "Long words only": "Vain pitkiä sanoja",
@@ -220,7 +211,6 @@
   "Start date": "Aloituspäivä",
   "Start the next typing test, after a report": "Aloita seuraava kirjoitustesti raportin jälkeen",
   "Start this text over": "Aloita tämä teksti alusta",
-  "Start typing to begin": "Aloita kirjoittamalla",
   "Stop cursor on error": "Pysäytä osoitin virheen kohdalla",
   "Symmetric": "Symmetrinen",
   "Syntax:": "Syntaksi:",

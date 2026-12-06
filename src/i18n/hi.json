@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: सर्वश्रेष्ठ %2, अभी %3",
   "%1: no practice": "%1: कोई अभ्यास नहीं",
   "%1: not yet measured": "%1: अभी तक मापा नहीं गया",
-  "%Ln characters": {
-    "one": "%Ln वर्ण",
-    "other": "%Ln वर्ण"
-  },
-  "%Ln characters left": {
-    "one": "%Ln वर्ण शेष",
-    "other": "%Ln वर्ण शेष"
-  },
   "%Ln lessons": {
     "one": "%Ln पाठ",
     "other": "%Ln पाठ"
@@ -80,7 +72,6 @@
   "Common words": "सामान्य शब्द",
   "Compact": "संक्षिप्त",
   "Could not listen for the portal file picker response.": "पोर्टल फ़ाइल चयनकर्ता की प्रतिक्रिया सुनी नहीं जा सकी।",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R फिर से शुरू · Ctrl+N नया पाठ · F1 शॉर्टकट",
   "Cursor movement:": "कर्सर की गति:",
   "Cursor shape:": "कर्सर का आकार:",
   "Custom text": "कस्टम पाठ",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "हर अक्षर अपनी सर्वश्रेष्ठ गति के साथ और वह लक्ष्य के कितना करीब है। किसी अक्षर पर क्लिक करके उसे नीचे चार्ट में देखें।",
   "Eliminate noise to see the long-term trend.": "लंबी अवधि का रुझान देखने के लिए शोर हटाएँ।",
   "Emulate layout": "लेआउट का अनुकरण",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter अगला परीक्षण · Ctrl+R यही पाठ दोहराएँ · F1 शॉर्टकट",
   "Error sounds only": "केवल त्रुटि की ध्वनियाँ",
   "Errors": "त्रुटियाँ",
   "Every setting returns to its default. Your results are kept.": "हर सेटिंग अपने डिफ़ॉल्ट पर लौट आती है। आपके परिणाम सुरक्षित रहते हैं।",
@@ -139,6 +129,7 @@
   "Learning rate": "सीखने की दर",
   "Lesson options": "पाठ विकल्प",
   "Lessons": "पाठ",
+  "Letters": "अक्षर",
   "Line cursor": "रेखा कर्सर",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "दी गई सीमा से ऊपर सटीकता वाले पाठों के सबसे लंबे लगातार क्रम सूचीबद्ध हैं। क्रम जितना लंबा, उतना बेहतर।",
   "Long words only": "केवल लंबे शब्द",
@@ -220,7 +211,6 @@
   "Start date": "प्रारंभ तिथि",
   "Start the next typing test, after a report": "रिपोर्ट के बाद अगला टाइपिंग परीक्षण शुरू करें",
   "Start this text over": "इस पाठ को फिर से शुरू करें",
-  "Start typing to begin": "शुरू करने के लिए टाइप करना शुरू करें",
   "Stop cursor on error": "त्रुटि पर कर्सर रोकें",
   "Symmetric": "सममित",
   "Syntax:": "सिंटैक्स:",

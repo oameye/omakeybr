@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: καλύτερο %2, τώρα %3",
   "%1: no practice": "%1: χωρίς εξάσκηση",
   "%1: not yet measured": "%1: δεν έχει μετρηθεί ακόμη",
-  "%Ln characters": {
-    "one": "%Ln χαρακτήρας",
-    "other": "%Ln χαρακτήρες"
-  },
-  "%Ln characters left": {
-    "one": "απομένει %Ln χαρακτήρας",
-    "other": "απομένουν %Ln χαρακτήρες"
-  },
   "%Ln lessons": {
     "one": "%Ln μάθημα",
     "other": "%Ln μαθήματα"
@@ -80,7 +72,6 @@
   "Common words": "Κοινές Λέξεις",
   "Compact": "Συμπαγές",
   "Could not listen for the portal file picker response.": "Δεν ήταν δυνατή η αναμονή για την απάντηση του επιλογέα αρχείων της πύλης.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R επανεκκίνηση · Ctrl+N νέο κείμενο · F1 συντομεύσεις",
   "Cursor movement:": "Κίνηση δρομέα:",
   "Cursor shape:": "Σχήμα δρομέα:",
   "Custom text": "Προσαρμοσμένο Κείμενο",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Κάθε γράμμα με την καλύτερη ταχύτητά του και πόσο κοντά είναι στον στόχο. Κάντε κλικ σε ένα γράμμα για να το δείτε στο γράφημα παρακάτω.",
   "Eliminate noise to see the long-term trend.": "Εξαλείψτε το θόρυβο για να δείτε τη μακροπρόθεσμη τάση.",
   "Emulate layout": "Εξομοίωση διάταξης",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter επόμενο τεστ · Ctrl+R επανάληψη αυτού του κειμένου · F1 συντομεύσεις",
   "Error sounds only": "Μόνο Ήχοι Λάθους",
   "Errors": "Σφάλματα",
   "Every setting returns to its default. Your results are kept.": "Κάθε ρύθμιση επιστρέφει στην προεπιλογή της. Τα αποτελέσματά σας διατηρούνται.",
@@ -139,6 +129,7 @@
   "Learning rate": "Ποσοστό μάθησης",
   "Lesson options": "Επιλογές μαθήματος",
   "Lessons": "Μαθήματα",
+  "Letters": "Γράμματα",
   "Line cursor": "Δρομέας γραμμή",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Παρατίθενται οι μεγαλύτερες συνεχόμενες ακολουθίες μαθημάτων με ακρίβεια πάνω από ένα όριο. Όσο μεγαλύτερη η ακολουθία, τόσο το καλύτερο.",
   "Long words only": "Μόνο μεγάλα λόγια",
@@ -220,7 +211,6 @@
   "Start date": "Ημερομηνία έναρξης",
   "Start the next typing test, after a report": "Έναρξη του επόμενου τεστ πληκτρολόγησης, μετά από αναφορά",
   "Start this text over": "Επανεκκίνηση αυτού του κειμένου",
-  "Start typing to begin": "Ξεκινήστε να πληκτρολογείτε",
   "Stop cursor on error": "Διακοπή δρομέα σε σφάλμα",
   "Symmetric": "Συμμετρική",
   "Syntax:": "Σύνταξη:",

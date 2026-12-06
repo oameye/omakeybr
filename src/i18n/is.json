@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: best %2, núna %3",
   "%1: no practice": "%1: engin æfing",
   "%1: not yet measured": "%1: ekki mælt enn",
-  "%Ln characters": {
-    "one": "%Ln stafur",
-    "other": "%Ln stafir"
-  },
-  "%Ln characters left": {
-    "one": "%Ln stafur eftir",
-    "other": "%Ln stafir eftir"
-  },
   "%Ln lessons": {
     "one": "%Ln kennsla",
     "other": "%Ln kennslur"
@@ -80,7 +72,6 @@
   "Common words": "Algeng orð",
   "Compact": "Þétt",
   "Could not listen for the portal file picker response.": "Ekki tókst að bíða eftir svari skráavalsins í gáttinni.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R byrja upp á nýtt · Ctrl+N nýr texti · F1 flýtilyklar",
   "Cursor movement:": "Hreyfing bendils:",
   "Cursor shape:": "Lögun bendils:",
   "Custom text": "Sérsniðinn texti",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Hver bókstafur með besta hraða sínum og hve nálægt markinu hann er. Smelltu á bókstaf til að sýna hann á ritinu fyrir neðan.",
   "Eliminate noise to see the long-term trend.": "Fjarlægðu suð til að sjá langtímaþróun.",
   "Emulate layout": "Líkja eftir uppsetningu",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter næsta próf · Ctrl+R endurtaka þennan texta · F1 flýtilyklar",
   "Error sounds only": "Aðeins villuhljóð",
   "Errors": "Villur",
   "Every setting returns to its default. Your results are kept.": "Hver stilling fer aftur í sjálfgefið gildi. Niðurstöður þínar haldast.",
@@ -139,6 +129,7 @@
   "Learning rate": "Námshraði",
   "Lesson options": "Valkostir kennslu",
   "Lessons": "Kennslur",
+  "Letters": "Bókstafir",
   "Line cursor": "Línubendill",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Hér eru lengstu samfelldu raðir kennslna með nákvæmni yfir tilteknum mörkum. Því lengri sem röðin er, því betra.",
   "Long words only": "Aðeins löng orð",
@@ -220,7 +211,6 @@
   "Start date": "Upphafsdagsetning",
   "Start the next typing test, after a report": "Hefja næsta innsláttarpróf, eftir skýrslu",
   "Start this text over": "Byrja þennan texta upp á nýtt",
-  "Start typing to begin": "Byrjaðu að slá til að hefja",
   "Stop cursor on error": "Stöðva bendil við villu",
   "Symmetric": "Samhverft",
   "Syntax:": "Setningafræði:",

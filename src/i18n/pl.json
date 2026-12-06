@@ -11,18 +11,6 @@
   "%1: best %2, now %3": "%1: najlepszy %2, teraz %3",
   "%1: no practice": "%1: brak ćwiczeń",
   "%1: not yet measured": "%1: jeszcze nie zmierzono",
-  "%Ln characters": {
-    "one": "%Ln znak",
-    "few": "%Ln znaki",
-    "many": "%Ln znaków",
-    "other": "%Ln znaków"
-  },
-  "%Ln characters left": {
-    "one": "Pozostał %Ln znak",
-    "few": "Pozostały %Ln znaki",
-    "many": "Pozostało %Ln znaków",
-    "other": "Pozostało %Ln znaków"
-  },
   "%Ln lessons": {
     "one": "%Ln lekcja",
     "few": "%Ln lekcje",
@@ -96,7 +84,6 @@
   "Common words": "Popularne słowa",
   "Compact": "Kompaktowy",
   "Could not listen for the portal file picker response.": "Nie udało się nasłuchiwać odpowiedzi okna wyboru plików portalu.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R od nowa · Ctrl+N nowy tekst · F1 skróty",
   "Cursor movement:": "Ruch kursora:",
   "Cursor shape:": "Kształt kursora:",
   "Custom text": "Własny tekst",
@@ -109,7 +96,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Każda litera z najlepszą prędkością i informacją, jak blisko jest ona celu. Kliknij literę, aby pokazać ją na wykresie poniżej.",
   "Eliminate noise to see the long-term trend.": "Usuń szum, aby zobaczyć długoterminowy trend.",
   "Emulate layout": "Emuluj układ",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter następny test · Ctrl+R powtórz ten tekst · F1 skróty",
   "Error sounds only": "Tylko dźwięki błędów",
   "Errors": "Błędy",
   "Every setting returns to its default. Your results are kept.": "Każde ustawienie wraca do wartości domyślnej. Twoje wyniki zostają zachowane.",
@@ -155,6 +141,7 @@
   "Learning rate": "Tempo nauki",
   "Lesson options": "Opcje lekcji",
   "Lessons": "Lekcje",
+  "Letters": "Litery",
   "Line cursor": "Kursor liniowy",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Poniżej znajdują się najdłuższe ciągłe serie lekcji z dokładnością powyżej danego progu. Im dłuższa seria lekcji, tym lepiej.",
   "Long words only": "Tylko długie słowa",
@@ -238,7 +225,6 @@
   "Start date": "Data rozpoczęcia",
   "Start the next typing test, after a report": "Rozpocznij następny test pisania po raporcie",
   "Start this text over": "Zacznij ten tekst od nowa",
-  "Start typing to begin": "Zacznij pisać, aby rozpocząć",
   "Stop cursor on error": "Zatrzymaj kursor przy błędzie",
   "Symmetric": "Symetryczny",
   "Syntax:": "Składnia:",

@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: bedst %2, nu %3",
   "%1: no practice": "%1: ingen træning",
   "%1: not yet measured": "%1: endnu ikke målt",
-  "%Ln characters": {
-    "one": "%Ln tegn",
-    "other": "%Ln tegn"
-  },
-  "%Ln characters left": {
-    "one": "%Ln tegn tilbage",
-    "other": "%Ln tegn tilbage"
-  },
   "%Ln lessons": {
     "one": "%Ln lektion",
     "other": "%Ln lektioner"
@@ -80,7 +72,6 @@
   "Common words": "Almindelige ord",
   "Compact": "Kompakt",
   "Could not listen for the portal file picker response.": "Kunne ikke lytte efter svar fra portalens filvælger.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R forfra · Ctrl+N ny tekst · F1 genveje",
   "Cursor movement:": "Markørens bevægelse:",
   "Cursor shape:": "Markørens form:",
   "Custom text": "Egen tekst",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Hvert bogstav med dets bedste hastighed og hvor tæt den er på målet. Klik på et bogstav for at se det i diagrammet nedenfor.",
   "Eliminate noise to see the long-term trend.": "Fjern støj for at se den langsigtede tendens.",
   "Emulate layout": "Emuler layout",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter næste test · Ctrl+R samme tekst igen · F1 genveje",
   "Error sounds only": "Kun fejllyde",
   "Errors": "Fejl",
   "Every setting returns to its default. Your results are kept.": "Alle indstillinger vender tilbage til standardværdien. Dine resultater bevares.",
@@ -139,6 +129,7 @@
   "Learning rate": "Læringshastighed",
   "Lesson options": "Indstillinger for lektioner",
   "Lessons": "Lektioner",
+  "Letters": "Bogstaver",
   "Line cursor": "Linjemarkør",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Her står de længste sammenhængende rækker af lektioner med nøjagtighed over en given grænse. Jo længere række, jo bedre.",
   "Long words only": "Kun lange ord",
@@ -220,7 +211,6 @@
   "Start date": "Startdato",
   "Start the next typing test, after a report": "Start næste skrivetest efter en rapport",
   "Start this text over": "Start teksten forfra",
-  "Start typing to begin": "Begynd at skrive for at starte",
   "Stop cursor on error": "Stands markøren ved fejl",
   "Symmetric": "Symmetrisk",
   "Syntax:": "Syntaks:",

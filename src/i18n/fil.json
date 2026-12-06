@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: pinakamahusay %2, ngayon %3",
   "%1: no practice": "%1: walang pagsasanay",
   "%1: not yet measured": "%1: hindi pa nasusukat",
-  "%Ln characters": {
-    "one": "%Ln karakter",
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "one": "%Ln karakter ang natitira",
-    "other": "%Ln karakter ang natitira"
-  },
   "%Ln lessons": {
     "one": "%Ln aralin",
     "other": "%Ln aralin"
@@ -80,7 +72,6 @@
   "Common words": "Mga karaniwang salita",
   "Compact": "Siksik",
   "Could not listen for the portal file picker response.": "Hindi nahintay ang tugon ng portal file picker.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R ulitin mula simula · Ctrl+N bagong teksto · F1 mga shortcut",
   "Cursor movement:": "Galaw ng cursor:",
   "Cursor shape:": "Hugis ng cursor:",
   "Custom text": "Sariling teksto",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Bawat titik kasama ang pinakamabilis nitong bilis at kung gaano ito kalapit sa target. I-click ang titik para ipakita ito sa tsart sa ibaba.",
   "Eliminate noise to see the long-term trend.": "Alisin ang ingay para makita ang pangmatagalang trend.",
   "Emulate layout": "I-emulate ang layout",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter susunod na pagsubok · Ctrl+R ulitin ang tekstong ito · F1 mga shortcut",
   "Error sounds only": "Mga tunog ng error lang",
   "Errors": "Mga error",
   "Every setting returns to its default. Your results are kept.": "Bumabalik sa default ang bawat setting. Pinananatili ang iyong mga resulta.",
@@ -139,6 +129,7 @@
   "Learning rate": "Learning rate",
   "Lesson options": "Mga opsyon ng aralin",
   "Lessons": "Mga aralin",
+  "Letters": "Mga titik",
   "Line cursor": "Line na cursor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Nakalista ang pinakamahabang tuloy-tuloy na sunod-sunod na aralin na may katumpakang higit sa isang threshold. Mas mahaba, mas mabuti.",
   "Long words only": "Mahahabang salita lang",
@@ -220,7 +211,6 @@
   "Start date": "Petsa ng simula",
   "Start the next typing test, after a report": "Simulan ang susunod na pagsubok sa pagta-type, pagkatapos ng ulat",
   "Start this text over": "Simulan muli ang tekstong ito",
-  "Start typing to begin": "Magsimulang mag-type para magsimula",
   "Stop cursor on error": "Ihinto ang cursor kapag may error",
   "Symmetric": "Simetriko",
   "Syntax:": "Syntax:",

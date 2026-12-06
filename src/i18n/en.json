@@ -13,14 +13,6 @@
   "%1: best %2, now %3": "%1: best %2, now %3",
   "%1: no practice": "%1: no practice",
   "%1: not yet measured": "%1: not yet measured",
-  "%Ln characters": {
-    "one": "%Ln character",
-    "other": "%Ln characters"
-  },
-  "%Ln characters left": {
-    "one": "%Ln character left",
-    "other": "%Ln characters left"
-  },
   "%Ln lessons": {
     "one": "%Ln lessons",
     "other": "%Ln lessons"
@@ -85,7 +77,6 @@
   "Common words": "Common words",
   "Compact": "Compact",
   "Could not listen for the portal file picker response.": "Could not listen for the portal file picker response.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R start over · Ctrl+N new text · F1 shortcuts",
   "Current key": "Current key",
   "Cursor movement:": "Cursor movement:",
   "Cursor shape:": "Cursor shape:",
@@ -99,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.",
   "Eliminate noise to see the long-term trend.": "Eliminate noise to see the long-term trend.",
   "Emulate layout": "Emulate layout",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter next test · Ctrl+R repeat this text · F1 shortcuts",
   "Error sounds only": "Error sounds only",
   "Errors": "Errors",
   "Every setting returns to its default. Your results are kept.": "Every setting returns to its default. Your results are kept.",
@@ -139,6 +129,7 @@
   "Keyboard": "Keyboard",
   "Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys).": "Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys).",
   "Keyboard hardware emulates layout": "Keyboard hardware emulates layout",
+  "Language": "Language",
   "Language:": "Language:",
   "Last lesson without a mistake.": "Last lesson without a mistake.",
   "Last speed": "Last speed",
@@ -235,13 +226,13 @@
   "Start over": "Start over",
   "Start the next typing test, after a report": "Start the next typing test, after a report",
   "Start this text over": "Start this text over",
-  "Start typing to begin": "Start typing to begin",
   "Statistics for Today": "Statistics for Today",
   "Stop cursor on error": "Stop cursor on error",
   "Symmetric": "Symmetric",
   "Syntax:": "Syntax:",
   "Target typing speed:": "Target typing speed:",
   "Text appearance": "Text appearance",
+  "Text source": "Text source",
   "The XDG desktop portal file chooser is not available.": "The XDG desktop portal file chooser is not available.",
   "The book %1 is missing from this build.": "The book %1 is missing from this build.",
   "The file holds no results.": "The file holds no results.",

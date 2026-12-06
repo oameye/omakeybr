@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: най-добро %2, сега %3",
   "%1: no practice": "%1: без упражнения",
   "%1: not yet measured": "%1: още не е измерено",
-  "%Ln characters": {
-    "one": "%Ln знак",
-    "other": "%Ln знака"
-  },
-  "%Ln characters left": {
-    "one": "остава %Ln знак",
-    "other": "остават %Ln знака"
-  },
   "%Ln lessons": {
     "one": "%Ln урок",
     "other": "%Ln урока"
@@ -80,7 +72,6 @@
   "Common words": "Често срещани думи",
   "Compact": "Компактна",
   "Could not listen for the portal file picker response.": "Не можа да се изчака отговорът на диалога за файлове на портала.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R отначало · Ctrl+N нов текст · F1 клавишни комбинации",
   "Cursor movement:": "Движение на курсора:",
   "Cursor shape:": "Форма на курсора:",
   "Custom text": "Персонализиран текст",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Всяка буква с най-добрата си скорост и колко е близо до целта. Щракнете върху буква, за да я видите в графиката отдолу.",
   "Eliminate noise to see the long-term trend.": "Елиминирайте шума, за да видите дългосрочната тенденция.",
   "Emulate layout": "Емулирай подредба",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter следващ тест · Ctrl+R повтори този текст · F1 клавишни комбинации",
   "Error sounds only": "Само звуци за грешки",
   "Errors": "Грешки",
   "Every setting returns to its default. Your results are kept.": "Всяка настройка се връща към стойността си по подразбиране. Резултатите ви се запазват.",
@@ -139,6 +129,7 @@
   "Learning rate": "Скорост на учене",
   "Lesson options": "Опции за урок",
   "Lessons": "Уроци",
+  "Letters": "Букви",
   "Line cursor": "Линеен курсор",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Изброени са най-дългите непрекъснати поредици от уроци с точност над зададен праг. Колкото по-дълга е поредицата, толкова по-добре.",
   "Long words only": "Само дълги думи",
@@ -220,7 +211,6 @@
   "Start date": "Начална дата",
   "Start the next typing test, after a report": "Започни следващия тест за писане след отчета",
   "Start this text over": "Започни този текст отначало",
-  "Start typing to begin": "Започнете да пишете, за да почнете",
   "Stop cursor on error": "Спрете курсора при грешка",
   "Symmetric": "Симетрична",
   "Syntax:": "Синтаксис:",

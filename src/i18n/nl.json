@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: beste %2, nu %3",
   "%1: no practice": "%1: niet geoefend",
   "%1: not yet measured": "%1: nog niet gemeten",
-  "%Ln characters": {
-    "one": "%Ln teken",
-    "other": "%Ln tekens"
-  },
-  "%Ln characters left": {
-    "one": "%Ln teken over",
-    "other": "%Ln tekens over"
-  },
   "%Ln lessons": {
     "one": "%Ln les",
     "other": "%Ln lessen"
@@ -80,7 +72,6 @@
   "Common words": "Veelgebruikte woorden",
   "Compact": "Compact",
   "Could not listen for the portal file picker response.": "Kon niet luisteren naar het antwoord van de bestandskiezer van de portal.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R opnieuw · Ctrl+N nieuwe tekst · F1 sneltoetsen",
   "Cursor movement:": "Cursorbeweging:",
   "Cursor shape:": "Cursorvorm:",
   "Custom text": "Eigen tekst",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Elke letter met zijn beste snelheid en hoe dicht die bij het doel ligt. Klik op een letter om hem hieronder in de grafiek te tonen.",
   "Eliminate noise to see the long-term trend.": "Haal de ruis weg om de langetermijntrend te zien.",
   "Emulate layout": "Indeling nabootsen",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter volgende test · Ctrl+R deze tekst herhalen · F1 sneltoetsen",
   "Error sounds only": "Alleen foutgeluiden",
   "Errors": "Fouten",
   "Every setting returns to its default. Your results are kept.": "Elke instelling keert terug naar de standaardwaarde. Je resultaten blijven bewaard.",
@@ -139,6 +129,7 @@
   "Learning rate": "Leersnelheid",
   "Lesson options": "Lesopties",
   "Lessons": "Lessen",
+  "Letters": "Letters",
   "Line cursor": "Lijncursor",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Hieronder staan de langste ononderbroken reeksen lessen met een nauwkeurigheid boven een bepaalde drempel. Hoe langer de reeks lessen, hoe beter.",
   "Long words only": "Alleen lange woorden",
@@ -220,7 +211,6 @@
   "Start date": "Startdatum",
   "Start the next typing test, after a report": "De volgende typtest starten, na een rapport",
   "Start this text over": "Deze tekst opnieuw beginnen",
-  "Start typing to begin": "Begin met typen om te starten",
   "Stop cursor on error": "Cursor stoppen bij fout",
   "Symmetric": "Symmetrisch",
   "Syntax:": "Syntaxis:",

@@ -11,16 +11,6 @@
   "%1: best %2, now %3": "%1: geriausia %2, dabar %3",
   "%1: no practice": "%1: nesitreniruota",
   "%1: not yet measured": "%1: dar neišmatuota",
-  "%Ln characters": {
-    "few": "%Ln simboliai",
-    "one": "%Ln simbolis",
-    "other": "%Ln simbolių"
-  },
-  "%Ln characters left": {
-    "few": "Liko %Ln simboliai",
-    "one": "Liko %Ln simbolis",
-    "other": "Liko %Ln simbolių"
-  },
   "%Ln lessons": {
     "few": "%Ln pamokos",
     "one": "%Ln pamoka",
@@ -88,7 +78,6 @@
   "Common words": "Dažni žodžiai",
   "Compact": "Kompaktiškas",
   "Could not listen for the portal file picker response.": "Nepavyko sulaukti portalo failų parinkiklio atsakymo.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R pradėti iš naujo · Ctrl+N naujas tekstas · F1 spartieji klavišai",
   "Cursor movement:": "Kursoriaus judėjimas:",
   "Cursor shape:": "Kursoriaus forma:",
   "Custom text": "Pasirinktinis tekstas",
@@ -101,7 +90,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "Kiekviena raidė su geriausiu greičiu ir kiek tai arti tikslo. Spustelėkite raidę, kad ji būtų parodyta diagramoje žemiau.",
   "Eliminate noise to see the long-term trend.": "Pašalinkite triukšmą, kad pamatytumėte ilgalaikę tendenciją.",
   "Emulate layout": "Emuliuoti išdėstymą",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter kitas testas · Ctrl+R kartoti šį tekstą · F1 spartieji klavišai",
   "Error sounds only": "Tik klaidos garsai",
   "Errors": "Klaidos",
   "Every setting returns to its default. Your results are kept.": "Kiekvienas nustatymas grįžta į numatytąjį. Jūsų rezultatai išsaugomi.",
@@ -147,6 +135,7 @@
   "Learning rate": "Mokymosi greitis",
   "Lesson options": "Pamokų nustatymai",
   "Lessons": "Pamokos",
+  "Letters": "Raidės",
   "Line cursor": "Linijinis žymeklis",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "Išvardytos ilgiausios nepertraukiamos pamokų serijos, kurių tikslumas viršija nurodytą slenkstį. Kuo ilgesnė serija, tuo geriau.",
   "Long words only": "Tik ilgi žodžiai",
@@ -229,7 +218,6 @@
   "Start date": "Pradžios Data",
   "Start the next typing test, after a report": "Pradėti kitą spausdinimo testą po ataskaitos",
   "Start this text over": "Pradėti šį tekstą iš naujo",
-  "Start typing to begin": "Pradėkite spausdinti, kad pradėtumėte",
   "Stop cursor on error": "Sustabdyti žymeklį ties klaida",
   "Symmetric": "Simetrinė",
   "Syntax:": "Sintaksė:",

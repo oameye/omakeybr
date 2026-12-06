@@ -11,14 +11,6 @@
   "%1: best %2, now %3": "%1: بهترین %2، اکنون %3",
   "%1: no practice": "%1: بدون تمرین",
   "%1: not yet measured": "%1: هنوز اندازه‌گیری نشده",
-  "%Ln characters": {
-    "one": "%Ln نویسه",
-    "other": "%Ln نویسه"
-  },
-  "%Ln characters left": {
-    "one": "%Ln نویسه مانده",
-    "other": "%Ln نویسه مانده"
-  },
   "%Ln lessons": {
     "one": "%Ln درس",
     "other": "%Ln درس"
@@ -80,7 +72,6 @@
   "Common words": "واژه‌های معمول",
   "Compact": "فشرده",
   "Could not listen for the portal file picker response.": "منتظر ماندن برای پاسخ انتخابگر پرونده پورتال ممکن نبود.",
-  "Ctrl+R start over · Ctrl+N new text · F1 shortcuts": "Ctrl+R شروع دوباره · Ctrl+N متن جدید · F1 میان‌برها",
   "Cursor movement:": "حرکت نشانگر:",
   "Cursor shape:": "شکل نشانگر:",
   "Custom text": "متن سفارشی",
@@ -93,7 +84,6 @@
   "Each letter with its best speed and how close that is to the target. Click a letter to chart it below.": "هر حرف با بهترین سرعتش و فاصله‌اش تا هدف. برای نمایش یک حرف در نمودار زیر روی آن کلیک کنید.",
   "Eliminate noise to see the long-term trend.": "مشا‌هده‌ی ترند بلند مدت با حذف نویز.",
   "Emulate layout": "شبیه‌ساری چیدمان",
-  "Enter next test · Ctrl+R repeat this text · F1 shortcuts": "Enter آزمون بعدی · Ctrl+R تکرار این متن · F1 میان‌برها",
   "Error sounds only": "فقط صدای خطاها",
   "Errors": "خطاها",
   "Every setting returns to its default. Your results are kept.": "هر تنظیم به مقدار پیش‌فرض برمی‌گردد. نتایج شما حفظ می‌شود.",
@@ -139,6 +129,7 @@
   "Learning rate": "سرعت یادگیری",
   "Lesson options": "گزینه‌های درس",
   "Lessons": "درس‌ها",
+  "Letters": "حروف",
   "Line cursor": "نشانگر خطی",
   "Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.": "طولانی‌ترین رشته‌های پیوسته درس‌ها با دقت بالاتر از یک آستانه فهرست شده‌اند. هرچه رشته طولانی‌تر باشد، بهتر است.",
   "Long words only": "فقط واژگان بلند",
@@ -220,7 +211,6 @@
   "Start date": "تاریخ شروع",
   "Start the next typing test, after a report": "شروع آزمون تایپ بعدی، پس از گزارش",
   "Start this text over": "شروع دوباره این متن",
-  "Start typing to begin": "برای شروع تایپ کنید",
   "Stop cursor on error": "ایستادن نشانگر روی خطا",
   "Symmetric": "متقارن",
   "Syntax:": "نحو:",
