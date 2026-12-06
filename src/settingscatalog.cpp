@@ -14,6 +14,7 @@
 #include "keyboard.h"
 #include "layout.h"
 #include "lessons.h"
+#include "textinput.h"
 #include "resultio_ids.h"
 #include "resultstats.h"
 #include "resultstore.h"
@@ -318,7 +319,7 @@ void SettingsCatalog::buildPreview() const {
     m_previewKeys.clear();
     m_previewFocus.clear();
     m_previewText.clear();
-    m_previewRuns.clear();
+    m_previewChars.clear();
     m_wordListText.clear();
     m_wordListStats = {{"count", 0}, {"average", 0.0}};
     const LessonSettings lessonSettings = m_settings->lessonSettings();
@@ -378,19 +379,12 @@ void SettingsCatalog::buildPreview() const {
     Lcg rng(123);
     const code::StyledText styled = lesson->generateStyled(keys, rng);
     m_previewText = styled.text;
-    static const QStringList names = {QString(), QString(), "keyword", "string", "number", "comment"};
-    const std::u32string shown = styled.text.toStdU32String();
-    const auto nameAt = [&](size_t i) { return names.value(static_cast<int>(styled.classes[i])); };
-    bool colored = false;
-    for (const code::Cls cls : styled.classes)
-        colored = colored || cls >= code::Cls::Keyword;
-    for (size_t i = 0; colored && i < shown.size();) {
-        const QString name = nameAt(i);
-        const size_t begin = i;
-        while (i < shown.size() && nameAt(i) == name)
-            ++i;
-        m_previewRuns << QVariantMap{{"text", QString::fromStdU32String(shown.substr(begin, i - begin))},
-                                     {"cls", name}};
+    const QList<uint> shown = styled.text.toUcs4();
+    for (qsizetype i = 0; i < shown.size(); ++i) {
+        Char c;
+        c.codePoint = shown[i];
+        c.cls = styled.classes.empty() ? 0 : static_cast<int>(styled.classes[static_cast<size_t>(i)]);
+        m_previewChars << packChar(c);
     }
 }
 
@@ -412,10 +406,10 @@ QString SettingsCatalog::previewText() const {
     return m_previewText;
 }
 
-QVariantList SettingsCatalog::previewRuns() const {
+QList<int> SettingsCatalog::previewChars() const {
     if (!m_previewValid)
         buildPreview();
-    return m_previewRuns;
+    return m_previewChars;
 }
 
 QString SettingsCatalog::wordListText() const {

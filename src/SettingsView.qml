@@ -1143,26 +1143,27 @@ FocusScope {
                             text: catalog.previewFocus !== "" ? qsTr("Not calibrated, need more samples.") : qsTr("All keys are unlocked.")
                         }
                     }
-                    Txt {
+                    // The same board as the practice page, so whitespace and
+                    // code colors look alike, and lesson text is never read
+                    // as markup.
+                    TextBoard {
                         Layout.fillWidth: true
                         Layout.topMargin: root.rem
                         objectName: "previewText"
-                        readonly property bool colored: catalog.previewRuns.length > 0
-                        // Every run is escaped, so a code lesson's "<p>" is
-                        // shown, not read as markup. Only the colors are ours.
-                        function html() {
-                            const colors = { keyword: win.keywordColor, string: win.stringColor, number: win.numberColor, comment: win.commentColor }
-                            const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
-                            return '<span style="white-space: pre-wrap">' + catalog.previewRuns.map(r =>
-                                r.cls ? '<span style="color: ' + colors[r.cls] + '">' + escape(r.text) + "</span>" : escape(r.text)).join("") + "</span>"
-                        }
-                        text: colored ? html() : catalog.previewText
-                        textFormat: colored ? Text.RichText : Text.PlainText
-                        wrapMode: Text.WordWrap
+                        chars: catalog.previewChars
                         font.family: catalog.textFont.family
                         font.weight: catalog.textFont.weight
                         font.italic: catalog.textFont.italic
                         font.pixelSize: Math.round(2 * root.rem)
+                        lineHeight: 1.2
+                        textColor: theme.foreground
+                        keywordColor: win.keywordColor
+                        stringColor: win.stringColor
+                        numberColor: win.numberColor
+                        commentColor: win.commentColor
+                        whitespaceColor: win.specialColor
+                        caretShape: 0
+                        whitespaceStyle: ["space", "bar", "bullet"].indexOf(root.v["textDisplay.whitespaceStyle"]) + 1
                     }
                 }
             }
