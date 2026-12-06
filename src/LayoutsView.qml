@@ -114,16 +114,14 @@ ArticlePage {
         }
     }
 
-    // One statistic: its name, its value, and the explanation of both as a tooltip.
-    component Stat: Text {
+    // One statistic as a bullet of keybr's `ul`: its name, then the value in
+    // the value font, with the explanation as a tooltip.
+    component Stat: ArticleItem {
+        id: stat
         property string name
         property real fraction
         property string description
-        Layout.leftMargin: 2 * root.u
-        text: qsTr("%1 %2").arg(name).arg(root.percent(fraction))
-        color: win.valueColor
-        lineHeight: 1.5
-        font.pixelSize: Math.round(root.u)
+        text: qsTr("%1 <span style=\"font-family: '%2'\">%3</span>").arg(name).arg(win.monoFamily).arg(root.percent(fraction))
         HoverHandler { id: statHover }
         ToolTip.visible: statHover.hovered
         ToolTip.delay: 400
@@ -154,7 +152,8 @@ ArticlePage {
                 text: parent.modelData.name
                 font.bold: true
                 color: win.valueColor
-                lineHeight: 1.5
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Math.round(1.5 * root.u)
                 font.pixelSize: Math.round(root.u)
             }
             Text {
@@ -163,7 +162,8 @@ ArticlePage {
                 text: parent.modelData.text
                 wrapMode: Text.WordWrap
                 color: win.valueColor
-                lineHeight: 1.5
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Math.round(1.5 * root.u)
                 font.pixelSize: Math.round(root.u)
             }
         }
@@ -252,12 +252,12 @@ ArticlePage {
                 layoutId: entry.modelData.id
                 heatmap: entry.stats.heatmap
                 normalizeHeatmap: true
-                heatmapColor: Qt.alpha(theme.accent, 0.7)
+                heatmapColor: Qt.alpha(theme.colors.magenta, 0.7)
 
                 // TransitionsLayer: a curved arrow per frequent key pair.
                 Canvas {
                     anchors.fill: parent
-                    readonly property color ink: win.valueColor
+                    readonly property color ink: theme.foreground
                     onInkChanged: requestPaint()
                     onWidthChanged: requestPaint()
                     onHeightChanged: requestPaint()
