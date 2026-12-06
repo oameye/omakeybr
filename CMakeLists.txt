@@ -39,3 +39,10 @@ install(TARGETS omakeybr RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/omakeybr.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/omakeybr.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/omakeybr)
+
+# Lessons besides the guided one, the typing test's generators, and the code
+# grammars, against what upstream generates (tests/fixtures/lessons.json).
+add_executable(lessons_tests tests/lessons_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(lessons_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME lessons_tests COMMAND lessons_tests)
+set_tests_properties(lessons_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

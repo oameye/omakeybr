@@ -17,3 +17,22 @@ npx --yes esbuild@0.25 "$here/fixtures/generate.ts" --bundle --platform=node --f
   --log-level=warning --outfile="$out/generate.mjs"
 node "$out/generate.mjs" "$src" "$here/../tests/fixtures/upstream.json"
 echo "wrote tests/fixtures/upstream.json"
+
+# The lessons and typing test generators, in tests/fixtures/lessons.json.
+npx --yes esbuild@0.25 "$here/fixtures/lessons.ts" --bundle --platform=node --format=esm \
+  --loader:.jpg=empty --loader:.json=json \
+  --alias:@src="$src/packages" \
+  --alias:@keybr/keyboard="$here/fixtures/lessons/keyboard.ts" \
+  --alias:@keybr/settings="$here/fixtures/lessons/settings.ts" \
+  --alias:@keybr/result="$here/fixtures/lessons/result.ts" \
+  --alias:@keybr/content="$here/fixtures/lessons/content.ts" \
+  --alias:@keybr/phonetic-model="$here/fixtures/lessons/phonetic-model.ts" \
+  --alias:@keybr/code="$src/packages/keybr-code/lib/index.ts" \
+  --alias:@keybr/lang="$src/packages/keybr-lang/lib/index.ts" \
+  --alias:@keybr/math="$src/packages/keybr-math/lib/index.ts" \
+  --alias:@keybr/rand="$src/packages/keybr-rand/lib/index.ts" \
+  --alias:@keybr/binary="$src/packages/keybr-binary/lib/index.ts" \
+  --alias:@keybr/unicode="$src/packages/keybr-unicode/lib/index.ts" \
+  --log-level=warning --outfile="$out/lessons.mjs"
+node "$out/lessons.mjs" "$src" "$here/../tests/fixtures/lessons.json"
+echo "wrote tests/fixtures/lessons.json"
