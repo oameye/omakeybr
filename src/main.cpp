@@ -13,8 +13,11 @@
 
 #include "backend.h"
 #include "chartitem.h"
+#include "datatransfer.h"
 #include "keyboardview.h"
+#include "portalfilepicker.h"
 #include "resultstore.h"
+#include "settingscatalog.h"
 #include "settings.h"
 #include "textboard.h"
 #include "theme.h"
@@ -46,6 +49,9 @@ int main(int argc, char *argv[]) {
     Settings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/omakeybr/settings.json");
     ResultStore store(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/omakeybr/results.bin");
     Backend backend(&settings, &store);
+    SettingsCatalog catalog(&settings, &translator);
+    PortalFilePicker picker;
+    DataTransfer transfer(&store, &picker, &backend);
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
@@ -54,6 +60,8 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("backend", &backend);
     engine.rootContext()->setContextProperty("settings", &settings);
     engine.rootContext()->setContextProperty("store", &store);
+    engine.rootContext()->setContextProperty("catalog", &catalog);
+    engine.rootContext()->setContextProperty("transfer", &transfer);
     engine.load(QUrl("qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

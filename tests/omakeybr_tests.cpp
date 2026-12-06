@@ -14,8 +14,11 @@
 #include <QtTest>
 
 #include "backend.h"
+#include "datatransfer.h"
+#include "filepicker.h"
 #include "resultstore.h"
 #include "settings.h"
+#include "settingscatalog.h"
 #include "lesson.h"
 #include "phoneticmodel.h"
 #include "rng.h"
@@ -573,6 +576,13 @@ private slots:
         Settings settings(dir.filePath("settings.json"));
         ResultStore store(dir.filePath("results.bin"));
         Backend backend(&settings, &store, nullptr, 9.0);
+        SettingsCatalog catalog(&settings, &translator);
+        // The settings page lives in the window too; a picker that never answers.
+        struct SilentPicker : FilePicker {
+            void openResults() override {}
+            void saveResults(const QString &) override {}
+        } picker;
+        DataTransfer transfer(&store, &picker, &backend);
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -585,6 +595,8 @@ private slots:
         engine.rootContext()->setContextProperty("backend", &backend);
         engine.rootContext()->setContextProperty("settings", &settings);
         engine.rootContext()->setContextProperty("store", &store);
+        engine.rootContext()->setContextProperty("catalog", &catalog);
+        engine.rootContext()->setContextProperty("transfer", &transfer);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
