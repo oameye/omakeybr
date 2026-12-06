@@ -150,72 +150,17 @@ FocusScope {
                 Layout.leftMargin: 1.5 * win.rem
                 text: "\u2699"
                 color: win.nameColor
-                font.pixelSize: Math.round(1.6 * win.rem)
+                font.pixelSize: Math.round(1.8 * win.rem)
                 MouseArea {
                     anchors.fill: parent
                     anchors.margins: -win.rem / 2
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: win.showView(3)
+                    onClicked: sourcePopup.opened ? sourcePopup.close() : sourcePopup.open()
                 }
             }
         }
 
-        // The text source, small under the links.
-        RowLayout {
-            objectName: "sourceRow"
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: win.rem
-            spacing: win.rem
-            enabled: typingTest.state !== "running"
-            opacity: enabled ? 1 : 0.35
-
-            ComboBox {
-                objectName: "sourceBox"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 16 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.6 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.sources
-                textRole: "text"
-                currentIndex: root.indexOf(root.sources, "value", root.source)
-                onActivated: index => settings.set("typingTest.textSource.type", root.sources[index].value)
-            }
-            ComboBox {
-                objectName: "languageBox"
-                visible: root.source === "commonwords" || root.source === "pseudowords"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 16 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.6 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.languages
-                textRole: "text"
-                currentIndex: root.indexOf(root.languages, "value", root.prefs["typingTest.textSource.language"])
-                onActivated: index => settings.set("typingTest.textSource.language", root.languages[index].value)
-            }
-            ComboBox {
-                objectName: "bookBox"
-                visible: root.source === "book"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 28 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.6 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.books
-                textRole: "text"
-                currentIndex: root.indexOf(root.books, "value", root.prefs["typingTest.book"])
-                onActivated: index => settings.set("typingTest.book", root.books[index].value)
-            }
-        }
-
-        Item { Layout.preferredHeight: 6 * win.rem; Layout.maximumHeight: 6 * win.rem }
+        Item { Layout.preferredHeight: 8 * win.rem; Layout.maximumHeight: 8 * win.rem; Layout.minimumHeight: 8 * win.rem }
 
         // The lines being typed, then the status bar.
         ColumnLayout {
@@ -223,6 +168,7 @@ FocusScope {
             objectName: "testScreen"
             visible: !root.finished
             Layout.fillWidth: true
+            Layout.alignment: Qt.AlignTop
             spacing: 0
 
             Column {
@@ -271,7 +217,7 @@ FocusScope {
                 objectName: "progress"
                 Layout.fillWidth: true
                 Layout.topMargin: 0.8 * win.rem
-                Layout.preferredHeight: 1.6 * win.rem
+                Layout.preferredHeight: 1.8 * win.rem
                 color: win.surfaceColor
                 Text {
                     objectName: "remaining"
@@ -279,11 +225,13 @@ FocusScope {
                     font.family: win.monoFamily
                     font.pixelSize: Math.round(win.rem)
                     color: win.valueColor
-                    text: qsTr("%1 / %2 / %3 / %4")
-                        .arg(root.clock(typingTest.elapsed))
-                        .arg(typingTest.length)
-                        .arg(typingTest.state === "running" ? "-.--%" : root.percent(0, 2))
-                        .arg(root.speedWithUnit(typingTest.speed).replace(" ", ""))
+                    textFormat: Text.StyledText
+                    renderType: Text.NativeRendering
+                    readonly property string slash: " <font color=\"" + win.nameColor + "\">/</font> "
+                    text: [root.clock(typingTest.elapsed),
+                        typingTest.length,
+                        typingTest.state === "running" ? "-.--%" : root.percent(0, 2),
+                        root.speedWithUnit(typingTest.speed).replace(" ", "")].join(slash)
                 }
             }
 
@@ -298,6 +246,8 @@ FocusScope {
                 color: win.errorColor
             }
         }
+
+        Item { Layout.fillHeight: true; visible: !root.finished }
 
         // The report, after the test: small name and value rows, the speed large.
         ColumnLayout {
@@ -314,14 +264,14 @@ FocusScope {
                 Text {
                     text: root.speedText(root.report.speed ?? 0)
                     color: win.valueColor
-                    font.pixelSize: Math.round(6 * win.rem)
+                    font.pixelSize: Math.round(8 * win.rem)
                 }
                 Text {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: win.rem
                     text: root.speedUnit
                     color: win.nameColor
-                    font.pixelSize: Math.round(1.6 * win.rem)
+                    font.pixelSize: Math.round(1.8 * win.rem)
                 }
             }
 
@@ -429,15 +379,87 @@ FocusScope {
             }
         }
 
-        Item { Layout.fillHeight: true; visible: !root.finished }
-
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            color: win.nameColor
-            font.pixelSize: Math.round(win.rem)
-            text: root.finished
-                ? qsTr("Enter next test · Ctrl+R repeat this text · F1 shortcuts")
-                : qsTr("Ctrl+R start over · Ctrl+N new text · F1 shortcuts")
+    }
+    // The text source, as keybr's settings dialog.
+    Popup {
+        id: sourcePopup
+        objectName: "sourcePopup"
+        parent: page
+        x: Math.round((page.width - width) / 2)
+        y: 3 * win.rem
+        padding: win.rem
+        modal: false
+        onClosed: root.forceActiveFocus()
+        background: Rectangle {
+            color: win.surfaceColor
+            border.color: win.separatorColor
+            radius: theme.radius
+        }
+        contentItem: GridLayout {
+            columns: 2
+            rowSpacing: 0.8 * win.rem
+            columnSpacing: win.rem
+            Text {
+                text: qsTr("Text source")
+                color: win.nameColor
+                font.pixelSize: Math.round(1.2 * win.rem)
+            }
+            ComboBox {
+                objectName: "sourceBox"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 18 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.8 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.sources
+                textRole: "text"
+                currentIndex: root.indexOf(root.sources, "value", root.source)
+                onActivated: index => settings.set("typingTest.textSource.type", root.sources[index].value)
+            }
+            Text {
+                visible: root.source === "commonwords" || root.source === "pseudowords"
+                text: qsTr("Language")
+                color: win.nameColor
+                font.pixelSize: Math.round(1.2 * win.rem)
+            }
+            ComboBox {
+                objectName: "languageBox"
+                visible: root.source === "commonwords" || root.source === "pseudowords"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 18 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.8 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.languages
+                textRole: "text"
+                currentIndex: root.indexOf(root.languages, "value", root.prefs["typingTest.textSource.language"])
+                onActivated: index => settings.set("typingTest.textSource.language", root.languages[index].value)
+            }
+            Text {
+                visible: root.source === "book"
+                text: qsTr("Book")
+                color: win.nameColor
+                font.pixelSize: Math.round(1.2 * win.rem)
+            }
+            ComboBox {
+                objectName: "bookBox"
+                visible: root.source === "book"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 28 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.8 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.books
+                textRole: "text"
+                currentIndex: root.indexOf(root.books, "value", root.prefs["typingTest.book"])
+                onActivated: index => settings.set("typingTest.book", root.books[index].value)
+            }
         }
     }
 }
