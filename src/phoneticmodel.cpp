@@ -21,24 +21,6 @@ Word toWord(const QString &text) {
     return Word(ucs4.begin(), ucs4.end());
 }
 
-QString Language::lowerCase(const QString &text) const { return QLocale(id).toLower(text); }
-
-QString Language::capitalCase(const QString &text) const {
-    const QLocale locale(id);
-    const Word word = toWord(text);
-    if (word.empty())
-        return text;
-    return locale.toUpper(toQString(word.substr(0, 1))) + locale.toLower(toQString(word.substr(1)));
-}
-
-QString Language::letterName(CodePoint codePoint) const {
-    if (codePoint == 0x00df)
-        return QString::fromUtf8("ẞ"); // German uppercase Eszett.
-    if (codePoint == 0x0587)
-        return toQString(Word(1, codePoint)); // Armenian ech-yiwn has no uppercase.
-    return QLocale(id).toUpper(toQString(Word(1, codePoint)));
-}
-
 namespace Letters {
 
 std::vector<Letter> punctuators() {
