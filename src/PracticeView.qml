@@ -290,25 +290,36 @@ FocusScope {
             objectName: "controls"
             anchors.right: parent.right
             z: 2
-            spacing: 0.5 * root.rem
+            spacing: 0
             Repeater {
                 model: [
-                    { glyph: "?", tip: qsTr("Shortcuts"), act: 0 },
-                    { glyph: "↺", tip: qsTr("Start over"), act: 1 },
-                    { glyph: "↻", tip: qsTr("Skip to a new text"), act: 2 },
-                    { glyph: "\u25AD", tip: qsTr("Switch the current interface layout."), act: 4 },
-                    { glyph: "\u26ED", tip: qsTr("Settings"), act: 3 }
+                    { icon: "help", tip: qsTr("Shortcuts"), act: 0 },
+                    { icon: "undo", tip: qsTr("Start over"), act: 1 },
+                    { icon: "redo", tip: qsTr("Skip to a new text"), act: 2 },
+                    { icon: "aspect", tip: qsTr("Switch the current interface layout."), act: 4 },
+                    { icon: "gear", tip: qsTr("Settings"), act: 3 }
                 ].filter(c => c.act !== 3 || !root.settingsNew)
-                delegate: Text {
+                delegate: Item {
                     id: ctl
                     required property var modelData
-                    width: Math.round(1.6 * root.rem)
+                    // keybr's IconButton: a 1.8rem icon in the button
+                    // color, in a 2rem square.
+                    readonly property color tint: ctlHover.hovered ? win.lighten(theme.accent, 0.1) : theme.accent
+                    width: Math.round(2 * root.rem)
                     height: width
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    text: modelData.glyph
-                    font.pixelSize: Math.round(1.6 * root.rem)
-                    color: ctlHover.hovered ? win.valueColor : win.nameColor
+                    ControlIcon {
+                        visible: ctl.modelData.icon !== "gear"
+                        anchors.centerIn: parent
+                        kind: ctl.modelData.icon
+                        size: Math.round(1.8 * root.rem)
+                        color: ctl.tint
+                    }
+                    Gear {
+                        visible: ctl.modelData.icon === "gear"
+                        anchors.centerIn: parent
+                        size: Math.round(1.5 * root.rem)
+                        color: ctl.tint
+                    }
                     ToolTip.visible: ctlHover.hovered
                     ToolTip.delay: 400
                     ToolTip.text: modelData.tip
@@ -332,7 +343,8 @@ FocusScope {
                 id: settingsButton
                 visible: root.settingsNew
                 anchors.verticalCenter: parent.verticalCenter
-                width: settingsLabel.implicitWidth + 3 * root.rem
+                // keybr's Button: at least 10rem, 1.5rem of padding.
+                width: Math.max(10 * root.rem, settingsLabel.implicitWidth + 3 * root.rem)
                 height: Math.round(2 * root.rem)
                 radius: Math.min(4, theme.radius)
                 color: settingsHover.hovered ? win.lighten(theme.accent, 0.1) : theme.accent
@@ -349,7 +361,7 @@ FocusScope {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Settings")
                         font.capitalization: Font.AllUppercase
-                        font.pixelSize: Math.round(0.9 * root.rem)
+                        font.pixelSize: Math.round(0.85 * root.rem)
                         color: theme.accentForeground
                     }
                 }

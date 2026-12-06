@@ -21,6 +21,7 @@
         <file alias="ArticleText.qml">ArticleText.qml</file>
         <file alias="ArticleItem.qml">ArticleItem.qml</file>
         <file alias="Gear.qml">Gear.qml</file>
+        <file alias="ControlIcon.qml">ControlIcon.qml</file>
         <file alias="ThemedKeyboard.qml">ThemedKeyboard.qml</file>
         <file alias="omakeybr.svg">../share/omakeybr.svg</file>
         <file alias="i18n/ar.json">i18n/ar.json</file>
