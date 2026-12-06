@@ -265,6 +265,17 @@ int Backend::nextCodePoint() const {
     return static_cast<int>(m_input->text().toUcs4().value(m_input->pos()));
 }
 
+void Backend::inputText(const QString &text) {
+    if (!m_lesson)
+        return;
+    for (const uint codePoint : text.toUcs4()) {
+        const double timeStamp = now();
+        const KeyInput::Press press = m_keys.commit(codePoint, timeStamp);
+        if (press.kind == KeyInput::Press::Kind::Append)
+            input(timeStamp, press.codePoint, press.timeToType);
+    }
+}
+
 bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode, bool isAutoRepeat) {
     if (!m_lesson)
         return false;

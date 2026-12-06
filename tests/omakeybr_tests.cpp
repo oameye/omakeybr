@@ -1,5 +1,6 @@
 #include <QDir>
 #include <QFile>
+#include <QInputMethodEvent>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalServer>
@@ -400,6 +401,17 @@ private slots:
         QCOMPARE(backend.chars(), before);
     }
 
+    void committedTextIsTyped() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 5.0);
+        const auto c = static_cast<char32_t>(backend.nextCodePoint());
+        backend.inputText(QString::fromUcs4(&c, 1));
+        QVERIFY(backend.typing());
+        QCOMPARE(backend.chars().size() > 0, true);
+    }
+
     void backendCountsAFinishedLesson() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));
@@ -764,6 +776,17 @@ private slots:
         QCOMPARE(backend.resultCount(), 0);
         const QString text = backend.text();
         QTest::keyClick(window, text.at(0).toLatin1());
+        QVERIFY(backend.typing());
+        QTest::keyClick(window, Qt::Key_R, Qt::ControlModifier);
+        QVERIFY(!backend.typing());
+        // A character an input method composes (a dead key and a letter)
+        // reaches the lesson through the focused typing surface.
+        QCOMPARE(window->activeFocusItem() ? window->activeFocusItem()->objectName() : QString(), QString("typingSurface"));
+        {
+            QInputMethodEvent commit;
+            commit.setCommitString(text.left(1));
+            QCoreApplication::sendEvent(window->activeFocusItem(), &commit);
+        }
         QVERIFY(backend.typing());
         QTest::keyClick(window, Qt::Key_R, Qt::ControlModifier);
         QVERIFY(!backend.typing());

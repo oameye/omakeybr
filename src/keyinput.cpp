@@ -84,6 +84,16 @@ bool KeyInput::release(int key, int nativeScanCode, bool isAutoRepeat) {
     return changed;
 }
 
+KeyInput::Press KeyInput::commit(CodePoint codePoint, double timeStamp) {
+    Press out;
+    if (codePoint < 0x20 || codePoint == 0x7f)
+        return out;
+    out.kind = Press::Kind::Append;
+    out.codePoint = codePoint;
+    out.timeToType = measureTimeToType(timeStamp);
+    return out;
+}
+
 bool KeyInput::releaseAll() {
     m_modifiersDown.clear();
     m_pressedCodes.clear();

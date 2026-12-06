@@ -107,6 +107,8 @@ public:
     Q_INVOKABLE QString percentText(double value, int digits = 2) const;
 
     // Keys from the window. Returns whether the key was the lesson's.
+    // Text an input method committed, as from a dead key and a letter.
+    Q_INVOKABLE void inputText(const QString &text);
     Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0,
                                 bool isAutoRepeat = false);
     Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0, bool isAutoRepeat = false);

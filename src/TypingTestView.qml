@@ -77,6 +77,15 @@ FocusScope {
         return typingTest.durationType === d.type && typingTest.durationValue === d.value
     }
 
+    // Holds the focus while typing, so composed characters arrive too.
+    TypingSurface {
+        id: surface
+        objectName: "typingSurface"
+        anchors.fill: parent
+        focus: true
+        onCommitted: text => { if (root.typingEnabled) typingTest.inputText(text) }
+    }
+
     Keys.onPressed: event => {
         if (root.typingEnabled)
             event.accepted = typingTest.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)

@@ -89,6 +89,8 @@ public:
     QVariantMap report() const { return m_report; }
 
     // Keys from the window. Returns whether the key was the test's.
+    // Text an input method committed, as from a dead key and a letter.
+    Q_INVOKABLE void inputText(const QString &text);
     Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0,
                                 bool isAutoRepeat = false);
     Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0, bool isAutoRepeat = false);

@@ -38,6 +38,15 @@ FocusScope {
         toastTimer.restart()
     }
 
+    // Holds the focus while typing, so composed characters arrive too.
+    TypingSurface {
+        id: surface
+        objectName: "typingSurface"
+        anchors.fill: parent
+        focus: true
+        onCommitted: text => { if (root.typingEnabled) backend.inputText(text) }
+    }
+
     Keys.onPressed: event => {
         if (root.typingEnabled)
             event.accepted = backend.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)

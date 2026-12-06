@@ -39,6 +39,9 @@ public:
     // Returns whether the held physical keys changed.
     bool release(int key, int nativeScanCode, bool isAutoRepeat = false);
     bool releaseAll();
+    // A character an input method made, such as a dead key and a letter
+    // composed into one, typed with the time since the last character.
+    Press commit(CodePoint codePoint, double timeStamp);
 
     // `TimeToType` in keybr-textinput-events/lib/timetotype.ts: a character
     // that took modifier keys gets its time shared among those presses.

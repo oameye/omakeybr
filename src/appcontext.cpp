@@ -11,6 +11,7 @@
 #include "layoutsmodel.h"
 #include "portalfilepicker.h"
 #include "textboard.h"
+#include "typingsurface.h"
 #include "textfont.h"
 
 AppContext::Options AppContext::desktop() {
@@ -22,6 +23,7 @@ AppContext::Options AppContext::desktop() {
 
 void AppContext::registerQmlTypes() {
     TextBoard::registerQmlType();
+    TypingSurface::registerQmlType();
     ChartItem::registerQmlType();
     CalendarItem::registerQmlType();
     KeyboardView::registerQmlType();

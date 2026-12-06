@@ -240,6 +240,17 @@ void TypingTestSession::newTest() {
         begin(m_generator->mark());
 }
 
+void TypingTestSession::inputText(const QString &text) {
+    if (!m_generator || !m_input || m_state == State::Finished)
+        return;
+    for (const uint codePoint : text.toUcs4()) {
+        const double timeStamp = m_clock();
+        const KeyInput::Press press = m_keys.commit(codePoint, timeStamp);
+        if (press.kind == KeyInput::Press::Kind::Append)
+            input(timeStamp, press.codePoint, press.timeToType);
+    }
+}
+
 bool TypingTestSession::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode,
                                    bool isAutoRepeat) {
     if (!m_generator || !m_input)
