@@ -46,7 +46,7 @@ void TextBoard::geometryChange(const QRectF &newGeometry, const QRectF &oldGeome
 
 void TextBoard::relayout() {
     const QFontMetricsF metrics(m_font);
-    const qreal lineHeight = metrics.height() * 1.6;
+    const qreal lineHeight = metrics.height() * m_lineHeight;
     const qreal maxWidth = width() > 0 ? width() : 1e9;
     const qreal spaceWidth = metrics.horizontalAdvance(QLatin1Char(' '));
 
@@ -111,7 +111,7 @@ void TextBoard::paint(QPainter *painter) {
     const QFontMetricsF metrics(m_font);
     painter->setFont(m_font);
     const qreal ascent = metrics.ascent();
-    const qreal textTop = (metrics.height() * 1.6 - metrics.height()) / 2;
+    const qreal textTop = (metrics.height() * m_lineHeight - metrics.height()) / 2;
     const qreal stroke = qMax<qreal>(2, m_font.pixelSize() / 12.0);
 
     // The caret glyph box, at the animated position.

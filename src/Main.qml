@@ -84,6 +84,7 @@ ApplicationWindow {
                 id: practice
                 objectName: "practice"
                 typingEnabled: !help.opened && win.currentView === 0
+                onHelpRequested: help.open()
                 speedFactor: win.speedFactor
                 speedUnit: win.speedUnitLabel
             }

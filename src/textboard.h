@@ -23,6 +23,8 @@ class TextBoard : public QQuickPaintedItem {
     Q_PROPERTY(int caretShape MEMBER m_caretShape NOTIFY appearanceChanged)
     // 1 space, 2 bar, 3 bullet, as keybr's WhitespaceStyle.
     Q_PROPERTY(int whitespaceStyle MEMBER m_whitespaceStyle NOTIFY appearanceChanged)
+    // The line height as a multiple of the font's height.
+    Q_PROPERTY(qreal lineHeight MEMBER m_lineHeight NOTIFY appearanceChanged)
     Q_PROPERTY(bool smoothCaret MEMBER m_smoothCaret NOTIFY appearanceChanged)
 
 public:
@@ -59,6 +61,7 @@ private:
            m_caretTextColor = Qt::black, m_whitespaceColor = Qt::darkGray;
     int m_caretShape = 4;
     int m_whitespaceStyle = 3;
+    qreal m_lineHeight = 1.6;
     bool m_smoothCaret = true;
     std::vector<Glyph> m_glyphs;
     QRectF m_caretTarget;
