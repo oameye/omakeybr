@@ -241,7 +241,7 @@ FocusScope {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 0
                     spacing: 0
-                    readonly property color line: win.darken(theme.background, 0.05)
+                    readonly property color line: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
                     Rectangle {
                         implicitWidth: win.rem * 3
                         implicitHeight: win.rem * 3
@@ -350,7 +350,7 @@ FocusScope {
                             speedColor: theme.colors.green
                             thresholdColor: theme.colors.magenta
                             valueColor: theme.foreground
-                            gridColor: win.darken(theme.background, 0.1)
+                            gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                             textColor: theme.foreground
                             font.pixelSize: win.rem * 0.7
                             font.family: win.monoFamily
@@ -402,7 +402,7 @@ FocusScope {
                         slowColor: "#cc0000"
                         fastColor: "#60d788"
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.1)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         valueColor: theme.foreground
                         lineHeight: win.rem
                         font.pixelSize: win.rem * 0.7
@@ -446,7 +446,7 @@ FocusScope {
                         rightSuffix: "%"
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.1)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -536,7 +536,7 @@ FocusScope {
                         yMax: profile.keyChart.yMax ?? 0
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.1)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -582,7 +582,7 @@ FocusScope {
                         yMax: profile.keySpeedHistogram.yMax
                         barColor: root.tones.speed
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.1)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -612,7 +612,7 @@ FocusScope {
                         Layout.preferredHeight: profile.keyHits.bars.length === 0 ? win.rem * 28 : 0
                         kind: "bar"
                         letters: profile.keyProgress.letters
-                        gridColor: win.darken(theme.background, 0.1)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         valueColor: theme.foreground
                         lineHeight: win.rem
                         emptyStyle: "frames"
@@ -643,7 +643,7 @@ FocusScope {
                                 barColor: frequency.modelData.color
                                 yDecimals: frequency.modelData.decimals
                                 textColor: root.muted
-                                gridColor: win.darken(theme.background, 0.1)
+                                gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                                 font.pixelSize: 11
                                 emptyTitle: qsTr("Not enough data")
                                 emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -725,10 +725,10 @@ FocusScope {
                         weekdayNames: qsTr("M|T|W|T|F|S|S").split("|")
                         textColor: theme.foreground
                         mutedColor: win.mix(theme.background, theme.foreground, 0.8)
-                        cellColor: win.lighten(theme.background, 0.03)
-                        captionColor: win.darken(theme.background, 0.05)
-                        headerColor: win.darken(theme.background, 0.1)
-                        borderColor: win.darken(theme.background, 0.05)
+                        cellColor: (theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.03))
+                        captionColor: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
+                        headerColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
+                        borderColor: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
                         cellSize: win.rem * 1.5
                         activeColor: theme.colors.blue
                         activeTextColor: theme.foreground
@@ -767,7 +767,7 @@ FocusScope {
                                 required property real modelData
                                 width: win.rem * 4
                                 height: win.rem * 2
-                                color: win.lighten(theme.background, 0.03)
+                                color: (theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.03))
                                 Rectangle {
                                     anchors.fill: parent
                                     color: Qt.alpha(theme.colors.blue, parent.modelData)

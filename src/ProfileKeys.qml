@@ -33,10 +33,10 @@ Flow {
             z: current ? 1 : 0
             // Compact keys are keybr's Key: a confidence color from slow to fast,
             // the uncalibrated ones on the dimmer background, the current one outlined.
-            color: root.compact ? (modelData.confidence >= 0 ? win.mix(Qt.color("#cc0000"), Qt.color("#60d788"), Math.min(1, modelData.confidence)) : win.darken(theme.background, 0.05))
+            color: root.compact ? (modelData.confidence >= 0 ? win.mix(Qt.color("#cc0000"), Qt.color("#60d788"), Math.min(1, modelData.confidence)) : (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05)))
                                 : current ? theme.accent : modelData.measured ? theme.colors.selection : "transparent"
             border.width: root.compact ? (current ? 3 : 1) : (modelData.measured ? 0 : 1)
-            border.color: root.compact ? (current ? win.lighten(theme.foreground, 0.2) : win.darken(theme.background, 0.05)) : theme.colors.selection
+            border.color: root.compact ? (current ? win.lighten(theme.foreground, 0.2) : (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))) : theme.colors.selection
 
             Rectangle {
                 visible: !root.compact && box.modelData.measured && !box.current
