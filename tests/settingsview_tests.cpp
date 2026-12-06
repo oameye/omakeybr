@@ -1,5 +1,7 @@
 #include <QDir>
 #include <QFontDatabase>
+#include <QTextLayout>
+#include <QGlyphRun>
 #include <QFontMetricsF>
 #include <QSignalSpy>
 #include <QFile>
@@ -441,12 +443,25 @@ private slots:
         int files = 0;
         for (const TextFont &font : TextFonts::all())
             files += font.files.size();
-        QVERIFY(files > 100);
-        QVERIFY(TextFonts::load() >= 100);
+        QVERIFY(files > 50);
+        QVERIFY(TextFonts::load() > 50);
         QVERIFY(QFontDatabase::families().contains("Ubuntu Mono"));
         QVERIFY(QFontDatabase::families().contains("Open Sans"));
         QVERIFY(QFontDatabase::families().contains("Whitespace"));
         // The subsets of a face merge, so one family covers Latin, Cyrillic and Greek.
+        // Each face is one file, so Qt draws every script it covers in the
+        // face itself rather than in a system fallback.
+        for (const char *family : {"Ubuntu Mono", "Open Sans", "Roboto Mono"}) {
+            QFont font(family);
+            font.setPixelSize(20);
+            QTextLayout layout(QStringLiteral("a\u0431"), font);
+            layout.beginLayout();
+            layout.createLine();
+            layout.endLayout();
+            const QList<QGlyphRun> runs = layout.glyphRuns();
+            QCOMPARE(runs.size(), 1);
+            QCOMPARE(runs.front().rawFont().familyName(), QString(family));
+        }
         const QFontMetricsF metrics{QFont("Ubuntu Mono")};
         for (const char16_t c : {u'a', u'\u0101', u'\u0431', u'\u03b1'})
             QVERIFY(metrics.inFont(QChar(c)));

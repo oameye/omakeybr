@@ -3,14 +3,17 @@
 
 Usage: scripts/import-fonts <keybr.com checkout>
 
-Takes the woff2 subsets (Qt loads woff2 and merges the subsets of a face by
-family, weight and style), the license of each family, and writes
+Merges the woff2 subsets of each face (keybr serves one file per script)
+into one woff2, because Qt keeps a single file per family, weight and style
+and draws every other script of the face in a fallback font. Copies the
+license of each family, and writes
 data/fonts/fonts.json, the face list of keybr-themes/lib/fonts/index.ts in
 upstream order, plus data/fonts.qrc.
 """
 
 import json
 import re
+import tempfile
 import shutil
 import sys
 from pathlib import Path
@@ -43,6 +46,29 @@ def parse_faces(index_ts: str) -> list[dict]:
     return [by_const[name] for name in re.findall(r"\w+", order)]
 
 
+def merge(subsets: list[Path], out: Path) -> None:
+    """Writes the subsets of one face as one woff2, Latin first so its
+    glyphs win wherever two subsets map the same character."""
+    from fontTools.merge import Merger
+    from fontTools.ttLib import TTFont
+
+    if len(subsets) == 1:
+        shutil.copy2(subsets[0], out)
+        return
+    subsets = sorted(subsets, key=lambda p: (not p.name.endswith(".latin.woff2"), p.name))
+    with tempfile.TemporaryDirectory() as tmp:
+        ttfs = []
+        for i, path in enumerate(subsets):
+            font = TTFont(path)
+            font.flavor = None
+            ttf = Path(tmp) / f"{i}.ttf"
+            font.save(ttf)
+            ttfs.append(str(ttf))
+        merged = Merger().merge(ttfs)
+        merged.flavor = "woff2"
+        merged.save(out)
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -57,11 +83,15 @@ def main() -> None:
         slug = face["family"].lower().replace(" ", "-")
         italic = "italic" if face["style"] == "italic" else ""
         # The generic families (serif, ...) are the system's, and have no files.
-        face["files"] = sorted(p.name for p in assets.glob(f"{slug}-{face['weight']}{italic}.*.woff2"))
-        for name in face["files"]:
-            if name not in files:
-                shutil.copy2(assets / name, DEST / name)
-                files.append(name)
+        subsets = sorted(assets.glob(f"{slug}-{face['weight']}{italic}.*.woff2"))
+        if not subsets:
+            face["files"] = []
+            continue
+        name = f"{slug}-{face['weight']}{italic}.woff2"
+        face["files"] = [name]
+        if name not in files:
+            merge(subsets, DEST / name)
+            files.append(name)
     # keybr's own font for the whitespace glyphs U+E000-E003 (its family is "Whitespace").
     shutil.copy2(assets / "whitespace-em1000.woff2", DEST / "whitespace-em1000.woff2")
     files.append("whitespace-em1000.woff2")
