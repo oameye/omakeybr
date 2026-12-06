@@ -5,6 +5,7 @@
 #include <QJsonObject>
 #include <QLocalServer>
 #include <QLocalSocket>
+#include <QPainter>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickItem>
@@ -21,6 +22,7 @@
 #include "resultstore.h"
 #include "settings.h"
 #include "settingscatalog.h"
+#include "textboard.h"
 #include "learning.h"
 #include "lesson.h"
 #include "phoneticmodel.h"
@@ -399,6 +401,58 @@ private slots:
         // The repeat is swallowed, so it is not propagated, but nothing is typed.
         QVERIFY(backend.keyPressed(0, text, 0, 0, true));
         QCOMPARE(backend.chars(), before);
+    }
+
+    void codeLessonCharsCarryClassesUntilTyped() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        QVERIFY(settings.set("lesson.type", "code"));
+        QVERIFY(settings.set("lesson.code.syntax", "python"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 5.0);
+        const auto classOf = [](int packed) { return (packed >> 3) & 7; };
+        const QList<int> chars = backend.chars();
+        QVERIFY(std::any_of(chars.begin(), chars.end(), [&](int c) { return classOf(c) == int(code::Cls::Keyword); }));
+        // The first character is typed, so it is a hit and no longer has a class.
+        const auto c = static_cast<char32_t>(backend.nextCodePoint());
+        QVERIFY(backend.keyPressed(0, QString::fromUcs4(&c, 1), 0));
+        QCOMPARE(classOf(backend.chars().first()), 0);
+    }
+
+    void textBoardPaintsAClassInItsColor() {
+        TextBoard board;
+        board.setFont(QFont(QStringLiteral("DejaVu Sans Mono"), 40));
+        board.setProperty("textColor", QColor(Qt::white));
+        board.setProperty("keywordColor", QColor(Qt::blue));
+        board.setProperty("hitColor", QColor(Qt::gray));
+        board.setProperty("caretShape", 4);
+        // "I" as a keyword, "I" as plain text, "I" as a hit keyword: a code
+        // point << 6 | class << 3 | attribute, with the Normal, Normal, Hit.
+        const int keyword = int(code::Cls::Keyword);
+        board.setChars({int(U'I') << 6 | keyword << 3, int(U'I') << 6, int(U'I') << 6 | keyword << 3 | 1});
+        QImage image(400, 200, QImage::Format_ARGB32);
+        image.fill(Qt::black);
+        QPainter painter(&image);
+        board.paint(&painter);
+        painter.end();
+        // Count the pixels near a color in a glyph's band, since text is antialiased.
+        const auto count = [&](QColor color, int from, int to) {
+            int n = 0;
+            for (int y = 0; y < image.height(); ++y)
+                for (int x = from; x < to; ++x) {
+                    const QColor p = image.pixelColor(x, y);
+                    n += qAbs(p.red() - color.red()) < 40 && qAbs(p.green() - color.green()) < 40
+                         && qAbs(p.blue() - color.blue()) < 40;
+                }
+            return n;
+        };
+        const int w = static_cast<int>(QFontMetricsF(board.font()).horizontalAdvance(QLatin1Char('I')));
+        QVERIFY(count(Qt::blue, 0, w) > 20);
+        QCOMPARE(count(Qt::blue, w, 2 * w), 0);
+        QVERIFY(count(Qt::white, w, 2 * w) > 20);
+        // Typed characters keep the hit color whatever their class.
+        QCOMPARE(count(Qt::blue, 2 * w, 3 * w), 0);
+        QVERIFY(count(Qt::gray, 2 * w, 3 * w) > 20);
     }
 
     void committedTextIsTyped() {
