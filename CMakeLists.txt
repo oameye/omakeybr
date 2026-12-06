@@ -66,3 +66,9 @@ add_executable(typingtest_tests tests/typingtest_tests.cpp src/resources.qrc dat
 target_link_libraries(typingtest_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME typingtest_tests COMMAND typingtest_tests)
 set_tests_properties(typingtest_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
+# The profile page's numbers, and the window with it open, with and without results.
+add_executable(profile_tests tests/profile_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(profile_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME profile_tests COMMAND profile_tests)
+set_tests_properties(profile_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

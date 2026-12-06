@@ -40,6 +40,15 @@ class KeyboardView : public QQuickPaintedItem {
     // the key in `heatmapColor`; an empty map draws none.
     Q_PROPERTY(QVariantMap heatmap READ heatmap WRITE setHeatmap NOTIFY heatmapChanged)
     Q_PROPERTY(QColor heatmapColor MEMBER m_heatmapColor NOTIFY appearanceChanged)
+    // A second heat, `missHeatmap`, in `missColor`, as upstream's profile page
+    // draws hits as the top left half circle of a key and misses as the bottom
+    // right one. Off, only `heatmap` is drawn, as a full circle.
+    Q_PROPERTY(QVariantMap missHeatmap READ missHeatmap WRITE setMissHeatmap NOTIFY heatmapChanged)
+    Q_PROPERTY(QColor missColor MEMBER m_missColor NOTIFY appearanceChanged)
+    Q_PROPERTY(bool splitHeatmap MEMBER m_splitHeatmap NOTIFY appearanceChanged)
+    // Takes the heat as counts, which add up per key and are then scaled so
+    // the least is 0 and the most 1, as HeatmapLayer.tsx's `normalize` does.
+    Q_PROPERTY(bool normalizeHeatmap READ normalizeHeatmap WRITE setNormalizeHeatmap NOTIFY heatmapChanged)
     Q_PROPERTY(QColor frameColor MEMBER m_frameColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor keyColor MEMBER m_keyColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor keyTextColor MEMBER m_keyTextColor NOTIFY appearanceChanged)
@@ -73,6 +82,10 @@ public:
     void setShowZones(bool show);
     QVariantMap heatmap() const { return m_heatmapSource; }
     void setHeatmap(const QVariantMap &heatmap);
+    QVariantMap missHeatmap() const { return m_missSource; }
+    void setMissHeatmap(const QVariantMap &heatmap);
+    bool normalizeHeatmap() const { return m_normalizeHeatmap; }
+    void setNormalizeHeatmap(bool normalize);
     QVariantList zoneColors() const { return m_zoneColors; }
     void setZoneColors(const QVariantList &colors);
     QFont font() const { return m_font; }
@@ -116,6 +129,8 @@ private:
     void rebuild();
     void updateHighlight();
     void updateHeat();
+    using Heat = std::vector<std::pair<QPointF, double>>;
+    Heat heatOf(const QVariantMap &source) const;
     void updateImplicitSize();
     static QPainterPath parseSvgPath(const QString &d);
     void drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color) const;
@@ -128,6 +143,10 @@ private:
     int m_nextCodePoint = 0;
     bool m_showZones = false;
     QVariantMap m_heatmapSource;
+    QVariantMap m_missSource;
+    bool m_splitHeatmap = false;
+    bool m_normalizeHeatmap = false;
+    QColor m_missColor = QColor(255, 60, 60, 170);
     QVariantList m_zoneColors;
     QFont m_font;
     QColor m_heatmapColor = QColor(255, 120, 60, 170);
@@ -146,5 +165,6 @@ private:
     QSizeF m_frameSize;
     QSet<QString> m_nextKeys;     // The key and its dead key.
     QSet<QString> m_modifierKeys; // Shift or Alt on the other hand.
-    std::vector<std::pair<QPointF, double>> m_heat; // Key center and 0..1 heat.
+    Heat m_heat;     // Key center and 0..1 heat.
+    Heat m_missHeat; // The same for `missHeatmap`.
 };

@@ -19,7 +19,9 @@
 #include "lesson.h"
 #include "phoneticmodel.h"
 #include "rng.h"
+#include "calendaritem.h"
 #include "chartitem.h"
+#include "profilemodel.h"
 #include "keyboardview.h"
 #include "textboard.h"
 #include "textinput.h"
@@ -193,6 +195,7 @@ private slots:
         QQuickStyle::setStyle("Material");
         TextBoard::registerQmlType();
         ChartItem::registerQmlType();
+        CalendarItem::registerQmlType();
         KeyboardView::registerQmlType();
         QVERIFY2(!fixtures().isEmpty(), "tests/fixtures/upstream.json is missing; run scripts/make-fixtures");
     }
@@ -589,6 +592,7 @@ private slots:
         ResultStore store(dir.filePath("results.bin"));
         Backend backend(&settings, &store, nullptr, 9.0);
         TypingTestSession typingTest(&settings, nullptr, 9.0);
+        ProfileModel profile(&backend);
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -600,6 +604,7 @@ private slots:
         engine.rootContext()->setContextProperty("theme", &theme);
         engine.rootContext()->setContextProperty("backend", &backend);
         engine.rootContext()->setContextProperty("typingTest", &typingTest);
+        engine.rootContext()->setContextProperty("profile", &profile);
         engine.rootContext()->setContextProperty("settings", &settings);
         engine.rootContext()->setContextProperty("store", &store);
         engine.load(QUrl("qrc:/Main.qml"));

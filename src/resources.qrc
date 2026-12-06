@@ -6,6 +6,10 @@
         <file alias="SoundPlayer.qml">SoundPlayer.qml</file>
         <file alias="TypingTestView.qml">TypingTestView.qml</file>
         <file alias="ProfileView.qml">ProfileView.qml</file>
+        <file alias="ProfileSection.qml">ProfileSection.qml</file>
+        <file alias="ProfileKeys.qml">ProfileKeys.qml</file>
+        <file alias="ProfileLegend.qml">ProfileLegend.qml</file>
+        <file alias="ProfileSmoothness.qml">ProfileSmoothness.qml</file>
         <file alias="SettingsView.qml">SettingsView.qml</file>
         <file alias="omakeybr.svg">../share/omakeybr.svg</file>
         <file alias="i18n/en.json">i18n/en.json</file>

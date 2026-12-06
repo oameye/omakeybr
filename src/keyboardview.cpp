@@ -108,6 +108,22 @@ void KeyboardView::setShowZones(bool show) {
     emit appearanceChanged();
 }
 
+void KeyboardView::setMissHeatmap(const QVariantMap &heatmap) {
+    if (heatmap == m_missSource)
+        return;
+    m_missSource = heatmap;
+    updateHeat();
+    emit heatmapChanged();
+}
+
+void KeyboardView::setNormalizeHeatmap(bool normalize) {
+    if (normalize == m_normalizeHeatmap)
+        return;
+    m_normalizeHeatmap = normalize;
+    updateHeat();
+    emit heatmapChanged();
+}
+
 void KeyboardView::setHeatmap(const QVariantMap &heatmap) {
     if (heatmap == m_heatmapSource)
         return;
@@ -315,12 +331,17 @@ void KeyboardView::updateHighlight() {
 }
 
 void KeyboardView::updateHeat() {
-    m_heat.clear();
+    m_heat = heatOf(m_heatmapSource);
+    m_missHeat = heatOf(m_missSource);
+}
+
+KeyboardView::Heat KeyboardView::heatOf(const QVariantMap &source) const {
+    Heat heat;
     if (!m_keyboard)
-        return;
+        return heat;
     // Several characters on one key add up, as HeatmapLayer.tsx sums them.
     QHash<QString, double> perKey;
-    for (auto it = m_heatmapSource.begin(); it != m_heatmapSource.end(); ++it) {
+    for (auto it = source.begin(); it != source.end(); ++it) {
         const Word word = toWord(it.key());
         CodePoint c = 0;
         if (word.size() == 1) {
@@ -337,13 +358,22 @@ void KeyboardView::updateHeat() {
         if (const KeyCombo *combo = m_keyboard->getCombo(c))
             perKey[combo->id] += value;
     }
+    double lo = INFINITY, hi = -INFINITY;
+    for (double v : perKey) {
+        lo = std::min(lo, v);
+        hi = std::max(hi, v);
+    }
     for (const DrawnKey &key : m_keys) {
         const auto it = perKey.constFind(key.id);
-        if (it != perKey.constEnd())
-            m_heat.emplace_back(key.center, std::min(1.0, it.value()));
+        if (it == perKey.constEnd())
+            continue;
+        // `normalize`: the least heat is 0, the most 1, and equal heats are one half.
+        const double value = m_normalizeHeatmap ? (hi > lo ? (it.value() - lo) / (hi - lo) : 0.5) : std::min(1.0, it.value());
+        heat.emplace_back(key.center, value);
     }
     // Hot spots last so they stay on top, as upstream sorts them.
-    std::sort(m_heat.begin(), m_heat.end(), [](const auto &a, const auto &b) { return a.second < b.second; });
+    std::sort(heat.begin(), heat.end(), [](const auto &a, const auto &b) { return a.second < b.second; });
+    return heat;
 }
 
 void KeyboardView::drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color) const {
@@ -417,11 +447,31 @@ void KeyboardView::paint(QPainter *painter) {
         painter->restore();
     }
 
-    // HeatmapLayer.tsx "f": a full circle of radius 5 to 25 on the key's center.
     painter->setPen(Qt::NoPen);
-    painter->setBrush(m_heatmapColor);
-    for (const auto &[center, heat] : m_heat)
-        painter->drawEllipse(center + QPointF(margin, margin), heat * 20 + 5, heat * 20 + 5);
+    if (m_splitHeatmap) {
+        // HeatmapLayer.tsx "h" and "m": the chord of each half circle runs
+        // from the key's lower left to its upper right, so the circle's
+        // radius is that of the diagonal, `r` times the square root of two.
+        const auto half = [&](const Heat &heat, const QColor &color, int startAngle) {
+            painter->setBrush(color);
+            for (const auto &[center, value] : heat) {
+                const double r = (value * 15 + 5) * M_SQRT2;
+                const QPointF c = center + QPointF(margin, margin);
+                QPainterPath path;
+                path.arcMoveTo(QRectF(c.x() - r, c.y() - r, 2 * r, 2 * r), startAngle);
+                path.arcTo(QRectF(c.x() - r, c.y() - r, 2 * r, 2 * r), startAngle, 180);
+                path.closeSubpath();
+                painter->drawPath(path);
+            }
+        };
+        half(m_missHeat, m_missColor, 225);
+        half(m_heat, m_heatmapColor, 45);
+    } else {
+        // HeatmapLayer.tsx "f": a full circle of radius 5 to 25 on the key's center.
+        painter->setBrush(m_heatmapColor);
+        for (const auto &[center, heat] : m_heat)
+            painter->drawEllipse(center + QPointF(margin, margin), heat * 20 + 5, heat * 20 + 5);
+    }
     painter->restore();
 }
 
