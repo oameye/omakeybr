@@ -1163,19 +1163,27 @@ FocusScope {
                             text: catalog.previewFocus !== "" ? qsTr("Not calibrated, need more samples.") : qsTr("All keys are unlocked.")
                         }
                     }
-                    Txt {
+                    // The same board as the practice page, so whitespace and
+                    // code colors look alike, and lesson text is never read
+                    // as markup.
+                    TextBoard {
                         Layout.fillWidth: true
                         Layout.topMargin: root.rem
                         objectName: "previewText"
-                        text: catalog.previewText
-                        // Lesson text is text: a code lesson's "<p>" must not
-                        // be read as markup.
-                        textFormat: Text.PlainText
-                        wrapMode: Text.WordWrap
+                        chars: catalog.previewChars
                         font.family: catalog.textFont.family
                         font.weight: catalog.textFont.weight
                         font.italic: catalog.textFont.italic
                         font.pixelSize: Math.round(2 * root.rem)
+                        lineHeight: 1.2
+                        textColor: theme.foreground
+                        keywordColor: win.keywordColor
+                        stringColor: win.stringColor
+                        numberColor: win.numberColor
+                        commentColor: win.commentColor
+                        whitespaceColor: win.specialColor
+                        caretShape: 0
+                        whitespaceStyle: ["space", "bar", "bullet"].indexOf(root.v["textDisplay.whitespaceStyle"]) + 1
                     }
                 }
             }

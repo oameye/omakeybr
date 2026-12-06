@@ -92,6 +92,7 @@ public:
     const std::vector<Letter> &letters() const override { return programmingLetters(); }
     LessonKeys update(const KeyStatsMap &keyStats) const override;
     QString generate(const LessonKeys &keys, Rng &rng) const override;
+    code::StyledText generateStyled(const LessonKeys &keys, Rng &rng) const override;
     QString textType() const override { return "code"; }
 };
 

@@ -288,6 +288,44 @@ private slots:
         }
     }
 
+    void codeLessonCarriesClasses() {
+        LessonSettings settings;
+        settings.type = LessonType::Code;
+        settings.codeSyntax = "python";
+        settings.codeFlags = code::allFlags();
+        const auto lesson = makeLesson(settings, model("en"), loadWordList("en"), keyboard());
+        QVERIFY(lesson);
+        Lcg rng(1);
+        const code::StyledText styled = lesson->generateStyled(LessonKeys(), rng);
+        QCOMPARE(static_cast<qsizetype>(styled.classes.size()), styled.text.toUcs4().size());
+        QVERIFY(std::count(styled.classes.begin(), styled.classes.end(), code::Cls::Keyword) > 0);
+        QVERIFY(std::count(styled.classes.begin(), styled.classes.end(), code::Cls::String) > 0);
+        // The class changes nothing about the text, which is seeded.
+        Lcg again(1);
+        QCOMPARE(lesson->generate(LessonKeys(), again), styled.text);
+        // A keyword is one run: "def" in a snippet with a def keyword.
+        const qsizetype at = styled.text.indexOf("def ");
+        if (at >= 0)
+            for (qsizetype i = 0; i < 3; ++i)
+                QCOMPARE(styled.classes[static_cast<size_t>(at + i)], code::Cls::Keyword);
+    }
+
+    void otherLessonsHaveNoClasses() {
+        for (LessonType type : allLessonTypes()) {
+            if (type == LessonType::Code)
+                continue;
+            LessonSettings settings;
+            settings.type = type;
+            const auto lesson = makeLesson(settings, model("en"), loadWordList("en"), keyboard());
+            QVERIFY2(lesson, qPrintable(lessonTypeId(type)));
+            KeyStatsMap stats(lesson->letters());
+            Lcg rng(1);
+            const code::StyledText styled = lesson->generateStyled(lesson->update(stats), rng);
+            QVERIFY2(!styled.text.isEmpty(), qPrintable(lessonTypeId(type)));
+            QVERIFY2(styled.classes.empty(), qPrintable(lessonTypeId(type)));
+        }
+    }
+
     void nonGuidedLessonsIncludeEveryLetter() {
         LessonSettings settings;
         const NumbersLesson numbers(settings, model("en"), keyboard());

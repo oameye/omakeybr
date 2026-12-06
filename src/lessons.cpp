@@ -170,11 +170,13 @@ LessonKeys CodeLesson::update(const KeyStatsMap &keyStats) const {
     return LessonKeys::includeAll(keyStats, Target{m_settings.targetSpeed});
 }
 
-QString CodeLesson::generate(const LessonKeys &, Rng &rng) const {
+QString CodeLesson::generate(const LessonKeys &keys, Rng &rng) const { return generateStyled(keys, rng).text; }
+
+code::StyledText CodeLesson::generateStyled(const LessonKeys &, Rng &rng) const {
     const code::Syntax *syntax = code::findSyntax(m_settings.codeSyntax);
     if (!syntax)
         syntax = code::findSyntax("html"); // Upstream's item settings fall back to their default too.
-    return syntax->generate(m_settings.codeFlags, rng);
+    return syntax->generateStyled(m_settings.codeFlags, rng);
 }
 
 std::unique_ptr<Lesson> makeLesson(const LessonSettings &settings, std::shared_ptr<PhoneticModel> model,

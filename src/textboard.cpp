@@ -56,9 +56,9 @@ void TextBoard::relayout() {
     std::vector<std::pair<size_t, size_t>> words; // [begin, end) into m_glyphs.
     size_t begin = 0;
     for (int packed : m_chars) {
-        const char32_t codePoint = static_cast<char32_t>(packed >> 3);
+        const char32_t codePoint = static_cast<char32_t>(packed >> 6);
         const bool space = codePoint == U' ';
-        m_glyphs.push_back({QString::fromUcs4(&codePoint, 1), packed & 7, space, {}});
+        m_glyphs.push_back({QString::fromUcs4(&codePoint, 1), packed & 7, (packed >> 3) & 7, space, {}});
         if (space) {
             words.emplace_back(begin, m_glyphs.size());
             begin = m_glyphs.size();
@@ -107,6 +107,16 @@ void TextBoard::relayout() {
     update();
 }
 
+QColor TextBoard::classColor(int cls) const {
+    // The values of code::Cls: None, Other, Keyword, String, Number, Comment.
+    const QColor color = cls == 2   ? m_keywordColor
+                         : cls == 3 ? m_stringColor
+                         : cls == 4 ? m_numberColor
+                         : cls == 5 ? m_commentColor
+                                    : QColor();
+    return color.isValid() ? color : m_textColor;
+}
+
 void TextBoard::paint(QPainter *painter) {
     const QFontMetricsF metrics(m_font);
     painter->setFont(m_font);
@@ -121,7 +131,9 @@ void TextBoard::paint(QPainter *painter) {
 
     for (const Glyph &g : m_glyphs) {
         const QPointF base(g.rect.x(), g.rect.y() + textTop + ascent);
-        QColor color = m_textColor;
+        // As keybr's getTextStyle: a class colors only what is not typed yet.
+        const bool untyped = g.attr == Normal || g.attr == Cursor;
+        QColor color = untyped ? classColor(g.cls) : m_textColor;
         if (g.attr == Hit)
             color = m_hitColor;
         else if (g.attr == Miss || g.attr == Garbage)
@@ -139,13 +151,13 @@ void TextBoard::paint(QPainter *painter) {
                 fill.setAlphaF(0.35);
                 painter->fillRect(QRectF(g.rect.x(), g.rect.y() + textTop, g.rect.width(), metrics.height()), fill);
             } else if (m_whitespaceStyle == 3) {
-                painter->setPen(g.attr == Hit ? m_hitColor : m_whitespaceColor);
+                painter->setPen(g.attr == Hit ? m_hitColor : g.cls > 1 && untyped ? color : m_whitespaceColor);
                 painter->drawText(QRectF(g.rect.x(), g.rect.y() + textTop, g.rect.width(), metrics.height()),
                                   Qt::AlignCenter, QStringLiteral("·"));
             } else if (m_whitespaceStyle == 2) {
                 const qreal h = metrics.height() * 0.25;
                 const QRectF bar(g.rect.x() + g.rect.width() * 0.2, base.y() - h, g.rect.width() * 0.6, h);
-                painter->setPen(QPen(g.attr == Hit ? m_hitColor : m_whitespaceColor, 1));
+                painter->setPen(QPen(g.attr == Hit ? m_hitColor : g.cls > 1 && untyped ? color : m_whitespaceColor, 1));
                 painter->drawLine(bar.bottomLeft(), bar.bottomRight());
                 painter->drawLine(bar.bottomLeft(), bar.topLeft());
                 painter->drawLine(bar.bottomRight(), bar.topRight());

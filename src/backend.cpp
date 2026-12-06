@@ -131,12 +131,10 @@ void Backend::setError(const QString &error) {
 }
 
 QList<int> Backend::chars() const {
-    // Packed as code point << 3 | attribute, so a keystroke repaints from
-    // one small list rather than a list of maps.
     QList<int> out;
     if (m_input)
         for (const Char &c : m_input->chars())
-            out << static_cast<int>(c.codePoint << 3 | static_cast<int>(c.attr));
+            out << packChar(c);
     return out;
 }
 
@@ -391,7 +389,11 @@ void Backend::skipLesson() {
 }
 
 void Backend::nextLesson() {
-    m_input = std::make_unique<TextInput>(m_lesson->generate(m_lessonKeys, *m_rng), m_inputSettings);
+    const code::StyledText styled = m_lesson->generateStyled(m_lessonKeys, *m_rng);
+    QList<int> classes;
+    for (const code::Cls cls : styled.classes)
+        classes << static_cast<int>(cls);
+    m_input = std::make_unique<TextInput>(styled.text, m_inputSettings, std::move(classes));
     m_keys.forgetModifiers();
     emit textChanged();
 }

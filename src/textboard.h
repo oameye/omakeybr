@@ -16,6 +16,12 @@ class TextBoard : public QQuickPaintedItem {
     Q_PROPERTY(QColor textColor MEMBER m_textColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor hitColor MEMBER m_hitColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor missColor MEMBER m_missColor NOTIFY appearanceChanged)
+    // The colors of code lessons' classes, keybr's --syntax-keyword, -string,
+    // -number and -comment. They color characters not typed yet.
+    Q_PROPERTY(QColor keywordColor MEMBER m_keywordColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor stringColor MEMBER m_stringColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor numberColor MEMBER m_numberColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor commentColor MEMBER m_commentColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor caretColor MEMBER m_caretColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor caretTextColor MEMBER m_caretTextColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor whitespaceColor MEMBER m_whitespaceColor NOTIFY appearanceChanged)
@@ -50,13 +56,17 @@ private:
     struct Glyph {
         QString text;
         int attr;
+        int cls; // A `code::Cls`.
         bool space;
         QRectF rect;
     };
     void relayout();
+    // The color of a class, or the text color when it has none.
+    QColor classColor(int cls) const;
 
     QList<int> m_chars;
     QFont m_font;
+    QColor m_keywordColor, m_stringColor, m_numberColor, m_commentColor; // Invalid: the text color.
     QColor m_textColor = Qt::white, m_hitColor = Qt::gray, m_missColor = Qt::red, m_caretColor = Qt::yellow,
            m_caretTextColor = Qt::black, m_whitespaceColor = Qt::darkGray;
     int m_caretShape = 4;

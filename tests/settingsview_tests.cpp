@@ -737,10 +737,10 @@ private slots:
         QTRY_COMPARE(app.settings.text("lesson.type"), QString("guided"));
         QQuickItem *previewText = app.find("previewText");
         QVERIFY(previewText);
-        const QString shown = previewText->property("text").toString();
+        const QList<int> shown = previewText->property("chars").value<QList<int>>();
         QVERIFY(!shown.isEmpty());
         QVERIFY(app.settings.set("lesson.guided.naturalWords", false));
-        QTRY_VERIFY(previewText->property("text").toString() != shown);
+        QTRY_VERIFY(previewText->property("chars").value<QList<int>>() != shown);
 
         // The explanations can be hidden.
         QVERIFY(app.settings.boolean("prefs.settings.explain"));

@@ -14,6 +14,7 @@
 #include "keyboard.h"
 #include "layout.h"
 #include "lessons.h"
+#include "textinput.h"
 #include "resultio_ids.h"
 #include "resultstats.h"
 #include "resultstore.h"
@@ -318,6 +319,7 @@ void SettingsCatalog::buildPreview() const {
     m_previewKeys.clear();
     m_previewFocus.clear();
     m_previewText.clear();
+    m_previewChars.clear();
     m_wordListText.clear();
     m_wordListStats = {{"count", 0}, {"average", 0.0}};
     const LessonSettings lessonSettings = m_settings->lessonSettings();
@@ -375,7 +377,15 @@ void SettingsCatalog::buildPreview() const {
     if (const LessonKey *focused = keys.focused())
         m_previewFocus = focused->letter.label;
     Lcg rng(123);
-    m_previewText = lesson->generate(keys, rng);
+    const code::StyledText styled = lesson->generateStyled(keys, rng);
+    m_previewText = styled.text;
+    const QList<uint> shown = styled.text.toUcs4();
+    for (qsizetype i = 0; i < shown.size(); ++i) {
+        Char c;
+        c.codePoint = shown[i];
+        c.cls = styled.classes.empty() ? 0 : static_cast<int>(styled.classes[static_cast<size_t>(i)]);
+        m_previewChars << packChar(c);
+    }
 }
 
 QVariantList SettingsCatalog::previewKeys() const {
@@ -394,6 +404,12 @@ QString SettingsCatalog::previewText() const {
     if (!m_previewValid)
         buildPreview();
     return m_previewText;
+}
+
+QList<int> SettingsCatalog::previewChars() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_previewChars;
 }
 
 QString SettingsCatalog::wordListText() const {

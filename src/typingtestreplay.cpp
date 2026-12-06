@@ -85,7 +85,7 @@ QList<int> TypingTestReplay::chars() const {
     if (!m_input)
         return out;
     for (const Char &c : m_input->chars())
-        out << static_cast<int>(c.codePoint << 3 | static_cast<int>(c.attr));
+        out << packChar(c);
     return out;
 }
 
