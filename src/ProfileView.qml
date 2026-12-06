@@ -350,7 +350,7 @@ FocusScope {
                             speedColor: theme.colors.green
                             thresholdColor: theme.colors.magenta
                             valueColor: theme.foreground
-                            gridColor: win.darken(theme.background, 0.05)
+                            gridColor: win.darken(theme.background, 0.1)
                             textColor: theme.foreground
                             font.pixelSize: win.rem * 0.7
                             font.family: win.monoFamily
@@ -402,7 +402,7 @@ FocusScope {
                         slowColor: "#cc0000"
                         fastColor: "#60d788"
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.05)
+                        gridColor: win.darken(theme.background, 0.1)
                         valueColor: theme.foreground
                         lineHeight: win.rem
                         font.pixelSize: win.rem * 0.7
@@ -446,7 +446,7 @@ FocusScope {
                         rightSuffix: "%"
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.05)
+                        gridColor: win.darken(theme.background, 0.1)
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -482,7 +482,8 @@ FocusScope {
                     lead: qsTr("This chart shows the typing speed change for each individual key.")
 
                     ProfileKeys {
-                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.maximumWidth: parent.width
                         compact: true
                         keys: profile.keys
                         selectedKey: profile.selectedKey
@@ -516,7 +517,10 @@ FocusScope {
                         }
                         Label {
                             visible: !parent.details.calibrated
-                            color: root.muted
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            font.pixelSize: win.rem
+                            color: win.mix(theme.background, theme.foreground, 0.8)
                             text: qsTr("Not calibrated, need more samples.")
                         }
                     }
@@ -532,7 +536,7 @@ FocusScope {
                         yMax: profile.keyChart.yMax ?? 0
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.05)
+                        gridColor: win.darken(theme.background, 0.1)
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -578,7 +582,7 @@ FocusScope {
                         yMax: profile.keySpeedHistogram.yMax
                         barColor: root.tones.speed
                         textColor: root.muted
-                        gridColor: win.darken(theme.background, 0.05)
+                        gridColor: win.darken(theme.background, 0.1)
                         font.pixelSize: 11
                         emptyTitle: qsTr("Not enough data")
                         emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -608,7 +612,7 @@ FocusScope {
                         Layout.preferredHeight: profile.keyHits.bars.length === 0 ? win.rem * 28 : 0
                         kind: "bar"
                         letters: profile.keyProgress.letters
-                        gridColor: win.darken(theme.background, 0.05)
+                        gridColor: win.darken(theme.background, 0.1)
                         valueColor: theme.foreground
                         lineHeight: win.rem
                         emptyStyle: "frames"
@@ -639,7 +643,7 @@ FocusScope {
                                 barColor: frequency.modelData.color
                                 yDecimals: frequency.modelData.decimals
                                 textColor: root.muted
-                                gridColor: win.darken(theme.background, 0.05)
+                                gridColor: win.darken(theme.background, 0.1)
                                 font.pixelSize: 11
                                 emptyTitle: qsTr("Not enough data")
                                 emptyText: qsTr("Complete a few more lessons to get more data points.")
@@ -720,12 +724,15 @@ FocusScope {
                         months: profile.calendar
                         weekdayNames: qsTr("M|T|W|T|F|S|S").split("|")
                         textColor: theme.foreground
-                        mutedColor: root.muted
-                        cellColor: Qt.alpha(theme.foreground, 0.05)
-                        captionColor: theme.colors.selection
-                        activeColor: theme.accent
-                        activeTextColor: theme.accentForeground
-                        font.pixelSize: 11
+                        mutedColor: win.mix(theme.background, theme.foreground, 0.8)
+                        cellColor: win.lighten(theme.background, 0.03)
+                        captionColor: win.darken(theme.background, 0.05)
+                        headerColor: win.darken(theme.background, 0.1)
+                        borderColor: win.darken(theme.background, 0.05)
+                        cellSize: win.rem * 1.5
+                        activeColor: theme.colors.blue
+                        activeTextColor: theme.foreground
+                        font.pixelSize: win.rem * 0.75
 
                         function tip(day) {
                             if (day.day === undefined)
@@ -743,34 +750,33 @@ FocusScope {
                             text: calendar.tip(calendar.hovered)
                         }
                     }
+                    // keybr's EffortLegend: 4rem cells on the calendar's cell color.
                     Row {
                         visible: profile.calendar.length > 0
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 6
+                        spacing: 0
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Daily goal:")
-                            color: root.muted
-                            font.pixelSize: 12
+                            text: qsTr("Daily goal:") + " "
+                            font.pixelSize: win.rem * 0.9
+                            color: win.mix(theme.background, theme.foreground, 0.8)
                         }
                         Repeater {
                             model: [1, 0.75, 0.5, 0.25, 0]
                             delegate: Rectangle {
                                 required property real modelData
-                                width: 48
-                                height: 20
-                                radius: Math.min(2, theme.radius)
-                                color: theme.colors.selection
+                                width: win.rem * 4
+                                height: win.rem * 2
+                                color: win.lighten(theme.background, 0.03)
                                 Rectangle {
                                     anchors.fill: parent
-                                    radius: parent.radius
-                                    color: Qt.alpha(theme.accent, Math.max(0.15, parent.modelData))
+                                    color: Qt.alpha(theme.colors.blue, parent.modelData)
                                 }
                                 Label {
                                     anchors.centerIn: parent
                                     text: root.percent(parent.modelData, 0)
-                                    font.pixelSize: 11
-                                    color: parent.modelData > 0.6 ? theme.accentForeground : theme.foreground
+                                    font.pixelSize: win.rem * 0.9
+                                    color: win.mix(theme.background, theme.foreground, 0.8)
                                 }
                             }
                         }
