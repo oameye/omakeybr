@@ -122,8 +122,8 @@ ApplicationWindow {
                     { label: qsTr("Practice"), icon: "\u2328", view: 0 },
                     { label: qsTr("Profile"), icon: "\u2261", view: 2 },
                     { label: qsTr("Help"), icon: "?", view: -1 },
-                    { label: qsTr("Typing test"), icon: "\u23F1", view: 1 },
-                    { label: qsTr("Settings"), icon: "\u2699", view: 3 }
+                    { label: qsTr("Typing test"), icon: "\u25F7", view: 1 },
+                    { label: qsTr("Settings"), icon: "\u26ED", view: 3 }
                 ]
                 delegate: Rectangle {
                     id: navItem
@@ -146,6 +146,7 @@ ApplicationWindow {
                         anchors.leftMargin: win.rem
                         spacing: 0.5 * win.rem
                         Text {
+                            anchors.verticalCenter: parent.verticalCenter
                             width: win.rem
                             horizontalAlignment: Text.AlignHCenter
                             text: navItem.modelData.icon
@@ -153,6 +154,7 @@ ApplicationWindow {
                             font.pixelSize: Math.round(win.rem)
                         }
                         Text {
+                            anchors.verticalCenter: parent.verticalCenter
                             text: navItem.modelData.label
                             color: win.valueColor
                             font.pixelSize: Math.round(1.1 * win.rem)

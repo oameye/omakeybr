@@ -162,7 +162,7 @@ FocusScope {
                     { glyph: "?", tip: qsTr("Shortcuts"), act: 0 },
                     { glyph: "↺", tip: qsTr("Start over"), act: 1 },
                     { glyph: "↻", tip: qsTr("Skip to a new text"), act: 2 },
-                    { glyph: "⚙︎", tip: qsTr("Settings"), act: 3 }
+                    { glyph: "\u26ED", tip: qsTr("Settings"), act: 3 }
                 ]
                 delegate: Text {
                     id: ctl

@@ -148,7 +148,7 @@ FocusScope {
             }
             Text {
                 Layout.leftMargin: 1.5 * win.rem
-                text: "\u2699"
+                text: "\u26ED"
                 color: win.nameColor
                 font.pixelSize: Math.round(1.8 * win.rem)
                 MouseArea {
