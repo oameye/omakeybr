@@ -11,10 +11,11 @@ Rectangle {
 
     Layout.fillWidth: true
     Layout.preferredWidth: 1
-    implicitHeight: column.implicitHeight + win.rem * 2
+    // keybr: 1rem padding, a 1rem name and a 2rem value, all at line height 1.5.
+    implicitHeight: win.rem * (1.5 + root.valueSize * 1.5 + 2)
     color: "transparent"
     border.width: 1
-    border.color: win.separatorColor
+    border.color: win.darken(theme.background, 0.05)
 
     Column {
         id: column
@@ -23,13 +24,17 @@ Rectangle {
         Label {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
-            text: root.title
+            height: win.rem * 1.5
+            verticalAlignment: Text.AlignVCenter
+            text: root.title === "" ? "" : qsTr("%1:").arg(root.title)
             elide: Text.ElideRight
-            font.pixelSize: win.rem * (root.valueSize < 2 ? 0.8 : 1)
-            color: win.nameColor
+            font.pixelSize: win.rem
+            color: win.lighten(theme.foreground, 0.2)
         }
         Label {
             width: parent.width
+            height: win.rem * root.valueSize * 1.5
+            verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
             text: root.value
             fontSizeMode: Text.HorizontalFit

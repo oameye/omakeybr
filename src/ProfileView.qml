@@ -178,13 +178,14 @@ FocusScope {
                             required property var modelData
                             readonly property var stats: modelData.stats
                             Layout.fillWidth: true
-                            spacing: win.rem * 0.6
+                            spacing: win.rem
 
                             Label {
                                 text: summary.modelData.title
-                                font.pixelSize: win.rem * 1.8
-                                font.weight: Font.Light
-                                color: win.valueColor
+                                font.pixelSize: win.rem * 1.6
+                                Layout.preferredHeight: win.rem * 2.4
+                                verticalAlignment: Text.AlignVCenter
+                                color: theme.foreground
                             }
                             RowLayout {
                                 Layout.fillWidth: true
@@ -204,8 +205,8 @@ FocusScope {
                     objectName: "streaksSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Accuracy streaks")
-                    description: qsTr("Listed are the longest continuous sequences of lessons with accuracy above a given threshold. The longer the sequence of lessons, the better.")
+                    title: qsTr("Accuracy Streaks")
+                    description: qsTr("Above are listed the longest continuous sequences of lessons with accuracy above a given threshold, along with statistics about every such sequence. The longer the sequence of lessons, the better.")
 
                     Label {
                         visible: profile.streaks.length === 0
@@ -214,7 +215,7 @@ FocusScope {
                         wrapMode: Text.WordWrap
                         color: win.valueColor
                         font.pixelSize: win.rem
-                        text: qsTr("You don’t have any accuracy streaks. Consider completing a lesson with the highest accuracy possible, regardless of typing speed.")
+                        text: qsTr("You don’t have any accuracy streaks. Consider completing a lesson with a highest accuracy possible, regardless of typing speed.")
                     }
                     Repeater {
                         model: profile.streaks
@@ -233,58 +234,67 @@ FocusScope {
                     }
                 }
 
-                // keybr's tabs over the two histograms.
-                Item {
+                // keybr's TabList: a 3rem lead-in, 3rem tall tabs at least 10rem
+                // wide, and a separator line under everything but the open tab.
+                RowLayout {
+                    id: tabRow
                     Layout.fillWidth: true
-                    Layout.bottomMargin: -win.rem
-                    implicitHeight: tabRow.implicitHeight + 1
+                    Layout.bottomMargin: 0
+                    spacing: 0
+                    readonly property color line: win.darken(theme.background, 0.05)
                     Rectangle {
-                        anchors.bottom: parent.bottom
-                        width: parent.width
-                        height: 1
-                        color: win.separatorColor
+                        implicitWidth: win.rem * 3
+                        implicitHeight: win.rem * 3
+                        color: "transparent"
+                        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: tabRow.line }
                     }
-                    Row {
-                        id: tabRow
-                        x: win.rem
-                        Repeater {
-                            model: [qsTr("Relative typing speed"), qsTr("Relative accuracy")]
-                            delegate: Rectangle {
-                                id: tab
-                                required property int index
-                                required property string modelData
-                                readonly property bool current: root.histogramTab === index
-                                width: tabLabel.implicitWidth + win.rem * 2.4
-                                height: tabLabel.implicitHeight + win.rem * 1.2
-                                color: current ? win.surfaceColor : "transparent"
-                                border.width: current ? 1 : 0
-                                border.color: win.separatorColor
-                                Rectangle {
-                                    visible: tab.current
-                                    anchors.bottom: parent.bottom
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    width: parent.width - 2
-                                    height: 2
-                                    color: win.surfaceColor
-                                }
+                    Repeater {
+                        model: [qsTr("Relative Typing Speed"), qsTr("Relative Accuracy")]
+                        delegate: RowLayout {
+                            id: tab
+                            required property int index
+                            required property string modelData
+                            readonly property bool current: root.histogramTab === index
+                            spacing: 0
+                            Rectangle {
+                                visible: tab.index > 0
+                                implicitWidth: win.rem
+                                implicitHeight: win.rem * 3
+                                color: "transparent"
+                                Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: tabRow.line }
+                            }
+                            Rectangle {
+                                implicitWidth: Math.max(win.rem * 10, tabLabel.implicitWidth + win.rem * 2)
+                                implicitHeight: win.rem * 3
+                                color: "transparent"
+                                Rectangle { width: parent.width; height: 1; color: tabRow.line }
+                                Rectangle { width: 1; height: parent.height; color: tabRow.line }
+                                Rectangle { x: parent.width - 1; width: 1; height: parent.height; color: tabRow.line }
+                                Rectangle { visible: !tab.current; anchors.bottom: parent.bottom; width: parent.width; height: 1; color: tabRow.line }
                                 Label {
                                     id: tabLabel
                                     anchors.centerIn: parent
                                     text: tab.modelData
-                                    font.pixelSize: win.rem * 0.9
-                                    color: tab.current ? win.valueColor : win.nameColor
+                                    font.pixelSize: win.rem
+                                    color: tab.current ? theme.foreground : win.mix(theme.background, theme.foreground, 0.6)
                                 }
                                 MouseArea { anchors.fill: parent; onClicked: root.histogramTab = tab.index }
                             }
                         }
+                    }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: win.rem * 3
+                        color: "transparent"
+                        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: tabRow.line }
                     }
                 }
 
                 // Where the speed and the accuracy stand among all keybr users.
                 Repeater {
                     model: [
-                        { speed: true, title: qsTr("Relative typing speed"), description: qsTr("This is a histogram of the typing speeds of all users, and your position in relation to them.") },
-                        { speed: false, title: qsTr("Relative accuracy"), description: qsTr("This is a histogram of the accuracies of all users, and your position in relation to them.") }
+                        { speed: true, title: qsTr("Relative Typing Speed"), description: qsTr("See how fast you type relative to other users. The higher the bar is, the more people type at that speed. Your position is marked with the colored vertical lines."), lead: qsTr("This is a histogram of the typing speeds of all users, and your position in relation to them.") },
+                        { speed: false, title: qsTr("Relative Accuracy"), description: qsTr("See how accurate you type relative to other users. The higher the bar is, the more people type at that accuracy. Your position is marked with the colored vertical lines."), lead: qsTr("This is a histogram of the accuracies of all users, and your position in relation to them.") }
                     ]
                     delegate: ProfileSection {
                         id: histogram
@@ -303,6 +313,7 @@ FocusScope {
                         explain: root.explain
                         title: modelData.title
                         description: modelData.description
+                        lead: modelData.lead
 
                         Label {
                             Layout.fillWidth: true
@@ -320,26 +331,30 @@ FocusScope {
                         }
                         ChartItem {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 240
-                            kind: "bar"
+                            Layout.leftMargin: -win.rem
+                            Layout.rightMargin: -win.rem
+                            Layout.preferredHeight: win.rem * 25
+                            kind: "histogram"
                             bars: histogram.stats.bars
-                            markers: histogram.position >= 0 ? [{
-                                position: histogram.position,
+                            thresholds: histogram.position >= 0 ? [{
+                                x: histogram.position,
                                 label: histogram.speed ? root.withUnit(histogram.value) : root.percent(histogram.value, 1),
-                                color: theme.colors.red
+                                y: histogram.beats,
+                                yLabel: root.percent(histogram.beats, 0)
                             }] : []
-                            barRatio: 1
-                            barColor: Qt.alpha(theme.accent, 0.8)
-                            overlayColor: theme.colors.yellow
-                            leftLabels: false
-                            yMin: 0
-                            yMax: 1
-                            rightMin: 0
-                            rightMax: 100
-                            rightSuffix: "%"
-                            textColor: root.muted
-                            gridColor: Qt.alpha(theme.foreground, 0.12)
-                            font.pixelSize: 11
+                            ticks: histogram.speed
+                                ? [0, 1, 2, 3, 4].map(i => root.withUnit(i / 4 * (histogram.stats.bars.length - 1) * root.speedFactor))
+                                : [0, 1, 2, 3, 4].map(i => root.percent(0.8 + i * 0.05, 0))
+                            rightTicks: [0, 1, 2, 3, 4].map(i => root.percent(i / 4, 0))
+                            lineHeight: win.rem
+                            speedColor: theme.colors.green
+                            thresholdColor: theme.colors.magenta
+                            valueColor: theme.foreground
+                            gridColor: win.darken(theme.background, 0.05)
+                            textColor: theme.foreground
+                            font.pixelSize: win.rem * 0.7
+                            font.family: win.monoFamily
+                            emptyText: qsTr("Not enough lessons yet")
                         }
                         RowLayout {
                             Layout.fillWidth: true
@@ -360,14 +375,6 @@ FocusScope {
                             }
                             Item { Layout.fillWidth: true }
                         }
-                        ProfileLegend {
-                            Layout.fillWidth: true
-                            items: [
-                                { color: Qt.alpha(theme.accent, 0.8), text: qsTr("share of all users") },
-                                { color: theme.colors.yellow, text: qsTr("cumulative share") },
-                                { color: theme.colors.red, text: qsTr("your position") }
-                            ]
-                        }
                     }
                 }
 
@@ -375,8 +382,8 @@ FocusScope {
                     objectName: "progressSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Learning progress overview")
-                    description: qsTr("Each letter with its best speed and how close that is to the target. Click a letter to chart it below.")
+                    title: qsTr("Learning Progress Overview")
+                    lead: qsTr("This chart shows the learning progress overview for all keys.")
 
                     ProfileKeys {
                         Layout.fillWidth: true
@@ -392,12 +399,12 @@ FocusScope {
                     objectName: "speedSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Typing speed")
-                    description: qsTr("This chart shows how overall typing speed changes over time.")
+                    title: qsTr("Typing Speed")
+                    lead: qsTr("This chart shows how overall typing speed changes over time.")
 
                     ChartItem {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 280
+                        Layout.preferredHeight: win.rem * 25
                         kind: "line"
                         series: root.colored(profile.speedChart.series)
                         yMin: profile.speedChart.yMin ?? 0
@@ -418,8 +425,9 @@ FocusScope {
                     }
                     ProfileLegend {
                         Layout.fillWidth: true
+                        prefix: qsTr("Horizontal axis: lesson number. Vertical axis:")
                         items: [
-                            { color: root.tones.speed, text: qsTr("typing speed (%1)").arg(root.speedUnit) },
+                            { color: root.tones.speed, text: qsTr("typing speed") },
                             { color: root.tones.accuracy, text: qsTr("typing accuracy") },
                             { color: root.tones.complexity, text: qsTr("number of keys in the lessons") }
                         ]
@@ -430,8 +438,8 @@ FocusScope {
                     objectName: "keySpeedSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Key typing speed")
-                    description: qsTr("This chart shows the typing speed change for each individual key. Choose a key above or with the left and right arrow keys.")
+                    title: qsTr("Key Typing Speed")
+                    lead: qsTr("This chart shows the typing speed change for each individual key.")
 
                     ProfileKeys {
                         Layout.fillWidth: true
@@ -475,7 +483,7 @@ FocusScope {
 
                     ChartItem {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 280
+                        Layout.preferredHeight: win.rem * 25
                         kind: "line"
                         series: root.colored(profile.keyChart.series)
                         yMin: profile.keyChart.yMin ?? 0
@@ -493,10 +501,11 @@ FocusScope {
                     }
                     ProfileLegend {
                         Layout.fillWidth: true
+                        prefix: qsTr("Horizontal axis: lesson number. Vertical axis:")
                         items: [
-                            { color: root.tones.speed, text: qsTr("typing speed of the key (%1)").arg(root.speedUnit) },
+                            { color: root.tones.speed, text: qsTr("typing speed for the currently selected key") },
                             { color: root.tones.fit, text: qsTr("learning rate fit") },
-                            { color: root.tones.target, text: qsTr("target speed") }
+                            { color: root.tones.target, text: qsTr("target typing speed") }
                         ]
                     }
                 }
@@ -505,12 +514,12 @@ FocusScope {
                     objectName: "keySpeedHistogramSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Key typing speed histogram")
-                    description: qsTr("This chart shows the average typing speed for each individual key.")
+                    title: qsTr("Key Typing Speed Histogram")
+                    lead: qsTr("This chart shows the average typing speed for each individual key.")
 
                     ChartItem {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 220
+                        Layout.preferredHeight: win.rem * 18
                         kind: "bar"
                         bars: profile.keySpeedHistogram.bars.map(b => Object.assign({}, b, { color: root.tones.speed }))
                         yMin: 0
@@ -527,8 +536,8 @@ FocusScope {
                     objectName: "frequencySection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Key frequency histogram")
-                    description: qsTr("This chart shows relative key frequencies.")
+                    title: qsTr("Key Frequency Histogram")
+                    lead: qsTr("This chart shows relative key frequencies.")
 
                     Repeater {
                         model: [
@@ -540,7 +549,7 @@ FocusScope {
                             id: frequency
                             required property var modelData
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 150
+                            Layout.preferredHeight: win.rem * 28 / 3
 
                             ChartItem {
                                 anchors.fill: parent
@@ -557,6 +566,7 @@ FocusScope {
                     }
                     ProfileLegend {
                         Layout.fillWidth: true
+                        prefix: qsTr("Bar color:")
                         items: [
                             { color: theme.colors.green, text: qsTr("hit count") },
                             { color: theme.colors.red, text: qsTr("miss count") },
@@ -570,8 +580,8 @@ FocusScope {
                     objectName: "heatmapSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Key frequency heatmap")
-                    description: qsTr("This chart shows relative key frequencies as a heatmap.")
+                    title: qsTr("Key Frequency Heatmap")
+                    lead: qsTr("This chart shows relative key frequencies as a heatmap.")
 
                     KeyboardView {
                         id: keyboardHeat
@@ -597,7 +607,8 @@ FocusScope {
                         ligatureTextColor: theme.colors.blue
                     }
                     ProfileLegend {
-                        Layout.alignment: Qt.AlignHCenter
+                        Layout.fillWidth: true
+                        prefix: qsTr("Circle color:")
                         items: [
                             { color: theme.colors.green, text: qsTr("hit count") },
                             { color: theme.colors.red, text: qsTr("miss count") }
@@ -609,8 +620,8 @@ FocusScope {
                     objectName: "calendarSection"
                     Layout.fillWidth: true
                     explain: root.explain
-                    title: qsTr("Practice calendar")
-                    description: qsTr("This calendar shows the dates of active learning over the last year.")
+                    title: qsTr("Practice Calendar")
+                    lead: qsTr("This calendar shows the dates of active learning.")
 
                     CalendarItem {
                         id: calendar
