@@ -1,0 +1,23 @@
+#!/bin/bash
+# Converts keybr.com's keystroke sounds to WAV in data/sounds/, which Qt's
+# SoundEffect plays with low latency (it does not decode MP3).
+# Usage: scripts/import-sounds <keybr.com checkout>
+set -euo pipefail
+src=$(realpath "$1")/packages/keybr-textinput-sounds/assets
+dest=$(dirname "$(realpath "$0")")/../data/sounds
+rm -rf "$dest"
+mkdir -p "$dest"
+for mp3 in "$src"/*.mp3; do
+  ffmpeg -loglevel error -i "$mp3" -ac 1 -ar 44100 -sample_fmt s16 "$dest/$(basename "${mp3%.mp3}").wav"
+done
+{
+  echo "<RCC>"
+  echo '    <qresource prefix="/data/sounds">'
+  for wav in "$dest"/*.wav; do
+    name=$(basename "$wav")
+    echo "        <file alias=\"$name\">sounds/$name</file>"
+  done
+  echo "    </qresource>"
+  echo "</RCC>"
+} > "$dest/../sounds.qrc"
+echo "converted $(ls "$dest" | wc -l) sounds"

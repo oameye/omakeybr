@@ -22,12 +22,12 @@ target_link_libraries(omakeybr_core PUBLIC
 target_compile_options(omakeybr_core PUBLIC -Wall -Wextra)
 
 # data/ holds keybr's language models and word lists (scripts/import-keybr.py).
-add_executable(omakeybr src/main.cpp src/resources.qrc data/data.qrc)
+add_executable(omakeybr src/main.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
 target_link_libraries(omakeybr PRIVATE omakeybr_core)
 
 # The tests load the real Main.qml, so they carry the resources too.
 enable_testing()
-add_executable(omakeybr_tests tests/omakeybr_tests.cpp src/resources.qrc data/data.qrc)
+add_executable(omakeybr_tests tests/omakeybr_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
 target_link_libraries(omakeybr_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME omakeybr_tests COMMAND omakeybr_tests)
 set_tests_properties(omakeybr_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

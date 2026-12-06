@@ -1,0 +1,38 @@
+<RCC>
+    <qresource prefix="/data/sounds">
+        <file alias="blip.wav">sounds/blip.wav</file>
+        <file alias="default-click.wav">sounds/default-click.wav</file>
+        <file alias="mechanical1-click1.wav">sounds/mechanical1-click1.wav</file>
+        <file alias="mechanical1-click2.wav">sounds/mechanical1-click2.wav</file>
+        <file alias="mechanical1-click3.wav">sounds/mechanical1-click3.wav</file>
+        <file alias="mechanical1-click4.wav">sounds/mechanical1-click4.wav</file>
+        <file alias="mechanical1-click5.wav">sounds/mechanical1-click5.wav</file>
+        <file alias="mechanical1-click6.wav">sounds/mechanical1-click6.wav</file>
+        <file alias="mechanical1-click7.wav">sounds/mechanical1-click7.wav</file>
+        <file alias="mechanical1-click8.wav">sounds/mechanical1-click8.wav</file>
+        <file alias="mechanical1-click9.wav">sounds/mechanical1-click9.wav</file>
+        <file alias="mechanical2-click1.wav">sounds/mechanical2-click1.wav</file>
+        <file alias="mechanical2-click2.wav">sounds/mechanical2-click2.wav</file>
+        <file alias="mechanical2-click3.wav">sounds/mechanical2-click3.wav</file>
+        <file alias="mechanical2-click4.wav">sounds/mechanical2-click4.wav</file>
+        <file alias="mechanical2-click5.wav">sounds/mechanical2-click5.wav</file>
+        <file alias="typewriter1-click1.wav">sounds/typewriter1-click1.wav</file>
+        <file alias="typewriter1-click2.wav">sounds/typewriter1-click2.wav</file>
+        <file alias="typewriter1-click3.wav">sounds/typewriter1-click3.wav</file>
+        <file alias="typewriter1-click4.wav">sounds/typewriter1-click4.wav</file>
+        <file alias="typewriter1-click5.wav">sounds/typewriter1-click5.wav</file>
+        <file alias="typewriter1-click6.wav">sounds/typewriter1-click6.wav</file>
+        <file alias="typewriter1-click7.wav">sounds/typewriter1-click7.wav</file>
+        <file alias="typewriter1-click8.wav">sounds/typewriter1-click8.wav</file>
+        <file alias="typewriter1-click9.wav">sounds/typewriter1-click9.wav</file>
+        <file alias="typewriter2-click1.wav">sounds/typewriter2-click1.wav</file>
+        <file alias="typewriter2-click2.wav">sounds/typewriter2-click2.wav</file>
+        <file alias="typewriter2-click3.wav">sounds/typewriter2-click3.wav</file>
+        <file alias="typewriter2-click4.wav">sounds/typewriter2-click4.wav</file>
+        <file alias="typewriter2-click5.wav">sounds/typewriter2-click5.wav</file>
+        <file alias="typewriter2-click6.wav">sounds/typewriter2-click6.wav</file>
+        <file alias="typewriter2-click7.wav">sounds/typewriter2-click7.wav</file>
+        <file alias="typewriter2-click8.wav">sounds/typewriter2-click8.wav</file>
+        <file alias="typewriter2-click9.wav">sounds/typewriter2-click9.wav</file>
+    </qresource>
+</RCC>
