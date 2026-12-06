@@ -46,9 +46,7 @@ ArticlePage {
         Text {
             anchors.centerIn: parent
             text: label
-            font.family: catalog.textFont.family
-            font.weight: catalog.textFont.weight
-            font.italic: catalog.textFont.italic
+            font.family: win.monoFamily
             font.pixelSize: Math.round(root.u)
             font.underline: forced && included
             color: calibrated ? theme.background : win.nameColor
@@ -91,13 +89,14 @@ ArticlePage {
         Layout.fillWidth: true
         Layout.topMargin: root.u
         Layout.bottomMargin: root.u
-        horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         color: win.valueColor
-        font.family: catalog.textFont.family
-        font.weight: catalog.textFont.weight
-        font.italic: catalog.textFont.italic
-        font.pixelSize: Math.round(1.5 * root.u)
+        // keybr shows the spaces of a sample as dots, at its 2rem text size. The
+        // zero-width space after each dot gives the line a place to break.
+        font.family: win.monoFamily
+        lineHeightMode: Text.FixedHeight
+        lineHeight: Math.round(2.4 * root.u)
+        font.pixelSize: Math.round(2 * root.u)
     }
 
     // keybr's lesson rule: a numbered disc on a hairline running down the
@@ -140,7 +139,7 @@ ArticlePage {
             spacing: 0
             ArticleText { kind: "h3"; text: rule.title }
             KeySet { confidences: rule.confidences }
-            Sample { text: rule.sample }
+            Sample { text: rule.sample.replace(/ /g, "\u00b7\u200b") }
             ArticleText { text: rule.body }
         }
     }
@@ -167,7 +166,8 @@ ArticlePage {
             Layout.fillWidth: true
             color: win.valueColor
             wrapMode: Text.WordWrap
-            lineHeight: 1.5
+            lineHeightMode: Text.FixedHeight
+            lineHeight: Math.round(1.5 * root.u)
             font.pixelSize: Math.round(root.u)
         }
     }
@@ -348,14 +348,16 @@ ArticlePage {
                 color: theme.accent
                 font.family: win.monoFamily
                 font.pixelSize: Math.round(root.u)
-                lineHeight: 1.5
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Math.round(1.5 * root.u)
             }
             Text {
                 Layout.fillWidth: true
                 text: parent.modelData.action
                 color: win.valueColor
                 wrapMode: Text.WordWrap
-                lineHeight: 1.5
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Math.round(1.5 * root.u)
                 font.pixelSize: Math.round(root.u)
             }
         }
