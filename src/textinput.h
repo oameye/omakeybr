@@ -64,7 +64,15 @@ enum class CharAttr { Normal, Hit, Miss, Garbage, Cursor };
 struct Char {
     CodePoint codePoint = 0;
     CharAttr attr = CharAttr::Normal;
+    // A `code::Cls` as an int, of a character not typed yet; 0 is none.
+    int cls = 0;
 };
+
+// What the TextBoard reads: code point << 6 | class << 3 | attribute, so a
+// keystroke repaints from one small list rather than a list of maps.
+inline int packChar(const Char &c) {
+    return static_cast<int>(c.codePoint << 6 | static_cast<unsigned>(c.cls) << 3 | static_cast<unsigned>(c.attr));
+}
 
 enum class Feedback { Succeeded, Recovered, Failed };
 
@@ -72,7 +80,8 @@ enum class Feedback { Succeeded, Recovered, Failed };
 // stop-on-error, forgiven slips, and space-skips-word behaviors.
 class TextInput {
 public:
-    TextInput(const QString &text, TextInputSettings settings);
+    // `classes` holds a `code::Cls` for each code point of `text`, or is empty.
+    TextInput(const QString &text, TextInputSettings settings, QList<int> classes = {});
 
     const QString &text() const { return m_text; }
     int length() const { return static_cast<int>(m_chars.size()); }
@@ -106,6 +115,7 @@ private:
     QString m_text;
     TextInputSettings m_settings;
     std::vector<CodePoint> m_chars;
+    QList<int> m_classes;
     std::vector<TypedStep> m_typed;
     std::vector<Step> m_steps;
     std::vector<TypedStep> m_garbage;

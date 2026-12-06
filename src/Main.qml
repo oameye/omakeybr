@@ -87,6 +87,18 @@ ApplicationWindow {
     readonly property color valueColor: darken(theme.foreground, 0.1)
     readonly property color hitColor: mix(theme.background, theme.foreground, 0.6)
     readonly property color specialColor: mix(theme.background, theme.foreground, 0.5)
+    // keybr's .use-syntax-colors() are fixed hex values, so each takes the
+    // theme role of the nearest hue. They color the code lessons' text and
+    // stay readable because the roles are the palette's own ANSI colors.
+    // --syntax-keyword, #56a1f4 (hue 210): blue.
+    readonly property color keywordColor: theme.colors.blue || "#56a1f4"
+    // --syntax-string, #72b172 (hue 120): green.
+    readonly property color stringColor: theme.colors.green || "#72b172"
+    // --syntax-number, #763a9e (hue 282): magenta.
+    readonly property color numberColor: theme.colors.magenta || "#763a9e"
+    // --syntax-comment, #9f8484 (hue 0, nearly gray): the foreground pulled a
+    // quarter of the way to red, which keeps it apart from the dimmer typed text.
+    readonly property color commentColor: mix(theme.foreground, theme.colors.red || "#9f8484", 0.25)
     readonly property color errorColor: theme.colors.red || "#ff3333"
     readonly property color moreColor: theme.colors.green || "#2a7e21"
     readonly property color lessColor: theme.colors.red || "#a1464e"

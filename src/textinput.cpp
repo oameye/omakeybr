@@ -100,7 +100,8 @@ Stats makeStats(const std::vector<Step> &steps) {
     return stats;
 }
 
-TextInput::TextInput(const QString &text, TextInputSettings settings) : m_text(text), m_settings(settings) {
+TextInput::TextInput(const QString &text, TextInputSettings settings, QList<int> classes)
+    : m_text(text), m_settings(settings), m_classes(std::move(classes)) {
     for (uint c : text.toUcs4())
         m_chars.push_back(static_cast<CodePoint>(c));
     reset();
@@ -216,6 +217,6 @@ Feedback TextInput::finish(Feedback feedback) {
         for (const TypedStep &g : m_garbage)
             m_output.push_back(g.ch);
     for (int i = pos(); i < length(); ++i)
-        m_output.push_back({at(i), i == pos() ? CharAttr::Cursor : CharAttr::Normal});
+        m_output.push_back({at(i), i == pos() ? CharAttr::Cursor : CharAttr::Normal, m_classes.value(i)});
     return feedback;
 }

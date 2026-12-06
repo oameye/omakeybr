@@ -7,6 +7,7 @@
 #include <memory>
 #include <optional>
 
+#include "code.h"
 #include "phoneticmodel.h"
 #include "result.h"
 
@@ -125,6 +126,11 @@ public:
     virtual const std::vector<Letter> &letters() const { return m_model->letters(); }
     virtual LessonKeys update(const KeyStatsMap &keyStats) const = 0;
     virtual QString generate(const LessonKeys &keys, Rng &rng) const = 0;
+    // The text with the class of each code point, which only code lessons
+    // have (upstream's `StyledText`); the others give plain text.
+    virtual code::StyledText generateStyled(const LessonKeys &keys, Rng &rng) const {
+        return {generate(keys, rng), {}};
+    }
     // The `TextType` id its results carry.
     virtual QString textType() const = 0;
 

@@ -22,7 +22,7 @@ QList<int> pack(const std::vector<Char> &chars) {
     QList<int> out;
     out.reserve(static_cast<qsizetype>(chars.size()));
     for (const Char &c : chars)
-        out << static_cast<int>(c.codePoint << 3 | static_cast<int>(c.attr));
+        out << packChar(c);
     return out;
 }
 

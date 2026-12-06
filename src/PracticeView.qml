@@ -509,6 +509,10 @@ FocusScope {
             textColor: theme.foreground // --textinput__color, keybr's --secondary.
             hitColor: win.hitColor
             missColor: win.errorColor
+            keywordColor: win.keywordColor
+            stringColor: win.stringColor
+            numberColor: win.numberColor
+            commentColor: win.commentColor
             caretColor: theme.foreground
             caretTextColor: theme.background
             whitespaceColor: win.specialColor
