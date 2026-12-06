@@ -1,15 +1,24 @@
 #include "profilemodel.h"
 
+#include <QCollator>
 #include <QLocale>
+#include <QSet>
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 
 #include "backend.h"
+#include "keyboard.h"
+#include "layout.h"
 #include "learning.h"
+#include "lessons.h"
 #include "mathlib.h"
+#include "phoneticmodel.h"
 #include "profiledist.h"
+#include "resultio_ids.h"
+#include "resultstore.h"
+#include "settingscatalog.h"
 
 namespace {
 
@@ -166,11 +175,16 @@ struct ProfileModel::Cache {
         keySpeedHistogram, keyHits, keyMisses, keyRatios, hitHeatmap, missHeatmap;
     std::optional<QVariantList> keys, calendar, streaks;
     std::optional<SummaryStats> summary;
+    std::optional<std::vector<QString>> layoutIds;
+    std::optional<std::vector<Result>> results;
+    std::optional<KeyStatsMap> keyStats;
 };
 
-ProfileModel::ProfileModel(Backend *backend, QObject *parent) : QObject(parent), m_backend(backend) {
+ProfileModel::ProfileModel(Backend *backend, ResultStore *store, QObject *parent)
+    : QObject(parent), m_backend(backend), m_store(store) {
     connect(backend, &Backend::statsChanged, this, &ProfileModel::invalidate);
     connect(backend, &Backend::lessonChanged, this, &ProfileModel::invalidate);
+    connect(store, &ResultStore::resultsChanged, this, &ProfileModel::invalidate);
 }
 
 ProfileModel::~ProfileModel() = default;
@@ -235,7 +249,7 @@ void ProfileModel::setKeySmoothness(double value) {
 }
 
 int ProfileModel::selectedKey() const {
-    const auto &stats = m_backend->keyStats().all();
+    const auto &stats = keyStats().all();
     if (stats.empty())
         return 0;
     if (m_selectedKey)
@@ -262,13 +276,132 @@ void ProfileModel::setToday(const LocalDate &date) {
     invalidate();
 }
 
-int ProfileModel::resultCount() const { return static_cast<int>(m_backend->results().size()); }
+// `ResultGroups.byLayout`: the layouts that have results, in order of first
+// appearance; the configured layout stands in when there are none.
+const std::vector<QString> &ProfileModel::layoutIds() const {
+    Cache &c = cache();
+    if (!c.layoutIds) {
+        std::vector<QString> ids;
+        for (const Result &r : m_store->results())
+            if (std::find(ids.begin(), ids.end(), r.layout) == ids.end())
+                ids.push_back(r.layout);
+        if (ids.empty())
+            ids.push_back(m_backend->layoutId());
+        c.layoutIds = ids;
+    }
+    return *c.layoutIds;
+}
+
+// The chosen layout while it still has results, else the configured one, else the first.
+QString ProfileModel::layoutId() const {
+    const std::vector<QString> &ids = layoutIds();
+    const auto has = [&](const QString &id) { return std::find(ids.begin(), ids.end(), id) != ids.end(); };
+    if (m_layoutId && has(*m_layoutId))
+        return *m_layoutId;
+    return has(m_backend->layoutId()) ? m_backend->layoutId() : ids.front();
+}
+
+void ProfileModel::setLayoutId(const QString &id) {
+    if (id == layoutId())
+        return;
+    m_layoutId = id;
+    invalidate();
+    emit layoutChanged();
+}
+
+// useLayoutOptions in ResultGrouper.tsx: "Language/Layout", sorted by name.
+QVariantList ProfileModel::layouts() const {
+    std::vector<std::pair<QString, QString>> items;
+    for (const QString &id : layoutIds()) {
+        const Layout *layout = Layout::find(id);
+        items.emplace_back(layout ? QStringLiteral("%1/%2").arg(SettingsCatalog::languageName(layout->language.id),
+                                                               SettingsCatalog::layoutName(layout->name))
+                                  : id,
+                           id);
+    }
+    QCollator collator;
+    std::sort(items.begin(), items.end(), [&](const auto &a, const auto &b) { return collator.compare(a.first, b.first) < 0; });
+    QVariantList out;
+    for (const auto &[name, id] : items)
+        out << QVariantMap{{"id", id}, {"name", name}};
+    return out;
+}
+
+void ProfileModel::setCharacterClass(const QString &id) {
+    if (id == m_characterClass || (id != "letters" && id != "digits" && id != "punctuators" && id != "specials"))
+        return;
+    m_characterClass = id;
+    invalidate();
+    emit characterClassChanged();
+}
+
+QVariantList ProfileModel::characterClasses() const {
+    return {QVariantMap{{"id", "letters"}, {"name", tr("Letters")}},
+            QVariantMap{{"id", "digits"}, {"name", tr("Digits")}},
+            QVariantMap{{"id", "punctuators"}, {"name", tr("Punctuation characters")}},
+            QVariantMap{{"id", "specials"}, {"name", tr("Special characters")}}};
+}
+
+namespace {
+// `Letter.specials`.
+std::vector<Letter> specialLetters() {
+    std::vector<Letter> out;
+    for (const char c : QByteArrayView("#$%&()*+-/<=>@[\\]^_`{|}~"))
+        if (c)
+            out.push_back({static_cast<CodePoint>(c), 1, QString(QChar(c))});
+    return out;
+}
+} // namespace
+
+// The results typed on the chosen layout, repaired as the practice page does.
+const std::vector<Result> &ProfileModel::results() const {
+    Cache &c = cache();
+    if (!c.results) {
+        const QString id = layoutId();
+        std::vector<Result> raw;
+        for (const Result &r : m_store->results())
+            if (r.layout == id)
+                raw.push_back(r);
+        c.results = recoverResults(raw);
+    }
+    return *c.results;
+}
+
+// `makeKeyStatsMap` over the characters of the chosen class.
+const KeyStatsMap &ProfileModel::keyStats() const {
+    Cache &c = cache();
+    if (!c.keyStats) {
+        std::vector<Letter> letters;
+        if (m_characterClass == "digits") {
+            letters = digitLetters();
+        } else if (m_characterClass == "punctuators") {
+            letters = Letters::punctuators();
+        } else if (m_characterClass == "specials") {
+            letters = specialLetters();
+        } else if (const Layout *layout = Layout::find(layoutId())) {
+            if (const auto model = PhoneticModel::load(layout->language)) {
+                QSet<CodePoint> typeable;
+                const WeightedCodePointSet points = Keyboard::load(*layout).getCodePoints();
+                for (CodePoint cp : points.codePoints())
+                    typeable.insert(cp);
+                letters = Letters::restrict(model->letters(), typeable);
+            }
+        }
+        KeyStatsMap map(letters);
+        for (const Result &r : results())
+            map.append(r);
+        c.keyStats = std::move(map);
+    }
+    return *c.keyStats;
+}
+
+int ProfileModel::resultCount() const { return static_cast<int>(results().size()); }
 
 // keybr's AllTimeSummary and TodaySummary.
 QVariantMap ProfileModel::allTime() const {
     Cache &c = cache();
     if (!c.summary)
-        c.summary = makeSummaryStats(m_backend->results());
+        c.summary = makeSummaryStats(results());
     if (!c.allTime)
         c.allTime = summaryMap(*c.summary, m_speedFactor);
     return *c.allTime;
@@ -277,7 +410,7 @@ QVariantMap ProfileModel::allTime() const {
 QVariantMap ProfileModel::today() const {
     Cache &c = cache();
     if (!c.today) {
-        const DailyStatsMap days(m_backend->results(), m_today.value_or(LocalDate::now()));
+        const DailyStatsMap days(results(), m_today.value_or(LocalDate::now()));
         c.today = summaryMap(days.today().stats, m_speedFactor);
     }
     return *c.today;
@@ -288,7 +421,7 @@ QVariantList ProfileModel::keys() const {
     if (!c.keys) {
         const Target target{m_backend->targetSpeed()};
         QVariantList out;
-        for (const KeyStats &s : m_backend->keyStats().all()) {
+        for (const KeyStats &s : keyStats().all()) {
             int hits = 0, misses = 0;
             for (const KeySample &sample : s.samples()) {
                 hits += sample.hitCount;
@@ -318,7 +451,7 @@ QVariantMap ProfileModel::speedChart() const {
     Cache &c = cache();
     if (c.speedChart)
         return *c.speedChart;
-    const std::vector<Result> &results = m_backend->results();
+    const std::vector<Result> &results = this->results();
     QVariantMap out{{"series", QVariantList()}};
     if (hasData(results.size())) {
         std::vector<double> index, complexity, accuracy, speed;
@@ -371,7 +504,7 @@ QVariantMap ProfileModel::keyDetails() const {
     if (c.keyDetails)
         return *c.keyDetails;
     QVariantMap out{{"calibrated", false}, {"label", QString()}, {"remainingLessons", -1}, {"learningRate", 0.0}, {"hasLearningRate", false}};
-    if (const KeyStats *s = findKey(m_backend->keyStats(), selectedKey())) {
+    if (const KeyStats *s = findKey(keyStats(), selectedKey())) {
         const Target target{m_backend->targetSpeed()};
         const auto confidence = target.confidence(s->timeToType());
         const auto best = target.confidence(s->bestTimeToType());
@@ -401,7 +534,7 @@ QVariantMap ProfileModel::keyChart() const {
     if (c.keyChart)
         return *c.keyChart;
     QVariantMap out{{"series", QVariantList()}};
-    if (const KeyStats *s = findKey(m_backend->keyStats(), selectedKey()); s && hasData(s->samples().size())) {
+    if (const KeyStats *s = findKey(keyStats(), selectedKey()); s && hasData(s->samples().size())) {
         const double f = m_speedFactor;
         const Target target{m_backend->targetSpeed()};
         std::vector<double> index, speed;
@@ -451,7 +584,7 @@ QVariantList ProfileModel::calendar() const {
     if (c.calendar)
         return *c.calendar;
     const LocalDate now = m_today.value_or(LocalDate::now());
-    const DailyStatsMap days(m_backend->results(), now);
+    const DailyStatsMap days(results(), now);
     const MutableDailyGoal goal(m_backend->dailyGoal());
     QVariantList months;
     for (int back = 11; back >= 0; --back) {
@@ -495,7 +628,7 @@ QVariantMap ProfileModel::speedHistogram() const {
                             {"value", rPmf.normalize(dist.pmf(i))},
                             {"overlay", dist.cdf(i)}};
     if (!c.summary)
-        c.summary = makeSummaryStats(m_backend->results());
+        c.summary = makeSummaryStats(results());
     QVariantMap out{{"bars", bars}};
     const double last = dist.length() - 1;
     for (const auto &[name, value] : {std::pair{"average", c.summary->speed.avg}, std::pair{"top", c.summary->speed.max}}) {
@@ -525,7 +658,7 @@ QVariantMap ProfileModel::accuracyHistogram() const {
                             {"value", rPmf.normalize(dist.pmf(i))},
                             {"overlay", dist.cdf(i)}};
     if (!c.summary)
-        c.summary = makeSummaryStats(m_backend->results());
+        c.summary = makeSummaryStats(results());
     QVariantMap out{{"bars", bars}};
     for (const auto &[name, value] : {std::pair{"average", c.summary->accuracy.avg}, std::pair{"top", c.summary->accuracy.max}}) {
         const QString key = name;
@@ -543,7 +676,7 @@ QVariantList ProfileModel::streaks() const {
     Cache &c = cache();
     if (!c.streaks) {
         QVariantList out;
-        for (const Streak &streak : MutableStreakList::findLongest(m_backend->results())) {
+        for (const Streak &streak : MutableStreakList::findLongest(results())) {
             if (streak.results.empty())
                 continue;
             int characters = 0;
@@ -569,13 +702,13 @@ QVariantMap ProfileModel::keySpeedHistogram() const {
         return *c.keySpeedHistogram;
     QVariantList bars;
     std::vector<double> values;
-    for (const KeyStats &s : m_backend->keyStats().all()) {
+    for (const KeyStats &s : keyStats().all()) {
         const double speed = s.timeToType() ? timeToSpeed(*s.timeToType()) : 0.0;
         values.push_back(speed);
         bars << QVariantMap{{"label", s.letter().label}, {"value", speed * m_speedFactor}};
     }
-    QVariantMap out{{"bars", hasData(m_backend->results().size()) ? bars : QVariantList()}, {"yMin", 0.0}, {"yMax", 0.0}};
-    if (!values.empty() && hasData(m_backend->results().size())) {
+    QVariantMap out{{"bars", hasData(results().size()) ? bars : QVariantList()}, {"yMin", 0.0}, {"yMax", 0.0}};
+    if (!values.empty() && hasData(results().size())) {
         Range r = Range::from(values).round(5);
         out["yMax"] = r.max * m_speedFactor;
     }
@@ -633,8 +766,8 @@ QVariantMap heatmapMap(const KeyUsage &u, const std::vector<double> &values, boo
 QVariantMap ProfileModel::keyHits() const {
     Cache &c = cache();
     if (!c.keyHits) {
-        const KeyUsage u = keyUsage(m_backend->keyStats());
-        c.keyHits = barsMap(u, u.hit, hasData(m_backend->results().size()));
+        const KeyUsage u = keyUsage(keyStats());
+        c.keyHits = barsMap(u, u.hit, hasData(results().size()));
     }
     return *c.keyHits;
 }
@@ -642,8 +775,8 @@ QVariantMap ProfileModel::keyHits() const {
 QVariantMap ProfileModel::keyMisses() const {
     Cache &c = cache();
     if (!c.keyMisses) {
-        const KeyUsage u = keyUsage(m_backend->keyStats());
-        c.keyMisses = barsMap(u, u.miss, hasData(m_backend->results().size()));
+        const KeyUsage u = keyUsage(keyStats());
+        c.keyMisses = barsMap(u, u.miss, hasData(results().size()));
     }
     return *c.keyMisses;
 }
@@ -651,8 +784,8 @@ QVariantMap ProfileModel::keyMisses() const {
 QVariantMap ProfileModel::keyRatios() const {
     Cache &c = cache();
     if (!c.keyRatios) {
-        const KeyUsage u = keyUsage(m_backend->keyStats());
-        c.keyRatios = barsMap(u, u.ratio, hasData(m_backend->results().size()));
+        const KeyUsage u = keyUsage(keyStats());
+        c.keyRatios = barsMap(u, u.ratio, hasData(results().size()));
     }
     return *c.keyRatios;
 }
@@ -661,7 +794,7 @@ QVariantMap ProfileModel::keyRatios() const {
 QVariantMap ProfileModel::hitHeatmap() const {
     Cache &c = cache();
     if (!c.hitHeatmap) {
-        const KeyUsage u = keyUsage(m_backend->keyStats());
+        const KeyUsage u = keyUsage(keyStats());
         c.hitHeatmap = heatmapMap(u, u.hit, true);
     }
     return *c.hitHeatmap;
@@ -670,7 +803,7 @@ QVariantMap ProfileModel::hitHeatmap() const {
 QVariantMap ProfileModel::missHeatmap() const {
     Cache &c = cache();
     if (!c.missHeatmap) {
-        const KeyUsage u = keyUsage(m_backend->keyStats());
+        const KeyUsage u = keyUsage(keyStats());
         c.missHeatmap = heatmapMap(u, u.miss, true);
     }
     return *c.missHeatmap;

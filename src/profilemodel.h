@@ -11,6 +11,8 @@
 #include "resultstats.h"
 
 class Backend;
+class ResultStore;
+class KeyStatsMap;
 
 // Everything the profile page draws, computed from the practice session's
 // results and key statistics as keybr's page-profile and keybr-chart do.
@@ -30,6 +32,14 @@ class ProfileModel : public QObject {
     Q_PROPERTY(double keySmoothness READ keySmoothness WRITE setKeySmoothness NOTIFY keySmoothnessChanged)
     // The key of the per-key chart, a code point; falls back to the first letter.
     Q_PROPERTY(int selectedKey READ selectedKey WRITE setSelectedKey NOTIFY selectedKeyChanged)
+
+    // "Show statistics for:" as ResultGrouper.tsx: the layout, from those with
+    // results ({id, name}), and the character class ("letters", "digits",
+    // "punctuators" or "specials"). Every statistic below covers the choice.
+    Q_PROPERTY(QString layoutId READ layoutId WRITE setLayoutId NOTIFY layoutChanged)
+    Q_PROPERTY(QVariantList layouts READ layouts NOTIFY resultsChanged)
+    Q_PROPERTY(QString characterClass READ characterClass WRITE setCharacterClass NOTIFY characterClassChanged)
+    Q_PROPERTY(QVariantList characterClasses READ characterClasses CONSTANT)
 
     Q_PROPERTY(int resultCount READ resultCount NOTIFY resultsChanged)
     // {count, time (ms), topSpeed, averageSpeed, topAccuracy, averageAccuracy}; 0 where unknown.
@@ -65,7 +75,7 @@ class ProfileModel : public QObject {
     Q_PROPERTY(QVariantMap missHeatmap READ missHeatmap NOTIFY resultsChanged)
 
 public:
-    explicit ProfileModel(Backend *backend, QObject *parent = nullptr);
+    ProfileModel(Backend *backend, ResultStore *store, QObject *parent = nullptr);
     ~ProfileModel() override;
 
     bool active() const { return m_active; }
@@ -78,6 +88,13 @@ public:
     void setKeySmoothness(double value);
     int selectedKey() const;
     void setSelectedKey(int codePoint);
+
+    QString layoutId() const;
+    void setLayoutId(const QString &id);
+    QVariantList layouts() const;
+    QString characterClass() const { return m_characterClass; }
+    void setCharacterClass(const QString &id);
+    QVariantList characterClasses() const;
 
     // The day the calendar and today's statistics count back from; tests fix it.
     void setToday(const LocalDate &date);
@@ -106,6 +123,8 @@ signals:
     void speedSmoothnessChanged();
     void keySmoothnessChanged();
     void selectedKeyChanged();
+    void layoutChanged();
+    void characterClassChanged();
     // The results, and so everything but the two line charts, changed.
     void resultsChanged();
     void speedChartChanged();
@@ -115,11 +134,17 @@ private:
     // What a property returns, built on first read after `invalidate`.
     struct Cache;
     Cache &cache() const;
+    const std::vector<QString> &layoutIds() const;
+    const std::vector<Result> &results() const;
+    const KeyStatsMap &keyStats() const;
     void invalidate();
     void notify();
     void resetSelection();
 
     Backend *m_backend;
+    ResultStore *m_store;
+    std::optional<QString> m_layoutId;
+    QString m_characterClass = "letters";
     bool m_active = false;
     bool m_stale = false;
     double m_speedFactor = 1;

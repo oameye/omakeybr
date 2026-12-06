@@ -32,7 +32,7 @@ AppContext::AppContext(const Options &options)
       store(options.dataDirectory + "/results.bin"),
       backend(&settings, &store, nullptr, options.seed),
       typingTest(&settings, nullptr, options.seed, options.clock),
-      profile(&backend),
+      profile(&backend, &store),
       catalog(&settings, &translator),
       ownPicker(options.picker ? nullptr : std::make_unique<PortalFilePicker>()),
       transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend) {

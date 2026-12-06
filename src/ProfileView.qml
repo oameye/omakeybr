@@ -148,8 +148,18 @@ FocusScope {
                             font.pixelSize: win.rem * 0.9
                             color: win.valueColor
                         }
-                        ProfileSelector { text: backend.layoutId }
-                        ProfileSelector { text: qsTr("Letters") }
+                        ProfileSelector {
+                            objectName: "layoutSelector"
+                            options: profile.layouts
+                            current: profile.layoutId
+                            onSelected: id => profile.layoutId = id
+                        }
+                        ProfileSelector {
+                            objectName: "classSelector"
+                            options: profile.characterClasses
+                            current: profile.characterClass
+                            onSelected: id => profile.characterClass = id
+                        }
                         Item { Layout.fillWidth: true }
                     }
                 }
@@ -570,9 +580,9 @@ FocusScope {
                         Layout.fillWidth: true
                         Layout.maximumWidth: 820
                         Layout.preferredHeight: implicitHeight
-                        layoutId: backend.layoutId
-                        geometryId: backend.geometryId
-                        zonesId: backend.zonesId
+                        layoutId: profile.layoutId
+                        geometryId: profile.layoutId === backend.layoutId ? backend.geometryId : ""
+                        zonesId: profile.layoutId === backend.layoutId ? backend.zonesId : ""
                         heatmap: profile.hitHeatmap
                         missHeatmap: profile.missHeatmap
                         splitHeatmap: true

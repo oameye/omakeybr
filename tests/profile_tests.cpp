@@ -31,15 +31,15 @@ double stamp(int year, int month, int day) { return QDateTime(QDate(year, month,
 
 // Lesson `i` of a practice that gets faster: the letters a to f, ten hits
 // each, and a single mistake in the sixth lesson.
-Result makeResult(int i, double timeStamp) {
+Result makeResult(int i, double timeStamp, const QString &layout = "en-us", char first = 'a') {
     Result r;
-    r.layout = "en-us";
+    r.layout = layout;
     r.timeStamp = timeStamp;
     std::vector<Sample> samples;
     int time = 0;
     for (int k = 0; k < 6; ++k) {
         Sample s;
-        s.codePoint = 'a' + k;
+        s.codePoint = first + k;
         s.hitCount = 10;
         s.missCount = (i == 5 && k == 0) ? 1 : 0;
         s.timeToType = 400 - 10 * i + 5 * k;
@@ -85,7 +85,7 @@ private slots:
             QVERIFY(store.append(results.back()));
         }
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setToday(LocalDate(2025, 3, 15));
         model.setSpeedFactor(0.2);
 
@@ -110,6 +110,81 @@ private slots:
         QCOMPARE(today["topSpeed"].toDouble(), results[11].speed() * 0.2);
     }
 
+    void selectorsFilterTheStatistics() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        for (int i = 0; i < resultTotal; ++i)
+            QVERIFY(store.append(makeResult(i, dayOf(i))));
+        for (int i = 0; i < 3; ++i) {
+            QVERIFY(store.append(makeResult(i, stamp(2025, 3, 20 + i), "en-dvorak")));
+            QVERIFY(store.append(makeResult(i, stamp(2025, 3, 25 + i), "en-us", '1')));
+        }
+        Backend backend(&settings, &store, nullptr, 1.0);
+        ProfileModel model(&backend, &store);
+        model.setToday(LocalDate(2025, 3, 15));
+
+        // Both layouts are offered, the configured one is chosen, and the letters are shown.
+        QStringList ids;
+        for (const QVariant &l : model.layouts())
+            ids << l.toMap()["id"].toString();
+        QCOMPARE(ids.size(), 2);
+        QVERIFY(ids.contains("en-us") && ids.contains("en-dvorak"));
+        QCOMPARE(model.layoutId(), backend.layoutId());
+        QCOMPARE(model.characterClasses().size(), 4);
+        QCOMPARE(model.characterClass(), QString("letters"));
+
+        // Each layout counts its own results, in every section.
+        QCOMPARE(model.allTime()["count"].toInt(), resultTotal + 3);
+        const int usCalendarDays = [&] {
+            int n = 0;
+            for (const QVariant &m : model.calendar())
+                for (const QVariant &d : m.toMap()["days"].toList())
+                    n += d.toMap()["count"].toInt() > 0;
+            return n;
+        }();
+        QSignalSpy changed(&model, &ProfileModel::resultsChanged);
+        model.setLayoutId("en-dvorak");
+        model.setActive(true);
+        QCOMPARE(model.layoutId(), QString("en-dvorak"));
+        QCOMPARE(model.allTime()["count"].toInt(), 3);
+        QCOMPARE(model.resultCount(), 3);
+        QVERIFY(model.streaks().size() > 0);
+        QCOMPARE(model.streaks().first().toMap()["lessons"].toInt(), 3);
+        int dvorakDays = 0;
+        for (const QVariant &m : model.calendar())
+            for (const QVariant &d : m.toMap()["days"].toList())
+                dvorakDays += d.toMap()["count"].toInt() > 0;
+        QVERIFY(dvorakDays != usCalendarDays || usCalendarDays == 0);
+        QVERIFY(model.hitHeatmap().contains("a"));
+        model.setActive(false);
+        model.setLayoutId("en-us");
+        QCOMPARE(model.allTime()["count"].toInt(), resultTotal + 3);
+
+        // A class shows only its characters: the digits on en-us come from three lessons.
+        QVERIFY(model.hitHeatmap().contains("a"));
+        QVERIFY(!model.hitHeatmap().contains("1"));
+        model.setCharacterClass("digits");
+        QCOMPARE(model.keys().size(), 10);
+        QVERIFY(model.hitHeatmap().contains("1"));
+        QVERIFY(!model.hitHeatmap().contains("a"));
+        QCOMPARE(model.keyHits()["bars"].toList().size(), 10);
+        QCOMPARE(model.selectedKey(), int('0'));
+        model.setCharacterClass("punctuators");
+        QCOMPARE(model.keys().size(), 9);
+        QVERIFY(model.hitHeatmap().isEmpty());
+        model.setCharacterClass("specials");
+        QCOMPARE(model.keys().size(), 24);
+        model.setCharacterClass("nonsense");
+        QCOMPARE(model.characterClass(), QString("specials"));
+        model.setCharacterClass("letters");
+        QVERIFY(model.keys().size() >= 26);
+
+        // The practice layout cannot be dropped by choosing one without results.
+        model.setLayoutId("en-colemak");
+        QCOMPARE(model.layoutId(), QString("en-us"));
+    }
+
     void keyNumbersMatchTheSamples() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));
@@ -117,7 +192,7 @@ private slots:
         for (int i = 0; i < resultTotal; ++i)
             QVERIFY(store.append(makeResult(i, dayOf(i))));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
 
         // The letter a: hits and misses add up, and the time to type is the
         // exponential filter of keybr with alpha 0.1.
@@ -167,7 +242,7 @@ private slots:
             QVERIFY(store.append(results.back()));
         }
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setSpeedFactor(1);
 
         // No smoothing: the points are the results.
@@ -201,7 +276,7 @@ private slots:
         Settings settings(dir.filePath("settings.json"));
         ResultStore store(dir.filePath("results.bin"));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         QCOMPARE(model.resultCount(), 0);
         QVERIFY(model.speedChart()["series"].toList().isEmpty());
         QVERIFY(model.keyChart()["series"].toList().isEmpty());
@@ -222,7 +297,7 @@ private slots:
         for (int i = 0; i < resultTotal; ++i)
             QVERIFY(store.append(makeResult(i, dayOf(i))));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setSpeedFactor(1);
         model.setKeySmoothness(0);
 
@@ -261,7 +336,7 @@ private slots:
             QVERIFY(store.append(results.back()));
         }
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setToday(LocalDate(2025, 3, 15));
 
         const QVariantList months = model.calendar();
@@ -292,7 +367,7 @@ private slots:
         for (int i = 0; i < resultTotal; ++i)
             QVERIFY(store.append(makeResult(i, dayOf(i))));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setSpeedFactor(1);
 
         // One slip in the sixth lesson splits the perfect run in two, and the
@@ -336,7 +411,7 @@ private slots:
         for (int i = 0; i < resultTotal; ++i)
             QVERIFY(store.append(makeResult(i, dayOf(i))));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         model.setSpeedFactor(1);
         const double cpm = model.allTime()["topSpeed"].toDouble();
         const double keyCpm = model.keys().first().toMap()["bestSpeed"].toDouble();
@@ -350,7 +425,7 @@ private slots:
         Settings settings(dir.filePath("settings.json"));
         ResultStore store(dir.filePath("results.bin"));
         Backend backend(&settings, &store, nullptr, 1.0);
-        ProfileModel model(&backend);
+        ProfileModel model(&backend, &store);
         QCOMPARE(model.resultCount(), 0);
         QSignalSpy changed(&model, &ProfileModel::resultsChanged);
 
