@@ -6,7 +6,7 @@ import QtQuick.Layouts
 RowLayout {
     property string marker: "•"
     property alias text: body.text
-    readonly property real u: 1.2 * win.rem
+    readonly property real u: win.rem
 
     Layout.fillWidth: true
     Layout.leftMargin: 0

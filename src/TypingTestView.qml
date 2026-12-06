@@ -142,12 +142,12 @@ FocusScope {
                         visible: mode.index > 0
                         text: " | "
                         color: win.nameColor
-                        font.pixelSize: Math.round(1.2 * win.rem)
+                        font.pixelSize: Math.round(win.rem)
                     }
                     Text {
                         text: mode.modelData.label
                         color: win.valueColor
-                        font.pixelSize: Math.round(1.2 * win.rem)
+                        font.pixelSize: Math.round(win.rem)
                         font.underline: mode.active || link.containsMouse
                         MouseArea {
                             id: link
@@ -269,7 +269,7 @@ FocusScope {
                 wrapMode: Text.WordWrap
                 visible: typingTest.error !== ""
                 text: typingTest.error
-                font.pixelSize: Math.round(1.2 * win.rem)
+                font.pixelSize: Math.round(win.rem)
                 color: win.errorColor
             }
         }

@@ -391,7 +391,7 @@ FocusScope {
             text: combo.currentText
             elide: Text.ElideRight
             color: theme.accentForeground
-            font.pixelSize: Math.round(1.2 * root.rem)
+            font.pixelSize: Math.round(root.rem)
             // An entry that carries a font shows its name in it, as keybr's font list does.
             font.family: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].family : win.font.family
             font.weight: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].weight : win.font.weight
@@ -404,7 +404,7 @@ FocusScope {
             anchors.verticalCenter: parent.verticalCenter
             text: "▾"
             color: theme.accentForeground
-            font.pixelSize: Math.round(1.2 * root.rem)
+            font.pixelSize: Math.round(root.rem)
         }
         MouseArea {
             anchors.fill: parent
@@ -455,7 +455,7 @@ FocusScope {
                         text: parent.modelData.name
                         elide: Text.ElideRight
                         color: theme.accentForeground
-                        font.pixelSize: Math.round(1.2 * root.rem)
+                        font.pixelSize: Math.round(root.rem)
                         font.family: parent.modelData.family ? parent.modelData.family : win.font.family
                         font.weight: parent.modelData.family ? parent.modelData.weight : win.font.weight
                         font.italic: parent.modelData.family ? parent.modelData.italic : win.font.italic
@@ -1311,16 +1311,15 @@ FocusScope {
                 nextCodePoint: root.v["keyboard.pointers"] && catalog.exampleLetters.length > 0
                                ? catalog.exampleLetters[pointerIndex % catalog.exampleLetters.length] : 0
                 showZones: root.v["keyboard.colors"]
-                zoneColors: [theme.colors.magenta, theme.colors.blue, theme.colors.green, theme.colors.yellow, theme.colors.orange, theme.colors.cyan].map(c => Qt.alpha(c, 0.22))
+                pointerDelay: 0
+                zoneColors: win.zoneColors
                 font.pixelSize: 12
-                frameColor: "transparent"
-                keyColor: theme.colors.selection
+                frameColor: win.darken(theme.background, 0.05)
+                keyColor: theme.background
                 keyTextColor: theme.foreground
-                deadTextColor: theme.colors.red
-                ligatureTextColor: theme.colors.blue
-                accentColor: theme.accent
-                accentTextColor: theme.accentForeground
-                depressedColor: Qt.alpha(theme.foreground, 0.5)
+                deadTextColor: theme.colors.red || "#cc0000"
+                ligatureTextColor: theme.colors.blue || "#6666ff"
+                depressedColor: theme.foreground
                 depressedTextColor: theme.background
                 Timer {
                     interval: 1000

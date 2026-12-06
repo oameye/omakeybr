@@ -76,7 +76,13 @@ FocusScope {
     }
 
     readonly property real rem: win.rem
-    readonly property real smallText: Math.round(1.2 * rem)
+    // keybr's body text is 1rem.
+    // keybr's `settings.isNew`: nothing changed from the defaults yet.
+    readonly property bool settingsNew: {
+        const values = settings.values
+        return settings.keys().every(k => JSON.stringify(values[k]) === JSON.stringify(settings.defaultValue(k)))
+    }
+    readonly property real smallText: Math.round(rem)
     readonly property var focusedKey: {
         const keys = backend.lessonKeys
         for (let i = 0; i < keys.length; ++i)
@@ -125,8 +131,44 @@ FocusScope {
     }
     readonly property bool popupShown: popupState === "visible" || popupState === "visible-out"
 
-    // keybr's key box (keybr-lesson-ui Key.tsx): a 1.5rem square tinted by
-    // confidence, crossed out while the key is locked.
+    // A cog: eight teeth around a ring, drawn rather than taken from a
+    // font, where the gear glyphs fall back to emoji or a sun.
+    component Gear: Canvas {
+        id: gear
+        property real size: 16
+        property color color: "black"
+        width: size
+        height: size
+        onColorChanged: requestPaint()
+        onSizeChanged: requestPaint()
+        onPaint: {
+            const c = getContext("2d")
+            c.reset()
+            const r = width / 2, outer = r, inner = r * 0.72, hole = r * 0.3
+            c.translate(r, r)
+            c.beginPath()
+            for (let i = 0; i < 8; ++i) {
+                const a = i * Math.PI / 4
+                const w = Math.PI / 14
+                c.lineTo(Math.cos(a - w * 1.6) * inner, Math.sin(a - w * 1.6) * inner)
+                c.lineTo(Math.cos(a - w) * outer, Math.sin(a - w) * outer)
+                c.lineTo(Math.cos(a + w) * outer, Math.sin(a + w) * outer)
+                c.lineTo(Math.cos(a + w * 1.6) * inner, Math.sin(a + w * 1.6) * inner)
+            }
+            c.closePath()
+            c.moveTo(hole, 0)
+            c.arc(0, 0, hole, 0, 2 * Math.PI, true)
+            c.fillStyle = gear.color
+            c.fillRule = Qt.OddEvenFill
+            c.fill()
+        }
+    }
+
+    // keybr's key box (keybr-lesson-ui Key.tsx and styles.module.less): a
+    // 1.5rem square tinted by confidence once calibrated, otherwise the
+    // background darkened by 5%, crossed out by a hairline while locked.
+    // The focused key has a 1px outline and the current one a 3px outline,
+    // both outside the square in --secondary-l2.
     component KeyBox: Rectangle {
         id: box
         property var key
@@ -134,25 +176,33 @@ FocusScope {
         // 1.5rem as in the strip, 3rem for the large key of the popup.
         property real size: 1
         readonly property bool calibrated: key.included && key.confidence >= 0
+        readonly property real outline: current ? 3 : key.included && key.focused && !key.forced ? 1 : 0
 
         width: Math.round(1.5 * root.rem * size)
         height: width
         color: calibrated ? win.mix(theme.colors.red || "#cc0000", theme.colors.green || "#60d788", Math.max(0, Math.min(1, key.confidence)))
-             : win.separatorColor
-        border.width: current ? Math.max(2, Math.round(root.rem * 0.2)) : key.included && key.focused && !key.forced ? 1 : 0
-        border.color: win.valueColor
+             : win.darken(theme.background, 0.05)
         z: current ? 1 : 0
 
+        Rectangle {
+            visible: box.outline > 0
+            anchors.fill: parent
+            anchors.margins: -box.outline
+            color: "transparent"
+            border.width: box.outline
+            border.color: win.nameColor
+        }
         Canvas {
             visible: !box.key.included
             anchors.fill: parent
-            property color stroke: win.nameColor
+            property color stroke: win.valueColor
             onStrokeChanged: requestPaint()
             onPaint: {
                 const c = getContext("2d")
                 c.reset()
                 c.strokeStyle = stroke
-                c.lineWidth = 2
+                // A 2px stroke in the cross's 100-unit viewBox.
+                c.lineWidth = Math.max(0.5, width / 50)
                 c.beginPath()
                 c.moveTo(0, height)
                 c.lineTo(width, 0)
@@ -165,7 +215,7 @@ FocusScope {
             font.family: win.monoFamily
             font.pixelSize: box.size > 1 ? Math.round(2 * root.rem) : root.smallText
             font.underline: box.key.forced && box.key.included
-            color: win.nameColor
+            color: win.valueColor
         }
     }
 
@@ -195,7 +245,7 @@ FocusScope {
                     text: nv.modelData.value
                     color: nv.modelData.sign > 0 ? win.moreColor : nv.modelData.sign < 0 ? win.lessColor : win.valueColor
                     font.family: win.monoFamily
-                    font.pixelSize: root.smallText - 1
+                    font.pixelSize: root.smallText
                 }
                 Text {
                     visible: nv.modelData.sign !== 0
@@ -207,13 +257,17 @@ FocusScope {
         }
     }
 
-    // One indicator row: a right-aligned name column and the value.
+    // One indicator row: a right-aligned name column and the value. keybr's
+    // line box is Open Sans's normal line height around a 1.5rem key, about
+    // 1.65rem.
     component Row2: Row {
         id: row
         property string name
         default property alias content: valueRow.data
         spacing: root.rem
+        height: Math.max(valueRow.implicitHeight, Math.round(1.65 * root.rem))
         Text {
+            anchors.verticalCenter: parent.verticalCenter
             width: 10 * root.rem - root.rem
             horizontalAlignment: Text.AlignRight
             text: qsTr("%1:").arg(row.name)
@@ -223,6 +277,7 @@ FocusScope {
         }
         Row {
             id: valueRow
+            anchors.verticalCenter: parent.verticalCenter
             spacing: root.rem
         }
     }
@@ -238,12 +293,13 @@ FocusScope {
         property string deltaTip: qsTr("The difference from the average value.")
         spacing: 0.4 * root.rem
         width: Math.max(5 * root.rem, implicitWidth)
-        Text { text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
-        Text { text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText - 1 }
+        Text { id: figName; text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
+        Text { anchors.baseline: figName.baseline; text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText }
         Text {
+            anchors.baseline: figName.baseline
             text: "(" + fig.delta + ")"
             font.family: win.monoFamily
-            font.pixelSize: root.smallText - 1
+            font.pixelSize: root.smallText
             color: fig.trend > 0 ? win.moreColor : fig.trend < 0 ? win.lessColor : win.valueColor
         }
         HoverHandler { id: figHover }
@@ -255,8 +311,9 @@ FocusScope {
     Item {
         id: column
         anchors.horizontalCenter: parent.horizontalCenter
+        // Screen.module.less: 60rem to 70rem wide, centered, 2rem from the top.
         anchors.top: parent.top
-        anchors.topMargin: root.rem
+        anchors.topMargin: 2 * root.rem
         width: Math.min(70 * root.rem, parent.width - 2 * root.rem)
         height: parent.height - root.rem
 
@@ -274,7 +331,7 @@ FocusScope {
                     { glyph: "↻", tip: qsTr("Skip to a new text"), act: 2 },
                     { glyph: "\u25AD", tip: qsTr("Switch the current interface layout."), act: 4 },
                     { glyph: "\u26ED", tip: qsTr("Settings"), act: 3 }
-                ]
+                ].filter(c => c.act !== 3 || !root.settingsNew)
                 delegate: Text {
                     id: ctl
                     required property var modelData
@@ -302,6 +359,39 @@ FocusScope {
                     }
                 }
             }
+            // Controls.tsx: until the settings are first changed, the gear is
+            // a labeled button, in keybr's Button style on the accent.
+            Rectangle {
+                id: settingsButton
+                visible: root.settingsNew
+                anchors.verticalCenter: parent.verticalCenter
+                width: settingsLabel.implicitWidth + 3 * root.rem
+                height: Math.round(2 * root.rem)
+                radius: Math.min(4, theme.radius)
+                color: settingsHover.hovered ? win.lighten(theme.accent, 0.1) : theme.accent
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 0.5 * root.rem
+                    Gear {
+                        anchors.verticalCenter: parent.verticalCenter
+                        size: Math.round(1.4 * root.rem)
+                        color: theme.accentForeground
+                    }
+                    Text {
+                        id: settingsLabel
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Settings")
+                        font.capitalization: Font.AllUppercase
+                        font.pixelSize: Math.round(0.9 * root.rem)
+                        color: theme.accentForeground
+                    }
+                }
+                ToolTip.visible: settingsHover.hovered
+                ToolTip.delay: 400
+                ToolTip.text: qsTr("Change lesson settings, configure language, keyboard layout, etc.")
+                HoverHandler { id: settingsHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: win.showView(3) }
+            }
         }
 
         Column {
@@ -310,7 +400,7 @@ FocusScope {
             visible: root.view !== "bare"
             spacing: 0.4 * root.rem
             anchors.top: parent.top
-            anchors.topMargin: root.rem
+            anchors.topMargin: 1.2 * root.rem
             // keybr floats its controls over the top-right corner; the rows
             // keep clear of them, which matters once a translation is long
             // or the page is mirrored.
@@ -374,7 +464,6 @@ FocusScope {
                     KeyBox {
                         visible: root.focusedKey !== null
                         key: root.focusedKey || ({ label: "", included: true, focused: false, forced: false, confidence: -1 })
-                        current: true
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
@@ -411,7 +500,7 @@ FocusScope {
                         text: root.percent(backend.dailyGoalProgress) + "/" + qsTr("%Ln minutes", "", Math.round(backend.dailyGoal))
                         color: win.valueColor
                         font.family: win.monoFamily
-                        font.pixelSize: root.smallText - 1
+                        font.pixelSize: root.smallText
                     }
                     Item {
                         anchors.verticalCenter: parent.verticalCenter
@@ -501,18 +590,16 @@ FocusScope {
             depressedKeys: backend.depressedKeys
             nextCodePoint: root.prefs["keyboard.pointers"] ? backend.nextCodePoint : 0
             showZones: root.prefs["keyboard.colors"]
-            // keybr's zone palette, mixed into the background.
-            zoneColors: [theme.colors.green, theme.colors.yellow, theme.colors.orange, theme.colors.cyan, theme.colors.magenta, theme.colors.red]
-                .map(c => win.mix(theme.background, c || theme.accent, 0.4))
+            zoneColors: win.zoneColors
             font.pixelSize: Math.round(0.9 * root.rem)
-            frameColor: win.surfaceColor
-            keyColor: win.mix(theme.background, theme.foreground, 0.12)
+            // theme.less: the frame is --primary-d1, the keys --primary with
+            // --secondary symbols, and a depressed key the two swapped.
+            frameColor: win.darken(theme.background, 0.05)
+            keyColor: theme.background
             keyTextColor: theme.foreground
-            deadTextColor: theme.colors.red
-            ligatureTextColor: theme.colors.blue
-            accentColor: win.mix(theme.background, theme.foreground, 0.75)
-            accentTextColor: theme.background
-            depressedColor: win.mix(theme.background, theme.foreground, 0.5)
+            deadTextColor: theme.colors.red || "#cc0000"
+            ligatureTextColor: theme.colors.blue || "#6666ff"
+            depressedColor: theme.foreground
             depressedTextColor: theme.background
         }
     }

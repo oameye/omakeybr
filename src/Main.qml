@@ -61,14 +61,31 @@ ApplicationWindow {
     // keybr's type scale: its rem is about 10 px on a laptop screen, which is
     // Omarchy's 12 px base size scaled the same way, so the page follows
     // `omarchy display text size`.
-    readonly property real rem: theme.textSize * 5 / 6
+    // keybr's root font size follows the viewport width
+    // (keybr-themes/lib/fonts/index.less), and Omarchy's text size scales it
+    // from its 12 px default.
+    function keybrRootSize(w) {
+        return w >= 3840 ? 24 : w >= 2560 ? 18 : w >= 1920 ? 15 : w >= 1600 ? 12 : w >= 1440 ? 11 : w >= 1280 ? 10 : 8
+    }
+    readonly property real rem: keybrRootSize(width) * theme.textSize / 12
     // keybr's color roles (keybr-themes/lib/themes/palettes.less), with
     // primary as the Omarchy background, secondary as its foreground, and
     // accent and error from its palette.
     function mix(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1) }
-    readonly property color nameColor: mix(theme.foreground, theme.background, 0.3)
-    readonly property color valueColor: theme.foreground
-    readonly property color hitColor: mix(theme.background, theme.foreground, 0.4)
+    // keybr's zone palette (palettes.less) in KeyboardView's finger order:
+    // pinky, ring, middle, left index, right index, thumb. keybr mixes it
+    // into the background not at all in light themes and halfway in dark.
+    readonly property var zoneColors: [theme.colors.green, theme.colors.yellow, theme.colors.orange, theme.colors.cyan, theme.colors.magenta, theme.colors.red]
+        .map(c => mix(c || theme.accent, theme.background, theme.light ? 0 : 0.5))
+    // Less's lighten() and darken(): a step in HSL lightness.
+    function lighten(c, amount) { return Qt.hsla(c.hslHue, c.hslSaturation, Math.min(1, c.hslLightness + amount), 1) }
+    function darken(c, amount) { return Qt.hsla(c.hslHue, c.hslSaturation, Math.max(0, c.hslLightness - amount), 1) }
+    // keybr's palettes.less: --Name-color, --Value-color and the text input's
+    // hit color, from the theme's foreground ("secondary") and background
+    // ("primary"). Less's mix() weighs its first color.
+    readonly property color nameColor: lighten(theme.foreground, 0.2)
+    readonly property color valueColor: darken(theme.foreground, 0.1)
+    readonly property color hitColor: mix(theme.background, theme.foreground, 0.6)
     readonly property color specialColor: mix(theme.background, theme.foreground, 0.5)
     readonly property color errorColor: theme.colors.red || "#ff3333"
     readonly property color moreColor: theme.colors.green || "#2a7e21"

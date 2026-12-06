@@ -100,12 +100,12 @@ Flickable {
         Text {
             text: parent.name
             color: win.nameColor
-            font.pixelSize: Math.round(1.2 * win.rem)
+            font.pixelSize: Math.round(win.rem)
         }
         Text {
             text: parent.value
             color: win.valueColor
-            font.pixelSize: Math.round(1.2 * win.rem)
+            font.pixelSize: Math.round(win.rem)
         }
     }
 
@@ -116,7 +116,7 @@ Flickable {
         wrapMode: Text.WordWrap
         textFormat: Text.StyledText
         color: win.nameColor
-        font.pixelSize: Math.round(1.2 * win.rem)
+        font.pixelSize: Math.round(win.rem)
     }
 
     component Report: ChartItem {
@@ -124,7 +124,7 @@ Flickable {
         Layout.preferredWidth: Math.min(45 * win.rem, root.width - 2 * win.rem)
         Layout.preferredHeight: 15 * win.rem
         font.pixelSize: Math.round(0.9 * win.rem)
-        lineHeight: Math.round(1.2 * win.rem)
+        lineHeight: Math.round(win.rem)
         textColor: win.nameColor
         gridColor: win.separatorColor
         valueColor: win.valueColor

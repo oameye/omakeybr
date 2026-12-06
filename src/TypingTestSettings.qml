@@ -51,7 +51,7 @@ ColumnLayout {
 
     component Name: Text {
         color: win.nameColor
-        font.pixelSize: Math.round(1.2 * win.rem)
+        font.pixelSize: Math.round(win.rem)
         wrapMode: Text.WordWrap
     }
     component Help: Text {
@@ -87,7 +87,7 @@ ColumnLayout {
         required property string key
         focusPolicy: Qt.NoFocus
         checked: root.prefs[key]
-        font.pixelSize: Math.round(1.2 * win.rem)
+        font.pixelSize: Math.round(win.rem)
         onToggled: settings.set(key, checked)
     }
 
@@ -97,8 +97,8 @@ ColumnLayout {
         Layout.fillWidth: true
         focusPolicy: Qt.NoFocus
         Material.roundedScale: theme.radius
-        TabButton { text: qsTr("Text"); focusPolicy: Qt.NoFocus; font.pixelSize: Math.round(1.2 * win.rem) }
-        TabButton { text: qsTr("Typing"); focusPolicy: Qt.NoFocus; font.pixelSize: Math.round(1.2 * win.rem) }
+        TabButton { text: qsTr("Text"); focusPolicy: Qt.NoFocus; font.pixelSize: Math.round(win.rem) }
+        TabButton { text: qsTr("Typing"); focusPolicy: Qt.NoFocus; font.pixelSize: Math.round(win.rem) }
     }
 
     StackLayout {
@@ -121,7 +121,7 @@ ColumnLayout {
                         objectName: "source." + modelData.id
                         text: modelData.name
                         focusPolicy: Qt.NoFocus
-                        font.pixelSize: Math.round(1.2 * win.rem)
+                        font.pixelSize: Math.round(win.rem)
                         checked: root.source === modelData.id
                         onToggled: settings.set("typingTest.textSource.type", modelData.id)
                     }
@@ -213,7 +213,7 @@ ColumnLayout {
                     text: root.info.alphabet ?? ""
                     color: win.valueColor
                     font.family: win.monoFamily
-                    font.pixelSize: Math.round(1.2 * win.rem)
+                    font.pixelSize: Math.round(win.rem)
                     wrapMode: Text.WrapAnywhere
                 }
             }
@@ -242,13 +242,13 @@ ColumnLayout {
                 Text {
                     text: root.number(root.info.wordCount ?? 0, 0)
                     color: win.valueColor
-                    font.pixelSize: Math.round(1.2 * win.rem)
+                    font.pixelSize: Math.round(win.rem)
                 }
                 Name { text: qsTr("Average word length:") }
                 Text {
                     text: root.number(root.info.avgWordLength ?? 0, 2)
                     color: win.valueColor
-                    font.pixelSize: Math.round(1.2 * win.rem)
+                    font.pixelSize: Math.round(win.rem)
                 }
             }
         }

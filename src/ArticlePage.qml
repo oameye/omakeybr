@@ -10,7 +10,7 @@ FocusScope {
     focus: true
 
     default property alias content: column.data
-    readonly property real u: 1.2 * win.rem
+    readonly property real u: win.rem
     readonly property Flickable page: flick
 
     function scrollBy(delta) {

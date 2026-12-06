@@ -7,7 +7,7 @@ import QtQuick.Layouts
 // which is what the collapsing margins of the style sheet come to.
 Text {
     property string kind: "p"
-    readonly property real u: 1.2 * win.rem
+    readonly property real u: win.rem
 
     Layout.fillWidth: true
     Layout.bottomMargin: (kind === "h2" ? 0.8 : kind === "h3" ? 0.6 : 1) * u
