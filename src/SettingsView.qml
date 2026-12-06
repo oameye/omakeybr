@@ -909,7 +909,7 @@ FocusScope {
         ColumnLayout {
             id: column
             x: Math.max(root.rem, (page.width - width) / 2)
-            y: 1.8 * root.rem
+            y: 2 * root.rem
             width: Math.min(page.width - 2 * root.rem, 70 * root.rem)
             spacing: root.rem
 
@@ -927,7 +927,7 @@ FocusScope {
                 }
             }
 
-            Heading { Layout.topMargin: 2.2 * root.rem; text: qsTr("Lessons") }
+            Heading { Layout.topMargin: 2 * root.rem; text: qsTr("Lessons") }
 
             TabList {
                 key: "lesson.type"
