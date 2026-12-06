@@ -1,54 +1,113 @@
 #include "backend.h"
 
 #include <QDateTime>
-#include <QVariantMap>
 
 #include <algorithm>
+#include <cmath>
+
+#include "content.h"
+#include "lessons.h"
+#include "resultio_ids.h"
+#include "resultstore.h"
+#include "settings.h"
 
 namespace {
 
-// The characters an en-us keyboard types; layouts arrive with phase 4.
-QSet<CodePoint> usKeyboard() {
+bool isDead(int key) { return key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay; }
+
+bool isModifier(int key) {
+    return key == Qt::Key_Shift || key == Qt::Key_Alt || key == Qt::Key_AltGr || isDead(key);
+}
+
+} // namespace
+
+Backend::Backend(Settings *settings, ResultStore *store, QObject *parent, std::optional<double> seed)
+    : QObject(parent), m_settings(settings), m_store(store) {
+    m_clock.start();
+    m_clockBase = static_cast<double>(QDateTime::currentMSecsSinceEpoch());
+    m_rng = std::make_unique<Lcg>(seed.value_or(m_clockBase));
+    connect(m_settings, &Settings::changed, this, [this](const QString &key) {
+        if (key.startsWith("lesson.") || key.startsWith("keyboard."))
+            rebuild();
+        else if (key.startsWith("textInput.stopOnError") || key.startsWith("textInput.forgiveErrors")
+                 || key.startsWith("textInput.spaceSkipsWords"))
+            rebuild();
+    });
+    connect(m_store, &ResultStore::writeFailed, this, [this](const QString &message) { setError(message); });
+    if (!m_store->error().isEmpty())
+        setError(m_store->error());
+    rebuild();
+}
+
+QSet<CodePoint> Backend::keyboardCodePoints() const {
+    // The characters an en-us keyboard types, until layouts arrive.
     QSet<CodePoint> set;
     for (CodePoint c = 0x20; c <= 0x7e; ++c)
         set.insert(c);
     return set;
 }
 
-bool isModifier(int key) {
-    return key == Qt::Key_Shift || key == Qt::Key_Alt || key == Qt::Key_AltGr || (key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay);
-}
-
-bool isDead(int key) { return key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay; }
-
-} // namespace
-
-Backend::Backend(QObject *parent, std::optional<double> seed) : QObject(parent) {
-    m_clock.start();
-    m_clockBase = static_cast<double>(QDateTime::currentMSecsSinceEpoch());
-    m_rng = std::make_unique<Lcg>(seed.value_or(m_clockBase));
-
-    const Language language{"en"};
+void Backend::rebuild() {
+    m_inputSettings = m_settings->textInputSettings();
+    const LessonSettings lessonSettings = m_settings->lessonSettings();
+    QString languageId = m_settings->keyboardLanguage();
+    if (lessonSettings.type == LessonType::Books)
+        if (const Book *book = findBook(lessonSettings.book))
+            languageId = book->languageId;
+    const Language language{languageId};
     auto model = PhoneticModel::load(language);
     if (!model) {
-        m_error = tr("The English language model is missing from this build.");
+        setError(tr("The language model for %1 is missing from this build.").arg(languageId));
+        m_lesson.reset();
         m_input = std::make_unique<TextInput>(QString(), m_inputSettings);
+        emit textChanged();
+        emit lessonChanged();
         return;
     }
-    m_lesson = std::make_unique<GuidedLesson>(m_settings, model, loadWordList(language.id), usKeyboard());
+    m_lesson = makeLesson(lessonSettings, model, loadWordList(language.id), keyboardCodePoints());
+    if (!m_lesson) {
+        setError(tr("The book %1 is missing from this build.").arg(lessonSettings.book));
+        m_input = std::make_unique<TextInput>(QString(), m_inputSettings);
+        emit textChanged();
+        emit lessonChanged();
+        return;
+    }
+
+    // Statistics start over from the stored results of this layout family,
+    // as `Lesson.filter` and `Progress.seed` do.
     m_keyStats = KeyStatsMap(m_lesson->letters());
+    m_results.clear();
+    m_summaryAcc = MutableSummaryStats();
+    m_dailyGoalAcc = std::make_unique<MutableDailyGoal>(lessonSettings.dailyGoal);
+    m_topSpeed = m_topScore = 0;
+    const QString family = layoutFamily(m_settings->keyboardLayout());
+    for (const Result &r : m_store->results())
+        if (layoutFamily(r.layout) == family && r.validate())
+            appendResult(r, false);
+    m_summary = m_summaryAcc.copy();
+    m_dailyGoal = m_dailyGoalAcc->copy();
     m_lessonKeys = m_lesson->update(m_keyStats);
+    emit statsChanged();
+    emit lessonChanged();
     nextLesson();
 }
 
 double Backend::now() const { return m_clockBase + static_cast<double>(m_clock.nsecsElapsed()) / 1e6; }
 
+void Backend::setError(const QString &error) {
+    if (error == m_error)
+        return;
+    m_error = error;
+    emit errorChanged();
+}
+
 QList<int> Backend::chars() const {
     // Packed as code point << 3 | attribute, so a keystroke repaints from
     // one small list rather than a list of maps.
     QList<int> out;
-    for (const Char &c : m_input->chars())
-        out << static_cast<int>(c.codePoint << 3 | static_cast<int>(c.attr));
+    if (m_input)
+        for (const Char &c : m_input->chars())
+            out << static_cast<int>(c.codePoint << 3 | static_cast<int>(c.attr));
     return out;
 }
 
@@ -56,14 +115,19 @@ QVariantList Backend::lessonKeys() const {
     QVariantList out;
     for (const LessonKey &k : m_lessonKeys.keys()) {
         out << QVariantMap{{"label", k.letter.label},
+                           {"codePoint", static_cast<int>(k.letter.codePoint)},
                            {"included", k.included},
                            {"focused", k.focused},
                            {"forced", k.forced},
                            {"confidence", k.confidence.value_or(-1)},
-                           {"bestConfidence", k.bestConfidence.value_or(-1)}};
+                           {"bestConfidence", k.bestConfidence.value_or(-1)},
+                           {"speed", k.timeToType ? timeToSpeed(*k.timeToType) : 0.0},
+                           {"bestSpeed", k.bestTimeToType ? timeToSpeed(*k.bestTimeToType) : 0.0}};
     }
     return out;
 }
+
+bool Backend::guided() const { return m_lesson && m_settings->lessonSettings().type == LessonType::Guided; }
 
 QString Backend::focusedLetter() const {
     const LessonKey *k = m_lessonKeys.focused();
@@ -75,44 +139,21 @@ double Backend::focusedConfidence() const {
     return k ? k->bestConfidence.value_or(0) : 1;
 }
 
+double Backend::focusedRemainingLessons() const {
+    // keybr names the lessons left only when the fitted curve explains the
+    // letter's progress well (certainty at least one half).
+    const LessonKey *k = m_lessonKeys.focused();
+    if (!k)
+        return -1;
+    const auto rate = LearningRate::from(m_keyStats.get(k->letter).samples(), Target{targetSpeed()});
+    if (!rate || !(rate->certainty() >= 0.5) || !std::isfinite(rate->remainingLessons()))
+        return -1;
+    return rate->remainingLessons();
+}
+
 int Backend::includedCount() const { return static_cast<int>(m_lessonKeys.included().size()); }
 
-double Backend::lastSpeed() const { return m_results.empty() ? 0 : m_results.back().speed(); }
-double Backend::lastAccuracy() const { return m_results.empty() ? 0 : m_results.back().accuracy(); }
-double Backend::lastScore() const { return m_results.empty() ? 0 : m_results.back().score(); }
-
-namespace {
-// The last lesson against the average of all before it, as keybr shows it.
-template <typename F>
-double delta(const std::vector<Result> &results, F value) {
-    if (results.size() < 2)
-        return 0;
-    double sum = 0;
-    for (size_t i = 0; i + 1 < results.size(); ++i)
-        sum += value(results[i]);
-    return value(results.back()) - sum / static_cast<double>(results.size() - 1);
-}
-} // namespace
-
-double Backend::speedDelta() const { return delta(m_results, [](const Result &r) { return r.speed(); }); }
-double Backend::accuracyDelta() const { return delta(m_results, [](const Result &r) { return r.accuracy(); }); }
-double Backend::scoreDelta() const { return delta(m_results, [](const Result &r) { return r.score(); }); }
-
-double Backend::topSpeed() const {
-    double top = 0;
-    for (const Result &r : m_results)
-        top = std::max(top, r.speed());
-    return top;
-}
-
-double Backend::averageSpeed() const {
-    if (m_results.empty())
-        return 0;
-    double sum = 0;
-    for (const Result &r : m_results)
-        sum += r.speed();
-    return sum / static_cast<double>(m_results.size());
-}
+double Backend::targetSpeed() const { return m_settings->lessonSettings().targetSpeed; }
 
 double Backend::measureTimeToType(double timeStamp) {
     // `TimeToType` in keybr-textinput-events/lib/timetotype.ts: a character
@@ -124,7 +165,8 @@ double Backend::measureTimeToType(double timeStamp) {
     return duration / (held + 1);
 }
 
-bool Backend::keyPressed(int key, const QString &text, int modifiers) {
+bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode) {
+    Q_UNUSED(nativeScanCode)
     if (!m_lesson)
         return false;
     if (isModifier(key)) {
@@ -166,7 +208,8 @@ void Backend::keyReleased(int key) {
 
 void Backend::input(double timeStamp, CodePoint codePoint) {
     const double timeToType = measureTimeToType(timeStamp);
-    m_input->appendChar(timeStamp, codePoint, timeToType);
+    const Feedback result = m_input->appendChar(timeStamp, codePoint, timeToType);
+    emit feedback(static_cast<int>(result));
     emit textChanged();
     if (m_input->completed())
         finishLesson(timeStamp);
@@ -181,25 +224,52 @@ void Backend::typeForTest(const QString &text, double interval) {
 }
 
 void Backend::finishLesson(double timeStamp) {
-    const Result result =
-        Result::fromStats(m_layout, "generated", std::floor(timeStamp), makeStats(m_input->steps()));
-    if (result.validate())
-        addResult(result);
+    const Result result = Result::fromStats(m_settings->keyboardLayout(), m_lesson->textType(), std::floor(timeStamp),
+                                            makeStats(m_input->steps()));
+    if (result.validate()) {
+        m_store->append(result);
+        appendResult(result, true);
+        m_summary = m_summaryAcc.copy();
+        m_dailyGoal = m_dailyGoalAcc->copy();
+        emit statsChanged();
+        emit lessonChanged();
+    }
     nextLesson();
 }
 
-void Backend::addResult(const Result &result) {
+void Backend::appendResult(const Result &result, bool announce) {
+    // The events of page-practice/lib/practice/state: a new letter, a top
+    // speed or score after the third lesson, and the daily goal reached.
     QSet<CodePoint> before;
-    for (const LessonKey &k : m_lessonKeys.included())
-        before.insert(k.letter.codePoint);
+    if (announce)
+        for (const LessonKey &k : m_lessonKeys.included())
+            before.insert(k.letter.codePoint);
+    const double goalBefore = m_dailyGoalAcc->copy().value;
+
     m_results.push_back(result);
     m_keyStats.append(result);
+    m_summaryAcc.append(result);
+    m_dailyGoalAcc->append(result);
+
+    const int count = static_cast<int>(m_results.size());
+    if (result.speed() > m_topSpeed) {
+        if (announce && count >= 3)
+            emit topSpeed(result.speed(), m_topSpeed);
+        m_topSpeed = result.speed();
+    }
+    if (result.score() > m_topScore) {
+        if (announce && count >= 3)
+            emit topScore(result.score(), m_topScore);
+        m_topScore = result.score();
+    }
+    if (!announce)
+        return;
     m_lessonKeys = m_lesson->update(m_keyStats);
     for (const LessonKey &k : m_lessonKeys.included())
         if (!before.contains(k.letter.codePoint))
             emit newLetter(k.letter.label);
-    emit statsChanged();
-    emit lessonChanged();
+    if (goalBefore < 1 && m_dailyGoalAcc->copy().value >= 1)
+        emit dailyGoalReached();
 }
 
 void Backend::resetLesson() {

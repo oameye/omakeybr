@@ -14,9 +14,12 @@
 #include <QtTest>
 
 #include "backend.h"
+#include "resultstore.h"
+#include "settings.h"
 #include "lesson.h"
 #include "phoneticmodel.h"
 #include "rng.h"
+#include "chartitem.h"
 #include "textboard.h"
 #include "textinput.h"
 #include "theme.h"
@@ -187,6 +190,7 @@ private slots:
     void initTestCase() {
         QQuickStyle::setStyle("Material");
         TextBoard::registerQmlType();
+        ChartItem::registerQmlType();
         QVERIFY2(!fixtures().isEmpty(), "tests/fixtures/upstream.json is missing; run scripts/make-fixtures");
     }
 
@@ -344,7 +348,10 @@ private slots:
     }
 
     void backendCountsAFinishedLesson() {
-        Backend backend(nullptr, 5.0);
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 5.0);
         QVERIFY(backend.error().isEmpty());
         QCOMPARE(backend.includedCount(), 6);
         QSignalSpy stats(&backend, &Backend::statsChanged);
@@ -354,6 +361,18 @@ private slots:
         QVERIFY(qAbs(backend.lastSpeed() - 400) < 5);
         QCOMPARE(backend.lastAccuracy(), 1.0);
         QVERIFY(!backend.typing());
+
+        // The result is stored, and a new session counts it again.
+        store.waitForWrites();
+        ResultStore reopened(dir.filePath("results.bin"));
+        QCOMPARE(reopened.count(), 1);
+        Backend again(&settings, &reopened, nullptr, 6.0);
+        QCOMPARE(again.resultCount(), 1);
+
+        // Changing the lesson type rebuilds the lesson.
+        QVERIFY(settings.set("lesson.type", "numbers"));
+        QVERIFY(!backend.guided());
+        QVERIFY(backend.text().contains(QRegularExpression("[0-9]")));
     }
 
     void themeFallsBack() {
@@ -549,7 +568,9 @@ private slots:
         Translator translator(dir.path() + "/language");
         QCoreApplication::installTranslator(&translator);
         Theme theme(dir.path());
-        Backend backend(nullptr, 9.0);
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 9.0);
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -560,6 +581,8 @@ private slots:
         engine.rootContext()->setContextProperty("translator", &translator);
         engine.rootContext()->setContextProperty("theme", &theme);
         engine.rootContext()->setContextProperty("backend", &backend);
+        engine.rootContext()->setContextProperty("settings", &settings);
+        engine.rootContext()->setContextProperty("store", &store);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());

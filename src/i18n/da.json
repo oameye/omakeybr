@@ -18,7 +18,8 @@
   "Skip to a new text": "Spring til en ny tekst",
   "Speed": "Hastighed",
   "Start this text over": "Start teksten forfra",
-  "The English language model is missing from this build.": "Den engelske sprogmodel mangler i denne udgave.",
+  "The book %1 is missing from this build.": "Bogen %1 mangler i denne udgave.",
+  "The language model for %1 is missing from this build.": "Sprogmodellen for %1 mangler i denne udgave.",
   "Top speed": "Tophastighed",
   "target %1 wpm": "mål %1 o/m"
 }

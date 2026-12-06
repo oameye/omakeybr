@@ -21,14 +21,13 @@ LessonType lessonTypeFromId(const QString &id, LessonType fallback = LessonType:
 QString textTypeOf(LessonType type);
 
 // The lesson settings keybr keeps under lesson.* (keybr-lesson/lib/settings.ts).
-// Upstream's `lesson.guided.keyboardOrder` is left out: it orders letters by
-// the keyboard layout's key weights, which the app does not carry.
 struct LessonSettings {
     LessonType type = LessonType::Guided;
     double length = 0;         // 0..1: fragments of 100..200 characters.
     bool naturalWords = true;  // Real words where enough are typeable.
     double alphabetSize = 0;   // 0..1: letters forced in from the start.
     bool recoverKeys = false;  // Unlock on current speed rather than best.
+    bool keyboardOrder = false; // Unlock home row keys first, by key weight.
     double capitals = 0;       // 0..1: chance a word is capitalized.
     double punctuators = 0;    // 0..1: chance a word gets punctuation.
     int repeatWords = 1;       // 1..10.

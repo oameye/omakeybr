@@ -18,7 +18,8 @@
   "Skip to a new text": "Skip to a new text",
   "Speed": "Speed",
   "Start this text over": "Start this text over",
-  "The English language model is missing from this build.": "The English language model is missing from this build.",
+  "The book %1 is missing from this build.": "The book %1 is missing from this build.",
+  "The language model for %1 is missing from this build.": "The language model for %1 is missing from this build.",
   "Top speed": "Top speed",
   "target %1 wpm": "target %1 wpm"
 }

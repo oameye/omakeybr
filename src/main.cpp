@@ -7,10 +7,14 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 
 #include "backend.h"
+#include "chartitem.h"
+#include "resultstore.h"
+#include "settings.h"
 #include "textboard.h"
 #include "theme.h"
 #include "translator.h"
@@ -28,6 +32,7 @@ int main(int argc, char *argv[]) {
 
     QQuickStyle::setStyle("Material");
     TextBoard::registerQmlType();
+    ChartItem::registerQmlType();
 
     // Installed before anything is translated, and every qsTr() binding is
     // re-evaluated when the Omarchy language changes.
@@ -35,13 +40,18 @@ int main(int argc, char *argv[]) {
     app.installTranslator(&translator);
 
     Theme theme;
-    Backend backend;
+    // keybr's settings and results, kept where the XDG spec puts them.
+    Settings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/omakeybr/settings.json");
+    ResultStore store(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/omakeybr/results.bin");
+    Backend backend(&settings, &store);
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
     engine.rootContext()->setContextProperty("translator", &translator);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
+    engine.rootContext()->setContextProperty("settings", &settings);
+    engine.rootContext()->setContextProperty("store", &store);
     engine.load(QUrl("qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

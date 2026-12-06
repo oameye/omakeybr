@@ -335,6 +335,21 @@ LessonSettings Settings::lessonSettings() const {
     s.repeatWords = static_cast<int>(std::lround(number(QStringLiteral("lesson.repeatWords"))));
     s.targetSpeed = number(QStringLiteral("lesson.targetSpeed"));
     s.dailyGoal = static_cast<int>(std::lround(number(QStringLiteral("lesson.dailyGoal"))));
+    s.type = lessonTypeFromId(text(QStringLiteral("lesson.type")), LessonType::Guided);
+    s.keyboardOrder = boolean(QStringLiteral("lesson.guided.keyboardOrder"));
+    s.wordListSize = static_cast<int>(std::lround(number(QStringLiteral("lesson.wordList.wordListSize"))));
+    s.longWordsOnly = boolean(QStringLiteral("lesson.wordList.longWordsOnly"));
+    s.book = text(QStringLiteral("lesson.books.book"));
+    s.paragraphIndex = static_cast<int>(std::lround(number(QStringLiteral("lesson.books.paragraphIndex"))));
+    s.booksLettersOnly = boolean(QStringLiteral("lesson.books.lettersOnly"));
+    s.booksLowercase = boolean(QStringLiteral("lesson.books.lowercase"));
+    s.customContent = text(QStringLiteral("lesson.customText.content"));
+    s.customLettersOnly = boolean(QStringLiteral("lesson.customText.lettersOnly"));
+    s.customLowercase = boolean(QStringLiteral("lesson.customText.lowercase"));
+    s.randomize = boolean(QStringLiteral("lesson.customText.randomize"));
+    s.benford = boolean(QStringLiteral("lesson.numbers.benford"));
+    s.codeSyntax = text(QStringLiteral("lesson.code.syntax"));
+    s.codeFlags = get(QStringLiteral("lesson.code.flags")).toStringList();
     return s;
 }
 
