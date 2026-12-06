@@ -36,6 +36,8 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+Q"; onActivated: Qt.quit() }
     Shortcut { sequence: "Ctrl+R"; enabled: win.currentView === 0; onActivated: backend.resetLesson() }
     Shortcut { sequence: "Ctrl+N"; enabled: win.currentView === 0; onActivated: backend.skipLesson() }
+    Shortcut { sequence: "Ctrl+R"; enabled: win.currentView === 1; onActivated: typingTest.restart() }
+    Shortcut { sequence: "Ctrl+N"; enabled: win.currentView === 1; onActivated: typingTest.newTest() }
     Shortcut { sequence: "Ctrl+1"; onActivated: win.showView(0) }
     Shortcut { sequence: "Ctrl+2"; onActivated: win.showView(1) }
     Shortcut { sequence: "Ctrl+3"; onActivated: win.showView(2) }
@@ -104,6 +106,9 @@ ApplicationWindow {
                 }
                 TypingTestView {
                     objectName: "typingTest"
+                    typingEnabled: !help.opened && win.currentView === 1
+                    speedFactor: win.speedFactor
+                    speedUnit: win.speedUnitLabel
                 }
                 ProfileView {
                     objectName: "profile"
@@ -146,6 +151,7 @@ ApplicationWindow {
                     { keys: "Ctrl+1 … 4", action: qsTr("Practice, typing test, profile, settings") },
                     { keys: "Ctrl+R", action: qsTr("Start this text over") },
                     { keys: "Ctrl+N", action: qsTr("Skip to a new text") },
+                    { keys: "Enter", action: qsTr("Start the next typing test, after a report") },
                     { keys: "Ctrl+Backspace", action: qsTr("Delete the word") },
                     { keys: "F1", action: qsTr("Show or hide the shortcuts") },
                     { keys: "Ctrl+Q", action: qsTr("Quit") }

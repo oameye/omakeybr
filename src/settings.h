@@ -10,13 +10,14 @@
 
 #include "lesson.h"
 #include "textinput.h"
+#include "typingtest.h"
 
 // Typed settings kept as JSON, with the key names, defaults and clamped
 // ranges of keybr's props (keybr-settings/lib/props.ts): lesson
 // (keybr-lesson/lib/settings.ts), textInput and textDisplay
 // (keybr-textinput/lib/settings.ts), keyboard (keybr-keyboard/lib/settings.ts),
 // ui (keybr-result/lib/settings.ts), sounds (keybr-textinput-sounds/lib/settings.ts)
-// and the prefs.* flags of the practice and profile pages.
+// typingTest (page-typing-test/lib/settings.ts) and the prefs.* flags of the practice and profile pages.
 //
 // Item and enum props are strings: the id of the item, or the lower-cased
 // name of the enum member, as upstream stores them. Flags are a list of
@@ -60,6 +61,7 @@ public:
 
     LessonSettings lessonSettings() const;
     TextInputSettings textInputSettings() const;
+    TypingTestSettings typingTestSettings() const;
 
     enum class CaretShapeStyle { Block = 1, Box = 2, Line = 3, Underline = 4 };
     enum class CaretMovementStyle { Jumping = 1, Smooth = 2 };

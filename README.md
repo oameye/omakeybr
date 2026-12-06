@@ -17,6 +17,7 @@ Seeded output is tested against upstream's own code.
 | --- | --- |
 | Ctrl+R | Start this text over |
 | Ctrl+N | Skip to a new text |
+| Enter | Start the next typing test, after a report |
 | Ctrl+Backspace | Delete the word |
 | F1, Ctrl+? | Show or hide the shortcuts |
 | Ctrl+Q | Quit |
