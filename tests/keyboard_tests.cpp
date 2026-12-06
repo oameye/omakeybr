@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "appcontext.h"
 #include "keyboard.h"
 #include "keyboardoptions.h"
 #include "keyboardview.h"
@@ -550,7 +551,7 @@ private slots:
 
     void keyboardViewWorksFromQml() {
         WarningCatcher warnings;
-        KeyboardView::registerQmlType();
+        AppContext::registerQmlTypes();
         QQmlEngine engine;
         QQmlComponent component(&engine);
         component.setData(R"qml(

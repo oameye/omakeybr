@@ -7,21 +7,10 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
-#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 
-#include "backend.h"
-#include "calendaritem.h"
-#include "chartitem.h"
-#include "keyboardview.h"
-#include "profilemodel.h"
-#include "resultstore.h"
-#include "settings.h"
-#include "textboard.h"
-#include "typingtestsession.h"
-#include "theme.h"
-#include "translator.h"
+#include "appcontext.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -35,29 +24,19 @@ int main(int argc, char *argv[]) {
     app.setWindowIcon(QIcon::fromTheme("omakeybr", QIcon(":/omakeybr.svg")));
 
     QQuickStyle::setStyle("Material");
-    TextBoard::registerQmlType();
-    ChartItem::registerQmlType();
-    CalendarItem::registerQmlType();
-    KeyboardView::registerQmlType();
-
-    // Installed before anything is translated, and every qsTr() binding is
-    // re-evaluated when the Omarchy language changes.
-    Translator translator;
-    app.installTranslator(&translator);
-
-    Theme theme;
-    // keybr's settings and results, kept where the XDG spec puts them.
-    Settings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/omakeybr/settings.json");
-    ResultStore store(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/omakeybr/results.bin");
-    Backend backend(&settings, &store);
-    ProfileModel profile(&backend);
+    AppContext::registerQmlTypes();
 
     // To look at the typing test's report without a human typing it:
     // OMAKEYBR_LOOK_TYPING_TEST_DEMO types a whole test on a made-up clock.
     double demoTime = 0;
     const bool demo = qEnvironmentVariableIsSet("OMAKEYBR_LOOK_TYPING_TEST_DEMO");
-    TypingTestSession typingTest(&settings, nullptr, std::nullopt,
-                                 demo ? TypingTestSession::Clock([&demoTime] { return demoTime; }) : TypingTestSession::Clock());
+    AppContext::Options options = AppContext::desktop();
+    if (demo)
+        options.clock = [&demoTime] { return demoTime; };
+    // keybr's settings and results, kept where the XDG spec puts them, and
+    // the desktop's theme and language.
+    AppContext context(options);
+    TypingTestSession &typingTest = context.typingTest;
     for (int i = 0; demo && typingTest.state() != "finished" && i < 5000; ++i) {
         // A speed that wanders, and a slip now and then that is corrected.
         demoTime += 110 + (i * 37) % 90 + (i % 17 == 0 ? 160 : 0);
@@ -68,14 +47,7 @@ int main(int argc, char *argv[]) {
     }
 
     QQmlApplicationEngine engine;
-    QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
-    engine.rootContext()->setContextProperty("translator", &translator);
-    engine.rootContext()->setContextProperty("theme", &theme);
-    engine.rootContext()->setContextProperty("backend", &backend);
-    engine.rootContext()->setContextProperty("typingTest", &typingTest);
-    engine.rootContext()->setContextProperty("profile", &profile);
-    engine.rootContext()->setContextProperty("settings", &settings);
-    engine.rootContext()->setContextProperty("store", &store);
+    context.expose(engine);
     engine.load(QUrl("qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

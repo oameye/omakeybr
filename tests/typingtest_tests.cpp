@@ -8,6 +8,7 @@
 
 #include <cmath>
 
+#include "appcontext.h"
 #include "backend.h"
 #include "chartitem.h"
 #include "keyboardview.h"
@@ -57,9 +58,7 @@ class TypingTestTests : public QObject {
 private slots:
     void initTestCase() {
         QQuickStyle::setStyle("Material");
-        TextBoard::registerQmlType();
-        ChartItem::registerQmlType();
-        KeyboardView::registerQmlType();
+        AppContext::registerQmlTypes();
     }
 
     void settingsDefaultToUpstream() {
@@ -218,13 +217,14 @@ private slots:
 
     void windowSwitchesToTheTest() {
         QTemporaryDir dir;
-        Translator translator(dir.path() + "/language");
-        QCoreApplication::installTranslator(&translator);
-        Theme theme(dir.path());
-        Settings settings(dir.filePath("settings.json"));
-        ResultStore store(dir.filePath("results.bin"));
-        Backend backend(&settings, &store, nullptr, 9.0);
-        TypingTestSession typingTest(&settings, nullptr, 9.0);
+        AppContext::Options options;
+        options.configDirectory = options.dataDirectory = options.themeDirectory = dir.path();
+        options.languageFile = dir.path() + "/language";
+        options.seed = 9.0;
+        AppContext app(options);
+        Settings &settings = app.settings;
+        Backend &backend = app.backend;
+        TypingTestSession &typingTest = app.typingTest;
         QVERIFY(settings.set("typingTest.duration.type", "length"));
         QVERIFY(settings.set("typingTest.duration.value", 100));
 
@@ -234,12 +234,7 @@ private slots:
             for (const auto &error : errors)
                 warnings << error.toString();
         });
-        engine.rootContext()->setContextProperty("translator", &translator);
-        engine.rootContext()->setContextProperty("theme", &theme);
-        engine.rootContext()->setContextProperty("backend", &backend);
-        engine.rootContext()->setContextProperty("typingTest", &typingTest);
-        engine.rootContext()->setContextProperty("settings", &settings);
-        engine.rootContext()->setContextProperty("store", &store);
+        app.expose(engine);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
@@ -286,7 +281,6 @@ private slots:
         QTRY_VERIFY(item(window->contentItem(), "testScreen")->isVisible());
 
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
-        QCoreApplication::removeTranslator(&translator);
     }
 };
 

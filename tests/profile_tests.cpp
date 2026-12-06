@@ -11,6 +11,7 @@
 
 #include <cmath>
 
+#include "appcontext.h"
 #include "backend.h"
 #include "calendaritem.h"
 #include "chartitem.h"
@@ -71,10 +72,7 @@ private slots:
     void initTestCase() {
         QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
         QQuickStyle::setStyle("Material");
-        TextBoard::registerQmlType();
-        ChartItem::registerQmlType();
-        CalendarItem::registerQmlType();
-        KeyboardView::registerQmlType();
+        AppContext::registerQmlTypes();
     }
 
     void summariesFollowTheResults() {
@@ -378,16 +376,18 @@ private slots:
     void windowShowsTheProfile() {
         QFETCH(bool, withResults);
         QTemporaryDir dir;
-        Translator translator(dir.path() + "/language");
-        QCoreApplication::installTranslator(&translator);
-        Theme theme(dir.path());
-        Settings settings(dir.filePath("settings.json"));
-        ResultStore store(dir.filePath("results.bin"));
-        if (withResults)
+        if (withResults) {
+            ResultStore seed(dir.filePath("results.bin"));
             for (int i = 0; i < 30; ++i)
-                QVERIFY(store.append(makeResult(i % resultTotal, stamp(2025, 1, 1) + i * 86400000.0)));
-        Backend backend(&settings, &store, nullptr, 9.0);
-        ProfileModel profile(&backend);
+                QVERIFY(seed.append(makeResult(i % resultTotal, stamp(2025, 1, 1) + i * 86400000.0)));
+            seed.waitForWrites();
+        }
+        AppContext::Options options;
+        options.configDirectory = options.dataDirectory = options.themeDirectory = dir.path();
+        options.languageFile = dir.path() + "/language";
+        options.seed = 9.0;
+        AppContext app(options);
+        ProfileModel &profile = app.profile;
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -395,12 +395,7 @@ private slots:
             for (const auto &error : errors)
                 warnings << error.toString();
         });
-        engine.rootContext()->setContextProperty("translator", &translator);
-        engine.rootContext()->setContextProperty("theme", &theme);
-        engine.rootContext()->setContextProperty("backend", &backend);
-        engine.rootContext()->setContextProperty("profile", &profile);
-        engine.rootContext()->setContextProperty("settings", &settings);
-        engine.rootContext()->setContextProperty("store", &store);
+        app.expose(engine);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());

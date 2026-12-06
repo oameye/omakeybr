@@ -13,6 +13,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include "appcontext.h"
 #include "backend.h"
 #include "resultstore.h"
 #include "settings.h"
@@ -193,10 +194,7 @@ class OmakeybrTests : public QObject {
 private slots:
     void initTestCase() {
         QQuickStyle::setStyle("Material");
-        TextBoard::registerQmlType();
-        ChartItem::registerQmlType();
-        CalendarItem::registerQmlType();
-        KeyboardView::registerQmlType();
+        AppContext::registerQmlTypes();
         QVERIFY2(!fixtures().isEmpty(), "tests/fixtures/upstream.json is missing; run scripts/make-fixtures");
     }
 
@@ -585,14 +583,12 @@ private slots:
     void windowLoadsAndAnswersTheKeyboard() {
         // A temp language and theme, so the test never depends on the desktop's.
         QTemporaryDir dir;
-        Translator translator(dir.path() + "/language");
-        QCoreApplication::installTranslator(&translator);
-        Theme theme(dir.path());
-        Settings settings(dir.filePath("settings.json"));
-        ResultStore store(dir.filePath("results.bin"));
-        Backend backend(&settings, &store, nullptr, 9.0);
-        TypingTestSession typingTest(&settings, nullptr, 9.0);
-        ProfileModel profile(&backend);
+        AppContext::Options options;
+        options.configDirectory = options.dataDirectory = options.themeDirectory = dir.path();
+        options.languageFile = dir.path() + "/language";
+        options.seed = 9.0;
+        AppContext app(options);
+        Backend &backend = app.backend;
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -600,13 +596,7 @@ private slots:
             for (const auto &error : errors)
                 warnings << error.toString();
         });
-        engine.rootContext()->setContextProperty("translator", &translator);
-        engine.rootContext()->setContextProperty("theme", &theme);
-        engine.rootContext()->setContextProperty("backend", &backend);
-        engine.rootContext()->setContextProperty("typingTest", &typingTest);
-        engine.rootContext()->setContextProperty("profile", &profile);
-        engine.rootContext()->setContextProperty("settings", &settings);
-        engine.rootContext()->setContextProperty("store", &store);
+        app.expose(engine);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
@@ -638,7 +628,6 @@ private slots:
         QTRY_VERIFY(!help->property("visible").toBool());
 
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
-        QCoreApplication::removeTranslator(&translator);
     }
 };
 
