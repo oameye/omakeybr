@@ -10,6 +10,8 @@ import { angleMod, angleWideMod } from "@keybr/keyboard/lib/mod.ts";
 
 const out = process.argv[2];
 
+// Keys are [id, value] pairs rather than a JSON object: upstream's Map order
+// decides which combo wins a tie, and JSON readers sort object keys.
 // Characters: a code point, null, or one of the tagged objects, kept as short keys.
 const character = (ch: any) => {
   if (ch == null) return null;
@@ -42,12 +44,10 @@ const json = {
       name: g.name,
       form: g.form,
       zones: [...g.zones].map((z) => z.id),
-      keys: Object.fromEntries(
-        Object.entries(dict).map(([id, k]) => [
-          id,
-          { x: k.x, y: k.y, w: k.w, h: k.h, labels: k.labels, shape: k.shape, zones: k.zones, homing: k.homing || undefined },
-        ]),
-      ),
+      keys: Object.entries(dict).map(([id, k]) => [
+        id,
+        { x: k.x, y: k.y, w: k.w, h: k.h, labels: k.labels, shape: k.shape, zones: k.zones, homing: k.homing || undefined },
+      ]),
     };
   }),
   layouts: [...Layout.ALL].map((layout) => ({
@@ -59,9 +59,7 @@ const json = {
     emulate: layout.emulate,
     geometries: [...layout.geometries].map((g) => g.id),
     mod: modName(layout),
-    keys: Object.fromEntries(
-      Object.entries(loadKeyboard(layout).characterDict).map(([id, chars]) => [id, chars.map(character)]),
-    ),
+    keys: Object.entries(loadKeyboard(layout).characterDict).map(([id, chars]) => [id, chars.map(character)]),
   })),
 };
 writeFileSync(out, JSON.stringify(json));

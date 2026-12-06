@@ -82,6 +82,17 @@ def import_keyboard(src: Path) -> None:
             check=True,
         )
         subprocess.run(["node", str(bundle), str(DATA / "keyboard.json")], check=True)
+    # keybr-unicode's diacritics table is not exported, so it is read from the
+    # source: [combining code point, base letters, combined letters].
+    text = (pkgs / "keybr-unicode/lib/diacritics.ts").read_text()
+    table = [
+        [int(cp, 16), bases, combined]
+        for cp, bases, combined in re.findall(r'(0x03[0-9a-f]{2}),\s*(?://)?\s*"([^"]*)",\s*"([^"]*)"', text)
+    ]
+    path = DATA / "keyboard.json"
+    data = json.loads(path.read_text())
+    data["diacritics"] = table
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
 def copy_glob(src_dir: Path, pattern: str, dest: Path) -> list[str]:
