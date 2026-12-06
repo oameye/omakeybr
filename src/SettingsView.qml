@@ -786,6 +786,7 @@ FocusScope {
                 key: "lesson.repeatWords"
                 from: 1
                 to: 10
+                sliderWidth: 12 * root.rem // keybr's Range without a size.
                 valueText: Math.round(root.v["lesson.repeatWords"]).toLocaleString(Qt.locale(), 'f', 0)
             }
         }
@@ -805,6 +806,7 @@ FocusScope {
         }
         Help { text: qsTr("Adjust the amount of capital letters added to the lesson text. Use this option to practice typing the capital letters. We recommend to increase this value only if you have all letters above the target speed.") }
         FieldRow {
+            Layout.topMargin: root.rem // keybr's 2rem between a description and the next field.
             label: qsTr("Add punctuation characters:")
             SliderField {
                 key: "lesson.punctuators"
@@ -917,27 +919,40 @@ FocusScope {
                         key: "lesson.wordList.wordListSize"
                         from: 10
                         to: 1000
-                        valueText: Math.round(root.v["lesson.wordList.wordListSize"]).toLocaleString(Qt.locale(), 'f', 0)
                     }
                     Check {
                         key: "lesson.wordList.longWordsOnly"
                         text: qsTr("Long words only")
                     }
                 }
+                // keybr's read-only TextField textarea: 0.85rem text in
+                // 1.5 lines, 10em tall, 1rem and 0.5rem of padding, on
+                // --primary-l1 with a --primary-d1 border.
                 ScrollView {
                     Layout.fillWidth: true
-                    // keybr's read-only text area: five 1.5rem lines of the
-                    // interface font, in its padding.
-                    Layout.preferredHeight: Math.round(8.3 * root.rem)
+                    Layout.preferredHeight: Math.round(10 * 0.85 * root.rem)
+                    contentWidth: availableWidth
                     TextArea {
                         objectName: "wordListText"
                         readOnly: true
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
                         color: root.fg
-                        font.pixelSize: root.labelSize
-                        background: Rectangle { color: root.surface; border.color: root.line }
-                        text: catalog.wordListText
+                        font.pixelSize: Math.round(0.85 * root.rem)
+                        leftPadding: root.rem
+                        rightPadding: root.rem
+                        topPadding: Math.round(0.5 * root.rem)
+                        bottomPadding: Math.round(0.5 * root.rem)
+                        background: Rectangle {
+                            color: theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.02)
+                            border.color: theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05)
+                        }
+                        // Rich text only for the line height, which a
+                        // TextEdit has no property for. Qt takes it as a share
+                        // of the font's line spacing, 1.362 em for Open Sans,
+                        // so 110% is CSS's 1.5 em.
+                        textFormat: TextEdit.RichText
+                        text: "<p style=\"line-height:110%\">" + root.escapeHtml(catalog.wordListText) + "</p>"
                     }
                 }
                 Flow {
