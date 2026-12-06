@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -58,6 +59,31 @@ def import_unicode(src: Path) -> None:
     (DATA / "unicode.json").write_text(json.dumps(out, separators=(",", ":")))
 
 
+def import_keyboard(src: Path) -> None:
+    """Languages, layouts and geometries from keybr-keyboard, evaluated by node.
+
+    The upstream tables are TypeScript with computed zone mods, so bundling the
+    real modules and dumping their result is more faithful than parsing them.
+    """
+    pkgs = src / "packages"
+    scripts = ROOT / "scripts"
+    with tempfile.TemporaryDirectory() as tmp:
+        bundle = Path(tmp) / "export-keyboard.mjs"
+        subprocess.run(
+            [
+                "npx", "--yes", "esbuild@0.25", str(scripts / "export-keyboard.ts"),
+                "--bundle", "--platform=node", "--format=esm", "--log-level=warning",
+                f"--alias:@keybr/keyboard={pkgs / 'keybr-keyboard'}",
+                f"--alias:@keybr/lang={pkgs / 'keybr-lang/lib/index.ts'}",
+                f"--alias:@keybr/unicode={pkgs / 'keybr-unicode/lib/index.ts'}",
+                f"--alias:@keybr/settings={scripts / 'fixtures/settings-stub.ts'}",
+                f"--outfile={bundle}",
+            ],
+            check=True,
+        )
+        subprocess.run(["node", str(bundle), str(DATA / "keyboard.json")], check=True)
+
+
 def copy_glob(src_dir: Path, pattern: str, dest: Path) -> list[str]:
     dest.mkdir(parents=True, exist_ok=True)
     names = []
@@ -84,9 +110,11 @@ def main() -> None:
         sys.exit(__doc__)
     src = Path(sys.argv[1]).resolve()
     pkgs = src / "packages"
-    if DATA.exists():
-        shutil.rmtree(DATA)
-    DATA.mkdir()
+    # data/sounds and data/sounds.qrc belong to scripts/import-sounds, so only
+    # what this script writes is cleared.
+    for owned in ("models", "words", "blacklist"):
+        shutil.rmtree(DATA / owned, ignore_errors=True)
+    DATA.mkdir(exist_ok=True)
 
     files: list[str] = []
     files += ["models/" + n for n in copy_glob(pkgs / "keybr-phonetic-model/assets", "model-*.data", DATA / "models")]
@@ -99,6 +127,8 @@ def main() -> None:
     compact_json(DATA / "blacklist")
     import_unicode(src)
     files.append("unicode.json")
+    import_keyboard(src)
+    files.append("keyboard.json")
 
     commit = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (DATA / "KEYBR_COMMIT").write_text(commit + "\n")

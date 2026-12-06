@@ -86,5 +86,6 @@
         <file alias="blacklist/blacklist-tr.json">blacklist/blacklist-tr.json</file>
         <file alias="blacklist/blacklist-uk.json">blacklist/blacklist-uk.json</file>
         <file alias="unicode.json">unicode.json</file>
+        <file alias="keyboard.json">keyboard.json</file>
     </qresource>
 </RCC>
