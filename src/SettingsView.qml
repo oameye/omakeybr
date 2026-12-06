@@ -69,12 +69,21 @@ FocusScope {
     }
 
     // keybr's Header level 1.
-    component Heading: Text {
+    // keybr's Header: a 2rem h1 in a 3rem line, after a 5rem Spacer that
+    // collapses with the fieldset's 1rem margin.
+    component Heading: Item {
+        property alias text: headingText.text
         Layout.fillWidth: true
-        Layout.topMargin: 2 * root.rem
-        color: root.fg
-        font.pixelSize: Math.round(2.4 * root.rem)
-        elide: Text.ElideRight
+        Layout.topMargin: 4 * root.rem
+        implicitHeight: 3 * root.rem
+        Text {
+            id: headingText
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            color: root.fg
+            font.pixelSize: Math.round(2 * root.rem)
+            elide: Text.ElideRight
+        }
     }
 
     // keybr's NameValue: a muted name beside its value.
@@ -143,7 +152,8 @@ FocusScope {
         id: fieldSet
         property string legend
         default property alias content: body.data
-        readonly property real legendHeight: legendText.implicitHeight
+        // A fieldset without a legend, as keybr's daily goal, starts at its border.
+        readonly property real legendHeight: legend !== "" ? legendText.implicitHeight : 0
         Layout.fillWidth: true
         implicitHeight: legendHeight + body.implicitHeight + 2.3 * root.rem
         Rectangle {
@@ -154,6 +164,7 @@ FocusScope {
             border.color: root.line
         }
         Rectangle {
+            visible: fieldSet.legend !== ""
             x: root.rem - 0.4 * root.rem
             width: legendText.implicitWidth + 0.8 * root.rem
             height: fieldSet.legendHeight
@@ -347,6 +358,55 @@ FocusScope {
         }
     }
 
+    // keybr's IconButton with a play or stop circle, drawn rather than
+    // copied: a ring with a triangle, or with a square while playing.
+    component PlayButton: Item {
+        id: pb
+        property bool playing: false
+        signal clicked()
+        implicitWidth: 2 * root.rem
+        implicitHeight: 2 * root.rem
+        Canvas {
+            id: pbCanvas
+            anchors.centerIn: parent
+            width: Math.round(1.6 * root.rem)
+            height: width
+            property color color: pbArea.containsMouse ? root.accentL2 : theme.accent
+            property bool playing: pb.playing
+            onColorChanged: requestPaint()
+            onPlayingChanged: requestPaint()
+            onWidthChanged: requestPaint()
+            onPaint: {
+                const ctx = getContext("2d")
+                const w = width, c = w / 2
+                ctx.reset()
+                ctx.strokeStyle = color
+                ctx.fillStyle = color
+                ctx.lineWidth = w / 12
+                ctx.beginPath()
+                ctx.arc(c, c, c - ctx.lineWidth / 2 - w / 24, 0, 2 * Math.PI)
+                ctx.stroke()
+                ctx.beginPath()
+                if (playing) {
+                    ctx.rect(c - w * 0.15, c - w * 0.15, w * 0.3, w * 0.3)
+                } else {
+                    ctx.moveTo(c - w * 0.1, c - w * 0.2)
+                    ctx.lineTo(c + w * 0.2, c)
+                    ctx.lineTo(c - w * 0.1, c + w * 0.2)
+                    ctx.closePath()
+                }
+                ctx.fill()
+            }
+        }
+        MouseArea {
+            id: pbArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: pb.clicked()
+        }
+    }
+
     // keybr's Button: an accent box with small capitals.
     component KButton: Item {
         id: button
@@ -515,11 +575,12 @@ FocusScope {
         property real to: 100
         property real step: 1
         property string valueText
+        property real sliderWidth: 16 * root.rem
         spacing: root.rem
         Slider {
             id: slider
             objectName: field.key
-            Layout.preferredWidth: 16 * root.rem
+            Layout.preferredWidth: field.sliderWidth
             Layout.preferredHeight: 2 * root.rem
             padding: 0
             from: field.from
@@ -821,7 +882,7 @@ FocusScope {
                 }
             }
 
-            Heading { text: qsTr("Lessons") }
+            Heading { Layout.topMargin: 2.2 * root.rem; text: qsTr("Lessons") }
 
             TabList {
                 key: "lesson.type"
@@ -1024,10 +1085,7 @@ FocusScope {
                         current: root.v["lesson.code.syntax"]
                         onPicked: id => settings.set("lesson.code.syntax", id)
                     }
-                }
-                Flow {
-                    Layout.fillWidth: true
-                    spacing: 2 * root.rem
+                    // keybr puts the grammar's flags in the Syntax row.
                     Repeater {
                         model: catalog.syntaxFlags
                         delegate: KCheck {
@@ -1116,8 +1174,11 @@ FocusScope {
             FieldSet {
                 legend: qsTr("Lesson preview")
                 objectName: "lessonPreview"
+                // keybr's .root: at most 60rem wide, centered.
                 ColumnLayout {
                     Layout.fillWidth: true
+                    Layout.maximumWidth: 60 * root.rem
+                    Layout.alignment: Qt.AlignHCenter
                     spacing: 0.4 * root.rem
                     RowLayout {
                         Layout.fillWidth: true
@@ -1125,6 +1186,7 @@ FocusScope {
                         Txt {
                             Layout.preferredWidth: 10 * root.rem - root.rem
                             horizontalAlignment: Text.AlignRight
+                            Layout.alignment: Qt.AlignTop
                             text: qsTr("All keys:")
                             color: root.dim
                             elide: Text.ElideRight
@@ -1206,7 +1268,7 @@ FocusScope {
 
             FieldSet {
                 legend: qsTr("Typing options")
-            Help { Layout.topMargin: -root.rem; text: qsTr("These are the typing assists which help your preserve your concentration and keep the flow by automatically correcting your errors.") }
+            Help { text: qsTr("These are the typing assists which help your preserve your concentration and keep the flow by automatically correcting your errors.") }
             Check {
                 key: "textInput.stopOnError"
                 text: qsTr("Stop cursor on error")
@@ -1229,6 +1291,57 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: root.rem
+            // keybr's ExampleText: the language's example sentence typed one
+            // character every half second, in the chosen font, whitespace and
+            // cursor, above a separator.
+            Item {
+                Layout.fillWidth: true
+                implicitHeight: example.height + root.rem
+                TextBoard {
+                    id: example
+                    objectName: "exampleText"
+                    property var codePoints: Array.from(catalog.exampleText).map(c => c.codePointAt(0))
+                    property int pos: 0
+                    onCodePointsChanged: pos = 0
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    // The sentence's own width, and one more character for
+                    // the cursor at its end.
+                    width: Math.min(parent.width, Math.ceil(exampleMetrics.advanceWidth(catalog.exampleText + " ")))
+                    FontMetrics {
+                        id: exampleMetrics
+                        font: example.font
+                    }
+                    height: implicitHeight
+                    // CharAttr: Normal 0, Hit 1, Cursor 4, packed under the code point.
+                    chars: codePoints.map((c, i) => c << 6 | (i < pos ? 1 : i === pos ? 4 : 0))
+                    font.family: catalog.textFont.family
+                    font.weight: catalog.textFont.weight
+                    font.italic: catalog.textFont.italic
+                    font.pixelSize: Math.round(2 * root.rem)
+                    lineHeight: 1.2
+                    textColor: theme.foreground
+                    hitColor: win.hitColor
+                    missColor: win.errorColor
+                    caretColor: theme.foreground
+                    caretTextColor: theme.background
+                    whitespaceColor: win.specialColor
+                    caretShape: ["block", "box", "line", "underline"].indexOf(root.v["textDisplay.caretShapeStyle"]) + 1
+                    whitespaceStyle: ["space", "bar", "bullet"].indexOf(root.v["textDisplay.whitespaceStyle"]) + 1
+                    smoothCaret: root.v["textDisplay.caretMovementStyle"] === "smooth"
+                    Timer {
+                        interval: 500
+                        repeat: true
+                        running: root.visible
+                        onTriggered: example.pos = example.pos >= example.codePoints.length ? 0 : example.pos + 1
+                    }
+                }
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: 1
+                    color: root.line
+                }
+            }
             FieldRow {
                 labelWidth: 10 * root.rem
                 label: qsTr("Font:")
@@ -1254,68 +1367,70 @@ FocusScope {
                 label: qsTr("Cursor movement:")
                 Radios { key: "textDisplay.caretMovementStyle"; entries: catalog.caretMovements }
             }
-            FieldRow {
-                labelWidth: 10 * root.rem
-                label: qsTr("Practice view:")
-                Radios { key: "prefs.practice.view"; entries: catalog.practiceViews }
-            }
+            // keybr puts the volume on the same row as the sound modes.
             FieldRow {
                 labelWidth: 10 * root.rem
                 label: qsTr("Play sounds:")
-                Radios { key: "textInput.playSounds"; entries: catalog.playSoundsModes }
-            }
-            FieldRow {
-                labelWidth: 10 * root.rem
-                label: qsTr("Volume:")
-                enabled: root.soundsOn
+                // One row, unlike Radios' Flow, which wraps under a sibling.
+                Row {
+                    spacing: root.rem
+                    Repeater {
+                        model: catalog.playSoundsModes
+                        delegate: KRadio {
+                            required property var modelData
+                            objectName: "textInput.playSounds:" + modelData.id
+                            text: modelData.name
+                            checked: root.v["textInput.playSounds"] === modelData.id
+                            onClicked: settings.set("textInput.playSounds", modelData.id)
+                        }
+                    }
+                }
+                Txt { text: qsTr("Volume:") }
                 SliderField {
                     key: "textInput.soundVolume"
                     factor: 100
-                    valueText: qsTr("%1%").arg(Math.round(root.v["textInput.soundVolume"] * 100).toLocaleString(Qt.locale(), 'f', 0))
+                    // keybr's flex row squeezes the range to what is left.
+                    sliderWidth: 12 * root.rem
                 }
             }
-
             FieldRow {
                 labelWidth: 10 * root.rem
                 label: qsTr("Sound theme:")
-                enabled: root.soundsOn
                 Combo {
                     objectName: "textInput.soundTheme"
                     entries: catalog.soundThemes
                     current: root.v["textInput.soundTheme"]
                     onPicked: id => settings.set("textInput.soundTheme", id)
                 }
-                KButton {
+                // keybr's SoundThemePreview: toggles a key sound every 300 ms.
+                PlayButton {
                     objectName: "soundPreview"
-                    text: qsTr("Play")
-                    onClicked: preview.click()
+                    playing: preview.playing
+                    onClicked: preview.playing = !preview.playing
                 }
             }
             }
-            // Qt Multimedia starts only while sounds are on, as in the practice view.
+            // Qt Multimedia starts only while sounds are on or previewed, as
+            // in the practice view.
             Loader {
                 id: preview
-                active: root.soundsOn
+                property bool playing: false
+                // Hidden, so that the fieldset's layout gives it no spacing.
+                visible: false
+                active: root.soundsOn || playing
                 // Untyped, so that it needs no more than a play() to sound.
                 property var player: item
-                function click() { if (player) player.play(0) }
                 sourceComponent: SoundPlayer {
                     soundTheme: root.v["textInput.soundTheme"]
                     volume: root.v["textInput.soundVolume"]
                     mode: "all"
                 }
-            }
-            // A new theme needs a moment to load its samples before it can sound.
-            Timer {
-                id: previewDelay
-                interval: 80
-                onTriggered: preview.click()
-            }
-            Connections {
-                target: settings
-                function onChanged(key) {
-                    if (key === "textInput.soundTheme" || key === "textInput.playSounds")
-                        previewDelay.restart()
+                Timer {
+                    interval: 300
+                    repeat: true
+                    triggeredOnStart: true
+                    running: preview.playing && root.visible
+                    onTriggered: if (preview.player) preview.player.play(0)
                 }
             }
 
@@ -1535,6 +1650,7 @@ FocusScope {
             spacing: root.rem
             KButton {
                 objectName: "resetSettings"
+                Layout.preferredWidth: 16 * root.rem // keybr's Button size={16}.
                 text: qsTr("Reset")
                 glyph: "\u2715" // Not the wastebasket emoji, which draws in color.
                 onClicked: resetDialog.open()
@@ -1542,6 +1658,7 @@ FocusScope {
             Item { Layout.fillWidth: true }
             KButton {
                 objectName: "done"
+                Layout.preferredWidth: 16 * root.rem
                 text: qsTr("Done")
                 glyph: "✓"
                 onClicked: root.Window.window.showView(0)

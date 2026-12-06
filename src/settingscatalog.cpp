@@ -173,6 +173,8 @@ QList<int> SettingsCatalog::exampleLetters() const {
     return letters;
 }
 
+QString SettingsCatalog::exampleText() const { return options().keyboard().exampleText(); }
+
 QVariantList SettingsCatalog::lessonTypes() const {
     return {entry("guided", tr("Guided lessons")), entry("wordlist", tr("Common words")), entry("books", tr("Books")),
             entry("custom", tr("Custom text")),    entry("code", tr("Source code")),      entry("numbers", tr("Numbers"))};
@@ -202,10 +204,6 @@ QVariantList SettingsCatalog::caretMovements() const {
 
 QVariantList SettingsCatalog::whitespaceStyles() const {
     return {entry("space", tr("No whitespace")), entry("bar", tr("Bar whitespace")), entry("bullet", tr("Bullet whitespace"))};
-}
-
-QVariantList SettingsCatalog::practiceViews() const {
-    return {entry("normal", tr("Normal")), entry("compact", tr("Compact")), entry("bare", tr("Bare"))};
 }
 
 QVariantList SettingsCatalog::playSoundsModes() const {

@@ -36,6 +36,9 @@ class SettingsCatalog : public QObject {
     // The language's example letters that the board can type, as code
     // points, for the preview's pointer to walk through.
     Q_PROPERTY(QList<int> exampleLetters READ exampleLetters NOTIFY keyboardChanged)
+    // keybr's example sentence in the language's script, for the text
+    // appearance preview.
+    Q_PROPERTY(QString exampleText READ exampleText NOTIFY keyboardChanged)
 
     // keybr's text font: the fonts that cover the keyboard language's script
     // ({id, name, family, families, weight, italic}), the id of the one in use
@@ -49,7 +52,6 @@ class SettingsCatalog : public QObject {
     Q_PROPERTY(QVariantList caretShapes READ caretShapes NOTIFY namesChanged)
     Q_PROPERTY(QVariantList caretMovements READ caretMovements NOTIFY namesChanged)
     Q_PROPERTY(QVariantList whitespaceStyles READ whitespaceStyles NOTIFY namesChanged)
-    Q_PROPERTY(QVariantList practiceViews READ practiceViews NOTIFY namesChanged)
     Q_PROPERTY(QVariantList playSoundsModes READ playSoundsModes NOTIFY namesChanged)
     Q_PROPERTY(QVariantList soundThemes READ soundThemes NOTIFY namesChanged)
     Q_PROPERTY(QVariantList speedUnits READ speedUnits NOTIFY namesChanged)
@@ -96,6 +98,7 @@ public:
     QString zonesId() const;
     bool layoutEmulates() const;
     QList<int> exampleLetters() const;
+    QString exampleText() const;
     QVariantList lessonTypes() const;
     QVariantList fonts() const;
     QString fontId() const;
@@ -103,7 +106,6 @@ public:
     QVariantList caretShapes() const;
     QVariantList caretMovements() const;
     QVariantList whitespaceStyles() const;
-    QVariantList practiceViews() const;
     QVariantList playSoundsModes() const;
     QVariantList soundThemes() const;
     QVariantList speedUnits() const;

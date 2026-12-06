@@ -199,7 +199,6 @@ private slots:
         QCOMPARE(idsOf(catalog.playSoundsModes()).size(), 4);
         QCOMPARE(idsOf(catalog.caretShapes()).size(), 4);
         QCOMPARE(idsOf(catalog.whitespaceStyles()), (QStringList{"space", "bar", "bullet"}));
-        QCOMPARE(idsOf(catalog.practiceViews()), (QStringList{"normal", "compact", "bare"}));
         QCOMPARE(catalog.books().size(), static_cast<qsizetype>(allBooks().size()));
         QCOMPARE(catalog.syntaxes().size(), static_cast<qsizetype>(code::allSyntaxes().size()));
         QCOMPARE(catalog.customExamples().size(), 3);
@@ -209,7 +208,6 @@ private slots:
             {"textDisplay.caretShapeStyle", catalog.caretShapes()},
             {"textDisplay.caretMovementStyle", catalog.caretMovements()},
             {"textDisplay.whitespaceStyle", catalog.whitespaceStyles()},
-            {"prefs.practice.view", catalog.practiceViews()},
             {"textInput.playSounds", catalog.playSoundsModes()},
             {"textInput.soundTheme", catalog.soundThemes()},
             {"ui.speedUnit", catalog.speedUnits()},
