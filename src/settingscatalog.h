@@ -1,0 +1,112 @@
+#pragma once
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+#include <QVariantList>
+
+#include "keyboardoptions.h"
+
+class Settings;
+class Translator;
+
+// The options the settings view offers, with display names in the user's
+// language, as lists of {id, name} maps. The keyboard lists follow the
+// keyboard settings, because a layout fits only some languages, and a
+// geometry only some layouts. Changing one keeps the combination valid, as
+// KeyboardOptions does, and writes every setting that changed with it.
+class SettingsCatalog : public QObject {
+    Q_OBJECT
+    // Display names, which change with the language of the interface.
+    Q_PROPERTY(QVariantList languages READ languages NOTIFY keyboardChanged)
+    Q_PROPERTY(QVariantList layouts READ layouts NOTIFY keyboardChanged)
+    Q_PROPERTY(QVariantList geometries READ geometries NOTIFY keyboardChanged)
+    // Empty for a layout that brings its own zones.
+    Q_PROPERTY(QVariantList zones READ zones NOTIFY keyboardChanged)
+    // The ids the settings fit to, which can differ from the stored ones: a
+    // stored layout of another script is replaced by the language's own.
+    Q_PROPERTY(QString languageId READ languageId NOTIFY keyboardChanged)
+    Q_PROPERTY(QString layoutId READ layoutId NOTIFY keyboardChanged)
+    Q_PROPERTY(QString geometryId READ geometryId NOTIFY keyboardChanged)
+    Q_PROPERTY(QString zonesId READ zonesId NOTIFY keyboardChanged)
+    // Whether the layout can be emulated; layouts with dead keys cannot.
+    Q_PROPERTY(bool layoutEmulates READ layoutEmulates NOTIFY keyboardChanged)
+    // The language's example letters that the board can type, as code
+    // points, for the preview's pointer to walk through.
+    Q_PROPERTY(QList<int> exampleLetters READ exampleLetters NOTIFY keyboardChanged)
+
+    Q_PROPERTY(QVariantList lessonTypes READ lessonTypes NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList caretShapes READ caretShapes NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList caretMovements READ caretMovements NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList whitespaceStyles READ whitespaceStyles NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList practiceViews READ practiceViews NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList playSoundsModes READ playSoundsModes NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList soundThemes READ soundThemes NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList speedUnits READ speedUnits NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList books READ books NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList syntaxes READ syntaxes NOTIFY namesChanged)
+    Q_PROPERTY(QVariantList customExamples READ customExamples NOTIFY namesChanged)
+
+    // The flags of the chosen syntax's grammar, in a fixed order.
+    Q_PROPERTY(QStringList syntaxFlags READ syntaxFlags NOTIFY lessonChanged)
+    // The chosen book's paragraphs: how many, and a few around the chosen one.
+    Q_PROPERTY(int paragraphCount READ paragraphCount NOTIFY lessonChanged)
+    Q_PROPERTY(QString paragraphPreview READ paragraphPreview NOTIFY lessonChanged)
+
+public:
+    // Follows `translator`, when given, to rename everything on a language switch.
+    explicit SettingsCatalog(Settings *settings, Translator *translator = nullptr, QObject *parent = nullptr);
+
+    QVariantList languages() const;
+    QVariantList layouts() const;
+    QVariantList geometries() const;
+    QVariantList zones() const;
+    QString languageId() const;
+    QString layoutId() const;
+    QString geometryId() const;
+    QString zonesId() const;
+    bool layoutEmulates() const;
+    QList<int> exampleLetters() const;
+    QVariantList lessonTypes() const;
+    QVariantList caretShapes() const;
+    QVariantList caretMovements() const;
+    QVariantList whitespaceStyles() const;
+    QVariantList practiceViews() const;
+    QVariantList playSoundsModes() const;
+    QVariantList soundThemes() const;
+    QVariantList speedUnits() const;
+    QVariantList books() const;
+    QVariantList syntaxes() const;
+    QVariantList customExamples() const;
+    QStringList syntaxFlags() const;
+    int paragraphCount() const;
+    QString paragraphPreview() const;
+
+    // Each writes the keyboard settings that the choice changes. An unknown
+    // id, or one that does not fit the rest, changes nothing.
+    Q_INVOKABLE void setLanguage(const QString &id);
+    Q_INVOKABLE void setLayout(const QString &id);
+    Q_INVOKABLE void setGeometry(const QString &id);
+    Q_INVOKABLE void setZones(const QString &id);
+    // Picks a book and starts it at its first paragraph, as keybr does.
+    Q_INVOKABLE void setBook(const QString &id);
+
+    // The display names, for tests and for the lists above.
+    static QString languageName(const QString &id);
+    static QString layoutName(const QString &name);
+
+signals:
+    void keyboardChanged();
+    void namesChanged();
+    void lessonChanged();
+
+private:
+    KeyboardOptions options() const;
+    void apply(const KeyboardOptions &options);
+    // The book's paragraphs, kept until another book is chosen.
+    const QStringList &paragraphs() const;
+
+    Settings *m_settings;
+    mutable QString m_bookId;
+    mutable QStringList m_paragraphs;
+};
