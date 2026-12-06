@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Renders Omakeybr's pages beside keybr.com's, at the same size and in keybr's
+# light palette, and writes a side-by-side image and a pixel difference for
+# each page, so a layout that drifts from keybr shows up as a picture.
+#
+#   scripts/compare-keybr <keybr url> <out dir> [page ...]
+#
+# <keybr url> is a keybr server, such as a local build at
+# http://localhost:3000 (see keybr's docs/getting_started.md). Pages are
+# practice, test, profile, help, layouts and settings; all by default.
+# Needs chromium, node and ImageMagick.
+set -euo pipefail
+
+url=${1:?keybr url}
+out=$(realpath -m "${2:?out dir}")
+shift 2
+pages=("$@")
+[ ${#pages[@]} -eq 0 ] && pages=(practice test profile help layouts settings)
+width=${COMPARE_WIDTH:-1400}
+height=${COMPARE_HEIGHT:-1000}
+here=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$out"
+
+# A home of its own, so the app sees keybr's palette and English, and none
+# of the user's settings or results.
+home=$(mktemp -d)
+trap 'rm -rf "$home"' EXIT
+mkdir -p "$home/.local/state/omarchy/current/theme" "$home/.config/omarchy"
+cat > "$home/.local/state/omarchy/current/theme/colors.toml" <<'EOF'
+# keybr's light theme (keybr-themes/lib/themes/theme-1-light.less) and its
+# zone colors (palettes.less), in the roles Omakeybr reads them from.
+mode = "light"
+accent = "#3d475c"
+background = "#f4f0f0"
+foreground = "#282640"
+selection = "#e2dcdc"
+red = "#d66354"
+green = "#8ec07c"
+yellow = "#b8bb26"
+orange = "#fabd2f"
+cyan = "#83a698"
+magenta = "#d3869b"
+blue = "#5f6cb4"
+EOF
+echo en > "$home/.config/omarchy/language"
+
+declare -A keys=([practice]="" [test]="Ctrl+2" [profile]="Ctrl+3" [settings]="Ctrl+4" [help]="Ctrl+5" [layouts]="Ctrl+6")
+declare -A paths=([practice]="/" [test]="/typing-test" [profile]="/profile" [settings]="/" [help]="/help" [layouts]="/layouts")
+
+refs=()
+for page in "${pages[@]}"; do
+    env -i HOME="$home" PATH="$PATH" XDG_RUNTIME_DIR="$home" QT_QPA_PLATFORM=offscreen \
+        OMARCHY_PATH=/nonexistent \
+        OMARCHY_LOOK_SCREENSHOT="$out/$page-omakeybr.png" OMARCHY_LOOK_SIZE="${width}x${height}" \
+        OMARCHY_LOOK_KEYS="${keys[$page]}" "$here/build/omakeybr" >/dev/null 2>&1 || true
+    refs+=("$page=${url%/}${paths[$page]}")
+done
+
+node "$here/scripts/keybr-screenshots.mjs" "$out" "$width" "$height" "${refs[@]}"
+
+for page in "${pages[@]}"; do
+    a="$out/$page-keybr.png" b="$out/$page-omakeybr.png"
+    [ -f "$a" ] && [ -f "$b" ] || { echo "$page: missing a screenshot"; continue; }
+    montage "$a" "$b" -tile 2x1 -geometry +4+0 -background '#888' "$out/$page-side.png"
+    score=$(compare -metric AE -fuzz 8% "$a" "$b" "$out/$page-diff.png" 2>&1 >/dev/null || true)
+    echo "$page: $score pixels differ ($out/$page-side.png)"
+done

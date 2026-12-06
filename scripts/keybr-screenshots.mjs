@@ -1,0 +1,80 @@
+// Screenshots keybr pages through the Chrome DevTools protocol, for
+// scripts/compare-keybr: the light theme, the first-visit tour closed, and
+// the settings page opened from the practice page's gear.
+//
+//   node keybr-screenshots.mjs <out dir> <width> <height> <name>=<url> ...
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const [dir, width, height, ...pages] = process.argv.slice(2);
+const port = 9334;
+const profile = mkdtempSync(join(tmpdir(), "keybr-shots-"));
+const chrome = spawn(
+  "chromium",
+  [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    `--user-data-dir=${profile}`,
+    `--remote-debugging-port=${port}`,
+    `--window-size=${width},${height}`,
+    "about:blank",
+  ],
+  { stdio: "ignore" },
+);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let targets = [];
+for (let i = 0; i < 50 && !targets.length; ++i) {
+  await sleep(200);
+  try {
+    targets = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).filter((t) => t.type === "page");
+  } catch {}
+}
+const ws = new WebSocket(targets[0].webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r));
+let id = 0;
+const pending = new Map();
+ws.addEventListener("message", (e) => {
+  const m = JSON.parse(e.data);
+  if (m.id && pending.has(m.id)) {
+    pending.get(m.id)(m);
+    pending.delete(m.id);
+  }
+});
+const send = (method, params = {}) =>
+  new Promise((r) => {
+    const i = ++id;
+    pending.set(i, r);
+    ws.send(JSON.stringify({ id: i, method, params }));
+  });
+const evaluate = (expression) => send("Runtime.evaluate", { expression, awaitPromise: true });
+
+await send("Page.enable");
+await send("Emulation.setDeviceMetricsOverride", {
+  width: Number(width),
+  height: Number(height),
+  deviceScaleFactor: 1,
+  mobile: false,
+});
+for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
+  await send("Page.navigate", { url });
+  await sleep(4000);
+  // The light theme, and no tour, as a returning visitor sees the page.
+  await evaluate(`document.documentElement.dataset.color = "light"`);
+  await evaluate(`document.querySelectorAll('[aria-label=Close],[title=Close]').forEach((b) => b.click())`);
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  if (name === "settings")
+    await evaluate(
+      `[...document.querySelectorAll('button,[role=button],a')].find((b) => /settings/i.test(b.title + b.textContent + (b.ariaLabel ?? "")))?.click()`,
+    );
+  await sleep(1000);
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(`${dir}/${name}-keybr.png`, Buffer.from(shot.result.data, "base64"));
+}
+chrome.kill();
+rmSync(profile, { recursive: true, force: true });
+process.exit(0);
