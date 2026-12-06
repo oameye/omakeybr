@@ -39,3 +39,9 @@ install(TARGETS omakeybr RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/omakeybr.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/omakeybr.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/omakeybr)
+
+# The keyboard tests need the layouts, so they carry the resources too.
+add_executable(keyboard_tests tests/keyboard_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(keyboard_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME keyboard_tests COMMAND keyboard_tests)
+set_tests_properties(keyboard_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
