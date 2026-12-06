@@ -92,28 +92,49 @@ FocusScope {
         id: box
         property var key
         property bool current: false
+        readonly property bool calibrated: key.included && key.confidence !== undefined && key.confidence >= 0
+        readonly property real outline: current ? 3 : key.included && key.focused && !key.forced ? 1 : 0
+        // keybr's lesson Key (keybr-lesson-ui styles.module.less), as on the
+        // practice page: tinted by confidence once measured, otherwise the
+        // background darkened by 5%, a hairline cross while locked, and an
+        // outline outside the square for the focused key.
         width: Math.round(1.5 * root.rem)
         height: width
-        color: key.included && !current ? "transparent" : root.line
-        border.width: current ? Math.max(2, Math.round(root.rem * 0.2)) : key.focused || key.forced ? 1 : 0
-        border.color: current || key.focused ? root.fg : root.dim
+        color: calibrated ? win.mix(theme.colors.red || "#cc0000", theme.colors.green || "#60d788", Math.max(0, Math.min(1, key.confidence)))
+             : win.darken(theme.background, 0.05)
         z: current ? 1 : 0
-        clip: true
         Rectangle {
+            visible: box.outline > 0
+            anchors.fill: parent
+            anchors.margins: -box.outline
+            color: "transparent"
+            border.width: box.outline
+            border.color: win.nameColor
+        }
+        Canvas {
             visible: !box.key.included
-            anchors.centerIn: parent
-            width: parent.width * 1.42
-            height: 1
-            rotation: -45
-            color: root.dim
+            anchors.fill: parent
+            property color stroke: win.valueColor
+            onStrokeChanged: requestPaint()
+            onPaint: {
+                const c = getContext("2d")
+                c.reset()
+                c.strokeStyle = stroke
+                // A 2px stroke in the cross's 100-unit viewBox.
+                c.lineWidth = Math.max(0.5, width / 50)
+                c.beginPath()
+                c.moveTo(0, height)
+                c.lineTo(width, 0)
+                c.stroke()
+            }
         }
         Text {
             anchors.centerIn: parent
             text: box.key.label
             font.family: root.monoFamily
-            font.pixelSize: root.smallSize
+            font.pixelSize: Math.round(root.rem)
             font.underline: box.key.forced && box.key.included
-            color: box.key.included ? root.fg : root.dim
+            color: win.valueColor
         }
     }
 
@@ -1133,7 +1154,6 @@ FocusScope {
                         }
                         PreviewKey {
                             visible: catalog.previewFocus !== ""
-                            current: true
                             key: ({ label: catalog.previewFocus, included: true, focused: true, forced: false, confidence: -1 })
                         }
                         Txt {
