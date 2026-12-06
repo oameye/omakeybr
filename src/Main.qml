@@ -24,6 +24,16 @@ ApplicationWindow {
     readonly property real speedFactor: ({ "wpm": 0.2, "wps": 1 / 300, "cpm": 1, "cps": 1 / 60 })[speedUnit]
     readonly property string speedUnitLabel: ({ "wpm": qsTr("wpm"), "wps": qsTr("wps"), "cpm": qsTr("cpm"), "cps": qsTr("cps") })[speedUnit]
     property int currentView: 0
+    // The shortcuts popup and the help page list the same keys.
+    readonly property var shortcuts: [
+        { keys: "Ctrl+1 … 6", action: qsTr("Practice, typing test, profile, settings, help, layouts") },
+        { keys: "Ctrl+R", action: qsTr("Start this text over") },
+        { keys: "Ctrl+N", action: qsTr("Skip to a new text") },
+        { keys: "Enter", action: qsTr("Start the next typing test, after a report") },
+        { keys: "Ctrl+Backspace", action: qsTr("Delete the word") },
+        { keys: "F1", action: qsTr("Show or hide the shortcuts") },
+        { keys: "Ctrl+Q", action: qsTr("Quit") }
+    ]
 
     function showView(index) {
         currentView = index
@@ -42,6 +52,8 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+2"; onActivated: win.showView(1) }
     Shortcut { sequence: "Ctrl+3"; onActivated: win.showView(2) }
     Shortcut { sequence: "Ctrl+4"; onActivated: win.showView(3) }
+    Shortcut { sequence: "Ctrl+5"; onActivated: win.showView(4) }
+    Shortcut { sequence: "Ctrl+6"; onActivated: win.showView(5) }
     Shortcut { sequence: "Ctrl+,"; onActivated: win.showView(3) }
 
     // keybr's type scale: its rem is about 10 px on a laptop screen, which is
@@ -104,6 +116,13 @@ ApplicationWindow {
                 speedFactor: win.speedFactor
                 speedUnit: win.speedUnitLabel
             }
+            HelpView {
+                objectName: "helpPage"
+                shortcuts: win.shortcuts
+            }
+            LayoutsView {
+                objectName: "layoutsPage"
+            }
         }
 
         // keybr's NavMenu: 2rem rows with a 1rem icon and a separator line,
@@ -121,9 +140,9 @@ ApplicationWindow {
                 model: [
                     { label: qsTr("Practice"), icon: "\u2328", view: 0 },
                     { label: qsTr("Profile"), icon: "\u2261", view: 2 },
-                    { label: qsTr("Help"), icon: "?", view: -1 },
+                    { label: qsTr("Help"), icon: "?", view: 4 },
                     { label: qsTr("Typing test"), icon: "\u25F7", view: 1 },
-                    { label: qsTr("Settings"), icon: "\u26ED", view: 3 }
+                    { label: qsTr("Layouts"), icon: "\u25A6", view: 5 }
                 ]
                 delegate: Rectangle {
                     id: navItem
@@ -163,7 +182,7 @@ ApplicationWindow {
                     MouseArea {
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: navItem.modelData.view < 0 ? help.open() : win.showView(navItem.modelData.view)
+                        onClicked: win.showView(navItem.modelData.view)
                     }
                 }
             }
@@ -197,15 +216,7 @@ ApplicationWindow {
             }
 
             Repeater {
-                model: [
-                    { keys: "Ctrl+1 … 4", action: qsTr("Practice, typing test, profile, settings") },
-                    { keys: "Ctrl+R", action: qsTr("Start this text over") },
-                    { keys: "Ctrl+N", action: qsTr("Skip to a new text") },
-                    { keys: "Enter", action: qsTr("Start the next typing test, after a report") },
-                    { keys: "Ctrl+Backspace", action: qsTr("Delete the word") },
-                    { keys: "F1", action: qsTr("Show or hide the shortcuts") },
-                    { keys: "Ctrl+Q", action: qsTr("Quit") }
-                ]
+                model: win.shortcuts
                 delegate: RowLayout {
                     required property var modelData
                     spacing: 24

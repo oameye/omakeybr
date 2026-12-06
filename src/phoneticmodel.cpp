@@ -134,6 +134,31 @@ std::vector<Letter> TransitionTable::letters(const Language &language) const {
     return out;
 }
 
+std::vector<std::pair<CodePoint, double>> TransitionTable::ngram1() const {
+    std::vector<double> sums(m_alphabet.size(), 0);
+    for (const Segment &segment : m_segments)
+        for (const Entry &e : segment)
+            sums[static_cast<size_t>(index(e.codePoint))] += e.frequency;
+    std::vector<std::pair<CodePoint, double>> out;
+    for (size_t i = 0; i < m_alphabet.size(); ++i)
+        if (sums[i] > 0)
+            out.emplace_back(m_alphabet[i], sums[i]);
+    return out;
+}
+
+std::vector<TransitionTable::Pair> TransitionTable::ngram2() const {
+    // Segment i follows the letter at i modulo the alphabet size, as toNgram2 walks it.
+    std::vector<Pair> out;
+    size_t at = 0;
+    for (const Segment &segment : m_segments) {
+        for (const Entry &e : segment)
+            out.push_back({m_alphabet[at], e.codePoint, static_cast<double>(e.frequency)});
+        if (++at == m_alphabet.size())
+            at = 0;
+    }
+    return out;
+}
+
 Blacklist::Blacklist(const Language &language, const QByteArray &json) : m_language(language) {
     for (const QJsonValue &v : QJsonDocument::fromJson(json).array())
         m_words.insert(unscramble(v.toString()));

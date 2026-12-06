@@ -23,6 +23,8 @@ lessons' results.
 
 | Keys | Action |
 | --- | --- |
+| Ctrl+1 to Ctrl+6 | Practice, typing test, profile, settings, help, layouts |
+| Ctrl+, | Open the settings |
 | Ctrl+R | Start this text over |
 | Ctrl+N | Skip to a new text |
 | Enter | Start the next typing test, after a report |

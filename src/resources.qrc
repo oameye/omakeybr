@@ -13,6 +13,12 @@
         <file alias="ProfileLegend.qml">ProfileLegend.qml</file>
         <file alias="ProfileSmoothness.qml">ProfileSmoothness.qml</file>
         <file alias="SettingsView.qml">SettingsView.qml</file>
+        <file alias="HelpView.qml">HelpView.qml</file>
+        <file alias="LayoutsView.qml">LayoutsView.qml</file>
+        <file alias="ArticlePage.qml">ArticlePage.qml</file>
+        <file alias="ArticleText.qml">ArticleText.qml</file>
+        <file alias="ArticleItem.qml">ArticleItem.qml</file>
+        <file alias="ThemedKeyboard.qml">ThemedKeyboard.qml</file>
         <file alias="omakeybr.svg">../share/omakeybr.svg</file>
         <file alias="i18n/ar.json">i18n/ar.json</file>
         <file alias="i18n/bg.json">i18n/bg.json</file>

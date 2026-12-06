@@ -8,6 +8,7 @@
 #include "calendaritem.h"
 #include "chartitem.h"
 #include "keyboardview.h"
+#include "layoutsmodel.h"
 #include "portalfilepicker.h"
 #include "textboard.h"
 
@@ -23,6 +24,7 @@ void AppContext::registerQmlTypes() {
     ChartItem::registerQmlType();
     CalendarItem::registerQmlType();
     KeyboardView::registerQmlType();
+    LayoutsModel::registerQmlType();
 }
 
 AppContext::AppContext(const Options &options)
