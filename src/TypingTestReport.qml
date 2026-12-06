@@ -126,7 +126,9 @@ Flickable {
         Layout.maximumWidth: 50 * win.rem
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        textFormat: Text.StyledText
+        // Rich text, since styled text ignores a font face and the values
+        // set apart in the sentences are in the value font.
+        textFormat: Text.RichText
         // Upstream's Para is the body text color; its Name spans are dimmer.
         color: theme.foreground
         font.pixelSize: Math.round(win.rem)
@@ -257,13 +259,15 @@ Flickable {
             TextBoard {
                 objectName: "replayText"
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: column.width
+                Layout.preferredWidth: Math.max(column.width, implicitWidth)
                 Layout.preferredHeight: implicitHeight
                 chars: root.replay.chars
                 font.family: catalog.textFont.family
                 font.weight: catalog.textFont.weight
                 font.italic: catalog.textFont.italic
-                font.pixelSize: Math.floor(Math.min(2 * win.rem, (column.width - 2 * win.rem) / (58 * 0.62)))
+                // TextLines.module.less: 2rem, centered and free to overflow the
+                // column, as the test screen's lines are.
+                font.pixelSize: Math.round(2 * win.rem)
                 textColor: win.valueColor
                 hitColor: win.hitColor
                 missColor: win.errorColor
@@ -297,7 +301,9 @@ Flickable {
             }
         }
 
-        Item { Layout.preferredHeight: 2 * win.rem }
+        // keybr's 3rem spacer, less the replay's own bottom margin that the
+        // column's spacing already gives.
+        Item { Layout.preferredHeight: 0.8 * win.rem }
 
         Button {
             id: nextButton
@@ -310,16 +316,45 @@ Flickable {
             bottomInset: 0
             topPadding: 0
             bottomPadding: 0
+            leftPadding: 0
+            rightPadding: 0
             implicitHeight: 2 * win.rem
             onClicked: typingTest.newTest()
             // keybr's accent button: 0.85rem capitals in a 2rem box at least
             // 10rem wide.
-            contentItem: Label {
-                text: "\u25B6\uFE0E| " + nextButton.text.toUpperCase()
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                color: theme.accentForeground
-                font.pixelSize: Math.round(0.85 * win.rem)
+            contentItem: Item {
+                implicitWidth: nextRow.implicitWidth + 2 * win.rem
+                Row {
+                    id: nextRow
+                    anchors.centerIn: parent
+                    spacing: 0.2 * win.rem
+                    // mdiSkipNext: a triangle and a bar, drawn in the label color.
+                    Canvas {
+                        id: skipIcon
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.round(1.8 * win.rem)
+                        height: width
+                        property color tint: theme.accentForeground
+                        onTintChanged: requestPaint()
+                        onWidthChanged: requestPaint()
+                        onPaint: {
+                            const c = getContext("2d"), u = width / 24
+                            c.reset()
+                            c.fillStyle = tint
+                            c.beginPath()
+                            c.moveTo(6 * u, 18 * u); c.lineTo(14.5 * u, 12 * u); c.lineTo(6 * u, 6 * u)
+                            c.closePath()
+                            c.fill()
+                            c.fillRect(16 * u, 6 * u, 2 * u, 12 * u)
+                        }
+                    }
+                    Label {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: nextButton.text.toUpperCase()
+                        color: theme.accentForeground
+                        font.pixelSize: Math.round(0.85 * win.rem)
+                    }
+                }
             }
             background: Rectangle {
                 implicitWidth: 10 * win.rem

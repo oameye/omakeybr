@@ -77,6 +77,11 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
   // The report: a 100 character test, typed without a mistake from the
   // text on the page, where a space is an empty "special" span.
   if (name === "report") {
+    // A headless page reports itself hidden, and keybr's replay only plays
+    // on a visible page, so it would show no text where the app shows it.
+    await evaluate(
+      `Object.defineProperty(document, "visibilityState", { get: () => "visible" }); Object.defineProperty(document, "hidden", { get: () => false })`,
+    );
     await evaluate(
       `[...document.querySelectorAll('span,a,button')].find((b) => b.children.length === 0 && b.textContent.trim() === "100 characters")?.click()`,
     );

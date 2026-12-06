@@ -404,7 +404,8 @@ private slots:
 
         for (int i = 0; i < 100; ++i) {
             QTest::keyClick(window, QChar(typingTest.nextCodePoint()).toLatin1());
-            QTest::qWait(1);
+            // A picture of the report types at keybr's comparison pace.
+            QTest::qWait(qEnvironmentVariableIsSet("OMAKEYBR_REPORT_SHOT") ? 60 : 1);
         }
         QCOMPARE(typingTest.state(), QString("finished"));
         QTRY_VERIFY(item(window->contentItem(), "report")->isVisible());
