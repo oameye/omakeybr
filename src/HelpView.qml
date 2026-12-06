@@ -127,7 +127,9 @@ ArticlePage {
         property string body
         Layout.fillWidth: true
         Layout.leftMargin: root.u
-        implicitHeight: ruleColumn.implicitHeight + 2 * root.u
+        // HelpApp.module.less: 1.6rem above the heading and 1rem below the
+        // text; inside, margins collapse to 1rem between the parts.
+        implicitHeight: ruleColumn.implicitHeight + 2.6 * root.u
 
         Rectangle {
             width: 1
@@ -151,13 +153,13 @@ ArticlePage {
         ColumnLayout {
             id: ruleColumn
             x: 2 * root.u
-            y: root.u
+            y: 1.6 * root.u
             width: parent.width - 2 * root.u
             spacing: 0
-            ArticleText { kind: "h3"; text: rule.title }
+            ArticleText { kind: "h3"; text: rule.title; Layout.bottomMargin: 0 }
             KeySet { confidences: rule.confidences }
-            Sample { text: rule.sample.replace(/ /g, "\u00b7\u200b") }
-            ArticleText { text: rule.body }
+            Sample { text: rule.sample.replace(/ /g, "\u00b7\u200b"); Layout.topMargin: 0 }
+            ArticleText { text: rule.body; Layout.bottomMargin: 0 }
         }
     }
 
@@ -220,7 +222,6 @@ ArticlePage {
     ArticleText { kind: "h2"; text: qsTr("The teaching method") }
     ArticleText {
         text: qsTr("This application uses a unique approach. It employs statistics and smart algorithms to automatically create typing lessons that match your current skill level. It works by repeating the following cycle:")
-        Layout.bottomMargin: 0
     }
     ArticleItem {
         marker: "1."

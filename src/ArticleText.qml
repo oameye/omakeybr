@@ -11,8 +11,17 @@ Text {
     property string kind: "p"
     readonly property real u: win.rem
 
+    // CSS puts half of a line's extra height above the text and Qt puts it
+    // all below, so the half above becomes padding and leaves the margin
+    // below. 1.362 is Open Sans's content height per em.
+    readonly property real halfLeading: Math.max(0, Math.round((lineHeight - 1.362 * font.pixelSize) / 2))
+
     Layout.fillWidth: true
-    Layout.bottomMargin: (kind === "h3" ? 0.6 : 1) * u
+    // Qt gives the last line only the font's height rather than the line
+    // height, so the difference is added back below.
+    readonly property real lastLineShortfall: Math.max(0, lineHeight - Math.round(1.362 * font.pixelSize))
+    Layout.bottomMargin: (kind === "h3" ? 0.6 : 1) * u - halfLeading + lastLineShortfall
+    topPadding: halfLeading
     color: win.valueColor
     textFormat: Text.RichText
     wrapMode: Text.WordWrap
