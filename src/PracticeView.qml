@@ -547,7 +547,9 @@ FocusScope {
             objectName: "keyboard"
             visible: root.view === "normal"
             anchors.top: board.bottom
-            anchors.topMargin: 3 * root.rem
+            // TextArea.module.less pads the text by 1rem, and the keyboard
+            // sits 3rem below that box.
+            anchors.topMargin: 4 * root.rem
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(parent.width, 44 * root.rem)
             height: implicitHeight

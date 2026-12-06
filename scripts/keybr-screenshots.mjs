@@ -64,6 +64,9 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
   await sleep(4000);
   // The light theme, and no tour, as a returning visitor sees the page.
   await evaluate(`document.documentElement.dataset.color = "light"`);
+  // No scrollbar: a window has none, and Chromium's would take its width
+  // from the page and shift keybr's layout against Omakeybr's.
+  await evaluate(`document.documentElement.style.scrollbarWidth = "none"`);
   await evaluate(`document.querySelectorAll('[aria-label=Close],[title=Close]').forEach((b) => b.click())`);
   await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
   await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });

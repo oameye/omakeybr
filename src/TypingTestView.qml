@@ -114,12 +114,13 @@ FocusScope {
         id: page
         visible: !root.finished && !settingsPage.visible
         width: Math.min(parent.width - 2 * win.rem, 58 * win.rem)
-        // Upstream's 60rem text box is centered in a column that leaves the
-        // lines 1.2rem further left than a plain centered 58rem column.
+        // Upstream's 70rem screen, centered, holds a 60rem text box with
+        // 1rem padding, so the lines are a centered 58rem column.
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: -1.2 * win.rem
+        // Measured against keybr's page: its mode links are centered in a
+        // 2rem row 2rem from the top, and its first line begins 14rem down.
         anchors.top: parent.top
-        anchors.topMargin: 1.7 * win.rem
+        anchors.topMargin: 2.3 * win.rem
         anchors.bottom: parent.bottom
         anchors.bottomMargin: win.rem
         spacing: 0
@@ -179,7 +180,7 @@ FocusScope {
             }
         }
 
-        Item { Layout.preferredHeight: 9.8 * win.rem; Layout.maximumHeight: 9.8 * win.rem; Layout.minimumHeight: 9.8 * win.rem }
+        Item { Layout.preferredHeight: 10.4 * win.rem; Layout.maximumHeight: 10.4 * win.rem; Layout.minimumHeight: 10.4 * win.rem }
 
         // The lines being typed, then the status bar.
         ColumnLayout {
@@ -307,7 +308,7 @@ FocusScope {
         TypingTestSettings {
             id: settingsForm
             width: Math.min(settingsPage.width - 2 * win.rem, 70 * win.rem)
-            x: Math.round((settingsPage.width - width) / 2 - 1.2 * win.rem)
+            x: Math.round((settingsPage.width - width) / 2)
             y: 2 * win.rem
             test: typingTest
             onDone: settingsPage.close()

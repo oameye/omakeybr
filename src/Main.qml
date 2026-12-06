@@ -107,7 +107,9 @@ ApplicationWindow {
         StackLayout {
             id: views
             anchors.left: parent.left
+            // The nav's own 1rem padding is outside the page.
             anchors.right: nav.left
+            anchors.rightMargin: win.rem
             anchors.leftMargin: 12 * win.rem
             anchors.top: parent.top
             anchors.bottom: parent.bottom

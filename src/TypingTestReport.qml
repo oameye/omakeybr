@@ -153,8 +153,7 @@ Flickable {
     ColumnLayout {
         id: column
         width: Math.min(root.width - 2 * win.rem, 58 * win.rem)
-        // Shifted left by 1.2rem as the test page is, to sit where upstream's column does.
-        x: Math.round((root.width - width) / 2 - 1.2 * win.rem)
+        x: Math.round((root.width - width) / 2)
         y: 1.7 * win.rem
         spacing: 1.1 * win.rem
 
