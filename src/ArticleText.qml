@@ -25,6 +25,10 @@ Text {
     // with what follows where it was.
     readonly property real h1Shift: kind === "h1" ? Math.round(0.2 * u) : 0
     topPadding: halfLeading - h1Shift
+    // Chromium wraps a word that overflows its line by any fraction of a
+    // pixel, where Qt's rounded advances let it fit, so a line keybr breaks
+    // at a hair over the width breaks here too.
+    rightPadding: 1
     color: win.valueColor
     textFormat: Text.RichText
     wrapMode: Text.WordWrap
