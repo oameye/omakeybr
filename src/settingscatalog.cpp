@@ -303,15 +303,6 @@ const QStringList &SettingsCatalog::paragraphs() const {
 
 int SettingsCatalog::paragraphCount() const { return static_cast<int>(paragraphs().size()); }
 
-QString SettingsCatalog::paragraphPreview() const {
-    const int index = static_cast<int>(m_settings->number("lesson.books.paragraphIndex"));
-    const QStringList &all = paragraphs();
-    if (index < 0 || index >= all.size())
-        return {};
-    const QString text = all.at(index);
-    return text.size() > 600 ? text.left(600) + QStringLiteral("…") : text;
-}
-
 void SettingsCatalog::buildPreview() const {
     m_previewValid = true;
     m_previewKeys.clear();
@@ -422,31 +413,91 @@ QVariantMap SettingsCatalog::wordListStats() const {
     return m_wordListStats;
 }
 
+namespace {
+
 // `textStatsOf` in textstats.ts: words are the word-like segments, lowercased,
-// their length counted in graphemes.
-QVariantMap SettingsCatalog::customStats() const {
-    const QString text = m_settings->text("lesson.customText.content").normalized(QString::NormalizationForm_C);
-    const QLocale locale(options().language().id.left(2));
-    QSet<QString> unique;
+// their length counted in graphemes; characters are the words' graphemes and
+// every other code point that is not whitespace.
+struct TextStats {
     int words = 0;
+    int unique = 0;
+    qsizetype characters = 0;
+    double average = 0;
+};
+
+TextStats textStatsOf(const QLocale &locale, const QStringList &texts) {
+    TextStats stats;
+    QSet<QString> unique;
     qsizetype letters = 0;
-    QTextBoundaryFinder finder(QTextBoundaryFinder::Word, text);
-    for (qsizetype start = 0, end; (end = finder.toNextBoundary()) != -1; start = end) {
-        const QString segment = text.mid(start, end - start);
-        const bool wordLike = std::any_of(segment.cbegin(), segment.cend(), [](QChar c) { return c.isLetterOrNumber(); });
-        if (!wordLike)
-            continue;
-        ++words;
-        const QString word = locale.toLower(segment);
-        unique.insert(word);
-        QTextBoundaryFinder graphemes(QTextBoundaryFinder::Grapheme, word);
-        int length = 0;
-        while (graphemes.toNextBoundary() != -1)
-            ++length;
-        letters += length;
+    for (const QString &raw : texts) {
+        const QString text = raw.normalized(QString::NormalizationForm_C);
+        QTextBoundaryFinder finder(QTextBoundaryFinder::Word, text);
+        for (qsizetype start = 0, end; (end = finder.toNextBoundary()) != -1; start = end) {
+            const QString segment = text.mid(start, end - start);
+            const bool wordLike = std::any_of(segment.cbegin(), segment.cend(), [](QChar c) { return c.isLetterOrNumber(); });
+            if (!wordLike) {
+                for (const char32_t c : segment.toUcs4())
+                    if (!QChar::isSpace(c))
+                        ++stats.characters;
+                continue;
+            }
+            ++stats.words;
+            const QString word = locale.toLower(segment);
+            unique.insert(word);
+            QTextBoundaryFinder graphemes(QTextBoundaryFinder::Grapheme, word);
+            int length = 0;
+            while (graphemes.toNextBoundary() != -1)
+                ++length;
+            letters += length;
+            stats.characters += length;
+        }
     }
-    return {{"count", words}, {"unique", static_cast<int>(unique.size())},
-            {"average", words > 0 ? double(letters) / words : 0.0}};
+    stats.unique = static_cast<int>(unique.size());
+    stats.average = stats.words > 0 ? double(letters) / stats.words : 0.0;
+    return stats;
+}
+
+} // namespace
+
+QVariantMap SettingsCatalog::customStats() const {
+    const TextStats stats = textStatsOf(QLocale(options().language().id.left(2)),
+                                        {m_settings->text("lesson.customText.content")});
+    return {{"count", stats.words}, {"unique", stats.unique}, {"average", stats.average}};
+}
+
+QVariantMap SettingsCatalog::bookInfo() const {
+    const QStringList &all = paragraphs(); // Loads the chosen book once.
+    if (!m_bookInfo.isEmpty() && m_bookInfo.value("id").toString() == m_bookId)
+        return m_bookInfo;
+    m_bookInfo.clear();
+    const Book *book = findBook(m_bookId);
+    if (!book)
+        return m_bookInfo;
+    const auto content = loadBookContent(*book);
+    const TextStats stats = textStatsOf(QLocale(book->languageId.left(2)), all);
+    m_bookInfo = {{"id", m_bookId},
+                  {"title", book->title},
+                  {"author", book->author},
+                  {"chapters", content ? static_cast<int>(content->size()) : 0},
+                  {"paragraphs", static_cast<int>(all.size())},
+                  {"words", stats.words},
+                  {"unique", stats.unique},
+                  {"characters", static_cast<double>(stats.characters)},
+                  {"average", stats.average}};
+    return m_bookInfo;
+}
+
+QVariantList SettingsCatalog::paragraphItems() const {
+    const QStringList &all = paragraphs();
+    const int index = static_cast<int>(m_settings->number("lesson.books.paragraphIndex"));
+    QVariantList items;
+    if (all.isEmpty())
+        return items;
+    const int begin = std::max(0, index - 2);
+    const int end = std::min(static_cast<int>(all.size()) - 1, index + 2);
+    for (int i = begin; i <= end; ++i)
+        items.append(QVariantMap{{"index", i}, {"text", all.at(i)}, {"current", i == index}});
+    return items;
 }
 
 void SettingsCatalog::apply(const KeyboardOptions &options) {

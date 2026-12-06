@@ -314,11 +314,26 @@ private slots:
         QSignalSpy lessonSpy(&catalog, &SettingsCatalog::lessonChanged);
 
         QVERIFY(catalog.paragraphCount() > 100);
-        QVERIFY(catalog.paragraphPreview().size() > 20);
-        const QString first = catalog.paragraphPreview();
+        // keybr's BookPreview of the default book shows these counts.
+        const QVariantMap info = catalog.bookInfo();
+        QCOMPARE(info["title"].toString(), QString::fromUtf8("Alice\u2019s Adventures in Wonderland"));
+        QCOMPARE(info["chapters"].toInt(), 12);
+        QCOMPARE(info["paragraphs"].toInt(), 788);
+        QCOMPARE(info["words"].toInt(), 26478);
+        QCOMPARE(info["unique"].toInt(), 2596);
+        QCOMPARE(info["characters"].toInt(), 114741);
+        QCOMPARE(QString::number(info["average"].toDouble(), 'f', 2), QString("4.06"));
+        // The chosen paragraph and two after it, at the start of the book.
+        QVariantList items = catalog.paragraphItems();
+        QCOMPARE(items.size(), 3);
+        QVERIFY(items[0].toMap()["current"].toBool());
         QVERIFY(settings.set("lesson.books.paragraphIndex", 3));
         QCOMPARE(lessonSpy.count(), 1);
-        QVERIFY(catalog.paragraphPreview() != first);
+        // Two on either side.
+        items = catalog.paragraphItems();
+        QCOMPARE(items.size(), 5);
+        QCOMPARE(items[2].toMap()["index"].toInt(), 3);
+        QVERIFY(items[2].toMap()["current"].toBool());
         // A book starts at its first paragraph.
         catalog.setBook("en-jekyll-hyde");
         QCOMPARE(settings.text("lesson.books.book"), QString("en-jekyll-hyde"));
@@ -677,7 +692,8 @@ private slots:
         app.click("lesson.type:books");
         QTRY_COMPARE(app.settings.text("lesson.type"), QString("books"));
         QVERIFY(app.find("lesson.books.book")->isVisible());
-        QVERIFY(!app.find("paragraphPreview")->property("text").toString().isEmpty());
+        QVERIFY(app.find("paragraphPreview")->isVisible());
+        QVERIFY(app.find("bookPreview")->isVisible());
         app.click("textDisplay.caretShapeStyle:block");
         QTRY_COMPARE(app.settings.text("textDisplay.caretShapeStyle"), QString("block"));
 

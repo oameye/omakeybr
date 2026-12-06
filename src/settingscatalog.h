@@ -61,9 +61,14 @@ class SettingsCatalog : public QObject {
 
     // The flags of the chosen syntax's grammar, in a fixed order.
     Q_PROPERTY(QStringList syntaxFlags READ syntaxFlags NOTIFY lessonChanged)
-    // The chosen book's paragraphs: how many, and a few around the chosen one.
+    // How many paragraphs the chosen book has.
     Q_PROPERTY(int paragraphCount READ paragraphCount NOTIFY lessonChanged)
-    Q_PROPERTY(QString paragraphPreview READ paragraphPreview NOTIFY lessonChanged)
+    // keybr's BookPreview: {title, author, chapters, paragraphs, words,
+    // unique, characters, average} of the chosen book.
+    Q_PROPERTY(QVariantMap bookInfo READ bookInfo NOTIFY lessonChanged)
+    // keybr's ParagraphPreview: {index, text, current} for the chosen
+    // paragraph and up to two on either side.
+    Q_PROPERTY(QVariantList paragraphItems READ paragraphItems NOTIFY lessonChanged)
 
     // keybr's lesson preview: the lesson the current settings make, from the
     // key statistics of the stored results of this layout family, as
@@ -114,7 +119,8 @@ public:
     QVariantList customExamples() const;
     QStringList syntaxFlags() const;
     int paragraphCount() const;
-    QString paragraphPreview() const;
+    QVariantMap bookInfo() const;
+    QVariantList paragraphItems() const;
     QVariantList previewKeys() const;
     QString previewFocus() const;
     QString previewText() const;
@@ -163,4 +169,5 @@ private:
     mutable QVariantMap m_wordListStats;
     mutable QString m_bookId;
     mutable QStringList m_paragraphs;
+    mutable QVariantMap m_bookInfo;
 };

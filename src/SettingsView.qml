@@ -59,6 +59,10 @@ FocusScope {
     readonly property color accentL1: Qt.lighter(theme.accent, 1.12)
     readonly property color accentL2: Qt.lighter(theme.accent, 1.25)
     readonly property color accentD1: Qt.darker(theme.accent, 1.2)
+    // Book titles go into rich text beside bold markup, so they are escaped.
+    function escapeHtml(text) {
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    }
     readonly property int labelSize: Math.round(rem)
     readonly property int smallSize: Math.round(rem)
     readonly property string monoFamily: win.monoFamily
@@ -87,13 +91,14 @@ FocusScope {
     }
 
     // keybr's NameValue: a muted name beside its value.
+    // keybr's NameValue: --Name-color, then the value 0.2rem after it.
     component Stat: Row {
         property string name
         property string value
-        spacing: 0.5 * root.rem
-        Txt { id: statName; text: parent.name; color: root.dim }
+        spacing: 0.2 * root.rem
+        Txt { id: statName; text: parent.name; color: win.nameColor }
         // keybr's Value is in the monospace font.
-        Txt { anchors.baseline: statName.baseline; text: parent.value; font.family: root.monoFamily }
+        Txt { anchors.baseline: statName.baseline; text: parent.value; font.family: root.monoFamily; color: win.valueColor }
     }
 
     // keybr's lesson Key: a square per letter, crossed out while locked.
@@ -819,7 +824,6 @@ FocusScope {
                 key: "lesson.length"
                 factor: 100
                 from: 1
-                valueText: qsTr("%1%").arg(Math.max(1, Math.round(root.v["lesson.length"] * 100)).toLocaleString(Qt.locale(), 'f', 0))
             }
         }
         Help { text: qsTr("Adjust the number of words in the lesson text. Making lessons longer can improve your learning.") }
@@ -841,7 +845,6 @@ FocusScope {
                 text: qsTr("Transform to lowercase")
             }
         }
-        Help { text: qsTr("Remove punctuation from the text to make it simpler to type, or transform all text to lower case.") }
     }
 
     Flickable {
@@ -959,37 +962,126 @@ FocusScope {
                         onPicked: id => catalog.setBook(id)
                     }
                 }
+                // keybr's BookPreview, without the cover image: the title and
+                // author, then the book's counts, in a bordered box.
+                Rectangle {
+                    objectName: "bookPreview"
+                    Layout.fillWidth: true
+                    visible: catalog.bookInfo.title !== undefined
+                    // As tall as keybr's 8rem cover image would make it.
+                    implicitHeight: Math.max(bookDetails.implicitHeight, 8 * root.rem) + 2 * root.rem
+                    color: "transparent"
+                    border.color: root.line
+                    ColumnLayout {
+                        id: bookDetails
+                        x: root.rem
+                        y: root.rem
+                        width: parent.width - 2 * root.rem
+                        spacing: root.rem
+                        Txt {
+                            Layout.fillWidth: true
+                            textFormat: Text.StyledText
+                            wrapMode: Text.WordWrap
+                            text: qsTr("%1 by %2").arg("<b>" + root.escapeHtml(catalog.bookInfo.title || "") + "</b>")
+                                                   .arg("<b>" + root.escapeHtml(catalog.bookInfo.author || "") + "</b>")
+                        }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 0.4 * root.rem
+                            Stat { name: qsTr("Chapters:"); value: (catalog.bookInfo.chapters || 0).toLocaleString(Qt.locale(), 'f', 0) }
+                            Stat { name: qsTr("Paragraphs:"); value: (catalog.bookInfo.paragraphs || 0).toLocaleString(Qt.locale(), 'f', 0) }
+                            Stat { name: qsTr("All words:"); value: (catalog.bookInfo.words || 0).toLocaleString(Qt.locale(), 'f', 0) }
+                            Stat { name: qsTr("Unique words:"); value: (catalog.bookInfo.unique || 0).toLocaleString(Qt.locale(), 'f', 0) }
+                            Stat { name: qsTr("Characters:"); value: (catalog.bookInfo.characters || 0).toLocaleString(Qt.locale(), 'f', 0) }
+                        }
+                        Stat { name: qsTr("Average word length:"); value: (catalog.bookInfo.average || 0).toLocaleString(Qt.locale(), 'f', 2) }
+                    }
+                }
+                // keybr's ParagraphSelector: the paragraph's number, a range
+                // and previous and next buttons.
                 FieldRow {
                     label: qsTr("Paragraph:")
                     visible: catalog.paragraphCount > 1
+                    Txt {
+                        Layout.preferredWidth: 3 * root.rem
+                        horizontalAlignment: Text.AlignRight
+                        text: "#" + (Math.round(root.v["lesson.books.paragraphIndex"]) + 1).toLocaleString(Qt.locale(), 'f', 0)
+                    }
                     SliderField {
                         key: "lesson.books.paragraphIndex"
                         from: 0
                         to: Math.max(1, catalog.paragraphCount - 1)
-                        valueText: qsTr("%1 of %2").arg((Math.round(root.v["lesson.books.paragraphIndex"]) + 1).toLocaleString(Qt.locale(), 'f', 0)).arg(catalog.paragraphCount.toLocaleString(Qt.locale(), 'f', 0))
+                        sliderWidth: 32 * root.rem // keybr's Range size={32}.
+                    }
+                    KButton {
+                        objectName: "paragraphPrevious"
+                        text: "|◀"
+                        compact: true
+                        plain: true
+                        enabled: root.v["lesson.books.paragraphIndex"] > 0
+                        onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) - 1)
+                    }
+                    KButton {
+                        objectName: "paragraphNext"
+                        text: "▶|"
+                        compact: true
+                        plain: true
+                        enabled: root.v["lesson.books.paragraphIndex"] < catalog.paragraphCount - 1
+                        onClicked: settings.set("lesson.books.paragraphIndex", Math.round(root.v["lesson.books.paragraphIndex"]) + 1)
                     }
                 }
-                Rectangle {
+                // keybr's ParagraphPreview: one elided italic line per
+                // paragraph, the chosen one marked and underlined.
+                ColumnLayout {
+                    objectName: "paragraphPreview"
                     Layout.fillWidth: true
-                    Layout.topMargin: 6
-                    Layout.bottomMargin: 6
-                    implicitHeight: paragraph.implicitHeight + 24
-                    color: root.surface
-                    border.color: root.line
-                    visible: catalog.paragraphPreview !== ""
-                    Txt {
-                        id: paragraph
-                        objectName: "paragraphPreview"
-                        anchors.fill: parent
-                        anchors.margins: 12
-                        text: catalog.paragraphPreview
-                        wrapMode: Text.WordWrap
-                        font.pixelSize: root.labelSize
-                        font.family: root.monoFamily
-                        color: root.fg
+                    spacing: 0
+                    Repeater {
+                        model: catalog.paragraphItems
+                        delegate: Item {
+                            id: paragraphItem
+                            required property var modelData
+                            Layout.fillWidth: true
+                            implicitHeight: Math.round(1.5 * root.labelSize)
+                            RowLayout {
+                                id: paragraphLine
+                                width: parent.width
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 0
+                                Txt {
+                                    Layout.preferredWidth: 3 * root.rem
+                                    horizontalAlignment: Text.AlignRight
+                                    text: "#" + Number(paragraphItem.modelData.index + 1).toLocaleString(Qt.locale(), 'f', 0)
+                                    color: paragraphItem.modelData.current ? root.fg : root.dim
+                                }
+                                Txt {
+                                    Layout.preferredWidth: 2 * root.rem
+                                    horizontalAlignment: Text.AlignHCenter
+                                    text: paragraphItem.modelData.current ? "\u27A4" : ""
+                                    color: root.fg
+                                }
+                                Txt {
+                                    Layout.fillWidth: true
+                                    text: paragraphItem.modelData.text
+                                    textFormat: Text.PlainText
+                                    font.italic: true
+                                    elide: Text.ElideRight
+                                    maximumLineCount: 1
+                                    color: paragraphItem.modelData.current ? root.fg : root.dim
+                                }
+                            }
+                            Rectangle {
+                                visible: paragraphItem.modelData.current
+                                anchors.bottom: parent.bottom
+                                width: parent.width
+                                height: 1
+                                color: root.line
+                            }
+                        }
                     }
                 }
-                TextProcessing { prefix: "lesson.books" }
+                // keybr's Spacer size={3}, after the list's own 1rem margin.
+                TextProcessing { Layout.topMargin: 2 * root.rem; prefix: "lesson.books" }
             }
 
             // Custom text.
@@ -1188,7 +1280,7 @@ FocusScope {
                             horizontalAlignment: Text.AlignRight
                             Layout.alignment: Qt.AlignTop
                             text: qsTr("All keys:")
-                            color: root.dim
+                            color: win.nameColor
                             elide: Text.ElideRight
                         }
                         Flow {
@@ -1211,7 +1303,7 @@ FocusScope {
                             Layout.preferredWidth: 10 * root.rem - root.rem
                             horizontalAlignment: Text.AlignRight
                             text: qsTr("Current key:")
-                            color: root.dim
+                            color: win.nameColor
                             elide: Text.ElideRight
                         }
                         PreviewKey {
