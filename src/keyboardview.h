@@ -7,6 +7,8 @@
 #include <QQuickPaintedItem>
 #include <QSet>
 #include <QStringList>
+#include <QTimer>
+#include <QVariantAnimation>
 #include <QVariantList>
 #include <QVariantMap>
 
@@ -34,6 +36,9 @@ class KeyboardView : public QQuickPaintedItem {
     // Shift or Alt of the other hand are highlighted.
     Q_PROPERTY(int nextCodePoint READ nextCodePoint WRITE setNextCodePoint NOTIFY nextCodePointChanged)
     // Colors keys by finger with `zoneColors`.
+    // How long the next key waits before its pointer shows, in milliseconds:
+    // PointersLayer.tsx's `delay`, a second unless a preview wants it sooner.
+    Q_PROPERTY(int pointerDelay MEMBER m_pointerDelayMs NOTIFY appearanceChanged)
     Q_PROPERTY(bool showZones READ showZones WRITE setShowZones NOTIFY appearanceChanged)
     // Heat per character, 0 to 1, as {"a": 0.3, "e": 1}. A key is a single
     // character, or a code point in decimal ("233"). Painted as a circle on
@@ -167,4 +172,10 @@ private:
     QSet<QString> m_modifierKeys; // Shift or Alt on the other hand.
     Heat m_heat;     // Key center and 0..1 heat.
     Heat m_missHeat; // The same for `missHeatmap`.
+    // PointersLayer.tsx: the pointer appears a second after the next key
+    // changes, then grows in over half a second.
+    QTimer m_pointerDelay;
+    QVariantAnimation m_pointerGrowth;
+    int m_pointerDelayMs = 1000;
+    double m_pointerProgress = 0; // 0 hidden, 1 fully grown.
 };

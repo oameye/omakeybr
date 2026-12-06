@@ -60,7 +60,24 @@ KeyboardView::KeyboardView(QQuickItem *parent) : QQuickPaintedItem(parent) {
         update();
     });
     connect(this, &KeyboardView::depressedKeysChanged, this, [this] { update(); });
-    connect(this, &KeyboardView::nextCodePointChanged, this, [this] { update(); });
+    m_pointerDelay.setSingleShot(true);
+    m_pointerGrowth.setStartValue(0.0);
+    m_pointerGrowth.setEndValue(1.0);
+    m_pointerGrowth.setDuration(500);
+    connect(&m_pointerDelay, &QTimer::timeout, this, [this] { m_pointerGrowth.start(); });
+    connect(&m_pointerGrowth, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        m_pointerProgress = value.toDouble();
+        update();
+    });
+    connect(this, &KeyboardView::nextCodePointChanged, this, [this] {
+        m_pointerGrowth.stop();
+        m_pointerProgress = 0;
+        if (m_nextCodePoint != 0)
+            m_pointerDelay.start(m_pointerDelayMs);
+        else
+            m_pointerDelay.stop();
+        update();
+    });
     connect(this, &KeyboardView::heatmapChanged, this, [this] { update(); });
 }
 
@@ -402,8 +419,6 @@ void KeyboardView::paint(QPainter *painter) {
 
     for (const DrawnKey &key : m_keys) {
         const bool depressed = m_depressed.contains(key.id);
-        const bool next = m_nextKeys.contains(key.id);
-        const bool modifier = m_modifierKeys.contains(key.id);
         QColor fill = m_keyColor;
         if (m_showZones && key.finger) {
             const int index = fingerIndex(*key.finger);
@@ -414,12 +429,6 @@ void KeyboardView::paint(QPainter *painter) {
         if (depressed) {
             fill = m_depressedColor;
             text = m_depressedTextColor;
-        } else if (next) {
-            fill = m_accentColor;
-            text = m_accentTextColor;
-        } else if (modifier) {
-            fill = withAlpha(m_accentColor, 0.5);
-            text = m_keyTextColor;
         }
 
         painter->save();
@@ -436,7 +445,7 @@ void KeyboardView::paint(QPainter *painter) {
         }
         for (const DrawnLabel &label : key.labels) {
             QColor color = text;
-            if (!depressed && !next) {
+            if (!depressed) {
                 if (label.role == DrawnLabel::Dead)
                     color = m_deadTextColor;
                 else if (label.role == DrawnLabel::Ligature)
@@ -445,6 +454,25 @@ void KeyboardView::paint(QPainter *painter) {
             drawLabel(painter, label, color);
         }
         painter->restore();
+    }
+
+    // PointersLayer.tsx: a ring of radius 30 on the key's center, solid for
+    // the key and dashed for the Shift or Alt it needs; its color is
+    // keybr's --KeyboardKey-pointer__color at half opacity.
+    if (m_pointerProgress > 0) {
+        const QColor ring = withAlpha(QColor(0x4b, 0xa0, 0xf2), 0.5 * m_pointerProgress);
+        const double r = 30 * m_pointerProgress;
+        painter->setBrush(Qt::NoBrush);
+        for (const DrawnKey &key : m_keys) {
+            const bool next = m_nextKeys.contains(key.id);
+            if (!next && !m_modifierKeys.contains(key.id))
+                continue;
+            QPen pen(ring, next ? 5 : 3);
+            if (!next)
+                pen.setDashPattern({1, 1}); // 3px dashes in units of the 3px width.
+            painter->setPen(pen);
+            painter->drawEllipse(key.center + QPointF(margin, margin), r, r);
+        }
     }
 
     painter->setPen(Qt::NoPen);

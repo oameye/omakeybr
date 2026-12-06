@@ -509,7 +509,11 @@ private slots:
         QVERIFY(depressed != plain);
         view.setDepressedKeys({});
         QCOMPARE(render(view), plain);
+        // The pointer rings show after `pointerDelay` and grow over half a second.
+        view.setProperty("pointerDelay", 0);
         view.setNextCodePoint('A'); // Shift on the right hand, A on the left.
+        QCOMPARE(render(view), plain);
+        QTest::qWait(700);
         const QImage next = render(view);
         QVERIFY(next != plain);
         QVERIFY(view.keyboard().getCombo('A') != nullptr);
