@@ -1676,6 +1676,8 @@ FocusScope {
             }
             KCheck {
                 objectName: "emulateForward"
+                // A field row after a field row: keybr's 1rem, not 2rem.
+                Layout.topMargin: -root.rem
                 text: qsTr("Emulate layout")
                 enabled: catalog.layoutEmulates
                 checked: root.v["keyboard.emulation"] === "forward"
