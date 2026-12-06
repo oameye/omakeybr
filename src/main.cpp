@@ -17,6 +17,7 @@
 #include "resultstore.h"
 #include "settings.h"
 #include "textboard.h"
+#include "typingtestsession.h"
 #include "theme.h"
 #include "translator.h"
 
@@ -47,11 +48,27 @@ int main(int argc, char *argv[]) {
     ResultStore store(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/omakeybr/results.bin");
     Backend backend(&settings, &store);
 
+    // To look at the typing test's report without a human typing it:
+    // OMAKEYBR_LOOK_TYPING_TEST_DEMO types a whole test on a made-up clock.
+    double demoTime = 0;
+    const bool demo = qEnvironmentVariableIsSet("OMAKEYBR_LOOK_TYPING_TEST_DEMO");
+    TypingTestSession typingTest(&settings, nullptr, std::nullopt,
+                                 demo ? TypingTestSession::Clock([&demoTime] { return demoTime; }) : TypingTestSession::Clock());
+    for (int i = 0; demo && typingTest.state() != "finished" && i < 5000; ++i) {
+        // A speed that wanders, and a slip now and then that is corrected.
+        demoTime += 110 + (i * 37) % 90 + (i % 17 == 0 ? 160 : 0);
+        if (i % 23 == 22)
+            typingTest.keyPressed(Qt::Key_X, "x", 0);
+        const auto next = static_cast<char32_t>(typingTest.nextCodePoint());
+        typingTest.keyPressed(0, QString::fromUcs4(&next, 1), 0);
+    }
+
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
     engine.rootContext()->setContextProperty("translator", &translator);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
+    engine.rootContext()->setContextProperty("typingTest", &typingTest);
     engine.rootContext()->setContextProperty("settings", &settings);
     engine.rootContext()->setContextProperty("store", &store);
     engine.load(QUrl("qrc:/Main.qml"));

@@ -25,6 +25,7 @@
 #include "textinput.h"
 #include "theme.h"
 #include "translator.h"
+#include "typingtestsession.h"
 
 namespace {
 
@@ -587,6 +588,7 @@ private slots:
         Settings settings(dir.filePath("settings.json"));
         ResultStore store(dir.filePath("results.bin"));
         Backend backend(&settings, &store, nullptr, 9.0);
+        TypingTestSession typingTest(&settings, nullptr, 9.0);
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -597,6 +599,7 @@ private slots:
         engine.rootContext()->setContextProperty("translator", &translator);
         engine.rootContext()->setContextProperty("theme", &theme);
         engine.rootContext()->setContextProperty("backend", &backend);
+        engine.rootContext()->setContextProperty("typingTest", &typingTest);
         engine.rootContext()->setContextProperty("settings", &settings);
         engine.rootContext()->setContextProperty("store", &store);
         engine.load(QUrl("qrc:/Main.qml"));

@@ -9,20 +9,11 @@
 #include "keyboard.h"
 #include "keyboardoptions.h"
 #include "keyemulator.h"
+#include "keyinput.h"
 #include "lessons.h"
 #include "resultio_ids.h"
 #include "resultstore.h"
 #include "settings.h"
-
-namespace {
-
-bool isDead(int key) { return key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay; }
-
-bool isModifier(int key) {
-    return key == Qt::Key_Shift || key == Qt::Key_Alt || key == Qt::Key_AltGr || isDead(key);
-}
-
-} // namespace
 
 Backend::Backend(Settings *settings, ResultStore *store, QObject *parent, std::optional<double> seed)
     : QObject(parent), m_settings(settings), m_store(store) {
@@ -52,9 +43,11 @@ void Backend::rebuild() {
     const KeyboardOptions options =
         KeyboardOptions::fromIds(m_settings->keyboardLanguage(), m_settings->keyboardLayout(),
                                  m_settings->text("keyboard.geometry"), m_settings->text("keyboard.zones"));
+    m_keys.setEmulator(nullptr);
     m_emulator.reset();
     m_keyboard = std::make_unique<Keyboard>(options.keyboard());
     m_emulator = std::make_unique<KeyEmulator>(m_keyboard.get(), emulationFromInt(static_cast<int>(m_settings->emulation())));
+    m_keys.setEmulator(m_emulator.get());
     m_layoutId = options.layout().id;
     m_geometryId = options.geometry().id;
     m_zonesId = options.zones().id;
@@ -173,16 +166,6 @@ int Backend::includedCount() const { return static_cast<int>(m_lessonKeys.includ
 
 double Backend::targetSpeed() const { return m_settings->lessonSettings().targetSpeed; }
 
-double Backend::measureTimeToType(double timeStamp) {
-    // `TimeToType` in keybr-textinput-events/lib/timetotype.ts: a character
-    // that took modifier keys gets its time shared among those presses.
-    const auto held = static_cast<double>(m_modifiersDown.size());
-    m_modifiersDown.clear();
-    const double duration = timeStamp - m_lastInput;
-    m_lastInput = timeStamp;
-    return duration / (held + 1);
-}
-
 int Backend::nextCodePoint() const {
     if (!m_input || m_input->completed())
         return 0;
@@ -192,71 +175,39 @@ int Backend::nextCodePoint() const {
 bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode) {
     if (!m_lesson)
         return false;
-    // The physical key, for the virtual keyboard, and the character the
-    // layout emulation makes of it (keybr-textinput-events/lib/emulation.ts).
-    std::optional<CodePoint> typed;
-    if (nativeScanCode > 0 && m_emulator) {
-        const KeyEmulator::Result r = m_emulator->process(static_cast<unsigned>(nativeScanCode),
-                                                          Qt::KeyboardModifiers(modifiers), text);
-        if (!r.code.isEmpty() && !m_depressed.contains(r.code)) {
-            m_depressed << r.code;
-            emit depressedKeysChanged();
-        }
-        typed = r.codePoint;
-    } else if (const QList<uint> ucs4 = text.toUcs4(); ucs4.size() == 1) {
-        typed = ucs4.first();
-    }
-    if (isModifier(key)) {
-        m_modifiersDown.insert(key, now());
-        return false;
-    }
-    if (modifiers & (Qt::ControlModifier | Qt::MetaModifier)) {
-        if (key == Qt::Key_Backspace && (modifiers & Qt::ControlModifier)) {
-            m_input->clearWord();
-            emit textChanged();
-            return true;
-        }
-        return false;
-    }
-    if (key == Qt::Key_Backspace) {
+    const double timeStamp = now();
+    const KeyInput::Press press = m_keys.press(key, text, modifiers, nativeScanCode, timeStamp);
+    if (press.depressedChanged)
+        emit depressedKeysChanged();
+    switch (press.kind) {
+    case KeyInput::Press::Kind::DeleteWord:
+        m_input->clearWord();
+        emit textChanged();
+        break;
+    case KeyInput::Press::Kind::DeleteChar:
         m_input->clearChar();
         emit textChanged();
-        return true;
+        break;
+    case KeyInput::Press::Kind::Append:
+        input(timeStamp, press.codePoint, press.timeToType);
+        break;
+    case KeyInput::Press::Kind::Ignored:
+        break;
     }
-    if (key == Qt::Key_Return || key == Qt::Key_Enter) {
-        input(now(), 0x20);
-        return true;
-    }
-    if (!typed || *typed < 0x20 || *typed == 0x7f)
-        return false;
-    input(now(), *typed);
-    return true;
+    return press.handled();
 }
 
 void Backend::releaseAllKeys() {
-    m_modifiersDown.clear();
-    if (!m_depressed.isEmpty()) {
-        m_depressed.clear();
+    if (m_keys.releaseAll())
         emit depressedKeysChanged();
-    }
 }
 
 void Backend::keyReleased(int key, int nativeScanCode) {
-    if (nativeScanCode > 0 && m_emulator) {
-        const QString code = m_emulator->process(static_cast<unsigned>(nativeScanCode), Qt::NoModifier, QString()).code;
-        if (m_depressed.removeAll(code) > 0)
-            emit depressedKeysChanged();
-    }
-    const auto it = m_modifiersDown.constFind(key);
-    if (it == m_modifiersDown.constEnd())
-        return;
-    if (isDead(key))
-        m_lastInput = it.value();
-    m_modifiersDown.remove(key);
+    if (m_keys.release(key, nativeScanCode))
+        emit depressedKeysChanged();
 }
 
-void Backend::input(double timeStamp, CodePoint codePoint) {
-    const double timeToType = measureTimeToType(timeStamp);
+void Backend::input(double timeStamp, CodePoint codePoint, double timeToType) {
     const Feedback result = m_input->appendChar(timeStamp, codePoint, timeToType);
     emit feedback(static_cast<int>(result));
     emit textChanged();
@@ -268,7 +219,7 @@ void Backend::typeForTest(const QString &text, double interval) {
     double t = now();
     for (uint c : text.toUcs4()) {
         t += interval;
-        input(t, c);
+        input(t, c, m_keys.measureTimeToType(t));
     }
 }
 
@@ -335,6 +286,6 @@ void Backend::skipLesson() {
 
 void Backend::nextLesson() {
     m_input = std::make_unique<TextInput>(m_lesson->generate(m_lessonKeys, *m_rng), m_inputSettings);
-    m_modifiersDown.clear();
+    m_keys.forgetModifiers();
     emit textChanged();
 }

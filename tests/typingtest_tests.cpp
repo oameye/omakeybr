@@ -1,0 +1,294 @@
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QQuickItem>
+#include <QQuickStyle>
+#include <QQuickWindow>
+#include <QTemporaryDir>
+#include <QtTest>
+
+#include <cmath>
+
+#include "backend.h"
+#include "chartitem.h"
+#include "keyboardview.h"
+#include "resultstore.h"
+#include "settings.h"
+#include "textboard.h"
+#include "theme.h"
+#include "translator.h"
+#include "typingtestsession.h"
+
+namespace {
+
+QQuickItem *item(QQuickItem *from, const QString &name) {
+    for (auto *child : from->childItems()) {
+        if (child->objectName() == name)
+            return child;
+        if (auto *found = item(child, name))
+            return found;
+    }
+    return nullptr;
+}
+
+// A session whose clock is a number the test sets.
+struct Fixture {
+    QTemporaryDir dir;
+    Settings settings{dir.filePath("settings.json")};
+    double now = 1000;
+    TypingTestSession session{&settings, nullptr, 7.0, [this] { return now; }};
+
+    // Types the next character, `interval` milliseconds after the last.
+    bool type(double interval, std::optional<uint> code = std::nullopt) {
+        now += interval;
+        const auto c = static_cast<char32_t>(code.value_or(static_cast<uint>(session.nextCodePoint())));
+        return session.keyPressed(0, QString::fromUcs4(&c, 1), 0);
+    }
+    void typeAll(int count, double interval) {
+        for (int i = 0; i < count && session.state() != "finished"; ++i)
+            type(interval);
+    }
+};
+
+} // namespace
+
+class TypingTestTests : public QObject {
+    Q_OBJECT
+
+private slots:
+    void initTestCase() {
+        QQuickStyle::setStyle("Material");
+        TextBoard::registerQmlType();
+        ChartItem::registerQmlType();
+        KeyboardView::registerQmlType();
+    }
+
+    void settingsDefaultToUpstream() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        const TypingTestSettings s = settings.typingTestSettings();
+        QCOMPARE(s.type, TextSourceType::CommonWords);
+        QCOMPARE(s.language, QString("en"));
+        QCOMPARE(s.wordListSize, 1000);
+        QCOMPARE(s.book, QString("en-alice-wonderland"));
+        QCOMPARE(toDuration(s).type, DurationType::Time);
+        QCOMPARE(toDuration(s).value, 15000.0);
+        QVERIFY(settings.set("typingTest.wordList.wordListSize", 5));
+        QCOMPARE(settings.typingTestSettings().wordListSize, 10); // Clamped as upstream.
+        QVERIFY(!settings.set("typingTest.textSource.type", "nonsense"));
+    }
+
+    void startsOnTheFirstKey() {
+        Fixture f;
+        QCOMPARE(f.session.state(), QString("ready"));
+        QCOMPARE(f.session.lines().size(), TypingTestSession::numLines);
+        QVERIFY(f.session.nextCodePoint() > 0);
+        QCOMPARE(f.session.remaining(), 15000.0);
+        // Time stands still until a key arrives, however long the wait.
+        f.now += 60000;
+        f.session.tick();
+        QCOMPARE(f.session.state(), QString("ready"));
+        f.type(0);
+        QCOMPARE(f.session.state(), QString("running"));
+        QCOMPARE(f.session.length(), 1);
+        QCOMPARE(f.session.elapsed(), 0.0);
+    }
+
+    void lengthModeEndsAfterTheCharacters() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 100));
+        QCOMPARE(f.session.durationType(), QString("length"));
+        QCOMPARE(f.session.remaining(), 100.0);
+        f.typeAll(99, 100);
+        QCOMPARE(f.session.state(), QString("running"));
+        QCOMPARE(f.session.remaining(), 1.0);
+        QVERIFY(f.session.progress() > 0.98 && f.session.progress() < 1);
+        f.type(100);
+        QCOMPARE(f.session.state(), QString("finished"));
+
+        const QVariantMap report = f.session.report();
+        QCOMPARE(report["length"].toInt(), 100);
+        QCOMPARE(report["errors"].toInt(), 0);
+        QCOMPARE(report["accuracy"].toDouble(), 1.0);
+        QCOMPARE(report["time"].toInt(), 9900); // The first key starts the clock.
+        QVERIFY(std::abs(report["speed"].toDouble() - 100 / 9.9 * 60) < 1e-6);
+        // One rolling-speed point per key after the first, as [x, y] pairs.
+        QCOMPARE(report["points"].toList().size(), 2 * 99);
+        QVERIFY(report["errorPoints"].toList().isEmpty());
+        // Typing is over, and only Enter moves on.
+        QVERIFY(!f.session.keyPressed(0, "a", 0));
+        QVERIFY(f.session.keyPressed(Qt::Key_Return, "\r", 0));
+        QCOMPARE(f.session.state(), QString("ready"));
+        QVERIFY(f.session.report().isEmpty());
+    }
+
+    void timeModeEndsWhenTheTimeIsUp() {
+        Fixture f; // 15 seconds by default.
+        f.type(0);
+        f.typeAll(10, 200);
+        QCOMPARE(f.session.state(), QString("running"));
+        QCOMPARE(f.session.elapsed(), 2000.0);
+        // Between keys the clock runs on.
+        f.now += 5000;
+        f.session.tick();
+        QCOMPARE(f.session.elapsed(), 7000.0);
+        QCOMPARE(f.session.remaining(), 8000.0);
+        QCOMPARE(f.session.state(), QString("running"));
+        f.now += 8000;
+        f.session.tick();
+        QCOMPARE(f.session.state(), QString("finished"));
+        QCOMPARE(f.session.remaining(), 0.0);
+        QCOMPARE(f.session.report()["length"].toInt(), 11);
+        QCOMPARE(f.session.report()["time"].toInt(), 2000);
+    }
+
+    void timeModeEndsOnTheKeyThatPassesTheTime() {
+        Fixture f;
+        f.type(0);
+        // Upstream completes on the key at which the time has passed.
+        f.typeAll(1000, 200);
+        QCOMPARE(f.session.state(), QString("finished"));
+        QCOMPARE(f.session.report()["length"].toInt(), 76); // 75 steps of 200 ms is 15 s.
+        QCOMPARE(f.session.report()["time"].toInt(), 15000);
+    }
+
+    void mistakesCountAgainstAccuracy() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 50));
+        QSignalSpy feedback(&f.session, &TypingTestSession::feedback);
+        f.typeAll(10, 150);
+        const uint wrong = f.session.nextCodePoint() == 'x' ? 'y' : 'x';
+        f.type(150, wrong);
+        QCOMPARE(feedback.last().first().toInt(), 2); // Failed.
+        f.typeAll(100, 150);
+        QCOMPARE(f.session.state(), QString("finished"));
+        const QVariantMap report = f.session.report();
+        QVERIFY(report["errors"].toInt() >= 1);
+        QVERIFY(report["accuracy"].toDouble() < 1);
+        QCOMPARE(report["errorPoints"].toList().size() / 2, report["errors"].toInt());
+    }
+
+    void linesScrollAsTheyAreTyped() {
+        Fixture f;
+        const QVariantList before = f.session.lines();
+        QCOMPARE(f.session.activeLine(), 0);
+        // Fill the first line.
+        int guard = 0;
+        while (f.session.activeLine() == 0 && guard++ < 100)
+            f.type(100);
+        QCOMPARE(f.session.activeLine(), 1);
+        QVERIFY(f.session.lines() != before);
+        // The caret stays on the third line, and the lines move up past it.
+        while (f.session.activeLine() < 2 && guard++ < 300)
+            f.type(100);
+        const QVariantList third = f.session.lines();
+        while (f.session.lines().at(1) == third.at(1) && guard++ < 500)
+            f.type(100);
+        QCOMPARE(f.session.activeLine(), 2);
+        QCOMPARE(f.session.lines().size(), TypingTestSession::numLines);
+    }
+
+    void restartKeepsTheTextAndNewTestChangesIt() {
+        Fixture f;
+        const QVariantList first = f.session.lines();
+        f.typeAll(20, 100);
+        QCOMPARE(f.session.state(), QString("running"));
+        f.session.restart();
+        QCOMPARE(f.session.state(), QString("ready"));
+        QCOMPARE(f.session.length(), 0);
+        QCOMPARE(f.session.lines(), first);
+        f.session.newTest();
+        QVERIFY(f.session.lines() != first);
+        // The next text goes on from where the last one ended.
+        f.session.restart();
+        QVERIFY(f.session.lines() != first);
+    }
+
+    void everySourceMakesLines() {
+        for (const QString source : {"commonwords", "pseudowords", "book", "quotes"}) {
+            Fixture f;
+            QVERIFY(f.settings.set("typingTest.textSource.type", source));
+            QVERIFY2(f.session.error().isEmpty(), qPrintable(source));
+            QVERIFY2(f.session.nextCodePoint() > 0, qPrintable(source));
+            f.typeAll(30, 100);
+            QCOMPARE(f.session.length(), 30);
+        }
+    }
+
+    void windowSwitchesToTheTest() {
+        QTemporaryDir dir;
+        Translator translator(dir.path() + "/language");
+        QCoreApplication::installTranslator(&translator);
+        Theme theme(dir.path());
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 9.0);
+        TypingTestSession typingTest(&settings, nullptr, 9.0);
+        QVERIFY(settings.set("typingTest.duration.type", "length"));
+        QVERIFY(settings.set("typingTest.duration.value", 100));
+
+        QQmlApplicationEngine engine;
+        QStringList warnings;
+        connect(&engine, &QQmlEngine::warnings, this, [&](const QList<QQmlError> &errors) {
+            for (const auto &error : errors)
+                warnings << error.toString();
+        });
+        engine.rootContext()->setContextProperty("translator", &translator);
+        engine.rootContext()->setContextProperty("theme", &theme);
+        engine.rootContext()->setContextProperty("backend", &backend);
+        engine.rootContext()->setContextProperty("typingTest", &typingTest);
+        engine.rootContext()->setContextProperty("settings", &settings);
+        engine.rootContext()->setContextProperty("store", &store);
+        engine.load(QUrl("qrc:/Main.qml"));
+        QVERIFY(!engine.rootObjects().isEmpty());
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QVERIFY(window);
+        QVERIFY(QTest::qWaitForWindowExposed(window));
+        window->requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(window));
+
+        QTest::keyClick(window, Qt::Key_2, Qt::ControlModifier);
+        QTRY_VERIFY(item(window->contentItem(), "testScreen")->isVisible());
+        QVERIFY(!item(window->contentItem(), "report")->isVisible());
+
+        // Typing reaches the test, not the practice lesson.
+        const QString lesson = backend.text();
+        QCOMPARE(typingTest.state(), QString("ready"));
+        QTest::keyClick(window, QChar(typingTest.nextCodePoint()).toLatin1());
+        QCOMPARE(typingTest.state(), QString("running"));
+        QCOMPARE(typingTest.length(), 1);
+        QVERIFY(!backend.typing());
+
+        // Ctrl+R and Ctrl+N belong to the test here, and to the lesson on the first tab.
+        QTest::keyClick(window, Qt::Key_R, Qt::ControlModifier);
+        QCOMPARE(typingTest.state(), QString("ready"));
+        const QVariantList text = typingTest.lines();
+        QTest::keyClick(window, Qt::Key_N, Qt::ControlModifier);
+        QVERIFY(typingTest.lines() != text);
+        QCOMPARE(backend.text(), lesson);
+
+        for (int i = 0; i < 100; ++i) {
+            QTest::keyClick(window, QChar(typingTest.nextCodePoint()).toLatin1());
+            QTest::qWait(1);
+        }
+        QCOMPARE(typingTest.state(), QString("finished"));
+        QTRY_VERIFY(item(window->contentItem(), "report")->isVisible());
+        QVERIFY(!item(window->contentItem(), "testScreen")->isVisible());
+        QCOMPARE(typingTest.report()["length"].toInt(), 100);
+
+        // The report draws, and the window shows something.
+        QVERIFY(item(window->contentItem(), "chart"));
+        QVERIFY(!window->grabWindow().isNull());
+
+        QTest::keyClick(window, Qt::Key_Return);
+        QCOMPARE(typingTest.state(), QString("ready"));
+        QTRY_VERIFY(item(window->contentItem(), "testScreen")->isVisible());
+
+        QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
+        QCoreApplication::removeTranslator(&translator);
+    }
+};
+
+QTEST_MAIN(TypingTestTests)
+#include "typingtest_tests.moc"

@@ -46,6 +46,12 @@ const std::vector<Settings::Prop> &Settings::props() {
         for (const LayoutId &l : layoutIds())
             layouts << QString::fromLatin1(l.id);
 
+        const QStringList languages = {"ar", "be", "br", "cs", "da", "de", "el", "en", "en-GB", "es", "et", "fa",
+                                       "fi", "fr", "he", "hr", "hu", "hy", "it", "ja", "lt", "lv", "nb", "nl",
+                                       "pl", "pt", "ro", "ru", "sl", "sv", "th", "tr", "uk", "vi"};
+        const QStringList books = {"en-alice-wonderland", "en-jekyll-hyde", "en-call-wild", "es-marianela",
+                                   "de-alice-wonderland", "fr-alice-wonderland"};
+
         // keybr-lesson/lib/settings.ts
         choice("lesson.type", "guided", {"guided", "wordlist", "books", "custom", "code", "numbers"});
         number("lesson.length", 0, 0, 1);
@@ -55,9 +61,7 @@ const std::vector<Settings::Prop> &Settings::props() {
         boolean("lesson.guided.recoverKeys", false);
         number("lesson.wordList.wordListSize", 1000, 10, 1000);
         boolean("lesson.wordList.longWordsOnly", false);
-        choice("lesson.books.book", "en-alice-wonderland",
-               {"en-alice-wonderland", "en-jekyll-hyde", "en-call-wild", "es-marianela", "de-alice-wonderland",
-                "fr-alice-wonderland"});
+        choice("lesson.books.book", "en-alice-wonderland", books);
         number("lesson.books.paragraphIndex", 0, 0, 1000);
         boolean("lesson.books.lettersOnly", false);
         boolean("lesson.books.lowercase", false);
@@ -85,10 +89,7 @@ const std::vector<Settings::Prop> &Settings::props() {
         choice("textDisplay.whitespaceStyle", "bullet", {"space", "bar", "bullet"});
 
         // keybr-keyboard/lib/settings.ts
-        choice("keyboard.language", "en",
-               {"ar", "be", "br", "cs", "da", "de", "el", "en", "en-GB", "es", "et", "fa", "fi", "fr", "he", "hr",
-                "hu", "hy", "it", "ja", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sl", "sv", "th", "tr", "uk",
-                "vi"});
+        choice("keyboard.language", "en", languages);
         choice("keyboard.layout", "en-us", layouts);
         choice("keyboard.geometry", "ansi101",
                {"ansi101", "ansi101full", "iso102", "iso102full", "kr103", "kr103full", "br104", "br104full", "jp106",
@@ -105,6 +106,16 @@ const std::vector<Settings::Prop> &Settings::props() {
         choice("textInput.playSounds", "none", {"none", "errorsonly", "all", "keysonly"});
         number("textInput.soundVolume", 0.5, 0, 1);
         choice("textInput.soundTheme", "default", {"default", "mechanical1", "mechanical2", "typewriter1", "typewriter2"});
+
+        // page-typing-test/lib/settings.ts. The text source also offers quotes,
+        // which upstream has the data for but does not list.
+        choice("typingTest.textSource.type", "commonwords", {"commonwords", "pseudowords", "book", "quotes"});
+        choice("typingTest.textSource.language", "en", languages);
+        number("typingTest.wordList.wordListSize", 1000, 10, 1000);
+        choice("typingTest.book", "en-alice-wonderland", books);
+        number("typingTest.book.paragraphIndex", 0, 0, 1000);
+        choice("typingTest.duration.type", "time", {"time", "length"});
+        number("typingTest.duration.value", 0);
 
         // page-practice and page-profile
         boolean("prefs.settings.explain", true);
@@ -357,6 +368,23 @@ LessonSettings Settings::lessonSettings() const {
 TextInputSettings Settings::textInputSettings() const {
     return {boolean(QStringLiteral("textInput.stopOnError")), boolean(QStringLiteral("textInput.forgiveErrors")),
             boolean(QStringLiteral("textInput.spaceSkipsWords"))};
+}
+
+TypingTestSettings Settings::typingTestSettings() const {
+    TypingTestSettings s;
+    const QString type = text(QStringLiteral("typingTest.textSource.type"));
+    s.type = type == QLatin1String("pseudowords") ? TextSourceType::PseudoWords
+           : type == QLatin1String("book")        ? TextSourceType::Book
+           : type == QLatin1String("quotes")      ? TextSourceType::Quotes
+                                                  : TextSourceType::CommonWords;
+    s.language = text(QStringLiteral("typingTest.textSource.language"));
+    s.wordListSize = static_cast<int>(std::lround(number(QStringLiteral("typingTest.wordList.wordListSize"))));
+    s.book = text(QStringLiteral("typingTest.book"));
+    s.bookParagraphIndex = static_cast<int>(std::lround(number(QStringLiteral("typingTest.book.paragraphIndex"))));
+    s.durationType = text(QStringLiteral("typingTest.duration.type")) == QLatin1String("length") ? DurationType::Length
+                                                                                                 : DurationType::Time;
+    s.durationValue = number(QStringLiteral("typingTest.duration.value"));
+    return s;
 }
 
 // The enums count from the first choice: shape and the others start at 1,
