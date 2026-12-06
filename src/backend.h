@@ -102,6 +102,9 @@ public:
     Q_INVOKABLE void resetLesson();
     // Moves on to a new text.
     Q_INVOKABLE void skipLesson();
+    // Builds the lesson and its statistics again from the stored results,
+    // after they were imported or discarded.
+    Q_INVOKABLE void reload();
 
     // Types text as if each character came `interval` ms after the last.
     void typeForTest(const QString &text, double interval);

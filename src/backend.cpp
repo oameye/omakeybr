@@ -44,6 +44,12 @@ Backend::Backend(Settings *settings, ResultStore *store, QObject *parent, std::o
 
 Backend::~Backend() = default;
 
+void Backend::reload() {
+    // A damaged results file raised the error, and moving it aside clears it.
+    setError(m_store->error());
+    rebuild();
+}
+
 void Backend::rebuild() {
     m_inputSettings = m_settings->textInputSettings();
     const LessonSettings lessonSettings = m_settings->lessonSettings();
