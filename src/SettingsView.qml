@@ -21,7 +21,7 @@ FocusScope {
 
     function speedText(cpm) {
         const x = cpm * speedFactor
-        return qsTr("%1 %2").arg(x.toLocaleString(Qt.locale(), 'f', x < 10 ? 1 : 0)).arg(speedUnit)
+        return qsTr("%1%2").arg(x.toLocaleString(Qt.locale(), 'f', 1)).arg(speedUnit)
     }
 
     function outcomeText(o) {
@@ -59,8 +59,8 @@ FocusScope {
     readonly property color accentL1: Qt.lighter(theme.accent, 1.12)
     readonly property color accentL2: Qt.lighter(theme.accent, 1.25)
     readonly property color accentD1: Qt.darker(theme.accent, 1.2)
-    readonly property int labelSize: Math.round(1.2 * rem)
-    readonly property int smallSize: Math.round(1.1 * rem)
+    readonly property int labelSize: Math.round(rem)
+    readonly property int smallSize: Math.round(rem)
     readonly property string monoFamily: win.monoFamily
 
     component Txt: Text {
@@ -123,7 +123,7 @@ FocusScope {
         default property alias content: body.data
         readonly property real legendHeight: legendText.implicitHeight
         Layout.fillWidth: true
-        implicitHeight: legendHeight + body.implicitHeight + 1.5 * root.rem
+        implicitHeight: legendHeight + body.implicitHeight + 2.3 * root.rem
         Rectangle {
             y: fieldSet.legendHeight / 2
             width: parent.width
@@ -146,9 +146,9 @@ FocusScope {
         ColumnLayout {
             id: body
             x: root.rem
-            y: fieldSet.legendHeight + 0.5 * root.rem
+            y: fieldSet.legendHeight + 1.3 * root.rem
             width: parent.width - 2 * root.rem
-            spacing: root.rem
+            spacing: 2 * root.rem
         }
     }
 
@@ -158,6 +158,8 @@ FocusScope {
         visible: root.v["prefs.settings.explain"]
         wrapMode: Text.WordWrap
         font.pixelSize: root.smallSize
+        lineHeightMode: Text.FixedHeight
+        lineHeight: 1.5 * root.rem
         color: root.faint
         linkColor: theme.accent
         onLinkActivated: link => Qt.openUrlExternally(link)
@@ -167,6 +169,8 @@ FocusScope {
     component FieldRow: RowLayout {
         id: fieldRow
         property string label
+        // keybr sizes the label of aligned rows in rem (its Field size).
+        property real labelWidth: 0
         default property alias content: slot.data
         Layout.fillWidth: true
         Layout.minimumHeight: 2 * root.rem
@@ -175,6 +179,7 @@ FocusScope {
             text: fieldRow.label
             visible: fieldRow.label !== ""
             Layout.alignment: Qt.AlignVCenter
+            Layout.preferredWidth: fieldRow.labelWidth > 0 ? fieldRow.labelWidth : implicitWidth
         }
         RowLayout {
             id: slot
@@ -203,7 +208,7 @@ FocusScope {
         property bool visualFocus: activeFocus && focusReason !== Qt.MouseFocusReason
         property int focusReason: Qt.OtherFocusReason
         signal toggled(bool on)
-        implicitWidth: box.width + (text !== "" ? 0.5 * root.rem + label.implicitWidth : 0)
+        implicitWidth: 2 * root.rem + (text !== "" ? 0.5 * root.rem + label.implicitWidth : 0)
         implicitHeight: 2 * root.rem
         activeFocusOnTab: true
         opacity: enabled ? 1 : 0.7
@@ -211,16 +216,17 @@ FocusScope {
             id: box
             width: 1.4 * root.rem
             height: width
+            x: 0.3 * root.rem
             y: (parent.height - height) / 2
             radius: 0.2 * root.rem
-            color: check.checked ? theme.accent : "transparent"
+            color: "transparent"
             border.color: theme.accent
             border.width: Math.max(1, Math.round(0.15 * root.rem))
             Text {
                 anchors.centerIn: parent
                 visible: check.checked
                 text: "✓"
-                color: theme.accentForeground
+                color: theme.accent
                 font.pixelSize: Math.round(1.1 * root.rem)
                 font.bold: true
             }
@@ -228,7 +234,7 @@ FocusScope {
         }
         Txt {
             id: label
-            x: box.width + 0.5 * root.rem
+            x: 2.5 * root.rem
             anchors.verticalCenter: parent.verticalCenter
             text: check.text
         }
@@ -324,24 +330,29 @@ FocusScope {
         id: button
         property string text
         property bool compact: false
+        // No box, only the glyph in the accent, as keybr's step buttons.
+        property bool plain: false
+        // A simple glyph before the text, as keybr's footer buttons have an icon.
+        property string glyph
         property bool visualFocus: activeFocus && !hover.hovered
         signal clicked
-        implicitWidth: Math.max(compact ? 2 * root.rem : 10 * root.rem, label.implicitWidth + 3 * root.rem)
+        implicitWidth: plain ? label.implicitWidth + 0.5 * root.rem : Math.max(compact ? 2 * root.rem : 10 * root.rem, label.implicitWidth + 3 * root.rem)
         implicitHeight: 2 * root.rem
         activeFocusOnTab: true
         opacity: enabled ? 1 : 0.7
         Rectangle {
             anchors.fill: parent
             radius: 0.25 * root.rem
+            visible: !button.plain
             color: button.visualFocus || (hover.hovered && button.enabled) ? root.accentL2 : theme.accent
         }
         Text {
             id: label
             anchors.centerIn: parent
-            width: Math.min(implicitWidth, parent.width - root.rem)
+            width: button.plain ? implicitWidth : Math.min(implicitWidth, parent.width - root.rem)
             elide: Text.ElideRight
-            text: button.compact ? button.text : button.text.toUpperCase()
-            color: theme.accentForeground
+            text: (button.glyph !== "" ? button.glyph + "  " : "") + (button.compact ? button.text : button.text.toUpperCase())
+            color: button.plain ? theme.accent : theme.accentForeground
             font.pixelSize: Math.round(1.0 * root.rem)
         }
         HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
@@ -517,6 +528,7 @@ FocusScope {
             text: field.valueText
             visible: field.valueText !== ""
             font.family: root.monoFamily
+            font.pixelSize: Math.round(0.85 * root.rem)
         }
     }
 
@@ -642,29 +654,35 @@ FocusScope {
     // Shared lesson options, each with its explanation.
     component TargetSpeed: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0.6 * root.rem
+        spacing: root.rem
         FieldRow {
             label: qsTr("Target typing speed:")
             SliderField {
                 key: "lesson.targetSpeed"
                 from: 75
                 to: 750
-                valueText: root.speedText(root.v["lesson.targetSpeed"])
             }
             // Steps to the next multiple of five characters per minute, as keybr's buttons do.
             KButton {
                 objectName: "targetSpeedDown"
-                text: "−"
+                text: "|◀"
                 compact: true
+                plain: true
                 enabled: root.v["lesson.targetSpeed"] > 75
                 onClicked: settings.set("lesson.targetSpeed", Math.ceil(root.v["lesson.targetSpeed"] / 5) * 5 - 5)
             }
             KButton {
                 objectName: "targetSpeedUp"
-                text: "+"
+                text: "▶|"
                 compact: true
+                plain: true
                 enabled: root.v["lesson.targetSpeed"] < 750
                 onClicked: settings.set("lesson.targetSpeed", Math.floor(root.v["lesson.targetSpeed"] / 5) * 5 + 5)
+            }
+            Txt {
+                text: root.speedText(root.v["lesson.targetSpeed"])
+                font.family: root.monoFamily
+                font.pixelSize: Math.round(0.85 * root.rem)
             }
         }
         Help { text: qsTr("The target speed is used to measure the confidence level and the color of a letter. The closer to the target speed, the greener. In the guided mode a letter is only unlocked when you pass a target speed threshold. When you unlock all letters, you can increase the target speed to go back to the learning mode and unlock the letters again, this time with a higher speed threshold. We recommend to increase the target speed in modest steps only when you have all letters above the target speed.") }
@@ -672,7 +690,7 @@ FocusScope {
 
     component RepeatWords: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0.6 * root.rem
+        spacing: root.rem
         FieldRow {
             label: qsTr("Repeat each word:")
             SliderField {
@@ -687,7 +705,7 @@ FocusScope {
 
     component Mangling: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0.6 * root.rem
+        spacing: root.rem
         FieldRow {
             label: qsTr("Add capital letters:")
             SliderField {
@@ -710,7 +728,7 @@ FocusScope {
 
     component LessonLength: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0.6 * root.rem
+        spacing: root.rem
         FieldRow {
             label: qsTr("Add words to lessons:")
             SliderField {
@@ -727,7 +745,7 @@ FocusScope {
         id: processing
         property string prefix
         Layout.fillWidth: true
-        spacing: 0.6 * root.rem
+        spacing: root.rem
         RowLayout {
             spacing: 2 * root.rem
             Check {
@@ -762,13 +780,15 @@ FocusScope {
         ColumnLayout {
             id: column
             x: Math.max(root.rem, (page.width - width) / 2)
-            y: root.rem
+            y: 1.8 * root.rem
             width: Math.min(page.width - 2 * root.rem, 70 * root.rem)
             spacing: root.rem
 
             // keybr's ExplainSettings: a button at the right edge.
             RowLayout {
                 Layout.fillWidth: true
+                // keybr sets the heading closer to this button than the column's gap.
+                Layout.bottomMargin: -2 * root.rem
                 Item { Layout.fillWidth: true }
                 KButton {
                     objectName: "explain"
@@ -797,12 +817,13 @@ FocusScope {
 
             FieldSet {
                 legend: qsTr("Lesson options")
+                Layout.topMargin: root.rem
 
             // Common words.
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "wordlist"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 FieldRow {
                     label: qsTr("Word list size:")
                     SliderField {
@@ -843,7 +864,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "books"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 FieldRow {
                     label: qsTr("Book:")
                     Combo {
@@ -890,10 +911,10 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "custom"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 0.6 * root.rem
+                    spacing: root.rem
                     Txt {
                         text: qsTr("Examples:")
                         color: root.secondary
@@ -970,7 +991,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "code"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 FieldRow {
                     label: qsTr("Syntax:")
                     Combo {
@@ -1007,7 +1028,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "numbers"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 Check {
                     key: "lesson.numbers.benford"
                     text: qsTr("Benford’s law")
@@ -1021,7 +1042,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "guided"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 FieldRow {
                     label: qsTr("Unlock a next key only when:")
                     Check {
@@ -1031,11 +1052,13 @@ FocusScope {
                 }
                 Help { text: qsTr("When you focus on a new key, it is very likely that the speed of previous keys will decrease. If this option is disabled, you unlock a new key by raising only the focused key above the target speed. If this option is enabled, you will have to raise the focused key and all the previous keys above the target speed. This will make unlocking new keys harder. However, this will also make forgetting old keys harder.") }
                 Check {
+                    Layout.topMargin: root.rem
                     key: "lesson.guided.keyboardOrder"
                     text: qsTr("Sort letters in the order of keyboard keys")
                 }
                 Help { text: qsTr("Sort letters in such a way that the letters from the home row come first, then the letters from the top row, and finally all the remaining letters. Home row is the row with the CapsLock key. Top row is the row with the Tab key. It is easier and faster to type when your fingers do not need to move away from the home row. This feature works best with optimized layouts, like Dvorak or Colemak. In the Qwerty layout, the only vowel on the home row is A, so it severely limits the choice of words, and the algorithm will use more pseudo-words than usual.") }
                 Check {
+                    Layout.topMargin: root.rem
                     key: "lesson.guided.naturalWords"
                     text: qsTr("Prefer natural words")
                 }
@@ -1047,7 +1070,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "guided"
-                spacing: 0.6 * root.rem
+                spacing: root.rem
                 FieldRow {
                     label: qsTr("Unlock more letters:")
                     SliderField {
@@ -1126,13 +1149,12 @@ FocusScope {
                         font.family: catalog.textFont.family
                         font.weight: catalog.textFont.weight
                         font.italic: catalog.textFont.italic
-                        font.pixelSize: root.labelSize
+                        font.pixelSize: Math.round(2 * root.rem)
                     }
                 }
             }
 
             FieldSet {
-                legend: qsTr("Daily goal")
             FieldRow {
                 label: qsTr("Daily goal:")
                 SliderField {
@@ -1143,34 +1165,38 @@ FocusScope {
                     valueText: root.v["lesson.dailyGoal"] === 0 ? qsTr("Not set") : qsTr("%Ln minutes", "", Math.round(root.v["lesson.dailyGoal"]))
                 }
             }
-            Help { text: qsTr("Set the time you want to spend on the exercises daily. It is a simple reminder which does not limit you in any way. You can stop practicing whenever you want.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Set the time you want to spend on the exercises daily. It is a simple reminder which does not limit you in any way. You can stop practicing whenever you want.") }
             }
 
             Heading { text: qsTr("Typing") }
 
             FieldSet {
                 legend: qsTr("Typing options")
-            Help { text: qsTr("These are the typing assists which help your preserve your concentration and keep the flow by automatically correcting your errors.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("These are the typing assists which help your preserve your concentration and keep the flow by automatically correcting your errors.") }
             Check {
                 key: "textInput.stopOnError"
                 text: qsTr("Stop cursor on error")
             }
-            Help { text: qsTr("If enabled, the text cursor stops advancing until the right key is pressed at the current position. If disabled, all errors will be accumulated in the text input field and must be cleared with the delete key.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("If enabled, the text cursor stops advancing until the right key is pressed at the current position. If disabled, all errors will be accumulated in the text input field and must be cleared with the delete key.") }
             Check {
                 key: "textInput.forgiveErrors"
                 text: qsTr("Forgive errors")
             }
-            Help { text: qsTr("If enabled, the text input field will forgive some kinds of errors by automatically fixing them. These are errors such as typing a wrong character or skipping a character.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("If enabled, the text input field will forgive some kinds of errors by automatically fixing them. These are errors such as typing a wrong character or skipping a character.") }
             Check {
                 key: "textInput.spaceSkipsWords"
                 text: qsTr("Space skips words")
             }
-            Help { text: qsTr("If enabled, pressing the space key in the middle of a word will skip the remaining characters of the word and position cursor at the beginning of the next word.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("If enabled, pressing the space key in the middle of a word will skip the remaining characters of the word and position cursor at the beginning of the next word.") }
             }
 
             FieldSet {
                 legend: qsTr("Text appearance")
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: root.rem
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Font:")
                 Combo {
                     objectName: "textDisplay.font"
@@ -1180,26 +1206,32 @@ FocusScope {
                 }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Whitespace:")
                 Radios { key: "textDisplay.whitespaceStyle"; entries: catalog.whitespaceStyles }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Cursor shape:")
                 Radios { key: "textDisplay.caretShapeStyle"; entries: catalog.caretShapes }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Cursor movement:")
                 Radios { key: "textDisplay.caretMovementStyle"; entries: catalog.caretMovements }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Practice view:")
                 Radios { key: "prefs.practice.view"; entries: catalog.practiceViews }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Play sounds:")
                 Radios { key: "textInput.playSounds"; entries: catalog.playSoundsModes }
             }
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Volume:")
                 enabled: root.soundsOn
                 SliderField {
@@ -1210,6 +1242,7 @@ FocusScope {
             }
 
             FieldRow {
+                labelWidth: 10 * root.rem
                 label: qsTr("Sound theme:")
                 enabled: root.soundsOn
                 Combo {
@@ -1223,6 +1256,7 @@ FocusScope {
                     text: qsTr("Play")
                     onClicked: preview.click()
                 }
+            }
             }
             // Qt Multimedia starts only while sounds are on, as in the practice view.
             Loader {
@@ -1265,9 +1299,7 @@ FocusScope {
                     current: catalog.languageId
                     onPicked: id => catalog.setLanguage(id)
                 }
-            }
-            FieldRow {
-                label: qsTr("Layout:")
+                Txt { text: qsTr("Layout:") }
                 Combo {
                     objectName: "keyboard.layout"
                     entries: catalog.layouts
@@ -1282,7 +1314,7 @@ FocusScope {
                 checked: root.v["keyboard.emulation"] === "forward"
                 onToggled: on => settings.set("keyboard.emulation", on ? "forward" : "none")
             }
-            Help { text: qsTr("Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys).") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys).") }
             KCheck {
                 objectName: "emulateReverse"
                 text: qsTr("Keyboard hardware emulates layout")
@@ -1290,7 +1322,7 @@ FocusScope {
                 checked: root.v["keyboard.emulation"] === "reverse"
                 onToggled: on => settings.set("keyboard.emulation", on ? "reverse" : "none")
             }
-            Help { text: qsTr("Use this option if you have a hardware layout switcher on your keyboard, and you see that incorrect keys are highlighted on the virtual keyboard.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Use this option if you have a hardware layout switcher on your keyboard, and you see that incorrect keys are highlighted on the virtual keyboard.") }
 
             }
 
@@ -1300,7 +1332,7 @@ FocusScope {
                 id: keyboardPreview
                 objectName: "keyboardPreview"
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: Math.min(parent.width, 780)
+                Layout.preferredWidth: Math.min(parent.width, 44 * root.rem)
                 Layout.preferredHeight: implicitHeight
                 layoutId: catalog.layoutId
                 geometryId: catalog.geometryId
@@ -1330,6 +1362,7 @@ FocusScope {
                 }
             }
             FieldRow {
+                Layout.topMargin: -root.rem
                 label: qsTr("Geometry:")
                 Combo {
                     objectName: "keyboard.geometry"
@@ -1337,11 +1370,9 @@ FocusScope {
                     current: catalog.geometryId
                     onPicked: id => catalog.setGeometry(id)
                 }
-            }
-            FieldRow {
-                label: qsTr("Zones:")
-                visible: catalog.zones.length > 0
+                Txt { text: qsTr("Zones:"); visible: catalog.zones.length > 0 }
                 Combo {
+                    visible: catalog.zones.length > 0
                     objectName: "keyboard.zones"
                     entries: catalog.zones
                     current: catalog.zonesId
@@ -1352,12 +1383,12 @@ FocusScope {
                 key: "keyboard.colors"
                 text: qsTr("Colored keys")
             }
-            Help { text: qsTr("Show color coding of the keyboard zones. Use this option to learn which finger to use to press a key.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Show color coding of the keyboard zones. Use this option to learn which finger to use to press a key.") }
             Check {
                 key: "keyboard.pointers"
                 text: qsTr("Highlight keys")
             }
-            Help { text: qsTr("Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well.") }
             }
 
             Heading { text: qsTr("Miscellaneous") }
@@ -1373,7 +1404,7 @@ FocusScope {
                     onPicked: id => settings.set("ui.speedUnit", id)
                 }
             }
-            Help { text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
             }
 
             FieldSet {
@@ -1447,7 +1478,7 @@ FocusScope {
                 text: root.outcomeText(transfer.outcome)
                 color: transfer.outcome.error ? theme.colors.red : theme.colors.green
             }
-            Help { text: qsTr("Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.") }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.") }
             }
         }
     }
@@ -1470,13 +1501,15 @@ FocusScope {
             spacing: root.rem
             KButton {
                 objectName: "resetSettings"
-                text: qsTr("Reset settings")
+                text: qsTr("Reset")
+                glyph: "🗑"
                 onClicked: resetDialog.open()
             }
             Item { Layout.fillWidth: true }
             KButton {
                 objectName: "done"
                 text: qsTr("Done")
+                glyph: "✓"
                 onClicked: root.Window.window.showView(0)
             }
         }

@@ -234,7 +234,6 @@
   "Repeat each word a number of times. Type a word for the first time to develop your muscle memory. Typing the same word consecutively should be easier.": "将每个单词重复若干次。首次输入单词以培养肌肉记忆。连续输入同一个单词应该更容易。",
   "Repeat each word:": "每个单词重复：",
   "Reset": "重置",
-  "Reset settings": "重置设置",
   "Reset settings?": "要重置设置吗？",
   "Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.": "成绩以 keybr.com 导出的格式保存，因此那里个人资料页面的文件可导入此处，此处写出的文件也可导入那里。已保存的成绩会被跳过。",
   "Score": "得分",
