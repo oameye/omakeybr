@@ -15,8 +15,9 @@ RowLayout {
     Layout.leftMargin: 0
     spacing: 0
     readonly property bool disc: marker === "•"
-    // keybr's `ul` draws its disc outside the 2rem indent, so the text starts
-    // at the indent and the disc hangs in it, centered on the first line.
+    // keybr's `ul` and `ol` draw their markers outside the 2rem indent, so
+    // the text starts at the indent and the marker hangs in it, a disc
+    // centered on the first line or a number ending 0.5em before the text.
     Item {
         Layout.preferredWidth: 2 * u
         Layout.alignment: Qt.AlignTop
@@ -30,16 +31,19 @@ RowLayout {
             x: parent.width - 0.8 * u - width
             y: Math.round(parent.height * 0.56 - height / 2)
         }
-    }
-    Text {
-        visible: !parent.disc
-        Layout.alignment: Qt.AlignTop
-        Layout.preferredWidth: 1.2 * u
-        text: parent.marker
-        color: win.valueColor
-        font.pixelSize: Math.round(u)
-        lineHeightMode: Text.FixedHeight
-        lineHeight: Math.round(lineHeightRem * u)
+        Text {
+            visible: !parent.parent.disc
+            anchors.right: parent.right
+            anchors.rightMargin: Math.round(0.25 * u)
+            // On the body's first line, whose fixed height puts the extra
+            // leading above the glyphs: a lone line of fixed height would get
+            // only the font's height, so the number sets its own.
+            height: parent.height
+            verticalAlignment: Text.AlignBottom
+            text: parent.parent.marker
+            color: win.valueColor
+            font.pixelSize: Math.round(u)
+        }
     }
     Text {
         id: body
