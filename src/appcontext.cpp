@@ -11,6 +11,7 @@
 #include "layoutsmodel.h"
 #include "portalfilepicker.h"
 #include "textboard.h"
+#include "textfont.h"
 
 AppContext::Options AppContext::desktop() {
     Options options;
@@ -38,6 +39,8 @@ AppContext::AppContext(const Options &options)
       catalog(&settings, &translator),
       ownPicker(options.picker ? nullptr : std::make_unique<PortalFilePicker>()),
       transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend) {
+    // keybr's bundled fonts, before any window asks for one.
+    TextFonts::load();
     // Installed before anything is translated.
     QCoreApplication::installTranslator(&translator);
 }

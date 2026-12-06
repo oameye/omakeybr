@@ -7,6 +7,13 @@ Public License version 3. Omakeybr is distributed under the same license; see
 LICENSE. The language models, word lists and blacklists in data/ are copied
 from keybr.com at the commit named in data/KEYBR_COMMIT.
 
+The fonts in data/fonts/ are keybr.com's bundled copies of Arad, Cormorant,
+Newsreader, Noto Sans JP, Noto Serif JP, Nunito, Open Dyslexic, Open Sans,
+Roboto, Roboto Mono, Rubik, Shantell Sans, Shippori Mincho, Spectral, Ubuntu
+and Ubuntu Mono, each under its own open license, kept in data/fonts/licenses/.
+Whitespace-em1000 is keybr.com's own font for the whitespace glyphs, under the
+same license as keybr.com.
+
 The starter files from the Omarchy app templates (bin/build, bin/test,
 .github/workflows/test.yml, src/theme.*, src/translator.*, parts of
 src/main.cpp and tests/), Copyright (c) David Heinemeier Hansson, are under

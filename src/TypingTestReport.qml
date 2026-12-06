@@ -236,7 +236,9 @@ Flickable {
                 Layout.preferredWidth: column.width
                 Layout.preferredHeight: implicitHeight
                 chars: root.replay.chars
-                font.family: win.monoFamily
+                font.family: catalog.textFont.family
+                font.weight: catalog.textFont.weight
+                font.italic: catalog.textFont.italic
                 font.pixelSize: Math.floor(Math.min(2 * win.rem, (column.width - 2 * win.rem) / (58 * 0.62)))
                 textColor: win.valueColor
                 hitColor: win.hitColor

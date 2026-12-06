@@ -22,12 +22,12 @@ target_link_libraries(omakeybr_core PUBLIC
 target_compile_options(omakeybr_core PUBLIC -Wall -Wextra)
 
 # data/ holds keybr's language models and word lists (scripts/import-keybr.py).
-add_executable(omakeybr src/main.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(omakeybr src/main.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(omakeybr PRIVATE omakeybr_core)
 
 # The tests load the real Main.qml, so they carry the resources too.
 enable_testing()
-add_executable(omakeybr_tests tests/omakeybr_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(omakeybr_tests tests/omakeybr_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(omakeybr_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME omakeybr_tests COMMAND omakeybr_tests)
 set_tests_properties(omakeybr_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
@@ -42,40 +42,40 @@ install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/omakeybr)
 
 # Lessons besides the guided one, the typing test's generators, and the code
 # grammars, against what upstream generates (tests/fixtures/lessons.json).
-add_executable(lessons_tests tests/lessons_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(lessons_tests tests/lessons_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(lessons_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME lessons_tests COMMAND lessons_tests)
 set_tests_properties(lessons_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # Persistence, statistics and settings; they run offscreen with temporary
 # files, never the user's.
-add_executable(storage_tests tests/storage_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(storage_tests tests/storage_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(storage_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME storage_tests COMMAND storage_tests)
 set_tests_properties(storage_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # The keyboard tests need the layouts, so they carry the resources too.
-add_executable(keyboard_tests tests/keyboard_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(keyboard_tests tests/keyboard_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(keyboard_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME keyboard_tests COMMAND keyboard_tests)
 set_tests_properties(keyboard_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # The typing test: its session on a clock the test moves by hand, and the
 # real window switched to it.
-add_executable(typingtest_tests tests/typingtest_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(typingtest_tests tests/typingtest_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(typingtest_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME typingtest_tests COMMAND typingtest_tests)
 set_tests_properties(typingtest_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # The profile page's numbers, and the window with it open, with and without results.
-add_executable(profile_tests tests/profile_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(profile_tests tests/profile_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(profile_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME profile_tests COMMAND profile_tests)
 set_tests_properties(profile_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # The settings page: the option catalog, importing and exporting results with
 # a fake file picker, and the real window with a settings change in it.
-add_executable(settingsview_tests tests/settingsview_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+add_executable(settingsview_tests tests/settingsview_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
 target_link_libraries(settingsview_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME settingsview_tests COMMAND settingsview_tests)
 set_tests_properties(settingsview_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

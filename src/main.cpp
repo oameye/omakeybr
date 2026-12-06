@@ -1,5 +1,6 @@
 // omakeybr: an offline, Omarchy-themed port of the keybr.com typing tutor.
 
+#include <QFont>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QKeySequence>
@@ -11,6 +12,7 @@
 #include <QUrl>
 
 #include "appcontext.h"
+#include "textfont.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -36,6 +38,10 @@ int main(int argc, char *argv[]) {
     // keybr's settings and results, kept where the XDG spec puts them, and
     // the desktop's theme and language.
     AppContext context(options);
+    // keybr's interface font, Open Sans, at the platform's size.
+    QFont font = app.font();
+    font.setFamily(TextFonts::interfaceFamily());
+    app.setFont(font);
     TypingTestSession &typingTest = context.typingTest;
     for (int i = 0; demo && typingTest.state() != "finished" && i < 5000; ++i) {
         // A speed that wanders, and a slip now and then that is corrected.

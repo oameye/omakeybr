@@ -15,6 +15,7 @@
 #include "rng.h"
 #include "phoneticmodel.h"
 #include "settings.h"
+#include "textfont.h"
 #include "translator.h"
 
 namespace {
@@ -74,6 +75,8 @@ SettingsCatalog::SettingsCatalog(Settings *settings, Translator *translator, QOb
             m_previewValid = false;
             emit previewChanged();
         }
+        if (key.startsWith(QLatin1String("keyboard.")) || key == QLatin1String("textDisplay.font"))
+            emit textFontChanged();
         if (key.startsWith(QLatin1String("keyboard.")))
             emit keyboardChanged();
         else if (key.startsWith(QLatin1String("lesson.books.")) || key == QLatin1String("lesson.code.syntax"))
@@ -149,6 +152,19 @@ QList<int> SettingsCatalog::exampleLetters() const {
 QVariantList SettingsCatalog::lessonTypes() const {
     return {entry("guided", tr("Guided lessons")), entry("wordlist", tr("Common words")), entry("books", tr("Books")),
             entry("custom", tr("Custom text")),    entry("code", tr("Source code")),      entry("numbers", tr("Numbers"))};
+}
+
+QVariantList SettingsCatalog::fonts() const {
+    QVariantList list;
+    for (const TextFont *font : TextFonts::select(options().language().script()))
+        list << font->toMap();
+    return list;
+}
+
+QString SettingsCatalog::fontId() const { return textFont().value("id").toString(); }
+
+QVariantMap SettingsCatalog::textFont() const {
+    return TextFonts::resolve(m_settings->text("textDisplay.font"), options().language().script()).toMap();
 }
 
 QVariantList SettingsCatalog::caretShapes() const {

@@ -432,7 +432,9 @@ FocusScope {
             width: parent.width + (root.view === "compact" ? 8 : root.view === "bare" ? 16 : 0) * root.rem
             height: implicitHeight
             chars: backend.chars
-            font.family: win.monoFamily
+            font.family: catalog.textFont.family
+            font.weight: catalog.textFont.weight
+            font.italic: catalog.textFont.italic
             font.pixelSize: Math.round((root.view === "compact" ? 3 : root.view === "bare" ? 4 : 2) * root.rem)
             lineHeight: 1.2
             textColor: win.valueColor

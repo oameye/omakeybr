@@ -12,6 +12,8 @@ ApplicationWindow {
     visible: true
     title: "Omakeybr"
     color: theme.background
+    // keybr's interface font; the bundled files load in AppContext.
+    font.family: "Open Sans"
 
     Material.theme: theme.light ? Material.Light : Material.Dark
     Material.accent: theme.accent
@@ -73,7 +75,9 @@ ApplicationWindow {
     readonly property color lessColor: theme.colors.red || "#a1464e"
     readonly property color surfaceColor: theme.light ? Qt.lighter(theme.background, 1.03) : Qt.lighter(theme.background, 1.35)
     readonly property color separatorColor: mix(theme.background, theme.foreground, 0.12)
-    readonly property string monoFamily: "monospace"
+    // keybr's --value-font-family, for numbers and labels; the practice text
+    // follows `catalog.textFont` instead.
+    readonly property string monoFamily: "Ubuntu Mono"
 
     Item {
         anchors.fill: parent

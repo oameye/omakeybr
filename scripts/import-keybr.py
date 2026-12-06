@@ -149,10 +149,10 @@ def main() -> None:
         sys.exit(__doc__)
     src = Path(sys.argv[1]).resolve()
     pkgs = src / "packages"
-    # sounds/ and sounds.qrc belong to scripts/import-sounds.
+    # sounds/ and fonts/ with their qrc files belong to scripts/import-sounds and import-fonts.
     DATA.mkdir(exist_ok=True)
     for old in DATA.iterdir():
-        if old.name in ("sounds", "sounds.qrc"):
+        if old.name in ("sounds", "sounds.qrc", "fonts", "fonts.qrc"):
             continue
         shutil.rmtree(old) if old.is_dir() else old.unlink()
 

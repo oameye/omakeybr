@@ -46,7 +46,9 @@ ArticlePage {
         Text {
             anchors.centerIn: parent
             text: label
-            font.family: win.monoFamily
+            font.family: catalog.textFont.family
+            font.weight: catalog.textFont.weight
+            font.italic: catalog.textFont.italic
             font.pixelSize: Math.round(root.u)
             font.underline: forced && included
             color: calibrated ? theme.background : win.nameColor
@@ -92,7 +94,9 @@ ArticlePage {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         color: win.valueColor
-        font.family: win.monoFamily
+        font.family: catalog.textFont.family
+        font.weight: catalog.textFont.weight
+        font.italic: catalog.textFont.italic
         font.pixelSize: Math.round(1.5 * root.u)
     }
 

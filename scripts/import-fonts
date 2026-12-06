@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Copies keybr.com's bundled fonts into data/fonts/.
+
+Usage: scripts/import-fonts <keybr.com checkout>
+
+Takes the woff2 subsets (Qt loads woff2 and merges the subsets of a face by
+family, weight and style), the license of each family, and writes
+data/fonts/fonts.json, the face list of keybr-themes/lib/fonts/index.ts in
+upstream order, plus data/fonts.qrc.
+"""
+
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEST = ROOT / "data" / "fonts"
+
+SCRIPT_SETS = {
+    "cl": ["cyrillic", "latin"],
+    "cgl": ["cyrillic", "greek", "latin"],
+    "cghl": ["cyrillic", "greek", "hebrew", "latin"],
+    "achl": ["arabic", "cyrillic", "hebrew", "latin"],
+    "aacghlt": ["arabic", "armenian", "cyrillic", "greek", "hebrew", "latin", "thai"],
+    "hiragana": ["hiragana"],
+}
+FACE = re.compile(r'export const (\w+) = new FontFace\("([^"]+)", "(\d+)", "(\w+)", \[([^\]]*)\], (\w+|\["\w+"\])\);')
+
+
+def parse_faces(index_ts: str) -> list[dict]:
+    by_const = {}
+    for const, family, weight, style, fallbacks, scripts in FACE.findall(index_ts):
+        by_const[const] = {
+            "family": family,
+            "weight": int(weight),
+            "style": style,
+            "fallbacks": re.findall(r'"([^"]+)"', fallbacks),
+            "scripts": json.loads(scripts) if scripts.startswith("[") else SCRIPT_SETS[scripts],
+        }
+    order = re.search(r"FONTS_FACES: readonly FontFace\[\] = \[(.*?)\];", index_ts, re.S).group(1)
+    return [by_const[name] for name in re.findall(r"\w+", order)]
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    themes = Path(sys.argv[1]).resolve() / "packages/keybr-themes"
+    faces = parse_faces((themes / "lib/fonts/index.ts").read_text())
+    assets = themes / "assets"
+
+    shutil.rmtree(DEST, ignore_errors=True)
+    (DEST / "licenses").mkdir(parents=True)
+    files: list[str] = []
+    for face in faces:
+        slug = face["family"].lower().replace(" ", "-")
+        italic = "italic" if face["style"] == "italic" else ""
+        # The generic families (serif, ...) are the system's, and have no files.
+        face["files"] = sorted(p.name for p in assets.glob(f"{slug}-{face['weight']}{italic}.*.woff2"))
+        for name in face["files"]:
+            if name not in files:
+                shutil.copy2(assets / name, DEST / name)
+                files.append(name)
+    # keybr's own font for the whitespace glyphs U+E000-E003 (its family is "Whitespace").
+    shutil.copy2(assets / "whitespace-em1000.woff2", DEST / "whitespace-em1000.woff2")
+    files.append("whitespace-em1000.woff2")
+    for lic in (themes / "licenses").glob("*.txt"):
+        shutil.copy2(lic, DEST / "licenses" / lic.name)
+
+    (DEST / "fonts.json").write_text(json.dumps(faces, separators=(",", ":")))
+    lines = ["<RCC>", '    <qresource prefix="/data/fonts">']
+    for name in sorted(files) + ["fonts.json"]:
+        lines.append(f'        <file alias="{name}">fonts/{name}</file>')
+    lines += ["    </qresource>", "</RCC>", ""]
+    (DEST.parent / "fonts.qrc").write_text("\n".join(lines))
+    print(f"imported {len(files)} font files, {len(faces)} faces")
+
+
+if __name__ == "__main__":
+    main()

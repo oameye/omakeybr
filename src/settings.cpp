@@ -1,5 +1,7 @@
 #include "settings.h"
 
+#include "textfont.h"
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -80,10 +82,14 @@ const std::vector<Settings::Prop> &Settings::props() {
         number("lesson.targetSpeed", 175, 75, 750);
         number("lesson.dailyGoal", 30, 0, 120);
 
-        // keybr-textinput/lib/settings.ts, without the font.
+        // keybr-textinput/lib/settings.ts
         boolean("textInput.stopOnError", true);
         boolean("textInput.forgiveErrors", true);
         boolean("textInput.spaceSkipsWords", false);
+        QStringList fontIds;
+        for (const TextFont &font : TextFonts::all())
+            fontIds << font.id;
+        choice("textDisplay.font", TextFonts::defaultFont().id.toLatin1().constData(), fontIds);
         choice("textDisplay.caretShapeStyle", "underline", {"block", "box", "line", "underline"});
         choice("textDisplay.caretMovementStyle", "smooth", {"jumping", "smooth"});
         choice("textDisplay.whitespaceStyle", "bullet", {"space", "bar", "bullet"});

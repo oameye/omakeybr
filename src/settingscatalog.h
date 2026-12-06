@@ -36,6 +36,14 @@ class SettingsCatalog : public QObject {
     // points, for the preview's pointer to walk through.
     Q_PROPERTY(QList<int> exampleLetters READ exampleLetters NOTIFY keyboardChanged)
 
+    // keybr's text font: the fonts that cover the keyboard language's script
+    // ({id, name, family, families, weight, italic}), the id of the one in use
+    // (the stored one when the script allows it, else the first), and that one
+    // for `font.family`, `font.weight` and `font.italic`.
+    Q_PROPERTY(QVariantList fonts READ fonts NOTIFY textFontChanged)
+    Q_PROPERTY(QString fontId READ fontId NOTIFY textFontChanged)
+    Q_PROPERTY(QVariantMap textFont READ textFont NOTIFY textFontChanged)
+
     Q_PROPERTY(QVariantList lessonTypes READ lessonTypes NOTIFY namesChanged)
     Q_PROPERTY(QVariantList caretShapes READ caretShapes NOTIFY namesChanged)
     Q_PROPERTY(QVariantList caretMovements READ caretMovements NOTIFY namesChanged)
@@ -81,6 +89,9 @@ public:
     bool layoutEmulates() const;
     QList<int> exampleLetters() const;
     QVariantList lessonTypes() const;
+    QVariantList fonts() const;
+    QString fontId() const;
+    QVariantMap textFont() const;
     QVariantList caretShapes() const;
     QVariantList caretMovements() const;
     QVariantList whitespaceStyles() const;
@@ -116,6 +127,7 @@ public:
 
 signals:
     void keyboardChanged();
+    void textFontChanged();
     void namesChanged();
     void lessonChanged();
     void previewChanged();

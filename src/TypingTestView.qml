@@ -195,7 +195,9 @@ FocusScope {
                             width: parent.width
                             height: implicitHeight
                             chars: typingTest.lines[line.index] ?? []
-                            font.family: win.monoFamily
+                            font.family: catalog.textFont.family
+                            font.weight: catalog.textFont.weight
+                            font.italic: catalog.textFont.italic
                             // Fits the 55 columns of a line, so a line is one row.
                             font.pixelSize: Math.floor(Math.min(2 * win.rem, lines.width / (55 * 0.62)))
                             textColor: win.valueColor

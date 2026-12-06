@@ -392,6 +392,10 @@ FocusScope {
             elide: Text.ElideRight
             color: theme.accentForeground
             font.pixelSize: Math.round(1.2 * root.rem)
+            // An entry that carries a font shows its name in it, as keybr's font list does.
+            font.family: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].family : win.font.family
+            font.weight: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].weight : win.font.weight
+            font.italic: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].italic : win.font.italic
         }
         Text {
             id: arrow
@@ -452,6 +456,9 @@ FocusScope {
                         elide: Text.ElideRight
                         color: theme.accentForeground
                         font.pixelSize: Math.round(1.2 * root.rem)
+                        font.family: parent.modelData.family ? parent.modelData.family : win.font.family
+                        font.weight: parent.modelData.family ? parent.modelData.weight : win.font.weight
+                        font.italic: parent.modelData.family ? parent.modelData.italic : win.font.italic
                     }
                     HoverHandler { id: rowHover; cursorShape: Qt.PointingHandCursor }
                     MouseArea {
@@ -1116,7 +1123,9 @@ FocusScope {
                         objectName: "previewText"
                         text: catalog.previewText
                         wrapMode: Text.WordWrap
-                        font.family: root.monoFamily
+                        font.family: catalog.textFont.family
+                        font.weight: catalog.textFont.weight
+                        font.italic: catalog.textFont.italic
                         font.pixelSize: root.labelSize
                     }
                 }
@@ -1161,6 +1170,15 @@ FocusScope {
 
             FieldSet {
                 legend: qsTr("Text appearance")
+            FieldRow {
+                label: qsTr("Font:")
+                Combo {
+                    objectName: "textDisplay.font"
+                    entries: catalog.fonts
+                    current: catalog.fontId
+                    onPicked: id => settings.set("textDisplay.font", id)
+                }
+            }
             FieldRow {
                 label: qsTr("Whitespace:")
                 Radios { key: "textDisplay.whitespaceStyle"; entries: catalog.whitespaceStyles }

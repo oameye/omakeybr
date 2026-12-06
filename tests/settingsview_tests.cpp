@@ -1,4 +1,6 @@
 #include <QDir>
+#include <QFontDatabase>
+#include <QFontMetricsF>
 #include <QSignalSpy>
 #include <QFile>
 #include <QQmlApplicationEngine>
@@ -25,6 +27,7 @@
 #include "settings.h"
 #include "settingscatalog.h"
 #include "textboard.h"
+#include "textfont.h"
 #include "theme.h"
 #include "translator.h"
 
@@ -391,6 +394,92 @@ private slots:
         QTRY_VERIFY(namesSpy.count() > 0);
         QCOMPARE(entryWith(catalog.zones(), "standard").value("name").toString(), QString("Normalt"));
         QCoreApplication::removeTranslator(&translator);
+    }
+
+    void fontsLoadFromResources() {
+        int files = 0;
+        for (const TextFont &font : TextFonts::all())
+            files += font.files.size();
+        QVERIFY(files > 100);
+        QVERIFY(TextFonts::load() >= 100);
+        QVERIFY(QFontDatabase::families().contains("Ubuntu Mono"));
+        QVERIFY(QFontDatabase::families().contains("Open Sans"));
+        QVERIFY(QFontDatabase::families().contains("Whitespace"));
+        // The subsets of a face merge, so one family covers Latin, Cyrillic and Greek.
+        const QFontMetricsF metrics{QFont("Ubuntu Mono")};
+        for (const char16_t c : {u'a', u'\u0101', u'\u0431', u'\u03b1'})
+            QVERIFY(metrics.inFont(QChar(c)));
+        QCOMPARE(TextFonts::all().size(), size_t(72));
+        QCOMPARE(TextFonts::all().front().name, QString("Arad"));
+        QCOMPARE(TextFonts::byId("Ubuntu Mono-700-italic")->name, QString("Ubuntu Mono (Bold Italic)"));
+    }
+
+    void textFontDefaultsToUbuntuMono() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        SettingsCatalog catalog(&settings);
+        QCOMPARE(settings.text("textDisplay.font"), QString("Ubuntu Mono-400-normal"));
+        QCOMPARE(catalog.fontId(), QString("Ubuntu Mono-400-normal"));
+        const QVariantMap font = catalog.textFont();
+        QCOMPARE(font.value("family").toString(), QString("Ubuntu Mono"));
+        QCOMPARE(font.value("weight").toInt(), 400);
+        QCOMPARE(font.value("italic").toBool(), false);
+        QCOMPARE(font.value("families").toStringList(), (QStringList{"Ubuntu Mono", "monospace"}));
+
+        QSignalSpy spy(&catalog, &SettingsCatalog::textFontChanged);
+        QVERIFY(settings.set("textDisplay.font", "Roboto Mono-700-italic"));
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(catalog.textFont().value("family").toString(), QString("Roboto Mono"));
+        QCOMPARE(catalog.textFont().value("weight").toInt(), 700);
+        QCOMPARE(catalog.textFont().value("italic").toBool(), true);
+        QVERIFY(!settings.set("textDisplay.font", "Comic Sans-400-normal"));
+    }
+
+    void textFontFallsBackByScript() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        SettingsCatalog catalog(&settings);
+
+        // Font.select keeps the fonts of the script, in Font.ALL order.
+        QVERIFY(idsOf(catalog.fonts()).contains("Ubuntu Mono-400-normal"));
+        QVERIFY(!idsOf(catalog.fonts()).contains("Arad-400-normal"));
+
+        // Ubuntu Mono has no Arabic, so Font.find takes the first Arabic font.
+        QVERIFY(settings.set("keyboard.language", "ar"));
+        QCOMPARE(catalog.fontId(), QString("Arad-400-normal"));
+        QCOMPARE(catalog.textFont().value("families").toStringList(), (QStringList{"Arad", "whitespace"}));
+        QVERIFY(!idsOf(catalog.fonts()).contains("Ubuntu Mono-400-normal"));
+        QCOMPARE(settings.text("textDisplay.font"), QString("Ubuntu Mono-400-normal")); // Not rewritten.
+
+        // The Japanese fonts cover hiragana, and Armenian only the system's.
+        QVERIFY(settings.set("keyboard.language", "ja"));
+        QCOMPARE(catalog.fontId(), QString("Noto Sans JP-400-normal"));
+        QVERIFY(settings.set("keyboard.language", "hy"));
+        QCOMPARE(catalog.fontId(), QString("serif-400-normal"));
+
+        // A stored font of another script yields to the first of the language's.
+        QVERIFY(settings.set("keyboard.language", "en"));
+        QVERIFY(settings.set("textDisplay.font", "Arad-400-normal"));
+        QCOMPARE(catalog.fontId(), QString("Cormorant-400-normal"));
+        QVERIFY(settings.set("keyboard.language", "ar"));
+        QCOMPARE(catalog.fontId(), QString("Arad-400-normal"));
+
+        QCOMPARE(TextFonts::resolve("nonsense", "latin").id, QString("Ubuntu Mono-400-normal"));
+    }
+
+    void windowUsesTheFonts() {
+        App app;
+        QVERIFY(app.window);
+        QCOMPARE(app.window->property("font").value<QFont>().family(), QString("Open Sans"));
+        QVERIFY(app.show());
+        auto *board = app.find("board");
+        QVERIFY(board);
+        QCOMPARE(board->property("font").value<QFont>().family(), QString("Ubuntu Mono"));
+        QVERIFY(app.settings.set("textDisplay.font", "Ubuntu Mono-700-normal"));
+        QTRY_COMPARE(board->property("font").value<QFont>().weight(), QFont::Bold);
+        QVERIFY(app.openSettings());
+        QVERIFY(app.find("textDisplay.font"));
+        QVERIFY2(app.warnings.isEmpty(), qPrintable(app.warnings.join('\n')));
     }
 
     void transferImportsAndSkips() {
