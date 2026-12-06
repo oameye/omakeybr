@@ -28,6 +28,7 @@ void AppContext::registerQmlTypes() {
     CalendarItem::registerQmlType();
     KeyboardView::registerQmlType();
     LayoutsModel::registerQmlType();
+    qmlRegisterUncreatableType<LayoutDesigner>("Omakeybr", 1, 0, "LayoutDesigner", "Provided by the app");
 }
 
 AppContext::AppContext(const Options &options)
@@ -40,7 +41,8 @@ AppContext::AppContext(const Options &options)
       profile(&backend, &store),
       catalog(&settings, &translator, &store),
       ownPicker(options.picker ? nullptr : std::make_unique<PortalFilePicker>()),
-      transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend) {
+      transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend),
+      designer(options.picker ? options.picker : ownPicker.get()) {
     // keybr's bundled fonts, before any window asks for one.
     TextFonts::load();
     // Installed before anything is translated.
@@ -62,4 +64,5 @@ void AppContext::expose(QQmlEngine &engine) {
     context->setContextProperty("profile", &profile);
     context->setContextProperty("catalog", &catalog);
     context->setContextProperty("transfer", &transfer);
+    context->setContextProperty("layoutDesigner", &designer);
 }
