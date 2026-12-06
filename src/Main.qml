@@ -107,6 +107,8 @@ ApplicationWindow {
                 }
                 ProfileView {
                     objectName: "profile"
+                    speedFactor: win.speedFactor
+                    speedUnit: win.speedUnitLabel
                 }
                 SettingsView {
                     objectName: "settings"
