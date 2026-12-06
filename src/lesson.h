@@ -9,8 +9,22 @@
 #include "phoneticmodel.h"
 #include "result.h"
 
+// `LessonType` in keybr-lesson/lib/lessontype.ts.
+enum class LessonType { Guided, WordList, Books, Custom, Code, Numbers };
+
+// Every type, in upstream's order, and its id, as `LessonType.ALL` has them.
+const std::vector<LessonType> &allLessonTypes();
+QString lessonTypeId(LessonType type);
+LessonType lessonTypeFromId(const QString &id, LessonType fallback = LessonType::Guided);
+// `TextType` id of the results the lesson type makes: "generated", "natural",
+// "code" or "numbers" (keybr-result/lib/texttype.ts).
+QString textTypeOf(LessonType type);
+
 // The lesson settings keybr keeps under lesson.* (keybr-lesson/lib/settings.ts).
+// Upstream's `lesson.guided.keyboardOrder` is left out: it orders letters by
+// the keyboard layout's key weights, which the app does not carry.
 struct LessonSettings {
+    LessonType type = LessonType::Guided;
     double length = 0;         // 0..1: fragments of 100..200 characters.
     bool naturalWords = true;  // Real words where enough are typeable.
     double alphabetSize = 0;   // 0..1: letters forced in from the start.
@@ -20,6 +34,25 @@ struct LessonSettings {
     int repeatWords = 1;       // 1..10.
     double targetSpeed = 175;  // Characters per minute, 75..750.
     int dailyGoal = 30;        // Minutes, 0..120.
+
+    // lesson.wordList.*
+    int wordListSize = 1000;   // 10..1000: the most frequent words used.
+    bool longWordsOnly = false;
+    // lesson.books.*
+    QString book = "en-alice-wonderland";
+    int paragraphIndex = 0;    // 0..1000: where in the book the lesson starts.
+    bool booksLettersOnly = false;
+    bool booksLowercase = false;
+    // lesson.customText.*
+    QString customContent = "The quick brown fox jumps over the lazy dog.";
+    bool customLettersOnly = true;
+    bool customLowercase = true;
+    bool randomize = false;
+    // lesson.numbers.*
+    bool benford = true;       // First digits follow Benford's law.
+    // lesson.code.*
+    QString codeSyntax = "html";
+    QStringList codeFlags = {"capitals", "comments", "defs", "numbers", "strings", "types"};
 };
 
 // `Target`: confidence is how close a letter's time is to the target speed's.
@@ -43,6 +76,8 @@ struct LessonKey {
 class LessonKeys {
 public:
     LessonKeys() = default;
+    // `LessonKeys.includeAll`: every letter of the map, in lesson.
+    static LessonKeys includeAll(const KeyStatsMap &keyStats, const Target &target);
     explicit LessonKeys(std::vector<LessonKey> keys) : m_keys(std::move(keys)) {}
     const std::vector<LessonKey> &keys() const { return m_keys; }
     std::vector<LessonKey> included() const;
@@ -76,28 +111,56 @@ QStringList loadWordList(const QString &languageId);
 
 using WordGenerator = std::function<QString()>; // Empty when out of words.
 
+// `filterWordList` in dictionary.ts: the words made only of these letters.
+QStringList filterWordList(const QStringList &words, const QSet<CodePoint> &codePoints);
+
+// A lesson, `Lesson` in keybr-lesson/lib/lesson.ts: which letters it trains,
+// which of them the next text uses, and that text. A lesson restricts the
+// phonetic model it is given to the keyboard's letters, so it needs a model
+// of its own rather than one shared with another lesson.
+class Lesson {
+public:
+    virtual ~Lesson() = default;
+
+    virtual const std::vector<Letter> &letters() const { return m_model->letters(); }
+    virtual LessonKeys update(const KeyStatsMap &keyStats) const = 0;
+    virtual QString generate(const LessonKeys &keys, Rng &rng) const = 0;
+    // The `TextType` id its results carry.
+    virtual QString textType() const = 0;
+
+    const LessonSettings &settings() const { return m_settings; }
+
+protected:
+    Lesson(LessonSettings settings, std::shared_ptr<PhoneticModel> model, QSet<CodePoint> keyboardCodePoints);
+
+    LessonSettings m_settings;
+    std::shared_ptr<PhoneticModel> m_model;
+    QSet<CodePoint> m_codePoints;
+};
+
 // The adaptive lesson, `GuidedLesson` in keybr-lesson/lib/guided.ts: it
 // starts with the six most frequent letters, adds the next one once every
 // included letter has reached the target speed, and focuses each lesson on
 // the weakest included letter.
-class GuidedLesson {
+class GuidedLesson : public Lesson {
 public:
     GuidedLesson(LessonSettings settings, std::shared_ptr<PhoneticModel> model, const QStringList &wordList,
                  const QSet<CodePoint> &keyboardCodePoints);
 
-    const std::vector<Letter> &letters() const { return m_model->letters(); }
-    const LessonSettings &settings() const { return m_settings; }
-    LessonKeys update(const KeyStatsMap &keyStats) const;
-    QString generate(const LessonKeys &keys, Rng &rng) const;
+    LessonKeys update(const KeyStatsMap &keyStats) const override;
+    QString generate(const LessonKeys &keys, Rng &rng) const override;
+    QString textType() const override { return "generated"; }
 
 private:
-    LessonSettings m_settings;
-    std::shared_ptr<PhoneticModel> m_model;
-    QSet<CodePoint> m_codePoints;
     Dictionary m_dictionary;
 };
 
 // Word streams of keybr-lesson/lib/text/words.ts and fragment.ts.
+// `randomWords`: a random word of the list, or none when it is empty.
+WordGenerator randomWords(std::shared_ptr<const std::vector<QString>> wordList, Rng &random);
+// `wordSequence`: the words in order, wrapping around; `cursor` is where to
+// continue, shared with the lesson so it survives between texts.
+WordGenerator wordSequence(std::shared_ptr<const std::vector<QString>> wordList, int &cursor);
 WordGenerator uniqueWords(WordGenerator next);
 WordGenerator mangledWords(WordGenerator next, const Language &language, std::vector<Letter> punctuators,
                            double withCapitals, double withPunctuators, Rng &random);

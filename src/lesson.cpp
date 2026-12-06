@@ -13,6 +13,51 @@ std::optional<double> Target::confidence(std::optional<double> timeToType) const
     return speedToTime(targetSpeed) / *timeToType;
 }
 
+const std::vector<LessonType> &allLessonTypes() {
+    static const std::vector<LessonType> types = {LessonType::Guided, LessonType::WordList, LessonType::Books,
+                                                  LessonType::Custom, LessonType::Code,     LessonType::Numbers};
+    return types;
+}
+
+QString lessonTypeId(LessonType type) {
+    switch (type) {
+    case LessonType::Guided: return "guided";
+    case LessonType::WordList: return "wordlist";
+    case LessonType::Books: return "books";
+    case LessonType::Custom: return "custom";
+    case LessonType::Code: return "code";
+    case LessonType::Numbers: return "numbers";
+    }
+    return "guided";
+}
+
+LessonType lessonTypeFromId(const QString &id, LessonType fallback) {
+    for (LessonType type : allLessonTypes())
+        if (lessonTypeId(type) == id)
+            return type;
+    return fallback;
+}
+
+QString textTypeOf(LessonType type) {
+    switch (type) {
+    case LessonType::Guided: return "generated";
+    case LessonType::WordList:
+    case LessonType::Books:
+    case LessonType::Custom: return "natural";
+    case LessonType::Code: return "code";
+    case LessonType::Numbers: return "numbers";
+    }
+    return "generated";
+}
+
+LessonKeys LessonKeys::includeAll(const KeyStatsMap &keyStats, const Target &target) {
+    std::vector<LessonKey> keys;
+    for (const KeyStats &s : keyStats.all())
+        keys.push_back({s.letter(), s.timeToType(), s.bestTimeToType(), target.confidence(s.timeToType()),
+                        target.confidence(s.bestTimeToType()), true});
+    return LessonKeys(std::move(keys));
+}
+
 std::vector<LessonKey> LessonKeys::included() const {
     std::vector<LessonKey> out;
     std::copy_if(m_keys.begin(), m_keys.end(), std::back_inserter(out), [](const LessonKey &k) { return k.included; });
@@ -86,16 +131,28 @@ QStringList loadWordList(const QString &languageId) {
     return words;
 }
 
+QStringList filterWordList(const QStringList &words, const QSet<CodePoint> &codePoints) {
+    QStringList out;
+    for (const QString &w : words) {
+        const Word cps = toWord(w);
+        if (std::all_of(cps.begin(), cps.end(), [&](CodePoint c) { return codePoints.contains(c); }))
+            out << w;
+    }
+    return out;
+}
+
+Lesson::Lesson(LessonSettings settings, std::shared_ptr<PhoneticModel> model, QSet<CodePoint> keyboardCodePoints)
+    : m_settings(std::move(settings)), m_model(std::move(model)), m_codePoints(std::move(keyboardCodePoints)) {
+    m_model->restrict(m_codePoints);
+}
+
 GuidedLesson::GuidedLesson(LessonSettings settings, std::shared_ptr<PhoneticModel> model, const QStringList &wordList,
                            const QSet<CodePoint> &keyboardCodePoints)
-    : m_settings(settings), m_model(std::move(model)), m_codePoints(keyboardCodePoints) {
-    m_model->restrict(m_codePoints);
+    : Lesson(std::move(settings), std::move(model), keyboardCodePoints) {
     QStringList typeable;
-    for (const QString &w : wordList) {
-        const Word cps = toWord(w);
-        if (w.length() > 2 && std::all_of(cps.begin(), cps.end(), [&](CodePoint c) { return m_codePoints.contains(c); }))
+    for (const QString &w : filterWordList(wordList, m_codePoints))
+        if (w.length() > 2)
             typeable << w;
-    }
     m_dictionary = Dictionary(typeable);
 }
 
@@ -178,6 +235,23 @@ QString GuidedLesson::generate(const LessonKeys &keys, Rng &rng) const {
         mangledWords(uniqueWords(generator), m_model->language(), Letters::restrict(Letters::punctuators(), m_codePoints),
                      m_settings.capitals, m_settings.punctuators, rng);
     return generateFragment(m_settings.length, words, m_settings.repeatWords);
+}
+
+WordGenerator randomWords(std::shared_ptr<const std::vector<QString>> wordList, Rng &random) {
+    return [wordList, &random] { return wordList->empty() ? QString() : randomSample(*wordList, random); };
+}
+
+WordGenerator wordSequence(std::shared_ptr<const std::vector<QString>> wordList, int &cursor) {
+    return [wordList, &cursor] {
+        const int length = static_cast<int>(wordList->size());
+        if (length == 0)
+            return QString();
+        int index = cursor;
+        if (index >= length)
+            index = 0;
+        cursor = index + 1;
+        return (*wordList)[static_cast<size_t>(index)];
+    };
 }
 
 WordGenerator uniqueWords(WordGenerator next) {
