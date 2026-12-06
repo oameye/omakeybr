@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1: melhor %2, agora %3",
   "%1: no practice": "%1: sem prática",
   "%1: not yet measured": "%1: ainda não medido",
-  "%Ln characters": {
-    "one": "%Ln caráter",
-    "many": "%Ln de carateres",
-    "other": "%Ln carateres"
-  },
-  "%Ln characters left": {
-    "one": "%Ln caráter restante",
-    "many": "%Ln de carateres restantes",
-    "other": "%Ln carateres restantes"
-  },
   "%Ln lessons": {
     "one": "%Ln lição",
     "many": "%Ln de lições",
@@ -234,7 +224,6 @@
   "Start date": "Data de início",
   "Start the next typing test, after a report": "Iniciar o próximo teste de escrita, depois de um relatório",
   "Start this text over": "Recomeçar este texto",
-  "Start typing to begin": "Comece a escrever para iniciar",
   "Statistics for today": "Estatísticas de hoje",
   "Stop cursor on error": "Parar o cursor no erro",
   "Symmetric": "Simétrico",

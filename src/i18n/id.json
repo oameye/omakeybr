@@ -12,12 +12,6 @@
   "%1: best %2, now %3": "%1: terbaik %2, sekarang %3",
   "%1: no practice": "%1: tidak ada latihan",
   "%1: not yet measured": "%1: belum diukur",
-  "%Ln characters": {
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "other": "%Ln karakter tersisa"
-  },
   "%Ln lessons": {
     "other": "%Ln latihan"
   },
@@ -216,7 +210,6 @@
   "Start date": "Tanggal Mulai",
   "Start the next typing test, after a report": "Mulai tes mengetik berikutnya, setelah laporan",
   "Start this text over": "Mulai ulang teks ini",
-  "Start typing to begin": "Mulai mengetik untuk memulai",
   "Statistics for today": "Statistik hari ini",
   "Stop cursor on error": "Hentikan kursor jika terjadi kesalahan",
   "Symmetric": "Simetris",

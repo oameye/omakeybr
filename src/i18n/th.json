@@ -12,12 +12,6 @@
   "%1: best %2, now %3": "%1: ดีที่สุด %2, ตอนนี้ %3",
   "%1: no practice": "%1: ยังไม่ได้ฝึก",
   "%1: not yet measured": "%1: ยังไม่ได้วัด",
-  "%Ln characters": {
-    "other": "%Ln ตัวอักษร"
-  },
-  "%Ln characters left": {
-    "other": "เหลืออีก %Ln ตัวอักษร"
-  },
   "%Ln lessons": {
     "other": "%Ln บทเรียน"
   },
@@ -216,7 +210,6 @@
   "Start date": "วันที่เริ่ม",
   "Start the next typing test, after a report": "เริ่มการทดสอบการพิมพ์ครั้งถัดไปหลังจากรายงาน",
   "Start this text over": "เริ่มข้อความนี้ใหม่",
-  "Start typing to begin": "เริ่มพิมพ์เพื่อเริ่มต้น",
   "Statistics for today": "สถิติวันนี้",
   "Stop cursor on error": "หยุดเคอร์เซอร์เมื่อผิดพลาด",
   "Symmetric": "สมมาตร",

@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: bäst %2, nu %3",
   "%1: no practice": "%1: ingen övning",
   "%1: not yet measured": "%1: inte mätt än",
-  "%Ln characters": {
-    "one": "%Ln tecken",
-    "other": "%Ln tecken"
-  },
-  "%Ln characters left": {
-    "one": "%Ln tecken kvar",
-    "other": "%Ln tecken kvar"
-  },
   "%Ln lessons": {
     "one": "%Ln lektion",
     "other": "%Ln lektioner"
@@ -225,7 +217,6 @@
   "Start date": "Startdatum",
   "Start the next typing test, after a report": "Starta nästa skrivtest efter en rapport",
   "Start this text over": "Börja om med den här texten",
-  "Start typing to begin": "Börja skriva för att starta",
   "Statistics for today": "Statistik för idag",
   "Stop cursor on error": "Stoppa markören vid fel",
   "Symmetric": "Symmetrisk",

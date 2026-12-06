@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1: nejlepší %2, nyní %3",
   "%1: no practice": "%1: bez cvičení",
   "%1: not yet measured": "%1: zatím neměřeno",
-  "%Ln characters": {
-    "few": "%Ln znaky",
-    "one": "%Ln znak",
-    "other": "%Ln znaků"
-  },
-  "%Ln characters left": {
-    "few": "zbývají %Ln znaky",
-    "one": "zbývá %Ln znak",
-    "other": "zbývá %Ln znaků"
-  },
   "%Ln lessons": {
     "few": "%Ln lekce",
     "one": "%Ln lekce",
@@ -234,7 +224,6 @@
   "Start date": "Datum zahájení",
   "Start the next typing test, after a report": "Spustit další test psaní po zprávě",
   "Start this text over": "Začít tento text znovu",
-  "Start typing to begin": "Začněte psát",
   "Statistics for today": "Statistiky za dnešek",
   "Stop cursor on error": "Zastavit kurzor při chybě",
   "Symmetric": "Symetrická",

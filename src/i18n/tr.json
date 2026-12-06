@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: en iyi %2, şimdi %3",
   "%1: no practice": "%1: alıştırma yok",
   "%1: not yet measured": "%1: henüz ölçülmedi",
-  "%Ln characters": {
-    "one": "%Ln karakter",
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "one": "%Ln karakter kaldı",
-    "other": "%Ln karakter kaldı"
-  },
   "%Ln lessons": {
     "one": "%Ln ders",
     "other": "%Ln ders"
@@ -225,7 +217,6 @@
   "Start date": "Başlangıç tarihi",
   "Start the next typing test, after a report": "Rapordan sonra bir sonraki yazma testini başlat",
   "Start this text over": "Bu metni baştan başlat",
-  "Start typing to begin": "Başlamak için yazmaya başlayın",
   "Statistics for today": "Bugünün istatistikleri",
   "Stop cursor on error": "Hatada imleci durdur",
   "Symmetric": "Simetrik",

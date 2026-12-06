@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1: geriausia %2, dabar %3",
   "%1: no practice": "%1: nesitreniruota",
   "%1: not yet measured": "%1: dar neišmatuota",
-  "%Ln characters": {
-    "few": "%Ln simboliai",
-    "one": "%Ln simbolis",
-    "other": "%Ln simbolių"
-  },
-  "%Ln characters left": {
-    "few": "Liko %Ln simboliai",
-    "one": "Liko %Ln simbolis",
-    "other": "Liko %Ln simbolių"
-  },
   "%Ln lessons": {
     "few": "%Ln pamokos",
     "one": "%Ln pamoka",
@@ -234,7 +224,6 @@
   "Start date": "Pradžios Data",
   "Start the next typing test, after a report": "Pradėti kitą spausdinimo testą po ataskaitos",
   "Start this text over": "Pradėti šį tekstą iš naujo",
-  "Start typing to begin": "Pradėkite spausdinti, kad pradėtumėte",
   "Statistics for today": "Šiandienos statistika",
   "Stop cursor on error": "Sustabdyti žymeklį ties klaida",
   "Symmetric": "Simetrinė",

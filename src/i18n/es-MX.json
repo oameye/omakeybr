@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1: mejor %2, ahora %3",
   "%1: no practice": "%1: sin práctica",
   "%1: not yet measured": "%1: aún sin medir",
-  "%Ln characters": {
-    "many": "%Ln de caracteres",
-    "one": "%Ln carácter",
-    "other": "%Ln caracteres"
-  },
-  "%Ln characters left": {
-    "many": "%Ln de caracteres restantes",
-    "one": "%Ln carácter restante",
-    "other": "%Ln caracteres restantes"
-  },
   "%Ln lessons": {
     "many": "%Ln de lecciones",
     "one": "%Ln lección",
@@ -234,7 +224,6 @@
   "Start date": "Fecha de inicio",
   "Start the next typing test, after a report": "Iniciar la siguiente prueba de mecanografía, después de un informe",
   "Start this text over": "Reiniciar este texto",
-  "Start typing to begin": "Empieza a escribir para comenzar",
   "Statistics for today": "Estadísticas de hoy",
   "Stop cursor on error": "Detener el cursor cuando se produce un error",
   "Symmetric": "Simétrico",

@@ -12,18 +12,6 @@
   "%1: best %2, now %3": "%1: najboljše %2, zdaj %3",
   "%1: no practice": "%1: brez vadbe",
   "%1: not yet measured": "%1: še ni izmerjeno",
-  "%Ln characters": {
-    "one": "%Ln znak",
-    "two": "%Ln znaka",
-    "few": "%Ln znaki",
-    "other": "%Ln znakov"
-  },
-  "%Ln characters left": {
-    "one": "Ostaja %Ln znak",
-    "two": "Ostajata %Ln znaka",
-    "few": "Ostajajo %Ln znaki",
-    "other": "Ostaja %Ln znakov"
-  },
   "%Ln lessons": {
     "one": "%Ln lekcija",
     "two": "%Ln lekciji",
@@ -243,7 +231,6 @@
   "Start date": "Začetni datum",
   "Start the next typing test, after a report": "Začni naslednji test tipkanja po poročilu",
   "Start this text over": "Začni to besedilo znova",
-  "Start typing to begin": "Začnite tipkati",
   "Statistics for today": "Statistika za danes",
   "Stop cursor on error": "Ustavi kazalec ob napaki",
   "Symmetric": "Simetrično",

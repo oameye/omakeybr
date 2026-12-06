@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: best %2, núna %3",
   "%1: no practice": "%1: engin æfing",
   "%1: not yet measured": "%1: ekki mælt enn",
-  "%Ln characters": {
-    "one": "%Ln stafur",
-    "other": "%Ln stafir"
-  },
-  "%Ln characters left": {
-    "one": "%Ln stafur eftir",
-    "other": "%Ln stafir eftir"
-  },
   "%Ln lessons": {
     "one": "%Ln kennsla",
     "other": "%Ln kennslur"
@@ -225,7 +217,6 @@
   "Start date": "Upphafsdagsetning",
   "Start the next typing test, after a report": "Hefja næsta innsláttarpróf, eftir skýrslu",
   "Start this text over": "Byrja þennan texta upp á nýtt",
-  "Start typing to begin": "Byrjaðu að slá til að hefja",
   "Statistics for today": "Tölfræði dagsins",
   "Stop cursor on error": "Stöðva bendil við villu",
   "Symmetric": "Samhverft",

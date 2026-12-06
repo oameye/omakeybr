@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: pinakamahusay %2, ngayon %3",
   "%1: no practice": "%1: walang pagsasanay",
   "%1: not yet measured": "%1: hindi pa nasusukat",
-  "%Ln characters": {
-    "one": "%Ln karakter",
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "one": "%Ln karakter ang natitira",
-    "other": "%Ln karakter ang natitira"
-  },
   "%Ln lessons": {
     "one": "%Ln aralin",
     "other": "%Ln aralin"
@@ -225,7 +217,6 @@
   "Start date": "Petsa ng simula",
   "Start the next typing test, after a report": "Simulan ang susunod na pagsubok sa pagta-type, pagkatapos ng ulat",
   "Start this text over": "Simulan muli ang tekstong ito",
-  "Start typing to begin": "Magsimulang mag-type para magsimula",
   "Statistics for today": "Mga estadistika para sa ngayon",
   "Stop cursor on error": "Ihinto ang cursor kapag may error",
   "Symmetric": "Simetriko",

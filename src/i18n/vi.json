@@ -12,12 +12,6 @@
   "%1: best %2, now %3": "%1: tốt nhất %2, hiện tại %3",
   "%1: no practice": "%1: chưa luyện tập",
   "%1: not yet measured": "%1: chưa đo",
-  "%Ln characters": {
-    "other": "%Ln ký tự"
-  },
-  "%Ln characters left": {
-    "other": "còn %Ln ký tự"
-  },
   "%Ln lessons": {
     "other": "%Ln bài học"
   },
@@ -216,7 +210,6 @@
   "Start date": "Ngày bắt đầu",
   "Start the next typing test, after a report": "Bắt đầu bài kiểm tra gõ tiếp theo, sau khi có báo cáo",
   "Start this text over": "Bắt đầu lại văn bản này",
-  "Start typing to begin": "Bắt đầu gõ để bắt đầu",
   "Statistics for today": "Thống kê hôm nay",
   "Stop cursor on error": "Dừng con trỏ khi gõ sai",
   "Symmetric": "Đối xứng",

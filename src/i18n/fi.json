@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: paras %2, nyt %3",
   "%1: no practice": "%1: ei harjoitusta",
   "%1: not yet measured": "%1: ei vielä mitattu",
-  "%Ln characters": {
-    "one": "%Ln merkki",
-    "other": "%Ln merkkiä"
-  },
-  "%Ln characters left": {
-    "one": "%Ln merkki jäljellä",
-    "other": "%Ln merkkiä jäljellä"
-  },
   "%Ln lessons": {
     "one": "%Ln harjoitus",
     "other": "%Ln harjoitusta"
@@ -225,7 +217,6 @@
   "Start date": "Aloituspäivä",
   "Start the next typing test, after a report": "Aloita seuraava kirjoitustesti raportin jälkeen",
   "Start this text over": "Aloita tämä teksti alusta",
-  "Start typing to begin": "Aloita kirjoittamalla",
   "Statistics for today": "Tämän päivän tilastot",
   "Stop cursor on error": "Pysäytä osoitin virheen kohdalla",
   "Symmetric": "Symmetrinen",

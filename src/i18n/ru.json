@@ -12,18 +12,6 @@
   "%1: best %2, now %3": "%1: лучший %2, сейчас %3",
   "%1: no practice": "%1: нет практики",
   "%1: not yet measured": "%1: ещё не измерено",
-  "%Ln characters": {
-    "one": "%Ln символ",
-    "few": "%Ln символа",
-    "many": "%Ln символов",
-    "other": "%Ln символа"
-  },
-  "%Ln characters left": {
-    "one": "Остался %Ln символ",
-    "few": "Осталось %Ln символа",
-    "many": "Осталось %Ln символов",
-    "other": "Осталось %Ln символа"
-  },
   "%Ln lessons": {
     "one": "%Ln урок",
     "few": "%Ln урока",
@@ -243,7 +231,6 @@
   "Start date": "Дата начала",
   "Start the next typing test, after a report": "Начать следующий тест печати после отчёта",
   "Start this text over": "Начать этот текст заново",
-  "Start typing to begin": "Начните печатать, чтобы приступить",
   "Statistics for today": "Статистика за сегодня",
   "Stop cursor on error": "Останавливать курсор при ошибке",
   "Symmetric": "Симметричный",

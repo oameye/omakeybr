@@ -12,12 +12,6 @@
   "%1: best %2, now %3": "%1：最佳 %2，目前 %3",
   "%1: no practice": "%1：尚未練習",
   "%1: not yet measured": "%1：尚未測量",
-  "%Ln characters": {
-    "other": "%Ln 個字元"
-  },
-  "%Ln characters left": {
-    "other": "還剩 %Ln 個字元"
-  },
   "%Ln lessons": {
     "other": "%Ln 次課程"
   },
@@ -216,7 +210,6 @@
   "Start date": "開始日期",
   "Start the next typing test, after a report": "報告之後開始下一次打字測驗",
   "Start this text over": "重新開始此文字",
-  "Start typing to begin": "開始輸入即可開始",
   "Statistics for today": "今日統計",
   "Stop cursor on error": "出錯時停止游標",
   "Symmetric": "對稱",

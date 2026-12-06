@@ -1,6 +1,7 @@
 {
   "%1 %2": "%1 %2",
   "%1 (%2)": "%1 (%2)",
+  "%1 / %2 / %3 / %4": "%1 / %2 / %3 / %4",
   "%1 at %2%": "%1 at %2%",
   "%1 h %2 min": "%1 h %2 min",
   "%1 min %2 s": "%1 min %2 s",
@@ -12,14 +13,6 @@
   "%1: best %2, now %3": "%1: best %2, now %3",
   "%1: no practice": "%1: no practice",
   "%1: not yet measured": "%1: not yet measured",
-  "%Ln characters": {
-    "one": "%Ln character",
-    "other": "%Ln characters"
-  },
-  "%Ln characters left": {
-    "one": "%Ln character left",
-    "other": "%Ln characters left"
-  },
   "%Ln lessons": {
     "one": "%Ln lessons",
     "other": "%Ln lessons"
@@ -226,7 +219,6 @@
   "Start date": "Start date",
   "Start the next typing test, after a report": "Start the next typing test, after a report",
   "Start this text over": "Start this text over",
-  "Start typing to begin": "Start typing to begin",
   "Statistics for today": "Statistics for today",
   "Stop cursor on error": "Stop cursor on error",
   "Symmetric": "Symmetric",

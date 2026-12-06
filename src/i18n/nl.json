@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: beste %2, nu %3",
   "%1: no practice": "%1: niet geoefend",
   "%1: not yet measured": "%1: nog niet gemeten",
-  "%Ln characters": {
-    "one": "%Ln teken",
-    "other": "%Ln tekens"
-  },
-  "%Ln characters left": {
-    "one": "%Ln teken over",
-    "other": "%Ln tekens over"
-  },
   "%Ln lessons": {
     "one": "%Ln les",
     "other": "%Ln lessen"
@@ -225,7 +217,6 @@
   "Start date": "Startdatum",
   "Start the next typing test, after a report": "De volgende typtest starten, na een rapport",
   "Start this text over": "Deze tekst opnieuw beginnen",
-  "Start typing to begin": "Begin met typen om te starten",
   "Statistics for today": "Statistieken van vandaag",
   "Stop cursor on error": "Cursor stoppen bij fout",
   "Symmetric": "Symmetrisch",

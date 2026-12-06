@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: சிறந்தது %2, இப்போது %3",
   "%1: no practice": "%1: பயிற்சி இல்லை",
   "%1: not yet measured": "%1: இன்னும் அளக்கப்படவில்லை",
-  "%Ln characters": {
-    "one": "%Ln எழுத்து",
-    "other": "%Ln எழுத்துகள்"
-  },
-  "%Ln characters left": {
-    "one": "%Ln எழுத்து மீதம்",
-    "other": "%Ln எழுத்துகள் மீதம்"
-  },
   "%Ln lessons": {
     "one": "%Ln பாடம்",
     "other": "%Ln பாடங்கள்"
@@ -225,7 +217,6 @@
   "Start date": "தொடக்கத் தேதி",
   "Start the next typing test, after a report": "அறிக்கைக்குப் பிறகு அடுத்த தட்டச்சுச் சோதனையைத் தொடங்கு",
   "Start this text over": "இந்த உரையை மீண்டும் தொடங்கு",
-  "Start typing to begin": "தொடங்க தட்டச்சு செய்யுங்கள்",
   "Statistics for today": "இன்றைய புள்ளிவிவரங்கள்",
   "Stop cursor on error": "பிழையில் சுட்டியை நிறுத்து",
   "Symmetric": "சமச்சீர்",

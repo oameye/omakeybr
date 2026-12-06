@@ -12,18 +12,6 @@
   "%1: best %2, now %3": "%1: найкраще %2, зараз %3",
   "%1: no practice": "%1: без тренувань",
   "%1: not yet measured": "%1: ще не виміряно",
-  "%Ln characters": {
-    "few": "%Ln символи",
-    "many": "%Ln символів",
-    "one": "%Ln символ",
-    "other": "%Ln символу"
-  },
-  "%Ln characters left": {
-    "few": "Залишилося %Ln символи",
-    "many": "Залишилося %Ln символів",
-    "one": "Залишився %Ln символ",
-    "other": "Залишилося %Ln символу"
-  },
   "%Ln lessons": {
     "few": "%Ln уроки",
     "many": "%Ln уроків",
@@ -243,7 +231,6 @@
   "Start date": "Дата початку",
   "Start the next typing test, after a report": "Почати наступний тест друку після звіту",
   "Start this text over": "Почати цей текст спочатку",
-  "Start typing to begin": "Почніть друкувати, щоб розпочати",
   "Statistics for today": "Статистика за сьогодні",
   "Stop cursor on error": "Зупиняти курсор при помилці",
   "Symmetric": "Симетрична",

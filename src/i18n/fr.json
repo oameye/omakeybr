@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1 : meilleur %2, actuel %3",
   "%1: no practice": "%1 : aucun entraînement",
   "%1: not yet measured": "%1 : pas encore mesuré",
-  "%Ln characters": {
-    "many": "%Ln de caractères",
-    "one": "%Ln caractère",
-    "other": "%Ln caractères"
-  },
-  "%Ln characters left": {
-    "many": "%Ln de caractères restants",
-    "one": "%Ln caractère restant",
-    "other": "%Ln caractères restants"
-  },
   "%Ln lessons": {
     "many": "%Ln de leçons",
     "one": "%Ln leçon",
@@ -234,7 +224,6 @@
   "Start date": "Date de début",
   "Start the next typing test, after a report": "Démarrer le test de frappe suivant, après un rapport",
   "Start this text over": "Recommencer ce texte",
-  "Start typing to begin": "Commencez à taper pour démarrer",
   "Statistics for today": "Statistiques du jour",
   "Stop cursor on error": "Arrêter le curseur lorsqu’une erreur se produit",
   "Symmetric": "Symétrique",

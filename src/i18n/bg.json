@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: най-добро %2, сега %3",
   "%1: no practice": "%1: без упражнения",
   "%1: not yet measured": "%1: още не е измерено",
-  "%Ln characters": {
-    "one": "%Ln знак",
-    "other": "%Ln знака"
-  },
-  "%Ln characters left": {
-    "one": "остава %Ln знак",
-    "other": "остават %Ln знака"
-  },
   "%Ln lessons": {
     "one": "%Ln урок",
     "other": "%Ln урока"
@@ -225,7 +217,6 @@
   "Start date": "Начална дата",
   "Start the next typing test, after a report": "Започни следващия тест за писане след отчета",
   "Start this text over": "Започни този текст отначало",
-  "Start typing to begin": "Започнете да пишете, за да почнете",
   "Statistics for today": "Статистика за днес",
   "Stop cursor on error": "Спрете курсора при грешка",
   "Symmetric": "Симетрична",

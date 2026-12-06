@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: بہترین %2، اب %3",
   "%1: no practice": "%1: کوئی مشق نہیں",
   "%1: not yet measured": "%1: ابھی تک ناپا نہیں گیا",
-  "%Ln characters": {
-    "one": "%Ln حرف",
-    "other": "%Ln حروف"
-  },
-  "%Ln characters left": {
-    "one": "%Ln حرف باقی",
-    "other": "%Ln حروف باقی"
-  },
   "%Ln lessons": {
     "one": "%Ln سبق",
     "other": "%Ln اسباق"
@@ -225,7 +217,6 @@
   "Start date": "آغاز کی تاریخ",
   "Start the next typing test, after a report": "رپورٹ کے بعد اگلا ٹائپنگ ٹیسٹ شروع کریں",
   "Start this text over": "یہ متن دوبارہ شروع کریں",
-  "Start typing to begin": "شروع کرنے کے لیے ٹائپ کرنا شروع کریں",
   "Statistics for today": "آج کے اعداد و شمار",
   "Stop cursor on error": "غلطی پر کرسر روک دیں",
   "Symmetric": "ہم آہنگ",

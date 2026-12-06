@@ -12,16 +12,6 @@
   "%1: best %2, now %3": "%1: најбоље %2, сада %3",
   "%1: no practice": "%1: без вежбања",
   "%1: not yet measured": "%1: још није измерено",
-  "%Ln characters": {
-    "few": "%Ln знака",
-    "one": "%Ln знак",
-    "other": "%Ln знакова"
-  },
-  "%Ln characters left": {
-    "few": "Остала су %Ln знака",
-    "one": "Остао је %Ln знак",
-    "other": "Остало је %Ln знакова"
-  },
   "%Ln lessons": {
     "few": "%Ln лекције",
     "one": "%Ln лекција",
@@ -234,7 +224,6 @@
   "Start date": "Датум почетка",
   "Start the next typing test, after a report": "Покрени следећи тест куцања, после извештаја",
   "Start this text over": "Почни овај текст испочетка",
-  "Start typing to begin": "Почните да куцате да бисте започели",
   "Statistics for today": "Статистика за данас",
   "Stop cursor on error": "Заустави курсор при грешци",
   "Symmetric": "Симетрично",

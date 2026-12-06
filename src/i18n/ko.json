@@ -12,12 +12,6 @@
   "%1: best %2, now %3": "%1: 최고 %2, 현재 %3",
   "%1: no practice": "%1: 연습 없음",
   "%1: not yet measured": "%1: 아직 측정되지 않음",
-  "%Ln characters": {
-    "other": "%Ln 문자"
-  },
-  "%Ln characters left": {
-    "other": "%Ln 문자 남음"
-  },
   "%Ln lessons": {
     "other": "%Ln 레슨"
   },
@@ -216,7 +210,6 @@
   "Start date": "시작 날짜",
   "Start the next typing test, after a report": "리포트 이후 다음 타자 테스트 시작",
   "Start this text over": "이 텍스트 처음부터 다시 시작",
-  "Start typing to begin": "입력을 시작하세요",
   "Statistics for today": "오늘의 통계",
   "Stop cursor on error": "오류 시 커서 정지",
   "Symmetric": "대칭",

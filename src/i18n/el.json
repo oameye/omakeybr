@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: καλύτερο %2, τώρα %3",
   "%1: no practice": "%1: χωρίς εξάσκηση",
   "%1: not yet measured": "%1: δεν έχει μετρηθεί ακόμη",
-  "%Ln characters": {
-    "one": "%Ln χαρακτήρας",
-    "other": "%Ln χαρακτήρες"
-  },
-  "%Ln characters left": {
-    "one": "απομένει %Ln χαρακτήρας",
-    "other": "απομένουν %Ln χαρακτήρες"
-  },
   "%Ln lessons": {
     "one": "%Ln μάθημα",
     "other": "%Ln μαθήματα"
@@ -225,7 +217,6 @@
   "Start date": "Ημερομηνία έναρξης",
   "Start the next typing test, after a report": "Έναρξη του επόμενου τεστ πληκτρολόγησης, μετά από αναφορά",
   "Start this text over": "Επανεκκίνηση αυτού του κειμένου",
-  "Start typing to begin": "Ξεκινήστε να πληκτρολογείτε",
   "Statistics for today": "Στατιστικά σημερινής ημέρας",
   "Stop cursor on error": "Διακοπή δρομέα σε σφάλμα",
   "Symmetric": "Συμμετρική",

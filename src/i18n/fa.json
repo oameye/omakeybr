@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: بهترین %2، اکنون %3",
   "%1: no practice": "%1: بدون تمرین",
   "%1: not yet measured": "%1: هنوز اندازه‌گیری نشده",
-  "%Ln characters": {
-    "one": "%Ln نویسه",
-    "other": "%Ln نویسه"
-  },
-  "%Ln characters left": {
-    "one": "%Ln نویسه مانده",
-    "other": "%Ln نویسه مانده"
-  },
   "%Ln lessons": {
     "one": "%Ln درس",
     "other": "%Ln درس"
@@ -225,7 +217,6 @@
   "Start date": "تاریخ شروع",
   "Start the next typing test, after a report": "شروع آزمون تایپ بعدی، پس از گزارش",
   "Start this text over": "شروع دوباره این متن",
-  "Start typing to begin": "برای شروع تایپ کنید",
   "Statistics for today": "آمار امروز",
   "Stop cursor on error": "ایستادن نشانگر روی خطا",
   "Symmetric": "متقارن",

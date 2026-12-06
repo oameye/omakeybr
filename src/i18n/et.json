@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: parim %2, praegu %3",
   "%1: no practice": "%1: harjutamata",
   "%1: not yet measured": "%1: pole veel mõõdetud",
-  "%Ln characters": {
-    "one": "%Ln märk",
-    "other": "%Ln märki"
-  },
-  "%Ln characters left": {
-    "one": "%Ln märk jäänud",
-    "other": "%Ln märki jäänud"
-  },
   "%Ln lessons": {
     "one": "%Ln harjutus",
     "other": "%Ln harjutust"
@@ -225,7 +217,6 @@
   "Start date": "Algus kuupäev",
   "Start the next typing test, after a report": "Alusta järgmist tippimistesti pärast aruannet",
   "Start this text over": "Alusta seda teksti otsast peale",
-  "Start typing to begin": "Alustamiseks hakka tippima",
   "Statistics for today": "Tänane statistika",
   "Stop cursor on error": "Sisestamise peatamine vea puhul",
   "Symmetric": "Sümmeetriline",

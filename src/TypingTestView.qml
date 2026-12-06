@@ -86,241 +86,279 @@ FocusScope {
         }
     }
 
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: 32
-        anchors.topMargin: 16
-        spacing: 16
+    function clock(ms) {
+        const cs = Math.floor(Math.max(0, ms) / 10)
+        const two = n => (n < 10 ? "0" : "") + n
+        return two(Math.floor(cs / 360000)) + ":" + two(Math.floor(cs / 6000) % 60) + ":"
+            + two(Math.floor(cs / 100) % 60) + "." + two(cs % 100)
+    }
 
-        // The test's duration and text, as upstream's toolbar and settings.
-        ColumnLayout {
+    // keybr's page column: 58rem wide, the mode links at the top, the lines
+    // a few rem below them, the status bar under the lines.
+    ColumnLayout {
+        id: page
+        width: Math.min(parent.width - 2 * win.rem, 58 * win.rem)
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 4 * win.rem
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: win.rem
+        spacing: 0
+
+        // The test's duration and the settings, as upstream's toolbar.
+        RowLayout {
             objectName: "toolbar"
             Layout.alignment: Qt.AlignHCenter
-            spacing: 8
+            spacing: 0
             // A running test keeps its settings.
             enabled: typingTest.state !== "running"
             opacity: enabled ? 1 : 0.35
 
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: 0
-                Repeater {
-                    model: root.durations
-                    delegate: Button {
-                        id: durationButton
-                        required property var modelData
-                        readonly property bool active: root.isDuration(modelData)
-                        flat: true
-                        focusPolicy: Qt.NoFocus
-                        Material.roundedScale: theme.radius
-                        onClicked: {
-                            settings.set("typingTest.duration.type", modelData.type)
-                            settings.set("typingTest.duration.value", modelData.value)
-                        }
-                        contentItem: Label {
-                            text: durationButton.modelData.label
-                            font.bold: durationButton.active
-                            horizontalAlignment: Text.AlignHCenter
-                            color: durationButton.active ? theme.accent : Qt.alpha(theme.foreground, 0.55)
+            Repeater {
+                model: root.durations
+                delegate: RowLayout {
+                    id: mode
+                    required property var modelData
+                    required property int index
+                    readonly property bool active: root.isDuration(modelData)
+                    spacing: 0
+                    Text {
+                        visible: mode.index > 0
+                        text: " | "
+                        color: win.nameColor
+                        font.pixelSize: Math.round(1.2 * win.rem)
+                    }
+                    Text {
+                        text: mode.modelData.label
+                        color: win.valueColor
+                        font.pixelSize: Math.round(1.2 * win.rem)
+                        font.underline: mode.active || link.containsMouse
+                        MouseArea {
+                            id: link
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                settings.set("typingTest.duration.type", mode.modelData.type)
+                                settings.set("typingTest.duration.value", mode.modelData.value)
+                            }
                         }
                     }
                 }
             }
-
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: 12
-
-                ComboBox {
-                    objectName: "sourceBox"
-                    focusPolicy: Qt.NoFocus
-                    Material.roundedScale: theme.radius
-                    Layout.preferredWidth: 190
-                    model: root.sources
-                    textRole: "text"
-                    currentIndex: root.indexOf(root.sources, "value", root.source)
-                    onActivated: index => settings.set("typingTest.textSource.type", root.sources[index].value)
-                }
-                ComboBox {
-                    objectName: "languageBox"
-                    visible: root.source === "commonwords" || root.source === "pseudowords"
-                    focusPolicy: Qt.NoFocus
-                    Material.roundedScale: theme.radius
-                    Layout.preferredWidth: 190
-                    model: root.languages
-                    textRole: "text"
-                    currentIndex: root.indexOf(root.languages, "value", root.prefs["typingTest.textSource.language"])
-                    onActivated: index => settings.set("typingTest.textSource.language", root.languages[index].value)
-                }
-                ComboBox {
-                    objectName: "bookBox"
-                    visible: root.source === "book"
-                    focusPolicy: Qt.NoFocus
-                    Material.roundedScale: theme.radius
-                    Layout.preferredWidth: 340
-                    model: root.books
-                    textRole: "text"
-                    currentIndex: root.indexOf(root.books, "value", root.prefs["typingTest.book"])
-                    onActivated: index => settings.set("typingTest.book", root.books[index].value)
+            Text {
+                Layout.leftMargin: 1.5 * win.rem
+                text: "\u2699"
+                color: win.nameColor
+                font.pixelSize: Math.round(1.6 * win.rem)
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -win.rem / 2
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: win.showView(3)
                 }
             }
         }
 
-        // The lines being typed.
-        Item {
+        // The text source, small under the links.
+        RowLayout {
+            objectName: "sourceRow"
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: win.rem
+            spacing: win.rem
+            enabled: typingTest.state !== "running"
+            opacity: enabled ? 1 : 0.35
+
+            ComboBox {
+                objectName: "sourceBox"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 16 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.6 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.sources
+                textRole: "text"
+                currentIndex: root.indexOf(root.sources, "value", root.source)
+                onActivated: index => settings.set("typingTest.textSource.type", root.sources[index].value)
+            }
+            ComboBox {
+                objectName: "languageBox"
+                visible: root.source === "commonwords" || root.source === "pseudowords"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 16 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.6 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.languages
+                textRole: "text"
+                currentIndex: root.indexOf(root.languages, "value", root.prefs["typingTest.textSource.language"])
+                onActivated: index => settings.set("typingTest.textSource.language", root.languages[index].value)
+            }
+            ComboBox {
+                objectName: "bookBox"
+                visible: root.source === "book"
+                focusPolicy: Qt.NoFocus
+                Material.roundedScale: theme.radius
+                Layout.preferredWidth: 28 * win.rem
+                font.pixelSize: Math.round(1.1 * win.rem)
+                implicitHeight: 2.6 * win.rem
+                topPadding: 0
+                bottomPadding: 0
+                model: root.books
+                textRole: "text"
+                currentIndex: root.indexOf(root.books, "value", root.prefs["typingTest.book"])
+                onActivated: index => settings.set("typingTest.book", root.books[index].value)
+            }
+        }
+
+        Item { Layout.preferredHeight: 6 * win.rem; Layout.maximumHeight: 6 * win.rem }
+
+        // The lines being typed, then the status bar.
+        ColumnLayout {
             id: testScreen
             objectName: "testScreen"
             visible: !root.finished
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            spacing: 0
 
-            ColumnLayout {
-                anchors.centerIn: parent
-                width: Math.min(parent.width, 960)
-                spacing: 20
+            Column {
+                id: lines
+                Layout.fillWidth: true
 
-                Column {
-                    id: lines
-                    Layout.fillWidth: true
-                    spacing: 6
-
-                    Repeater {
-                        model: typingTest.lineCount
-                        delegate: TextBoard {
-                            required property int index
-                            width: lines.width
+                Repeater {
+                    model: typingTest.lineCount
+                    delegate: Item {
+                        id: line
+                        required property int index
+                        width: lines.width
+                        height: Math.round(1.5 * board.font.pixelSize) + 1
+                        TextBoard {
+                            id: board
+                            y: Math.round((parent.height - 1 - implicitHeight) / 2)
+                            width: parent.width
                             height: implicitHeight
-                            chars: typingTest.lines[index] ?? []
-                            font.family: "monospace"
+                            chars: typingTest.lines[line.index] ?? []
+                            font.family: win.monoFamily
                             // Fits the 55 columns of a line, so a line is one row.
-                            font.pixelSize: Math.max(14, Math.min(26, Math.floor(lines.width / 35)))
-                            textColor: theme.foreground
-                            hitColor: Qt.alpha(theme.foreground, 0.35)
-                            missColor: theme.colors.red
+                            font.pixelSize: Math.floor(Math.min(2 * win.rem, lines.width / (55 * 0.62)))
+                            textColor: win.valueColor
+                            hitColor: win.hitColor
+                            missColor: win.errorColor
                             // A board without a cursor character parks its caret at the end, so only the line being typed shows one.
-                            caretColor: index === typingTest.activeLine ? theme.accent : "transparent"
-                            caretTextColor: theme.accentForeground
-                            whitespaceColor: Qt.alpha(theme.foreground, 0.25)
+                            caretColor: line.index === typingTest.activeLine ? win.valueColor : "transparent"
+                            caretTextColor: win.valueColor
+                            whitespaceColor: win.specialColor
                             caretShape: ["block", "box", "line", "underline"].indexOf(root.prefs["textDisplay.caretShapeStyle"]) + 1
                             whitespaceStyle: ["space", "bar", "bullet"].indexOf(root.prefs["textDisplay.whitespaceStyle"]) + 1
                             smoothCaret: root.prefs["textDisplay.caretMovementStyle"] === "smooth"
                         }
-                    }
-                }
-
-                // How much of the test is done.
-                ColumnLayout {
-                    objectName: "progress"
-                    Layout.fillWidth: true
-                    spacing: 8
-
-                    Rectangle {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 3
-                        color: theme.colors.selection
                         Rectangle {
-                            width: parent.width * Math.min(1, typingTest.progress)
-                            height: parent.height
-                            color: theme.accent
-                        }
-                    }
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 24
-                        Label {
-                            objectName: "remaining"
-                            color: theme.accent
-                            font.pixelSize: 20
-                            text: typingTest.durationType === "time"
-                                ? root.duration(typingTest.remaining)
-                                : qsTr("%Ln characters left", "", Math.round(typingTest.remaining))
-                        }
-                        Item { Layout.fillWidth: true }
-                        Label {
-                            color: Qt.alpha(theme.foreground, 0.55)
-                            text: typingTest.state === "ready"
-                                ? qsTr("Start typing to begin")
-                                : qsTr("%Ln characters", "", typingTest.length)
-                        }
-                        Label {
-                            color: Qt.alpha(theme.foreground, 0.55)
-                            visible: typingTest.state !== "ready"
-                            text: root.speedWithUnit(typingTest.speed)
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: 1
+                            color: win.separatorColor
                         }
                     }
                 }
+            }
 
-                Label {
-                    Layout.fillWidth: true
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.WordWrap
-                    visible: typingTest.error !== ""
-                    text: typingTest.error
-                    color: theme.colors.red
+            // Time, characters, accuracy and speed.
+            Rectangle {
+                objectName: "progress"
+                Layout.fillWidth: true
+                Layout.topMargin: 0.8 * win.rem
+                Layout.preferredHeight: 1.6 * win.rem
+                color: win.surfaceColor
+                Text {
+                    objectName: "remaining"
+                    anchors.centerIn: parent
+                    font.family: win.monoFamily
+                    font.pixelSize: Math.round(win.rem)
+                    color: win.valueColor
+                    text: qsTr("%1 / %2 / %3 / %4")
+                        .arg(root.clock(typingTest.elapsed))
+                        .arg(typingTest.length)
+                        .arg(typingTest.state === "running" ? "-.--%" : root.percent(0, 2))
+                        .arg(root.speedWithUnit(typingTest.speed).replace(" ", ""))
                 }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                Layout.topMargin: win.rem
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                visible: typingTest.error !== ""
+                text: typingTest.error
+                font.pixelSize: Math.round(1.2 * win.rem)
+                color: win.errorColor
             }
         }
 
-        // The report, after the test.
+        // The report, after the test: small name and value rows, the speed large.
         ColumnLayout {
             id: reportScreen
             objectName: "report"
             visible: root.finished
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 20
+            spacing: win.rem
 
-            RowLayout {
+            Row {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 72
-
-                Repeater {
-                    model: [
-                        { title: qsTr("Speed"), value: root.speedText(root.report.speed ?? 0), unit: root.speedUnit },
-                        { title: qsTr("Accuracy"), value: root.percent(root.report.accuracy ?? 0, 2), unit: "" }
-                    ]
-                    delegate: ColumnLayout {
-                        required property var modelData
-                        spacing: 0
-                        Label {
-                            text: modelData.title
-                            color: Qt.alpha(theme.foreground, 0.55)
-                            font.pixelSize: 12
-                        }
-                        RowLayout {
-                            spacing: 8
-                            Label {
-                                text: modelData.value
-                                color: theme.accent
-                                font.pixelSize: 48
-                            }
-                            Label {
-                                text: modelData.unit
-                                visible: modelData.unit !== ""
-                                color: Qt.alpha(theme.foreground, 0.55)
-                                font.pixelSize: 18
-                                Layout.alignment: Qt.AlignBottom
-                                Layout.bottomMargin: 10
-                            }
-                        }
-                    }
+                spacing: win.rem
+                Text {
+                    text: root.speedText(root.report.speed ?? 0)
+                    color: win.valueColor
+                    font.pixelSize: Math.round(6 * win.rem)
+                }
+                Text {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: win.rem
+                    text: root.speedUnit
+                    color: win.nameColor
+                    font.pixelSize: Math.round(1.6 * win.rem)
                 }
             }
 
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: 48
-                Metric {
-                    title: qsTr("Characters")
-                    value: (root.report.length ?? 0).toLocaleString(Qt.locale(), 'f', 0)
-                }
-                Metric {
-                    title: qsTr("Errors")
-                    value: (root.report.errors ?? 0).toLocaleString(Qt.locale(), 'f', 0)
-                }
-                Metric {
-                    title: qsTr("Time")
-                    value: root.duration(root.report.time ?? 0)
+            Repeater {
+                model: [
+                    { title: qsTr("Accuracy"), value: root.percent(root.report.accuracy ?? 0, 2) },
+                    { title: qsTr("Characters"), value: (root.report.length ?? 0).toLocaleString(Qt.locale(), 'f', 0) },
+                    { title: qsTr("Errors"), value: (root.report.errors ?? 0).toLocaleString(Qt.locale(), 'f', 0) },
+                    { title: qsTr("Time"), value: root.duration(root.report.time ?? 0) }
+                ]
+                delegate: Item {
+                    id: stat
+                    required property var modelData
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: 24 * win.rem
+                    Layout.preferredHeight: 1.8 * win.rem
+                    Text {
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: stat.modelData.title
+                        color: win.nameColor
+                        font.pixelSize: Math.round(1.2 * win.rem)
+                    }
+                    Text {
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: stat.modelData.value
+                        color: win.valueColor
+                        font.family: win.monoFamily
+                        font.pixelSize: Math.round(1.4 * win.rem)
+                    }
+                    Rectangle {
+                        anchors.bottom: parent.bottom
+                        width: parent.width
+                        height: 1
+                        color: win.separatorColor
+                    }
                 }
             }
 
@@ -330,11 +368,10 @@ FocusScope {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.minimumHeight: 120
-                Layout.maximumWidth: 960
                 Layout.alignment: Qt.AlignHCenter
-                font.pixelSize: 11
-                textColor: Qt.alpha(theme.foreground, 0.6)
-                gridColor: Qt.alpha(theme.foreground, 0.12)
+                font.pixelSize: Math.round(win.rem)
+                textColor: win.nameColor
+                gridColor: win.separatorColor
                 emptyText: qsTr("Too few characters for a chart")
                 yMin: 0
                 series: {
@@ -349,23 +386,23 @@ FocusScope {
                         return []
                     const average = (root.report.speed ?? 0) * root.speedFactor
                     return [
-                        { points: [scaled[0], average, scaled[scaled.length - 2], average], color: Qt.alpha(theme.foreground, 0.4), width: 1 },
+                        { points: [scaled[0], average, scaled[scaled.length - 2], average], color: win.nameColor, width: 1 },
                         { points: scaled, color: theme.accent },
-                        { points: mistakes, color: theme.colors.red, dots: true }
+                        { points: mistakes, color: win.errorColor, dots: true }
                     ]
                 }
             }
 
-            Label {
+            Text {
                 Layout.alignment: Qt.AlignHCenter
-                color: Qt.alpha(theme.foreground, 0.55)
+                color: win.nameColor
                 text: qsTr("Typing speed over time, mistakes in red")
-                font.pixelSize: 12
+                font.pixelSize: Math.round(win.rem)
             }
 
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 12
+                spacing: win.rem
                 Button {
                     objectName: "nextButton"
                     text: qsTr("Next test")
@@ -392,9 +429,12 @@ FocusScope {
             }
         }
 
-        Label {
+        Item { Layout.fillHeight: true; visible: !root.finished }
+
+        Text {
             Layout.alignment: Qt.AlignHCenter
-            color: Qt.alpha(theme.foreground, 0.55)
+            color: win.nameColor
+            font.pixelSize: Math.round(win.rem)
             text: root.finished
                 ? qsTr("Enter next test · Ctrl+R repeat this text · F1 shortcuts")
                 : qsTr("Ctrl+R start over · Ctrl+N new text · F1 shortcuts")

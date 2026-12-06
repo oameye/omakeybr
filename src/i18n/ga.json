@@ -12,20 +12,6 @@
   "%1: best %2, now %3": "%1: is fearr %2, anois %3",
   "%1: no practice": "%1: gan chleachtadh",
   "%1: not yet measured": "%1: gan tomhas go fóill",
-  "%Ln characters": {
-    "few": "%Ln charachtar",
-    "many": "%Ln gcarachtar",
-    "one": "%Ln charachtar",
-    "other": "%Ln carachtar",
-    "two": "%Ln charachtar"
-  },
-  "%Ln characters left": {
-    "few": "%Ln charachtar fágtha",
-    "many": "%Ln gcarachtar fágtha",
-    "one": "%Ln charachtar fágtha",
-    "other": "%Ln carachtar fágtha",
-    "two": "%Ln charachtar fágtha"
-  },
   "%Ln lessons": {
     "few": "%Ln cheacht",
     "many": "%Ln gceacht",
@@ -252,7 +238,6 @@
   "Start date": "Dáta Tosaigh",
   "Start the next typing test, after a report": "Tosaigh an chéad tástáil clóscríbhneoireachta eile, tar éis tuarascála",
   "Start this text over": "Tosaigh an téacs seo as an nua",
-  "Start typing to begin": "Tosaigh ag clóscríobh chun tosú",
   "Statistics for today": "Staitisticí an lae inniu",
   "Stop cursor on error": "Stop an cúrsóir ar earráid",
   "Symmetric": "Siméadrach",

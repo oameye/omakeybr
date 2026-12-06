@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: eng yaxshisi %2, hozir %3",
   "%1: no practice": "%1: mashq yo‘q",
   "%1: not yet measured": "%1: hali o‘lchanmagan",
-  "%Ln characters": {
-    "one": "%Ln ta belgi",
-    "other": "%Ln ta belgi"
-  },
-  "%Ln characters left": {
-    "one": "%Ln ta belgi qoldi",
-    "other": "%Ln ta belgi qoldi"
-  },
   "%Ln lessons": {
     "one": "%Ln ta dars",
     "other": "%Ln ta dars"
@@ -225,7 +217,6 @@
   "Start date": "Boshlanish sanasi",
   "Start the next typing test, after a report": "Hisobotdan keyin keyingi terish testini boshlash",
   "Start this text over": "Shu matnni qaytadan boshlash",
-  "Start typing to begin": "Boshlash uchun terishni boshlang",
   "Statistics for today": "Bugungi statistika",
   "Stop cursor on error": "Xatoda kursorni to‘xtatish",
   "Symmetric": "Simmetrik",

@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: හොඳම %2, දැන් %3",
   "%1: no practice": "%1: පුහුණුවක් නැත",
   "%1: not yet measured": "%1: තවම මැනලා නැත",
-  "%Ln characters": {
-    "one": "අක්ෂර %Ln",
-    "other": "අක්ෂර %Ln"
-  },
-  "%Ln characters left": {
-    "one": "අක්ෂර %Ln ක් ඉතිරිය",
-    "other": "අක්ෂර %Ln ක් ඉතිරිය"
-  },
   "%Ln lessons": {
     "one": "පාඩම් %Ln",
     "other": "පාඩම් %Ln"
@@ -225,7 +217,6 @@
   "Start date": "ආරම්භක දිනය",
   "Start the next typing test, after a report": "වාර්තාවකින් පසු ඊළඟ ටයිපින් පරීක්ෂණය අරඹන්න",
   "Start this text over": "මෙම පෙළ නැවත ආරම්භ කරන්න",
-  "Start typing to begin": "ආරම්භ කිරීමට ටයිප් කිරීම අරඹන්න",
   "Statistics for today": "අද සඳහා සංඛ්‍යාලේඛන",
   "Stop cursor on error": "දෝෂයකදී කර්සරය නවත්වන්න",
   "Symmetric": "සමමිතික",

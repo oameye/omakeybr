@@ -12,14 +12,6 @@
   "%1: best %2, now %3": "%1: legjobb %2, most %3",
   "%1: no practice": "%1: nincs gyakorlás",
   "%1: not yet measured": "%1: még nincs mérve",
-  "%Ln characters": {
-    "one": "%Ln karakter",
-    "other": "%Ln karakter"
-  },
-  "%Ln characters left": {
-    "one": "%Ln karakter van hátra",
-    "other": "%Ln karakter van hátra"
-  },
   "%Ln lessons": {
     "one": "%Ln lecke",
     "other": "%Ln lecke"
@@ -225,7 +217,6 @@
   "Start date": "Kezdő dátum",
   "Start the next typing test, after a report": "A következő gépelési teszt indítása jelentés után",
   "Start this text over": "A szöveg újrakezdése",
-  "Start typing to begin": "Kezdjen el gépelni az induláshoz",
   "Statistics for today": "A mai statisztika",
   "Stop cursor on error": "A kurzor megállítása hiba esetén",
   "Symmetric": "Szimmetrikus",
