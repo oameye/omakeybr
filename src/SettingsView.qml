@@ -1030,32 +1030,56 @@ FocusScope {
             // Books.
             ColumnLayout {
                 Layout.fillWidth: true
+                // It ends in a row of fields, followed by 1rem as in keybr.
+                Layout.bottomMargin: -root.rem
                 visible: root.lessonType === "books"
                 spacing: root.rem
                 FieldRow {
                     label: qsTr("Book:")
                     Combo {
                         objectName: "lesson.books.book"
+                        implicitWidth: 24 * root.rem // keybr's OptionList size={24}.
                         entries: catalog.books
                         current: root.v["lesson.books.book"]
                         onPicked: id => catalog.setBook(id)
                     }
                 }
-                // keybr's BookPreview, without the cover image: the title and
-                // author, then the book's counts, in a bordered box.
+                // keybr's BookPreview: a cover, then the title and author and
+                // the book's counts, in a bordered box. keybr's cover images
+                // are its own, so the cover is a plain block with the title.
                 Rectangle {
                     objectName: "bookPreview"
                     Layout.fillWidth: true
+                    Layout.bottomMargin: Math.round(0.2 * root.rem)
                     visible: catalog.bookInfo.title !== undefined
                     // As tall as keybr's 8rem cover image would make it.
                     implicitHeight: Math.max(bookDetails.implicitHeight, 8 * root.rem) + 2 * root.rem
                     color: "transparent"
                     border.color: root.line
-                    ColumnLayout {
-                        id: bookDetails
+                    Rectangle {
+                        id: bookCover
                         x: root.rem
                         y: root.rem
-                        width: parent.width - 2 * root.rem
+                        width: Math.round(5.8 * root.rem)
+                        height: 8 * root.rem
+                        color: theme.accent
+                        Text {
+                            anchors.fill: parent
+                            anchors.margins: 0.5 * root.rem
+                            text: catalog.bookInfo.title || ""
+                            wrapMode: Text.WordWrap
+                            elide: Text.ElideRight
+                            horizontalAlignment: Text.AlignHCenter
+                            color: theme.accentForeground
+                            font.pixelSize: Math.round(0.8 * root.rem)
+                            font.bold: true
+                        }
+                    }
+                    ColumnLayout {
+                        id: bookDetails
+                        x: bookCover.x + bookCover.width + root.rem
+                        y: root.rem
+                        width: parent.width - x - root.rem
                         spacing: root.rem
                         Txt {
                             Layout.fillWidth: true
@@ -1261,6 +1285,8 @@ FocusScope {
             // Source code.
             ColumnLayout {
                 Layout.fillWidth: true
+                // As the numbers options: a 2rem row, not a range row.
+                Layout.bottomMargin: -0.2 * root.rem
                 visible: root.lessonType === "code"
                 spacing: root.rem
                 FieldRow {
