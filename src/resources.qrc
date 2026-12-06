@@ -5,6 +5,8 @@
         <file alias="Metric.qml">Metric.qml</file>
         <file alias="SoundPlayer.qml">SoundPlayer.qml</file>
         <file alias="TypingTestView.qml">TypingTestView.qml</file>
+        <file alias="TypingTestReport.qml">TypingTestReport.qml</file>
+        <file alias="TypingTestSettings.qml">TypingTestSettings.qml</file>
         <file alias="ProfileView.qml">ProfileView.qml</file>
         <file alias="ProfileSection.qml">ProfileSection.qml</file>
         <file alias="ProfileStat.qml">ProfileStat.qml</file>

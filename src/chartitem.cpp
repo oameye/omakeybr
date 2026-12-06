@@ -50,6 +50,10 @@ void ChartItem::paint(QPainter *painter) {
     const QRectF plot = plotRect();
     if (plot.width() <= 0 || plot.height() <= 0)
         return;
+    if (m_kind == "histogram" || m_kind == "rolling") {
+        paintReport(painter);
+        return;
+    }
     const bool empty = m_kind == "bar" ? m_bars.isEmpty() : std::none_of(m_series.begin(), m_series.end(), [](const QVariant &s) {
         return s.toMap().value("points").toList().size() >= 2;
     });
@@ -228,4 +232,120 @@ void ChartItem::paintBars(QPainter *painter, const QRectF &plot) {
         painter->drawText(QRectF(right ? x + 5 : x - 5 - w, plot.top() + 2, w + 2, metrics.height()),
                           Qt::AlignLeft | Qt::AlignTop | Qt::TextDontClip, label);
     }
+}
+
+// `chartArea` in keybr-chart/lib/Chart.tsx: margins of 5 and 2 line heights.
+QRectF ChartItem::reportArea() const {
+    const double h = m_lineHeight * 5, v = m_lineHeight * 2;
+    return QRectF(std::round(h), std::round(v), std::round(width() - h * 2), std::round(height() - v * 2));
+}
+
+void ChartItem::paintReport(QPainter *painter) {
+    const QRectF area = reportArea();
+    if (area.width() <= 0 || area.height() <= 0)
+        return;
+    const bool empty = m_kind == "histogram" ? m_bars.isEmpty() : m_rolling.value("points").toList().size() < 4;
+    if (empty) {
+        painter->setPen(m_textColor);
+        painter->drawText(boundingRect(), Qt::AlignCenter, m_emptyText);
+        return;
+    }
+    paintReportFrame(painter, area);
+    if (m_kind == "histogram")
+        paintHistogram(painter, area);
+    else
+        paintRolling(painter, area);
+    paintReportTicks(painter, area);
+}
+
+// `paintGrid` and `paintAxis`: five lines each way, thick axes left and below.
+void ChartItem::paintReportFrame(QPainter *painter, const QRectF &area) {
+    for (int i = 0; i < 5; ++i) {
+        painter->fillRect(QRectF(area.x(), std::round(area.y() + area.height() - area.height() / 4 * i), area.width(), 1), m_gridColor);
+        painter->fillRect(QRectF(std::round(area.x() + area.width() / 4 * i), area.y(), 1, area.height()), m_gridColor);
+    }
+    painter->fillRect(QRectF(area.x() - 1, area.y() - 20, 3, area.height() + 20), m_gridColor);
+    painter->fillRect(QRectF(area.x(), area.y() + area.height() - 1, area.width() + 20, 3), m_gridColor);
+}
+
+// `paintTicks`: labels under, left of and right of the frame.
+void ChartItem::paintReportTicks(QPainter *painter, const QRectF &area) {
+    const QFontMetricsF metrics(m_font);
+    const double h = metrics.height();
+    auto vertical = [&](const QStringList &labels, double x, int flags, const QColor &color) {
+        painter->setPen(color);
+        for (int i = 0; i < labels.size() && i < 5; ++i) {
+            const double y = std::round(area.y() + area.height() - area.height() / 4 * i);
+            painter->drawText(QRectF(flags & Qt::AlignRight ? x - 200 : x, y - h / 2, 200, h), flags | Qt::AlignVCenter | Qt::TextDontClip, labels[i]);
+        }
+    };
+    painter->setPen(m_valueColor);
+    for (int i = 0; i < m_ticks.size() && i < 5; ++i) {
+        const double x = std::round(area.x() + area.width() / 4 * i);
+        painter->drawText(QRectF(x - 100, area.bottom() + 5, 200, h), Qt::AlignHCenter | Qt::AlignTop | Qt::TextDontClip, m_ticks[i]);
+    }
+    vertical(m_leftTicks, area.x() - 5, Qt::AlignRight, m_valueColor);
+    vertical(m_rightTicks, area.right() + 5, Qt::AlignLeft, m_thresholdColor);
+}
+
+// `paintPmfHistogram`, `paintCdfHistogram` and the threshold lines of SpeedHistogram.tsx.
+void ChartItem::paintHistogram(QPainter *painter, const QRectF &area) {
+    const qsizetype n = m_bars.size();
+    const double w = std::ceil(area.width() / std::max<qsizetype>(1, n - 1));
+    for (qsizetype i = 0; i < n; ++i) {
+        const QVariantMap bar = m_bars[i].toMap();
+        const double x = area.x() + std::round(static_cast<double>(i) / static_cast<double>(n) * area.width());
+        const double y = std::round(bar.value("value").toDouble() * area.height());
+        painter->fillRect(QRectF(x, area.y() + area.height() - y, w, y), m_speedColor);
+        if (bar.contains("overlay")) {
+            const double c = std::round(bar.value("overlay").toDouble() * area.height());
+            painter->fillRect(QRectF(x, area.y() + area.height() - c - 1, w, 1), m_thresholdColor);
+        }
+    }
+    const QFontMetricsF metrics(m_font);
+    for (const QVariant &tv : m_thresholds) {
+        const QVariantMap t = tv.toMap();
+        if (t.value("x").toDouble() < 0)
+            continue;
+        const double x = area.x() + std::round(t.value("x").toDouble() * area.width());
+        painter->fillRect(QRectF(x, area.y() - 10, 1, area.height() + 20), m_valueColor);
+        painter->setPen(m_valueColor);
+        painter->drawText(QRectF(x + 5, area.bottom() - 5 - metrics.height(), 300, metrics.height()),
+                          Qt::AlignLeft | Qt::AlignBottom | Qt::TextDontClip, t.value("label").toString());
+        const double y = std::round(t.value("y").toDouble() * area.height());
+        painter->fillRect(QRectF(area.x() - 10, area.y() + area.height() - y, area.width() + 20, 1), m_thresholdColor);
+        painter->setPen(m_thresholdColor);
+        painter->drawText(QRectF(area.right() - 5 - 300, area.y() + area.height() - y - 5 - metrics.height(), 300, metrics.height()),
+                          Qt::AlignRight | Qt::AlignBottom | Qt::TextDontClip, t.value("yLabel").toString());
+    }
+}
+
+// RollingSpeedChart.tsx: a dot for each speed, the average as a line, and a
+// line with a dot below it at each typo.
+void ChartItem::paintRolling(QPainter *painter, const QRectF &area) {
+    const QVariantList points = m_rolling.value("points").toList();
+    const double xMin = m_rolling.value("xMin").toDouble(), xMax = m_rolling.value("xMax").toDouble();
+    const double yMin = m_rolling.value("yMin").toDouble(), yMax = m_rolling.value("yMax").toDouble();
+    auto px = [&](double v) { return area.x() + (xMax > xMin ? (v - xMin) / (xMax - xMin) : 0) * area.width(); };
+    auto py = [&](double v) { return area.y() + (area.height() - (yMax > yMin ? (v - yMin) / (yMax - yMin) : 0) * area.height()); };
+    const qsizetype count = points.size() / 2;
+    const double r = std::round(std::min(std::max(area.width() / static_cast<double>(count), 2.0), 6.0));
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(m_speedColor);
+    for (qsizetype i = 0; i + 1 < points.size(); i += 2)
+        painter->drawEllipse(QPointF(px(points[i].toDouble()), py(points[i + 1].toDouble())), r, r);
+    const QFontMetricsF metrics(m_font);
+    const double y = std::round(py(m_rolling.value("average").toDouble()));
+    painter->fillRect(QRectF(area.x() - 10, y, area.width() + 20, 1), m_thresholdColor);
+    painter->setPen(m_thresholdColor);
+    painter->drawText(QRectF(area.right() + 15, y - metrics.height() / 2, 300, metrics.height()),
+                      Qt::AlignLeft | Qt::AlignVCenter | Qt::TextDontClip, m_rolling.value("averageLabel").toString());
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(m_accuracyColor);
+    for (const QVariant &bump : m_rolling.value("bumps").toList()) {
+        const double x = std::round(px(bump.toDouble()));
+        painter->fillRect(QRectF(x, area.y(), 1, area.height()), m_accuracyColor);
+        painter->drawEllipse(QPointF(x, area.y() + area.height()), r, r);
+    }
+    painter->setBrush(Qt::NoBrush);
 }

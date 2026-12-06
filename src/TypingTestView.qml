@@ -45,21 +45,34 @@ FocusScope {
                 return i
         return -1
     }
+    // Numbers as keybr's intl formats them: at most `digits` decimals, none
+    // that are zero at the end.
+    function number(value, digits) {
+        const fixed = Number(value).toFixed(digits)
+        const decimals = fixed.indexOf(".") < 0 ? 0 : fixed.replace(/0+$/, "").length - fixed.indexOf(".") - 1
+        return Number(fixed).toLocaleString(Qt.locale(), 'f', Math.max(0, decimals))
+    }
+    // `formatSpeed` of lesson-ui: one decimal in words and characters per
+    // minute, two per second. The unit follows without a space.
     function speedText(cpm) {
-        const v = cpm * speedFactor
-        return v.toLocaleString(Qt.locale(), 'f', v < 10 ? 1 : 0)
+        const perSecond = prefs["ui.speedUnit"] === "wps" || prefs["ui.speedUnit"] === "cps"
+        return (cpm * speedFactor).toLocaleString(Qt.locale(), 'f', perSecond ? 2 : 1)
     }
-    function speedWithUnit(cpm) { return qsTr("%1 %2").arg(speedText(cpm)).arg(speedUnit) }
-    function percent(fraction, digits) { return (fraction * 100).toLocaleString(Qt.locale(), 'f', digits) + "%" }
-    // Minutes and seconds, with tenths of a second.
-    function duration(ms) {
-        const total = Math.max(0, ms) / 1000
-        const minutes = Math.floor(total / 60)
-        const seconds = total - minutes * 60
-        const zero = (0).toLocaleString(Qt.locale(), 'f', 0)
-        return minutes.toLocaleString(Qt.locale(), 'f', 0) + ":" + (seconds < 10 ? zero : "")
-            + seconds.toLocaleString(Qt.locale(), 'f', 1)
+    function speedWithUnit(cpm) { return speedText(cpm) + speedUnit }
+    // `formatPercents`: of a fraction, with at most two decimals unless asked for exactly `exact`.
+    function percent(fraction, exact) {
+        if (exact !== undefined)
+            return (fraction * 100).toLocaleString(Qt.locale(), 'f', exact) + "%"
+        return number(fraction * 100, 2) + "%"
     }
+    // `formatDuration` of widget, with hundredths of a second.
+    function clock(ms) {
+        const cs = Math.floor(Math.max(0, ms) / 10)
+        const two = n => (n < 10 ? "0" : "") + n
+        return two(Math.floor(cs / 360000)) + ":" + two(Math.floor(cs / 6000) % 60) + ":"
+            + two(Math.floor(cs / 100) % 60) + "." + two(cs % 100)
+    }
+    function duration(ms) { return clock(ms) }
     function isDuration(d) {
         return typingTest.durationType === d.type && typingTest.durationValue === d.value
     }
@@ -86,17 +99,11 @@ FocusScope {
         }
     }
 
-    function clock(ms) {
-        const cs = Math.floor(Math.max(0, ms) / 10)
-        const two = n => (n < 10 ? "0" : "") + n
-        return two(Math.floor(cs / 360000)) + ":" + two(Math.floor(cs / 6000) % 60) + ":"
-            + two(Math.floor(cs / 100) % 60) + "." + two(cs % 100)
-    }
-
     // keybr's page column: 58rem wide, the mode links at the top, the lines
     // a few rem below them, the status bar under the lines.
     ColumnLayout {
         id: page
+        visible: !root.finished
         width: Math.min(parent.width - 2 * win.rem, 58 * win.rem)
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
@@ -212,13 +219,22 @@ FocusScope {
                 }
             }
 
-            // Time, characters, accuracy and speed.
+            // Time, characters, progress and speed, over a bar that fills as
+            // the test goes (TestProgress.tsx).
             Rectangle {
                 objectName: "progress"
                 Layout.fillWidth: true
                 Layout.topMargin: 0.8 * win.rem
                 Layout.preferredHeight: 1.8 * win.rem
-                color: win.surfaceColor
+                color: win.mix(theme.background, theme.accent, 0.15)
+                Rectangle {
+                    objectName: "progressBar"
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: parent.width * Math.max(0, Math.min(1, typingTest.progress))
+                    color: win.mix(theme.background, theme.accent, 0.4)
+                }
                 Text {
                     objectName: "remaining"
                     anchors.centerIn: parent
@@ -229,9 +245,9 @@ FocusScope {
                     renderType: Text.NativeRendering
                     readonly property string slash: " <font color=\"" + win.nameColor + "\">/</font> "
                     text: [root.clock(typingTest.elapsed),
-                        typingTest.length,
-                        typingTest.state === "running" ? "-.--%" : root.percent(0, 2),
-                        root.speedWithUnit(typingTest.speed).replace(" ", "")].join(slash)
+                        root.number(typingTest.length, 0),
+                        root.percent(typingTest.progress, 2),
+                        root.speedWithUnit(typingTest.speed)].join(slash)
                 }
             }
 
@@ -249,144 +265,25 @@ FocusScope {
 
         Item { Layout.fillHeight: true; visible: !root.finished }
 
-        // The report, after the test: small name and value rows, the speed large.
-        ColumnLayout {
-            id: reportScreen
-            objectName: "report"
-            visible: root.finished
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: win.rem
-
-            Row {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: win.rem
-                Text {
-                    text: root.speedText(root.report.speed ?? 0)
-                    color: win.valueColor
-                    font.pixelSize: Math.round(8 * win.rem)
-                }
-                Text {
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: win.rem
-                    text: root.speedUnit
-                    color: win.nameColor
-                    font.pixelSize: Math.round(1.8 * win.rem)
-                }
-            }
-
-            Repeater {
-                model: [
-                    { title: qsTr("Accuracy"), value: root.percent(root.report.accuracy ?? 0, 2) },
-                    { title: qsTr("Characters"), value: (root.report.length ?? 0).toLocaleString(Qt.locale(), 'f', 0) },
-                    { title: qsTr("Errors"), value: (root.report.errors ?? 0).toLocaleString(Qt.locale(), 'f', 0) },
-                    { title: qsTr("Time"), value: root.duration(root.report.time ?? 0) }
-                ]
-                delegate: Item {
-                    id: stat
-                    required property var modelData
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 24 * win.rem
-                    Layout.preferredHeight: 1.8 * win.rem
-                    Text {
-                        anchors.left: parent.left
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: stat.modelData.title
-                        color: win.nameColor
-                        font.pixelSize: Math.round(1.2 * win.rem)
-                    }
-                    Text {
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: stat.modelData.value
-                        color: win.valueColor
-                        font.family: win.monoFamily
-                        font.pixelSize: Math.round(1.4 * win.rem)
-                    }
-                    Rectangle {
-                        anchors.bottom: parent.bottom
-                        width: parent.width
-                        height: 1
-                        color: win.separatorColor
-                    }
-                }
-            }
-
-            ChartItem {
-                id: chart
-                objectName: "chart"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumHeight: 120
-                Layout.alignment: Qt.AlignHCenter
-                font.pixelSize: Math.round(win.rem)
-                textColor: win.nameColor
-                gridColor: win.separatorColor
-                emptyText: qsTr("Too few characters for a chart")
-                yMin: 0
-                series: {
-                    const points = root.report.points ?? []
-                    const scaled = [], mistakes = []
-                    for (let i = 0; i + 1 < points.length; i += 2)
-                        scaled.push(points[i], points[i + 1] * root.speedFactor)
-                    const slips = root.report.errorPoints ?? []
-                    for (let i = 0; i + 1 < slips.length; i += 2)
-                        mistakes.push(slips[i], slips[i + 1] * root.speedFactor)
-                    if (scaled.length < 4)
-                        return []
-                    const average = (root.report.speed ?? 0) * root.speedFactor
-                    return [
-                        { points: [scaled[0], average, scaled[scaled.length - 2], average], color: win.nameColor, width: 1 },
-                        { points: scaled, color: theme.accent },
-                        { points: mistakes, color: win.errorColor, dots: true }
-                    ]
-                }
-            }
-
-            Text {
-                Layout.alignment: Qt.AlignHCenter
-                color: win.nameColor
-                text: qsTr("Typing speed over time, mistakes in red")
-                font.pixelSize: Math.round(win.rem)
-            }
-
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: win.rem
-                Button {
-                    objectName: "nextButton"
-                    text: qsTr("Next test")
-                    highlighted: true
-                    focusPolicy: Qt.NoFocus
-                    Material.roundedScale: theme.radius
-                    onClicked: typingTest.newTest()
-                    // Material colors a highlighted caption by its own rule, unreadable on some accents.
-                    contentItem: Label {
-                        text: parent.text
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                        color: theme.accentForeground
-                    }
-                }
-                Button {
-                    objectName: "repeatButton"
-                    text: qsTr("Repeat this text")
-                    flat: true
-                    focusPolicy: Qt.NoFocus
-                    Material.roundedScale: theme.radius
-                    onClicked: typingTest.restart()
-                }
-            }
-        }
-
     }
-    // The text source, as keybr's settings dialog.
+
+    TypingTestReport {
+        id: reportScreen
+        objectName: "report"
+        visible: root.finished
+        anchors.fill: parent
+        view: root
+    }
+
+    // keybr's settings screen, from the gear.
     Popup {
         id: sourcePopup
         objectName: "sourcePopup"
         parent: page
         x: Math.round((page.width - width) / 2)
         y: 3 * win.rem
+        width: Math.min(root.width - 2 * win.rem, 44 * win.rem)
+        height: Math.min(implicitHeight, root.height - 5 * win.rem)
         padding: win.rem
         modal: false
         onClosed: root.forceActiveFocus()
@@ -395,70 +292,13 @@ FocusScope {
             border.color: win.separatorColor
             radius: theme.radius
         }
-        contentItem: GridLayout {
-            columns: 2
-            rowSpacing: 0.8 * win.rem
-            columnSpacing: win.rem
-            Text {
-                text: qsTr("Text source")
-                color: win.nameColor
-                font.pixelSize: Math.round(1.2 * win.rem)
-            }
-            ComboBox {
-                objectName: "sourceBox"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 18 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.8 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.sources
-                textRole: "text"
-                currentIndex: root.indexOf(root.sources, "value", root.source)
-                onActivated: index => settings.set("typingTest.textSource.type", root.sources[index].value)
-            }
-            Text {
-                visible: root.source === "commonwords" || root.source === "pseudowords"
-                text: qsTr("Language")
-                color: win.nameColor
-                font.pixelSize: Math.round(1.2 * win.rem)
-            }
-            ComboBox {
-                objectName: "languageBox"
-                visible: root.source === "commonwords" || root.source === "pseudowords"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 18 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.8 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.languages
-                textRole: "text"
-                currentIndex: root.indexOf(root.languages, "value", root.prefs["typingTest.textSource.language"])
-                onActivated: index => settings.set("typingTest.textSource.language", root.languages[index].value)
-            }
-            Text {
-                visible: root.source === "book"
-                text: qsTr("Book")
-                color: win.nameColor
-                font.pixelSize: Math.round(1.2 * win.rem)
-            }
-            ComboBox {
-                objectName: "bookBox"
-                visible: root.source === "book"
-                focusPolicy: Qt.NoFocus
-                Material.roundedScale: theme.radius
-                Layout.preferredWidth: 28 * win.rem
-                font.pixelSize: Math.round(1.1 * win.rem)
-                implicitHeight: 2.8 * win.rem
-                topPadding: 0
-                bottomPadding: 0
-                model: root.books
-                textRole: "text"
-                currentIndex: root.indexOf(root.books, "value", root.prefs["typingTest.book"])
-                onActivated: index => settings.set("typingTest.book", root.books[index].value)
+        contentItem: ScrollView {
+            contentWidth: availableWidth
+            clip: true
+            TypingTestSettings {
+                width: sourcePopup.availableWidth
+                test: typingTest
+                onDone: sourcePopup.close()
             }
         }
     }

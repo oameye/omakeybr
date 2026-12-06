@@ -229,6 +229,109 @@ private slots:
         }
     }
 
+    void liveAccuracyAndProgressFollowTheTyping() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 100));
+        QCOMPARE(f.session.accuracy(), 0.0);
+        f.type(100);
+        QCOMPARE(f.session.accuracy(), 0.0); // makeStats needs two characters.
+        f.type(100);
+        QCOMPARE(f.session.accuracy(), 1.0);
+        // The status line's third field is the progress, not the accuracy.
+        QCOMPARE(f.session.progress(), 0.02);
+        const uint wrong = f.session.nextCodePoint() == 'x' ? 'y' : 'x';
+        f.type(100, wrong);
+        f.type(100); // The right key recovers, and the slip is counted.
+        QCOMPARE(f.session.length(), 3);
+        QVERIFY(std::abs(f.session.accuracy() - 2.0 / 3) < 1e-12);
+        QCOMPARE(f.session.progress(), 0.03);
+        f.session.restart();
+        QCOMPARE(f.session.accuracy(), 0.0);
+    }
+
+    void reportHoldsEveryChart() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 100));
+        f.typeAll(200, 120);
+        QCOMPARE(f.session.state(), QString("finished"));
+        const QVariantMap r = f.session.report();
+        const QVariantMap speed = r["speedChart"].toMap(), acc = r["accuracyChart"].toMap();
+        QCOMPARE(speed["bars"].toList().size(), 751);
+        QCOMPARE(acc["bars"].toList().size(), 201); // 80% to 100% in steps of 0.1%.
+        // 100 characters in 11.88 s is 505 cpm: far into the crowd's tail.
+        QVERIFY(r["speedBeats"].toDouble() > 0.9 && r["speedBeats"].toDouble() <= 1);
+        QVERIFY(speed["x"].toDouble() > 0.6 && speed["x"].toDouble() < 0.7);
+        // Perfect typing is in the top of the accuracy chart.
+        QCOMPARE(r["accuracy"].toDouble(), 1.0);
+        QCOMPARE(acc["x"].toDouble(), 1.0);
+        QVERIFY(r["accuracyBeats"].toDouble() > 0.9);
+        const QVariantMap tt = r["timeToTypeChart"].toMap();
+        QCOMPARE(tt["bars"].toList().size(), 1501);
+        QVERIFY(tt["bars"].toList().contains(QVariantMap{{"value", 1.0}}));
+        const QVariantMap rolling = r["rollingChart"].toMap();
+        QCOMPARE(rolling["points"].toList().size(), 2 * 99);
+        QVERIFY(rolling["bumps"].toList().isEmpty());
+        QVERIFY(rolling["xMax"].toDouble() > rolling["xMin"].toDouble());
+    }
+
+    void replayTypesTheTestAgain() {
+        Fixture f;
+        QVERIFY(f.settings.set("typingTest.duration.type", "length"));
+        QVERIFY(f.settings.set("typingTest.duration.value", 100));
+        f.typeAll(100, 120);
+        QCOMPARE(f.session.state(), QString("finished"));
+        TypingTestReplay *replay = f.session.replay();
+        replay->stop(); // Stepped by hand.
+        QCOMPARE(replay->length(), 100);
+        QCOMPARE(replay->state(), QString("starting"));
+        QCOMPARE(replay->delay(), 3000.0);
+        replay->step();
+        QCOMPARE(replay->state(), QString("running"));
+        QCOMPARE(replay->progress(), 0);
+        int guard = 0;
+        while (replay->state() == "running" && guard++ < 1000)
+            replay->step();
+        QCOMPARE(replay->state(), QString("finished"));
+        QCOMPARE(replay->progress(), 100);
+        QVERIFY(replay->speed() > 0);
+        QCOMPARE(replay->lines().join(QString()).size(), 100);
+        // And round again.
+        replay->step();
+        QCOMPARE(replay->state(), QString("starting"));
+        QCOMPARE(replay->progress(), 0);
+        // A new test forgets it.
+        f.session.newTest();
+        QCOMPARE(replay->length(), 0);
+    }
+
+    void replayShowsHeldKeys() {
+        Fixture f;
+        f.now += 100;
+        f.session.keyPressed(Qt::Key_A, "a", 0, 38);
+        f.type(100);
+        f.session.keyReleased(Qt::Key_A, 38);
+        TypingTestReplay *replay = f.session.replay();
+        replay->stop();
+        QVERIFY(f.session.events().size() >= 2);
+        QVERIFY(std::any_of(f.session.events().begin(), f.session.events().end(),
+                            [](const ReplayEvent &e) { return e.kind == ReplayEvent::Kind::KeyDown; }));
+    }
+
+    void sourceInfoPreviewsTheSource() {
+        Fixture f;
+        QVariantMap info = f.session.sourceInfo();
+        QCOMPARE(info["wordCount"].toInt(), 1000);
+        QVERIFY(info["avgWordLength"].toDouble() > 3);
+        QVERIFY(f.settings.set("typingTest.textSource.type", "book"));
+        info = f.session.sourceInfo();
+        QVERIFY(info["paragraphCount"].toInt() > 10);
+        QVERIFY(!info["text"].toString().isEmpty());
+        QVERIFY(f.settings.set("typingTest.textSource.type", "pseudowords"));
+        QVERIFY(!f.session.sourceInfo()["alphabet"].toString().isEmpty());
+    }
+
     void windowSwitchesToTheTest() {
         QTemporaryDir dir;
         AppContext::Options options;
@@ -288,6 +391,10 @@ private slots:
 
         // The report draws, and the window shows something.
         QVERIFY(item(window->contentItem(), "chart"));
+        for (const char *name : {"speedHistogram", "accuracyHistogram", "timeToTypeHistogram", "replay", "replayText",
+                                 "replayKeyboard", "speedBeats", "accuracyBeats", "enterHint", "speedIndicator"})
+            QVERIFY2(item(window->contentItem(), name), name);
+        QVERIFY(item(window->contentItem(), "progressBar"));
         QVERIFY(!window->grabWindow().isNull());
 
         QTest::keyClick(window, Qt::Key_Return);
