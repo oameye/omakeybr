@@ -586,7 +586,8 @@ FocusScope {
             id: slider
             objectName: field.key
             Layout.preferredWidth: field.sliderWidth
-            Layout.preferredHeight: 2 * root.rem
+            // keybr's Range row is 2.4rem tall, more than a checkbox row.
+            Layout.preferredHeight: 2.4 * root.rem
             padding: 0
             from: field.from
             to: field.to
@@ -1636,6 +1637,7 @@ FocusScope {
                 }
             }
             Check {
+                Layout.topMargin: -root.rem // keybr's FieldLists collapse to 1rem apart.
                 key: "keyboard.colors"
                 text: qsTr("Colored keys")
             }
