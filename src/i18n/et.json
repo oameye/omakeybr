@@ -205,8 +205,6 @@
   "Normal": "Tavaline",
   "Not calibrated, need more samples.": "Ei ole kalibreeritud, vaja rohkem statistikat.",
   "Not enough data": "Puudub piisavalt andmeid",
-  "Not enough lessons with this key yet": "Selle klahviga pole veel piisavalt harjutusi",
-  "Not enough lessons yet": "Harjutusi pole veel piisavalt",
   "Not set": "Ei ole määratud",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Sinna ei kirjutata midagi ja midagi ei kustutata, nii et praegu ei salvestata ühtegi harjutust. Saad selle kõrvale tõsta uude faili, mille nimi lõpeb .corrupt, ja alustada tühja ajalooga.",
   "Nothing new: %Ln results were already stored.": {

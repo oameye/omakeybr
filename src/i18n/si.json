@@ -205,8 +205,6 @@
   "Normal": "සාමාන්‍ය",
   "Not calibrated, need more samples.": "ක්‍රමාංකනය කර නැත, තවත් සාම්පල අවශ්‍යයි.",
   "Not enough data": "ප්‍රමාණවත් දත්ත නැත",
-  "Not enough lessons with this key yet": "මෙම යතුර සහිත පාඩම් තවම ප්‍රමාණවත් නැත",
-  "Not enough lessons yet": "පාඩම් තවම ප්‍රමාණවත් නැත",
   "Not set": "සකසා නැත",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "එයට කිසිවක් ලියන්නේ නැති අතර කිසිවක් මකන්නේ නැත, එබැවින් දැනට කිසිදු පාඩමක් සුරකින්නේ නැත. ඔබට එය .corrupt ලෙස අවසන් වන ළඟ ඇති ගොනුවකට පසෙකට දමා හිස් ඉතිහාසයකින් ආරම්භ කළ හැක.",
   "Nothing new: %Ln results were already stored.": {

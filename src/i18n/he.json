@@ -213,8 +213,6 @@
   "Normal": "רגיל",
   "Not calibrated, need more samples.": "לא מכויל, צריך עוד דוגמאות.",
   "Not enough data": "אין מספיק נתונים",
-  "Not enough lessons with this key yet": "עדיין אין מספיק שיעורים עם המקש הזה",
-  "Not enough lessons yet": "עדיין אין מספיק שיעורים",
   "Not set": "לא מוכן",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "לא נכתב אליו דבר ולא נמחק דבר, ולכן לא יישמר שום שיעור לעת עתה. אפשר להזיז אותו הצידה, לקובץ לידו שמסתיים ב-.corrupt, ולהתחיל עם היסטוריה ריקה.",
   "Nothing new: %Ln results were already stored.": {

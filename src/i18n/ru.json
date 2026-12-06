@@ -221,8 +221,6 @@
   "Normal": "Обычный",
   "Not calibrated, need more samples.": "Не откалибровано, нужно больше образцов.",
   "Not enough data": "Недостаточно данных",
-  "Not enough lessons with this key yet": "Пока мало уроков с этой клавишей",
-  "Not enough lessons yet": "Пока мало уроков",
   "Not set": "Не задано",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "В него ничего не записывается и ничего не удаляется, поэтому пока ни один урок не сохраняется. Вы можете переместить его в сторону, в соседний файл с окончанием .corrupt, и начать с пустой истории.",
   "Nothing new: %Ln results were already stored.": {

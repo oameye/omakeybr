@@ -197,8 +197,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Belum terkalibrasi, butuh sampel tambahan.",
   "Not enough data": "Data belum cukup",
-  "Not enough lessons with this key yet": "Belum cukup latihan dengan tombol ini",
-  "Not enough lessons yet": "Belum cukup latihan",
   "Not set": "Tidak di set",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Tidak ada yang ditulis ke file itu dan tidak ada yang dihapus, jadi belum ada latihan yang disimpan. Anda dapat memindahkannya ke samping, ke file di sebelahnya yang berakhiran .corrupt, lalu mulai dengan riwayat kosong.",
   "Nothing new: %Ln results were already stored.": {

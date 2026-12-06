@@ -377,6 +377,40 @@ private slots:
         QCOMPARE(model.selectedKey(), static_cast<int>(model.keys().first().toMap()["codePoint"].toInt()));
     }
 
+    void keyProgressHasAConfidencePerLessonAndKey() {
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        for (int i = 0; i < resultTotal; ++i)
+            QVERIFY(store.append(makeResult(i, dayOf(i))));
+        Backend backend(&settings, &store, nullptr, 1.0);
+        ProfileModel model(&backend, &store);
+
+        // ProgressOverviewChart.tsx: a row for each letter, holding the
+        // target's confidence in the time to type of every lesson with the letter.
+        const QVariantMap progress = model.keyProgress();
+        QCOMPARE(progress["count"].toInt(), resultTotal);
+        const QVariantList letters = progress["letters"].toList();
+        const QVariantList rows = progress["rows"].toList();
+        QCOMPARE(rows.size(), letters.size());
+        const Target target{backend.targetSpeed()};
+        // Letter "C" is the third of the six in the lessons, 5 ms slower for each place.
+        const int row = static_cast<int>(letters.indexOf("C"));
+        QVERIFY(row >= 0);
+        const QVariantList c = rows[row].toList();
+        QCOMPARE(c.size(), 2 * resultTotal);
+        for (int i = 0; i < resultTotal; ++i) {
+            QCOMPARE(c[2 * i].toInt(), i);
+            QCOMPARE(c[2 * i + 1].toDouble(), *target.confidence(400.0 - 10 * i + 5 * 2));
+        }
+        // The confidence rises as the lessons get faster.
+        QVERIFY(c.last().toDouble() > c[1].toDouble());
+        // The letters not typed have an empty row.
+        const int none = static_cast<int>(letters.indexOf("Z"));
+        if (none >= 0)
+            QVERIFY(rows[none].toList().isEmpty());
+    }
+
     void calendarCoversTheLastYear() {
         QTemporaryDir dir;
         Settings settings(dir.filePath("settings.json"));
@@ -391,9 +425,9 @@ private slots:
         model.setToday(LocalDate(2025, 3, 15));
 
         const QVariantList months = model.calendar();
-        QCOMPARE(months.size(), 12);
-        QCOMPARE(months.first().toMap()["year"].toInt(), 2024);
-        QCOMPARE(months.first().toMap()["month"].toInt(), 4);
+        // Only March 2025 has results and it is the current month: keybr's
+        // calendar lists the months with results and today's.
+        QCOMPARE(months.size(), 1);
         const QVariantMap march = months.last().toMap();
         QCOMPARE(march["year"].toInt(), 2025);
         QCOMPARE(march["month"].toInt(), 3);
@@ -406,9 +440,17 @@ private slots:
         QCOMPARE(days[19].toMap()["count"].toInt(), 0);
         // Effort is the time practiced against the daily goal, 30 minutes by default.
         QCOMPARE(days[0].toMap()["effort"].toDouble(), results[0].time / 60000.0 / 30);
-        // February 2025 has 28 days and starts on a Saturday.
-        QCOMPARE(months[10].toMap()["days"].toList().size(), 28);
-        QCOMPARE(months[10].toMap()["offset"].toInt(), 5);
+
+        // An earlier month with a result is listed before it, oldest first.
+        QVERIFY(store.append(makeResult(0, stamp(2024, 12, 5))));
+        ProfileModel later(&backend, &store);
+        later.setToday(LocalDate(2025, 3, 15));
+        const QVariantList two = later.calendar();
+        QCOMPARE(two.size(), 2);
+        QCOMPARE(two.first().toMap()["year"].toInt(), 2024);
+        QCOMPARE(two.first().toMap()["month"].toInt(), 12);
+        QCOMPARE(two.first().toMap()["days"].toList().size(), 31);
+        QCOMPARE(two.first().toMap()["days"].toList()[4].toMap()["count"].toInt(), 1);
     }
 
     void streaksAndHistogramsPlaceTheUser() {

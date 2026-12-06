@@ -205,8 +205,6 @@
   "Normal": "Oddiy",
   "Not calibrated, need more samples.": "Kalibrlanmagan, ko‘proq namuna kerak.",
   "Not enough data": "Ma’lumot yetarli emas",
-  "Not enough lessons with this key yet": "Bu tugma bilan hali yetarli dars yo‘q",
-  "Not enough lessons yet": "Hali yetarli dars yo‘q",
   "Not set": "O‘rnatilmagan",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Unga hech narsa yozilmaydi va hech narsa o‘chirilmaydi, shuning uchun hozircha hech qanday dars saqlanmaydi. Uni yoniga .corrupt bilan tugaydigan faylga chetga olib, bo‘sh tarix bilan boshlashingiz mumkin.",
   "Nothing new: %Ln results were already stored.": {

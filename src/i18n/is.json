@@ -205,8 +205,6 @@
   "Normal": "Venjulegt",
   "Not calibrated, need more samples.": "Ekki kvarðað, þarf fleiri sýni.",
   "Not enough data": "Ekki nóg af gögnum",
-  "Not enough lessons with this key yet": "Ekki nógu margar kennslur með þessum lykli enn",
-  "Not enough lessons yet": "Ekki nógu margar kennslur enn",
   "Not set": "Ekki stillt",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Engu er skrifað í hana og engu eytt, svo engin kennsla er vistuð í bili. Þú getur fært hana til hliðar, í skrá við hlið hennar sem endar á .corrupt, og byrjað með tóma sögu.",
   "Nothing new: %Ln results were already stored.": {

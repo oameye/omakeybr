@@ -205,8 +205,6 @@
   "Normal": "Normaal",
   "Not calibrated, need more samples.": "Niet gekalibreerd, meer metingen nodig.",
   "Not enough data": "Onvoldoende gegevens",
-  "Not enough lessons with this key yet": "Nog niet genoeg lessen met deze toets",
-  "Not enough lessons yet": "Nog niet genoeg lessen",
   "Not set": "Niet ingesteld",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Er wordt niets naar geschreven en er wordt niets verwijderd, dus er wordt voorlopig geen les opgeslagen. Je kunt het opzijzetten, naar een bestand ernaast dat op .corrupt eindigt, en met een lege geschiedenis beginnen.",
   "Nothing new: %Ln results were already stored.": {

@@ -205,8 +205,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Kalibre edilmedi, daha fazla örnek gerekli.",
   "Not enough data": "Yetersiz veri",
-  "Not enough lessons with this key yet": "Bu tuşla henüz yeterli ders yok",
-  "Not enough lessons yet": "Henüz yeterli ders yok",
   "Not set": "Ayarlanmadı",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Dosyaya hiçbir şey yazılmaz ve hiçbir şey silinmez, bu nedenle şimdilik hiçbir ders kaydedilmez. Dosyayı yanında .corrupt ile biten bir dosyaya taşıyabilir ve boş bir geçmişle başlayabilirsiniz.",
   "Nothing new: %Ln results were already stored.": {

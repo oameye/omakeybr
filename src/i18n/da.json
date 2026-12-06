@@ -205,8 +205,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Ikke kalibreret, der skal flere målinger til.",
   "Not enough data": "Ikke nok data",
-  "Not enough lessons with this key yet": "Endnu ikke nok lektioner med denne tast",
-  "Not enough lessons yet": "Endnu ikke nok lektioner",
   "Not set": "Ikke sat",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Der skrives intet til den, og intet slettes, så ingen lektion gemmes for nu. Du kan flytte den til side, til en fil ved siden af, der ender på .corrupt, og starte med en tom historik.",
   "Nothing new: %Ln results were already stored.": {

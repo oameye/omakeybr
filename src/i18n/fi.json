@@ -205,8 +205,6 @@
   "Normal": "Normaali",
   "Not calibrated, need more samples.": "Ei kalibroitu, tarvitaan lisää näyttöjä.",
   "Not enough data": "Ei tarpeeksi tietoja",
-  "Not enough lessons with this key yet": "Tällä näppäimellä ei ole vielä tarpeeksi harjoituksia",
-  "Not enough lessons yet": "Harjoituksia ei ole vielä tarpeeksi",
   "Not set": "Ei asetettu",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Siihen ei kirjoiteta mitään eikä mitään poisteta, joten harjoitusta ei tallenneta toistaiseksi. Voit siirtää sen syrjään viereiseen tiedostoon, jonka nimi päättyy .corrupt, ja aloittaa tyhjällä historialla.",
   "Nothing new: %Ln results were already stored.": {

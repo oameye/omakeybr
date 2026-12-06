@@ -205,8 +205,6 @@
   "Normal": "सामान्य",
   "Not calibrated, need more samples.": "कैलिब्रेट नहीं हुआ, और नमूने चाहिए।",
   "Not enough data": "पर्याप्त डेटा नहीं",
-  "Not enough lessons with this key yet": "इस कुंजी के साथ अभी पर्याप्त पाठ नहीं हैं",
-  "Not enough lessons yet": "अभी पर्याप्त पाठ नहीं हैं",
   "Not set": "सेट नहीं",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "इसमें कुछ लिखा नहीं जाता और कुछ हटाया नहीं जाता, इसलिए फ़िलहाल कोई पाठ सहेजा नहीं जाएगा। आप इसे अलग रख सकते हैं, इसके बगल की .corrupt पर समाप्त होने वाली फ़ाइल में, और खाली इतिहास के साथ शुरू कर सकते हैं।",
   "Nothing new: %Ln results were already stored.": {

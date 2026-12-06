@@ -237,8 +237,6 @@
   "Normal": "عادي",
   "Not calibrated, need more samples.": "لم تتم معايرتها، بحاجة إلى المزيد من العينات.",
   "Not enough data": "لا توجد بيانات كافية",
-  "Not enough lessons with this key yet": "لا توجد دروس كافية بهذا المفتاح بعد",
-  "Not enough lessons yet": "لا توجد دروس كافية بعد",
   "Not set": "لم يتم التعيين",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "لا يُكتب فيه شيء ولا يُحذف شيء، لذا لن يُحفظ أي درس حاليًا. يمكنك نقله جانبًا إلى ملف بجواره ينتهي بـ .corrupt والبدء بسجل فارغ.",
   "Nothing new: %Ln results were already stored.": {

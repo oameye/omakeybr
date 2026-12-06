@@ -197,8 +197,6 @@
   "Normal": "Biasa",
   "Not calibrated, need more samples.": "Belum ditentukur, memerlukan lebih banyak sampel.",
   "Not enough data": "Data tidak mencukupi",
-  "Not enough lessons with this key yet": "Belum cukup pelajaran dengan kekunci ini",
-  "Not enough lessons yet": "Belum cukup pelajaran",
   "Not set": "Belum ditetapkan",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Tiada apa-apa ditulis padanya dan tiada apa-apa dipadam, jadi tiada pelajaran disimpan buat masa ini. Anda boleh mengetepikannya, ke fail di sebelahnya yang berakhir dengan .corrupt, dan bermula dengan sejarah kosong.",
   "Nothing new: %Ln results were already stored.": {

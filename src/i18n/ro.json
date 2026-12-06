@@ -213,8 +213,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Necalibrat, sunt necesare mai multe eșantioane.",
   "Not enough data": "Date insuficiente",
-  "Not enough lessons with this key yet": "Încă nu sunt suficiente lecții cu această tastă",
-  "Not enough lessons yet": "Încă nu sunt suficiente lecții",
   "Not set": "Nesetat",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "În el nu se scrie nimic și nu se șterge nimic, deci deocamdată nu se salvează nicio lecție. Îl puteți muta deoparte, într-un fișier alăturat care se termină în .corrupt, și puteți începe cu un istoric gol.",
   "Nothing new: %Ln results were already stored.": {

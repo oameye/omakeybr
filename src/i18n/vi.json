@@ -197,8 +197,6 @@
   "Normal": "Bình thường",
   "Not calibrated, need more samples.": "Chưa hiệu chỉnh, cần thêm mẫu.",
   "Not enough data": "Chưa đủ dữ liệu",
-  "Not enough lessons with this key yet": "Chưa đủ bài học với phím này",
-  "Not enough lessons yet": "Chưa đủ bài học",
   "Not set": "Chưa đặt",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Không có gì được ghi vào đó và không có gì bị xóa, nên hiện tại không có bài học nào được lưu. Bạn có thể dời nó sang bên, vào một tệp bên cạnh có đuôi .corrupt, và bắt đầu với lịch sử trống.",
   "Nothing new: %Ln results were already stored.": {

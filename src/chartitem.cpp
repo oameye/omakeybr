@@ -50,6 +50,10 @@ void ChartItem::paint(QPainter *painter) {
     const QRectF plot = plotRect();
     if (plot.width() <= 0 || plot.height() <= 0)
         return;
+    if (m_kind == "progress") {
+        paintReport(painter);
+        return;
+    }
     if (m_kind == "histogram" || m_kind == "rolling") {
         paintReport(painter);
         return;
@@ -58,6 +62,10 @@ void ChartItem::paint(QPainter *painter) {
         return s.toMap().value("points").toList().size() >= 2;
     });
     if (empty) {
+        if (!m_emptyStyle.isEmpty()) {
+            paintEmpty(painter);
+            return;
+        }
         painter->setPen(m_textColor);
         painter->drawText(boundingRect(), Qt::AlignCenter, m_emptyText);
         return;
@@ -245,10 +253,20 @@ void ChartItem::paintReport(QPainter *painter) {
     if (area.width() <= 0 || area.height() <= 0)
         return;
     // RollingSpeedChart draws from the second character, which is one point.
-    const bool empty = m_kind == "histogram" ? m_bars.isEmpty() : m_rolling.value("points").toList().size() < 2;
+    const bool empty = m_kind == "histogram" ? m_bars.isEmpty()
+        : m_kind == "progress"               ? m_progress.value("rows").toList().isEmpty()
+                                             : m_rolling.value("points").toList().size() < 2;
     if (empty) {
+        if (!m_emptyStyle.isEmpty()) {
+            paintEmpty(painter);
+            return;
+        }
         painter->setPen(m_textColor);
         painter->drawText(boundingRect(), Qt::AlignCenter, m_emptyText);
+        return;
+    }
+    if (m_kind == "progress") {
+        paintProgress(painter, area);
         return;
     }
     paintReportFrame(painter, area);
@@ -257,6 +275,142 @@ void ChartItem::paintReport(QPainter *painter) {
     else
         paintRolling(painter, area);
     paintReportTicks(painter, area);
+}
+
+// `Rect.round()` of keybr-widget on a row of `hBoxes` (or a column of `vBoxes`):
+// the slot of item `index` of `count` in `area`, `margin` apart.
+static QRectF slot(const QRectF &area, int index, int count, double margin, bool rows) {
+    if (count == 1)
+        return QRectF(std::round(area.x()), std::round(area.y()), std::round(area.width()), std::round(area.height()));
+    if (rows) {
+        const double size = (area.height() + margin) / count;
+        return QRectF(std::round(area.x()), std::round(area.y() + index * size), std::round(area.width()), std::round(size - margin));
+    }
+    const double size = (area.width() + margin) / count;
+    return QRectF(std::round(area.x() + index * size), std::round(area.y()), std::round(size - margin), std::round(area.height()));
+}
+
+// `paintFrame`: a one pixel outline just outside the box.
+void ChartItem::paintFrame(QPainter *painter, const QRectF &box) {
+    painter->fillRect(QRectF(box.x() - 1, box.y() - 1, box.width() + 2, 1), m_gridColor);
+    painter->fillRect(QRectF(box.x() - 1, box.y() + box.height(), box.width() + 2, 1), m_gridColor);
+    painter->fillRect(QRectF(box.x() - 1, box.y() - 1, 1, box.height() + 2), m_gridColor);
+    painter->fillRect(QRectF(box.x() + box.width(), box.y() - 1, 1, box.height() + 2), m_gridColor);
+}
+
+// `paintKeyTicks`: the letters beside (left) or under the box, one to a slot.
+void ChartItem::paintKeyTicks(QPainter *painter, const QRectF &box, bool left, double margin) {
+    painter->setFont(m_keyFont);
+    painter->setPen(m_valueColor);
+    const QFontMetricsF metrics(m_keyFont);
+    const int count = m_letters.size();
+    for (int i = 0; i < count; ++i) {
+        const QRectF r = slot(box, i, count, margin, left);
+        if (left) {
+            painter->drawText(QRectF(box.x() - 4 - 100, r.y() + r.height() / 2 - metrics.height() / 2, 100, metrics.height()),
+                              Qt::AlignRight | Qt::AlignVCenter | Qt::TextDontClip, m_letters[i]);
+        } else {
+            painter->drawText(QRectF(r.x() + r.width() / 2 - 50, box.y() + box.height() + 3, 100, metrics.height()),
+                              Qt::AlignHCenter | Qt::AlignTop | Qt::TextDontClip, m_letters[i]);
+        }
+    }
+    painter->setFont(m_font);
+}
+
+// `paintNoData`: the title just above the middle of the box, the text just below.
+void ChartItem::paintNoData(QPainter *painter, const QRectF &box) {
+    painter->setPen(m_gridColor);
+    painter->setFont(m_headerFont);
+    const QFontMetricsF header(m_headerFont);
+    painter->drawText(QRectF(box.center().x() - 400, box.center().y() - header.height(), 800, header.height()),
+                      Qt::AlignHCenter | Qt::AlignBottom | Qt::TextDontClip, m_emptyTitle);
+    painter->setFont(m_subheaderFont);
+    const QFontMetricsF sub(m_subheaderFont);
+    painter->drawText(QRectF(box.center().x() - 400, box.center().y(), 800, sub.height()),
+                      Qt::AlignHCenter | Qt::AlignTop | Qt::TextDontClip, m_emptyText);
+    painter->setFont(m_font);
+}
+
+// The empty charts of keybr-chart: what each paints without data.
+void ChartItem::paintEmpty(QPainter *painter) {
+    const QRectF area = reportArea();
+    if (area.width() <= 0 || area.height() <= 0)
+        return;
+    if (m_emptyStyle == "grid") {
+        paintReportFrame(painter, area);
+        paintNoData(painter, area);
+    } else if (m_emptyStyle == "frame") {
+        paintFrame(painter, area);
+        paintKeyTicks(painter, area, false, 5);
+        paintNoData(painter, area);
+    } else if (m_emptyStyle == "frames") {
+        // `boxes` of KeyFrequencyHistogram.tsx.
+        const double h = area.height();
+        const QRectF hit(area.x(), area.y(), area.width(), h * 0.34);
+        const QRectF miss(area.x(), hit.bottom() + 10, area.width(), h * 0.33 - 10);
+        const QRectF ratio(area.x(), miss.bottom() + 10, area.width(), h * 0.33 - 10);
+        for (const QRectF &b : {hit, miss, ratio})
+            paintFrame(painter, QRectF(std::round(b.x()), std::round(b.y()), std::round(b.width()), std::round(b.height())));
+        paintKeyTicks(painter, area, false, 5);
+        paintNoData(painter, hit);
+    } else if (m_emptyStyle == "progress") {
+        const int count = m_letters.size();
+        for (int i = 0; i < count; ++i) {
+            const QRectF r = slot(area, i, count, 4, true);
+            painter->fillRect(QRectF(r.x(), r.y() + r.height() / 2, r.width(), 1), m_gridColor);
+        }
+        paintNoData(painter, area);
+        paintFrame(painter, area);
+        paintKeyTicks(painter, area, true, 4);
+    }
+}
+
+// `paintGraph` of ProgressOverviewChart.tsx: every row is the letter's
+// confidence by lesson, resampled to the row's width by nearest neighbour.
+void ChartItem::paintProgress(QPainter *painter, const QRectF &area) {
+    const QVariantList rows = m_progress.value("rows").toList();
+    const int count = m_progress.value("count").toInt();
+    const int n = static_cast<int>(rows.size());
+    for (int i = 0; i < n; ++i) {
+        const QRectF r = slot(area, i, n, 4, true);
+        painter->fillRect(QRectF(r.x(), r.y() + r.height() / 2, r.width(), 1), m_gridColor);
+    }
+    for (int i = 0; i < 5; ++i)
+        painter->fillRect(QRectF(std::round(area.x() + area.width() / 4 * i), area.y(), 1, area.height()), m_gridColor);
+    const QFontMetricsF metrics(m_font);
+    painter->setPen(m_valueColor);
+    for (int i = 0; i < 5; ++i) {
+        const double x = std::round(area.x() + area.width() / 4 * i);
+        const double v = 1 + (count - 1) * i / 4.0;
+        painter->drawText(QRectF(x - 100, area.bottom() + 5, 200, metrics.height()), Qt::AlignHCenter | Qt::AlignTop | Qt::TextDontClip,
+                          QLocale().toString(static_cast<qlonglong>(std::round(v))));
+    }
+    for (int i = 0; i < n; ++i) {
+        const QRectF r = slot(area, i, n, 4, true);
+        const int w = static_cast<int>(std::floor(r.width()));
+        if (w <= 0 || count <= 0)
+            continue;
+        std::vector<double> data(count, -1);
+        const QVariantList row = rows[i].toList();
+        for (qsizetype k = 0; k + 1 < row.size(); k += 2) {
+            const int index = row[k].toInt();
+            if (index >= 0 && index < count)
+                data[index] = row[k + 1].toDouble();
+        }
+        const double ratio = static_cast<double>(count) / w;
+        for (int x = 0; x < w; ++x) {
+            const double value = data[static_cast<size_t>(std::floor(x * ratio))];
+            if (value < 0)
+                continue;
+            const double t = std::clamp(value, 0.0, 1.0);
+            const QColor color = QColor::fromRgbF(m_slowColor.redF() + (m_fastColor.redF() - m_slowColor.redF()) * t,
+                                                  m_slowColor.greenF() + (m_fastColor.greenF() - m_slowColor.greenF()) * t,
+                                                  m_slowColor.blueF() + (m_fastColor.blueF() - m_slowColor.blueF()) * t);
+            painter->fillRect(QRectF(r.x() + x, r.y(), 1, r.height()), color);
+        }
+    }
+    paintFrame(painter, area);
+    paintKeyTicks(painter, area, true, 4);
 }
 
 // `paintGrid` and `paintAxis`: five lines each way, thick axes left and below.

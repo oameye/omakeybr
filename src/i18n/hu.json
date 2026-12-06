@@ -205,8 +205,6 @@
   "Normal": "Normál",
   "Not calibrated, need more samples.": "Nincs beállítva, több információra van szükség.",
   "Not enough data": "Nincs elég adat",
-  "Not enough lessons with this key yet": "Még nincs elég lecke ezzel a billentyűvel",
-  "Not enough lessons yet": "Még nincs elég lecke",
   "Not set": "Nem beállítva",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Nem ír bele semmit, és nem töröl semmit, ezért egyelőre egyetlen lecke sem mentődik. Félreteheti egy mellette lévő, .corrupt végződésű fájlba, és üres előzménnyel indulhat.",
   "Nothing new: %Ln results were already stored.": {

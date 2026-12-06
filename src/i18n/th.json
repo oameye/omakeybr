@@ -197,8 +197,6 @@
   "Normal": "ปกติ",
   "Not calibrated, need more samples.": "ยังไม่ได้สอบเทียบ ต้องการตัวอย่างเพิ่ม",
   "Not enough data": "ข้อมูลไม่เพียงพอ",
-  "Not enough lessons with this key yet": "ยังมีบทเรียนที่ใช้ปุ่มนี้ไม่พอ",
-  "Not enough lessons yet": "ยังมีบทเรียนไม่พอ",
   "Not set": "ยังไม่ได้ตั้งค่า",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "จะไม่มีการเขียนหรือลบอะไรในไฟล์นั้น ดังนั้นตอนนี้จะไม่มีบทเรียนถูกบันทึก คุณสามารถย้ายมันไปไว้ข้างๆ เป็นไฟล์ที่ลงท้ายด้วย .corrupt แล้วเริ่มด้วยประวัติเปล่า",
   "Nothing new: %Ln results were already stored.": {

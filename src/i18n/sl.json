@@ -221,8 +221,6 @@
   "Normal": "Običajno",
   "Not calibrated, need more samples.": "Ni umerjeno, potrebnih je več vzorcev.",
   "Not enough data": "Ni dovolj podatkov",
-  "Not enough lessons with this key yet": "S to tipko še ni dovolj lekcij",
-  "Not enough lessons yet": "Še ni dovolj lekcij",
   "Not set": "Ni nastavljeno",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "V datoteko se nič ne zapisuje in nič ne briše, zato za zdaj nobena lekcija ni shranjena. Lahko jo premaknete na stran, v datoteko poleg nje s pripono .corrupt, in začnete s prazno zgodovino.",
   "Nothing new: %Ln results were already stored.": {
