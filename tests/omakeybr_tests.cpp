@@ -15,8 +15,11 @@
 
 #include "appcontext.h"
 #include "backend.h"
+#include "datatransfer.h"
+#include "filepicker.h"
 #include "resultstore.h"
 #include "settings.h"
+#include "settingscatalog.h"
 #include "lesson.h"
 #include "phoneticmodel.h"
 #include "rng.h"

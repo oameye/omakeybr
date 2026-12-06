@@ -117,6 +117,8 @@ ApplicationWindow {
                 }
                 SettingsView {
                     objectName: "settings"
+                    speedFactor: win.speedFactor
+                    speedUnit: win.speedUnitLabel
                 }
             }
         }

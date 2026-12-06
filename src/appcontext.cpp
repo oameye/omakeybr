@@ -8,6 +8,7 @@
 #include "calendaritem.h"
 #include "chartitem.h"
 #include "keyboardview.h"
+#include "portalfilepicker.h"
 #include "textboard.h"
 
 AppContext::Options AppContext::desktop() {
@@ -31,7 +32,10 @@ AppContext::AppContext(const Options &options)
       store(options.dataDirectory + "/results.bin"),
       backend(&settings, &store, nullptr, options.seed),
       typingTest(&settings, nullptr, options.seed, options.clock),
-      profile(&backend) {
+      profile(&backend),
+      catalog(&settings, &translator),
+      ownPicker(options.picker ? nullptr : std::make_unique<PortalFilePicker>()),
+      transfer(&store, options.picker ? options.picker : ownPicker.get(), &backend) {
     // Installed before anything is translated.
     QCoreApplication::installTranslator(&translator);
 }
@@ -49,4 +53,6 @@ void AppContext::expose(QQmlEngine &engine) {
     context->setContextProperty("backend", &backend);
     context->setContextProperty("typingTest", &typingTest);
     context->setContextProperty("profile", &profile);
+    context->setContextProperty("catalog", &catalog);
+    context->setContextProperty("transfer", &transfer);
 }

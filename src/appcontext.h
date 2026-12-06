@@ -2,12 +2,16 @@
 
 #include <QString>
 
+#include <memory>
 #include <optional>
 
 #include "backend.h"
+#include "datatransfer.h"
+#include "filepicker.h"
 #include "profilemodel.h"
 #include "resultstore.h"
 #include "settings.h"
+#include "settingscatalog.h"
 #include "theme.h"
 #include "translator.h"
 #include "typingtestsession.h"
@@ -26,6 +30,8 @@ public:
         QString languageFile;    // Empty follows the desktop's Omarchy language.
         std::optional<double> seed;
         TypingTestSession::Clock clock;
+        // Null asks xdg-desktop-portal; a test passes a picker that answers at once.
+        FilePicker *picker = nullptr;
     };
 
     // The user's own XDG locations and desktop.
@@ -48,4 +54,11 @@ public:
     Backend backend;
     TypingTestSession typingTest;
     ProfileModel profile;
+    SettingsCatalog catalog;
+
+private:
+    std::unique_ptr<FilePicker> ownPicker;
+
+public:
+    DataTransfer transfer;
 };

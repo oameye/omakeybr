@@ -72,3 +72,10 @@ add_executable(profile_tests tests/profile_tests.cpp src/resources.qrc data/data
 target_link_libraries(profile_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME profile_tests COMMAND profile_tests)
 set_tests_properties(profile_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
+# The settings page: the option catalog, importing and exporting results with
+# a fake file picker, and the real window with a settings change in it.
+add_executable(settingsview_tests tests/settingsview_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(settingsview_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME settingsview_tests COMMAND settingsview_tests)
+set_tests_properties(settingsview_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
