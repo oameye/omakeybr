@@ -166,11 +166,10 @@ FocusScope {
                     }
                 }
             }
-            Text {
+            Gear {
                 Layout.leftMargin: 1.5 * win.rem
-                text: "\u2699\uFE0E"
+                size: Math.round(1.6 * win.rem)
                 color: win.valueColor
-                font.pixelSize: Math.round(1.8 * win.rem)
                 MouseArea {
                     anchors.fill: parent
                     anchors.margins: -win.rem / 2

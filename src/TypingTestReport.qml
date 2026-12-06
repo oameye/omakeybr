@@ -301,6 +301,7 @@ Flickable {
         Item { Layout.preferredHeight: 2 * win.rem }
 
         Button {
+            id: nextButton
             objectName: "nextButton"
             Layout.alignment: Qt.AlignHCenter
             text: qsTr("Next test")
@@ -315,7 +316,7 @@ Flickable {
             // keybr's accent button: 0.85rem capitals in a 2rem box at least
             // 10rem wide.
             contentItem: Label {
-                text: "\u25B6\uFE0E| " + parent.text.toUpperCase()
+                text: "\u25B6\uFE0E| " + nextButton.text.toUpperCase()
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: theme.accentForeground
@@ -324,7 +325,7 @@ Flickable {
             background: Rectangle {
                 implicitWidth: 10 * win.rem
                 implicitHeight: 2 * win.rem
-                color: parent.down ? Qt.darker(theme.accent, 1.2) : parent.hovered ? Qt.lighter(theme.accent, 1.12) : theme.accent
+                color: nextButton.down ? Qt.darker(theme.accent, 1.2) : nextButton.hovered ? Qt.lighter(theme.accent, 1.12) : theme.accent
                 radius: 0.25 * win.rem
             }
         }
