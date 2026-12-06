@@ -14,6 +14,8 @@
 #include "resultstats.h"
 #include "rng.h"
 
+class Keyboard;
+class KeyEmulator;
 class ResultStore;
 class Settings;
 
@@ -44,10 +46,17 @@ class Backend : public QObject {
     Q_PROPERTY(double dailyGoal READ dailyGoal NOTIFY statsChanged)
     Q_PROPERTY(double dailyGoalProgress READ dailyGoalProgress NOTIFY statsChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
+    Q_PROPERTY(QStringList depressedKeys READ depressedKeys NOTIFY depressedKeysChanged)
+    Q_PROPERTY(int nextCodePoint READ nextCodePoint NOTIFY textChanged)
+    Q_PROPERTY(QString layoutId READ layoutId NOTIFY lessonChanged)
+    Q_PROPERTY(QString geometryId READ geometryId NOTIFY lessonChanged)
+    Q_PROPERTY(QString zonesId READ zonesId NOTIFY lessonChanged)
+    Q_PROPERTY(QString languageId READ languageId NOTIFY lessonChanged)
 
 public:
     // A fixed seed makes the lessons reproducible, for tests.
     Backend(Settings *settings, ResultStore *store, QObject *parent = nullptr, std::optional<double> seed = std::nullopt);
+    ~Backend() override;
 
     QList<int> chars() const;
     bool typing() const { return m_input && m_input->pos() > 0; }
@@ -71,6 +80,12 @@ public:
     double dailyGoal() const { return m_dailyGoal.goal; }
     double dailyGoalProgress() const { return m_dailyGoal.value; }
     QString error() const { return m_error; }
+    QStringList depressedKeys() const { return m_depressed; }
+    int nextCodePoint() const;
+    QString layoutId() const { return m_layoutId; }
+    QString geometryId() const { return m_geometryId; }
+    QString zonesId() const { return m_zonesId; }
+    QString languageId() const { return m_languageId; }
 
     QString text() const { return m_input ? m_input->text() : QString(); }
     // The results this lesson counts: those typed on the same layout family.
@@ -80,7 +95,9 @@ public:
 
     // Keys from the window. Returns whether the key was the lesson's.
     Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0);
-    Q_INVOKABLE void keyReleased(int key);
+    Q_INVOKABLE void keyReleased(int key, int nativeScanCode = 0);
+    // Forgets held keys, as when the window loses focus mid-press.
+    Q_INVOKABLE void releaseAllKeys();
     // Starts this text over.
     Q_INVOKABLE void resetLesson();
     // Moves on to a new text.
@@ -94,6 +111,7 @@ signals:
     void lessonChanged();
     void statsChanged();
     void errorChanged();
+    void depressedKeysChanged();
     // Each keystroke's outcome, as keybr's Feedback: 0 succeeded, 1 recovered, 2 failed.
     void feedback(int kind);
     void newLetter(const QString &label);
@@ -110,12 +128,16 @@ private:
     void rebuild();
     void nextLesson();
     void setError(const QString &error);
-    QSet<CodePoint> keyboardCodePoints() const;
 
     Settings *m_settings;
     ResultStore *m_store;
     TextInputSettings m_inputSettings;
     std::unique_ptr<Rng> m_rng;
+    std::unique_ptr<Keyboard> m_keyboard;
+    std::unique_ptr<KeyEmulator> m_emulator;
+    QSet<CodePoint> m_codePoints;
+    QString m_layoutId, m_geometryId, m_zonesId, m_languageId;
+    QStringList m_depressed;
     std::unique_ptr<Lesson> m_lesson;
     KeyStatsMap m_keyStats;
     LessonKeys m_lessonKeys;

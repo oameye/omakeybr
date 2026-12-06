@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QStringList>
 
 #include <functional>
@@ -128,6 +129,9 @@ public:
     virtual QString textType() const = 0;
 
     const LessonSettings &settings() const { return m_settings; }
+    // The keyboard's key weights (1 home row, 2 top row, 1000 the rest),
+    // which order the guided lesson's letters when keyboardOrder is set.
+    void setKeyWeights(QHash<CodePoint, int> weights) { m_keyWeights = std::move(weights); }
 
 protected:
     Lesson(LessonSettings settings, std::shared_ptr<PhoneticModel> model, QSet<CodePoint> keyboardCodePoints);
@@ -135,6 +139,7 @@ protected:
     LessonSettings m_settings;
     std::shared_ptr<PhoneticModel> m_model;
     QSet<CodePoint> m_codePoints;
+    QHash<CodePoint, int> m_keyWeights;
 };
 
 // The adaptive lesson, `GuidedLesson` in keybr-lesson/lib/guided.ts: it

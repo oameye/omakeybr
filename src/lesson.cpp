@@ -157,7 +157,13 @@ GuidedLesson::GuidedLesson(LessonSettings settings, std::shared_ptr<PhoneticMode
 }
 
 LessonKeys GuidedLesson::update(const KeyStatsMap &keyStats) const {
-    const std::vector<Letter> letters = Letters::frequencyOrder(m_model->letters());
+    // `#getLetters`: by frequency, or by key weight first when the lesson
+    // follows the keyboard (`Letter.weightedFrequencyOrder`).
+    std::vector<Letter> letters = Letters::frequencyOrder(m_model->letters());
+    if (m_settings.keyboardOrder)
+        std::stable_sort(letters.begin(), letters.end(), [this](const Letter &a, const Letter &b) {
+            return m_keyWeights.value(a.codePoint, 1000) < m_keyWeights.value(b.codePoint, 1000);
+        });
     const int minSize = 6;
     const int maxSize = minSize + static_cast<int>(std::floor((static_cast<int>(letters.size()) - minSize) * m_settings.alphabetSize + 0.5));
     const Target target{m_settings.targetSpeed};

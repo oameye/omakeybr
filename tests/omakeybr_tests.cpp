@@ -20,6 +20,7 @@
 #include "phoneticmodel.h"
 #include "rng.h"
 #include "chartitem.h"
+#include "keyboardview.h"
 #include "textboard.h"
 #include "textinput.h"
 #include "theme.h"
@@ -191,6 +192,7 @@ private slots:
         QQuickStyle::setStyle("Material");
         TextBoard::registerQmlType();
         ChartItem::registerQmlType();
+        KeyboardView::registerQmlType();
         QVERIFY2(!fixtures().isEmpty(), "tests/fixtures/upstream.json is missing; run scripts/make-fixtures");
     }
 

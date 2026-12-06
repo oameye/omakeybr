@@ -6,6 +6,9 @@
 #include <cmath>
 
 #include "content.h"
+#include "keyboard.h"
+#include "keyboardoptions.h"
+#include "keyemulator.h"
 #include "lessons.h"
 #include "resultio_ids.h"
 #include "resultstore.h"
@@ -39,22 +42,36 @@ Backend::Backend(Settings *settings, ResultStore *store, QObject *parent, std::o
     rebuild();
 }
 
-QSet<CodePoint> Backend::keyboardCodePoints() const {
-    // The characters an en-us keyboard types, until layouts arrive.
-    QSet<CodePoint> set;
-    for (CodePoint c = 0x20; c <= 0x7e; ++c)
-        set.insert(c);
-    return set;
-}
+Backend::~Backend() = default;
 
 void Backend::rebuild() {
     m_inputSettings = m_settings->textInputSettings();
     const LessonSettings lessonSettings = m_settings->lessonSettings();
-    QString languageId = m_settings->keyboardLanguage();
+
+    // The keyboard the settings name, fitted together as upstream does.
+    const KeyboardOptions options =
+        KeyboardOptions::fromIds(m_settings->keyboardLanguage(), m_settings->keyboardLayout(),
+                                 m_settings->text("keyboard.geometry"), m_settings->text("keyboard.zones"));
+    m_emulator.reset();
+    m_keyboard = std::make_unique<Keyboard>(options.keyboard());
+    m_emulator = std::make_unique<KeyEmulator>(m_keyboard.get(), emulationFromInt(static_cast<int>(m_settings->emulation())));
+    m_layoutId = options.layout().id;
+    m_geometryId = options.geometry().id;
+    m_zonesId = options.zones().id;
+    const WeightedCodePointSet codePoints = m_keyboard->getCodePoints();
+    m_codePoints.clear();
+    QHash<CodePoint, int> weights;
+    for (CodePoint c : codePoints.codePoints()) {
+        m_codePoints.insert(c);
+        weights.insert(c, codePoints.weight(c));
+    }
+    m_codePoints.insert(0x20);
+    QString languageId = options.language().id;
     if (lessonSettings.type == LessonType::Books)
         if (const Book *book = findBook(lessonSettings.book))
             languageId = book->languageId;
-    const Language language{languageId};
+    m_languageId = languageId;
+    const Language language = Language::find(languageId).value_or(Language{languageId});
     auto model = PhoneticModel::load(language);
     if (!model) {
         setError(tr("The language model for %1 is missing from this build.").arg(languageId));
@@ -64,7 +81,7 @@ void Backend::rebuild() {
         emit lessonChanged();
         return;
     }
-    m_lesson = makeLesson(lessonSettings, model, loadWordList(language.id), keyboardCodePoints());
+    m_lesson = makeLesson(lessonSettings, model, loadWordList(language.id), m_codePoints);
     if (!m_lesson) {
         setError(tr("The book %1 is missing from this build.").arg(lessonSettings.book));
         m_input = std::make_unique<TextInput>(QString(), m_inputSettings);
@@ -73,6 +90,7 @@ void Backend::rebuild() {
         return;
     }
 
+    m_lesson->setKeyWeights(weights);
     // Statistics start over from the stored results of this layout family,
     // as `Lesson.filter` and `Progress.seed` do.
     m_keyStats = KeyStatsMap(m_lesson->letters());
@@ -80,7 +98,7 @@ void Backend::rebuild() {
     m_summaryAcc = MutableSummaryStats();
     m_dailyGoalAcc = std::make_unique<MutableDailyGoal>(lessonSettings.dailyGoal);
     m_topSpeed = m_topScore = 0;
-    const QString family = layoutFamily(m_settings->keyboardLayout());
+    const QString family = layoutFamily(m_layoutId);
     for (const Result &r : m_store->results())
         if (layoutFamily(r.layout) == family && r.validate())
             appendResult(r, false);
@@ -165,10 +183,29 @@ double Backend::measureTimeToType(double timeStamp) {
     return duration / (held + 1);
 }
 
+int Backend::nextCodePoint() const {
+    if (!m_input || m_input->completed())
+        return 0;
+    return static_cast<int>(m_input->text().toUcs4().value(m_input->pos()));
+}
+
 bool Backend::keyPressed(int key, const QString &text, int modifiers, int nativeScanCode) {
-    Q_UNUSED(nativeScanCode)
     if (!m_lesson)
         return false;
+    // The physical key, for the virtual keyboard, and the character the
+    // layout emulation makes of it (keybr-textinput-events/lib/emulation.ts).
+    std::optional<CodePoint> typed;
+    if (nativeScanCode > 0 && m_emulator) {
+        const KeyEmulator::Result r = m_emulator->process(static_cast<unsigned>(nativeScanCode),
+                                                          Qt::KeyboardModifiers(modifiers), text);
+        if (!r.code.isEmpty() && !m_depressed.contains(r.code)) {
+            m_depressed << r.code;
+            emit depressedKeysChanged();
+        }
+        typed = r.codePoint;
+    } else if (const QList<uint> ucs4 = text.toUcs4(); ucs4.size() == 1) {
+        typed = ucs4.first();
+    }
     if (isModifier(key)) {
         m_modifiersDown.insert(key, now());
         return false;
@@ -190,14 +227,26 @@ bool Backend::keyPressed(int key, const QString &text, int modifiers, int native
         input(now(), 0x20);
         return true;
     }
-    const QList<uint> ucs4 = text.toUcs4();
-    if (ucs4.size() != 1 || ucs4.first() < 0x20 || ucs4.first() == 0x7f)
+    if (!typed || *typed < 0x20 || *typed == 0x7f)
         return false;
-    input(now(), ucs4.first());
+    input(now(), *typed);
     return true;
 }
 
-void Backend::keyReleased(int key) {
+void Backend::releaseAllKeys() {
+    m_modifiersDown.clear();
+    if (!m_depressed.isEmpty()) {
+        m_depressed.clear();
+        emit depressedKeysChanged();
+    }
+}
+
+void Backend::keyReleased(int key, int nativeScanCode) {
+    if (nativeScanCode > 0 && m_emulator) {
+        const QString code = m_emulator->process(static_cast<unsigned>(nativeScanCode), Qt::NoModifier, QString()).code;
+        if (m_depressed.removeAll(code) > 0)
+            emit depressedKeysChanged();
+    }
     const auto it = m_modifiersDown.constFind(key);
     if (it == m_modifiersDown.constEnd())
         return;

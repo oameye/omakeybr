@@ -185,6 +185,7 @@ Settings::Settings(const QString &path, QObject *parent) : QObject(parent), m_pa
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(250);
     connect(&m_saveTimer, &QTimer::timeout, this, [this] { save(); });
+    connect(this, &Settings::changed, this, &Settings::valuesChanged);
 
     QFile file(path);
     if (!file.exists())
@@ -388,4 +389,11 @@ double Settings::speedUnitFactor() const {
     if (unit == QLatin1String("cps"))
         return 1.0 / 60;
     return 1.0 / 5; // wpm
+}
+
+QVariantMap Settings::values() const {
+    QVariantMap out;
+    for (const Prop &prop : props())
+        out.insert(prop.key, get(prop.key));
+    return out;
 }

@@ -25,11 +25,15 @@
 class Settings : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString error READ error CONSTANT)
+    // Every setting by key, for QML bindings: `settings.values["lesson.type"]`
+    // re-evaluates when any setting changes, which a call to get() cannot.
+    Q_PROPERTY(QVariantMap values READ values NOTIFY valuesChanged)
 
 public:
     // Loads `path` when it exists. A file that does not parse is copied to
     // `<path>.corrupt` and the defaults apply, with error() saying so.
     explicit Settings(const QString &path, QObject *parent = nullptr);
+    QVariantMap values() const;
     ~Settings() override; // Saves what is still unsaved.
 
     const QString &error() const { return m_error; }
@@ -80,6 +84,7 @@ public:
     double speedUnitFactor() const;
 
 signals:
+    void valuesChanged();
     void changed(const QString &key); // The value a reader sees changed.
     void saveFailed(const QString &message);
 

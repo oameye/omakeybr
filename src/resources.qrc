@@ -3,6 +3,10 @@
         <file alias="Main.qml">Main.qml</file>
         <file alias="PracticeView.qml">PracticeView.qml</file>
         <file alias="Metric.qml">Metric.qml</file>
+        <file alias="SoundPlayer.qml">SoundPlayer.qml</file>
+        <file alias="TypingTestView.qml">TypingTestView.qml</file>
+        <file alias="ProfileView.qml">ProfileView.qml</file>
+        <file alias="SettingsView.qml">SettingsView.qml</file>
         <file alias="omakeybr.svg">../share/omakeybr.svg</file>
         <file alias="i18n/en.json">i18n/en.json</file>
         <file alias="i18n/da.json">i18n/da.json</file>

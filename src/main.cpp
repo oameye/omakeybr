@@ -13,6 +13,7 @@
 
 #include "backend.h"
 #include "chartitem.h"
+#include "keyboardview.h"
 #include "resultstore.h"
 #include "settings.h"
 #include "textboard.h"
@@ -33,6 +34,7 @@ int main(int argc, char *argv[]) {
     QQuickStyle::setStyle("Material");
     TextBoard::registerQmlType();
     ChartItem::registerQmlType();
+    KeyboardView::registerQmlType();
 
     // Installed before anything is translated, and every qsTr() binding is
     // re-evaluated when the Omarchy language changes.
