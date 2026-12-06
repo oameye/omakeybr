@@ -122,6 +122,8 @@ ArticlePage {
         property real fraction
         property string description
         lineHeightRem: 1.6
+        // The monospace value already gives the line its full height.
+        Layout.bottomMargin: 0
         text: qsTr("%1 <span style=\"font-family: '%2'\">%3</span>").arg(name).arg(win.monoFamily).arg(root.percent(fraction))
         HoverHandler { id: statHover }
         ToolTip.visible: statHover.hovered
@@ -210,7 +212,10 @@ ArticlePage {
     }
     RowLayout {
         Layout.fillWidth: true
-        Layout.bottomMargin: root.u
+        // keybr's Language field is 2rem tall, the picker inside it less, and
+        // its Para after: 0.3rem more above and 0.2rem more below.
+        Layout.topMargin: Math.round(0.3 * root.u)
+        Layout.bottomMargin: root.u + Math.round(0.2 * root.u)
         spacing: root.u
         Text {
             text: qsTr("Alphabet:")

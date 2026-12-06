@@ -20,9 +20,9 @@ Text {
     // Qt gives the last line only the font's height rather than the line
     // height, so the difference is added back below.
     readonly property real lastLineShortfall: Math.max(0, lineHeight - Math.round(1.362 * font.pixelSize))
-    Layout.bottomMargin: (kind === "h3" ? 0.6 : 1) * u - halfLeading + lastLineShortfall + h1Shift
+    Layout.bottomMargin: (kind === "h3" ? 0.6 : 1) * u - halfLeading + lastLineShortfall
     // An h1 sits 0.2rem higher in Chromium than the half leading puts it,
-    // so it gives that back below.
+    // with what follows where it was.
     readonly property real h1Shift: kind === "h1" ? Math.round(0.2 * u) : 0
     topPadding: halfLeading - h1Shift
     color: win.valueColor

@@ -13,6 +13,9 @@ RowLayout {
 
     Layout.fillWidth: true
     Layout.leftMargin: 0
+    // Qt gives the last line only the font's height, so the rest of the line
+    // height is added back below, as ArticleText does.
+    Layout.bottomMargin: Math.max(0, Math.round(lineHeightRem * u) - Math.round(1.362 * u))
     spacing: 0
     readonly property bool disc: marker === "•"
     // keybr's `ul` and `ol` draw their markers outside the 2rem indent, so

@@ -129,7 +129,8 @@ ArticlePage {
         Layout.leftMargin: root.u
         // HelpApp.module.less: 1.6rem above the heading and 1rem below the
         // text; inside, margins collapse to 1rem between the parts.
-        implicitHeight: ruleColumn.implicitHeight + 2.6 * root.u
+        // Two pixels more for the last lines' leading, as in ArticleText.
+        implicitHeight: ruleColumn.implicitHeight + 2.6 * root.u + 2
 
         Rectangle {
             width: 1
@@ -153,13 +154,14 @@ ArticlePage {
         ColumnLayout {
             id: ruleColumn
             x: 2 * root.u
-            y: 1.6 * root.u
+            // Pixel offsets measured against keybr's own rendering.
+            y: 1.6 * root.u + 1
             width: parent.width - 2 * root.u
             spacing: 0
-            ArticleText { kind: "h3"; text: rule.title; Layout.bottomMargin: 0 }
+            ArticleText { kind: "h3"; text: rule.title; Layout.topMargin: 1; Layout.bottomMargin: 0 }
             KeySet { confidences: rule.confidences }
-            Sample { text: rule.sample.replace(/ /g, "\u00b7\u200b"); Layout.topMargin: 0 }
-            ArticleText { text: rule.body; Layout.bottomMargin: 0 }
+            Sample { text: rule.sample.replace(/ /g, "\u00b7\u200b"); Layout.topMargin: -1 }
+            ArticleText { text: rule.body; Layout.topMargin: -1; Layout.bottomMargin: 0 }
         }
     }
 
