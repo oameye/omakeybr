@@ -151,7 +151,7 @@ struct Walker {
     const Grammar &grammar;
     Output &output;
     Rng &rng;
-    int classDepth = 0;
+    std::vector<Cls> classes; // The enclosing spans, the innermost last.
     // The alternative each `alt` took last, so it never repeats back to back.
     std::map<const Prod *, ProdPtr> last;
 
@@ -183,9 +183,9 @@ struct Walker {
         case Prod::Kind::Cond:
             return; // Unreachable: the grammar is pruned.
         case Prod::Kind::Span:
-            ++classDepth;
+            classes.push_back(classOf(p.text));
             visit(*p.children.front());
-            --classDepth;
+            classes.pop_back();
             return;
         case Prod::Kind::Opt:
             if (p.f == 1 || p.f > rng())
@@ -203,7 +203,7 @@ struct Walker {
                 visit(*rule);
             return;
         case Prod::Kind::Lit:
-            output.append(p.text, classDepth > 0);
+            output.append(p.text, classes.empty() ? Cls::None : classes.back());
             return;
         }
     }
@@ -237,8 +237,20 @@ void Output::separate(const QString &text) {
     }
 }
 
-void Output::append(const QString &text, bool hasClass) {
-    if ((text == " " || text == "\n" || text == "\t") && !hasClass) {
+Cls classOf(const QString &name) {
+    if (name == "keyword")
+        return Cls::Keyword;
+    if (name == "string")
+        return Cls::String;
+    if (name == "number")
+        return Cls::Number;
+    if (name == "comment")
+        return Cls::Comment;
+    return Cls::Other;
+}
+
+void Output::append(const QString &text, Cls cls) {
+    if ((text == " " || text == "\n" || text == "\t") && cls == Cls::None) {
         separate(text);
         return;
     }
@@ -248,23 +260,25 @@ void Output::append(const QString &text, bool hasClass) {
             throw Stop{};
         if (!m_separator.isEmpty()) {
             m_text += m_separator;
+            m_classes.insert(m_classes.end(), static_cast<size_t>(m_separator.toUcs4().size()), Cls::None);
             ++m_parts;
             m_length += static_cast<int>(m_separator.length());
             m_separator.clear();
         }
         m_text += text;
+        m_classes.insert(m_classes.end(), static_cast<size_t>(text.toUcs4().size()), cls);
         ++m_parts;
         m_length += length;
     }
 }
 
 void generate(const Grammar &grammar, const QString &start, Output &output, Rng &rng) {
-    Walker walker{grammar, output, rng, 0, {}};
+    Walker walker{grammar, output, rng, {}, {}};
     if (const ProdPtr rule = findRule(grammar, start))
         walker.visit(*rule);
 }
 
-QString Syntax::generate(const QStringList &enabled, Rng &rng) const {
+StyledText Syntax::generateStyled(const QStringList &enabled, Rng &rng) const {
     QSet<QString> flagSet(enabled.begin(), enabled.end());
     const Grammar pruned = pruneCond(grammar, flagSet);
     Output output(200);
@@ -277,8 +291,10 @@ QString Syntax::generate(const QStringList &enabled, Rng &rng) const {
             break;
         }
     }
-    return output.text();
+    return {output.text(), output.classes()};
 }
+
+QString Syntax::generate(const QStringList &enabled, Rng &rng) const { return generateStyled(enabled, rng).text; }
 
 const std::vector<Syntax> &allSyntaxes() {
     static const QStringList common = {"_keywords", "_ident", "_literals", "_comments"};
