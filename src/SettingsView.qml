@@ -1147,10 +1147,17 @@ FocusScope {
                         Layout.fillWidth: true
                         Layout.topMargin: root.rem
                         objectName: "previewText"
-                        text: catalog.previewText
-                        // Lesson text is text: a code lesson's "<p>" must not
-                        // be read as markup.
-                        textFormat: Text.PlainText
+                        readonly property bool colored: catalog.previewRuns.length > 0
+                        // Every run is escaped, so a code lesson's "<p>" is
+                        // shown, not read as markup. Only the colors are ours.
+                        function html() {
+                            const colors = { keyword: win.keywordColor, string: win.stringColor, number: win.numberColor, comment: win.commentColor }
+                            const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
+                            return '<span style="white-space: pre-wrap">' + catalog.previewRuns.map(r =>
+                                r.cls ? '<span style="color: ' + colors[r.cls] + '">' + escape(r.text) + "</span>" : escape(r.text)).join("") + "</span>"
+                        }
+                        text: colored ? html() : catalog.previewText
+                        textFormat: colored ? Text.RichText : Text.PlainText
                         wrapMode: Text.WordWrap
                         font.family: catalog.textFont.family
                         font.weight: catalog.textFont.weight

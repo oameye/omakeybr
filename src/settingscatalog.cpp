@@ -318,6 +318,7 @@ void SettingsCatalog::buildPreview() const {
     m_previewKeys.clear();
     m_previewFocus.clear();
     m_previewText.clear();
+    m_previewRuns.clear();
     m_wordListText.clear();
     m_wordListStats = {{"count", 0}, {"average", 0.0}};
     const LessonSettings lessonSettings = m_settings->lessonSettings();
@@ -375,7 +376,22 @@ void SettingsCatalog::buildPreview() const {
     if (const LessonKey *focused = keys.focused())
         m_previewFocus = focused->letter.label;
     Lcg rng(123);
-    m_previewText = lesson->generate(keys, rng);
+    const code::StyledText styled = lesson->generateStyled(keys, rng);
+    m_previewText = styled.text;
+    static const QStringList names = {QString(), QString(), "keyword", "string", "number", "comment"};
+    const std::u32string shown = styled.text.toStdU32String();
+    const auto nameAt = [&](size_t i) { return names.value(static_cast<int>(styled.classes[i])); };
+    bool colored = false;
+    for (const code::Cls cls : styled.classes)
+        colored = colored || cls >= code::Cls::Keyword;
+    for (size_t i = 0; colored && i < shown.size();) {
+        const QString name = nameAt(i);
+        const size_t begin = i;
+        while (i < shown.size() && nameAt(i) == name)
+            ++i;
+        m_previewRuns << QVariantMap{{"text", QString::fromStdU32String(shown.substr(begin, i - begin))},
+                                     {"cls", name}};
+    }
 }
 
 QVariantList SettingsCatalog::previewKeys() const {
@@ -394,6 +410,12 @@ QString SettingsCatalog::previewText() const {
     if (!m_previewValid)
         buildPreview();
     return m_previewText;
+}
+
+QVariantList SettingsCatalog::previewRuns() const {
+    if (!m_previewValid)
+        buildPreview();
+    return m_previewRuns;
 }
 
 QString SettingsCatalog::wordListText() const {

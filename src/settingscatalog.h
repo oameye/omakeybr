@@ -70,6 +70,10 @@ class SettingsCatalog : public QObject {
     Q_PROPERTY(QVariantList previewKeys READ previewKeys NOTIFY previewChanged)
     Q_PROPERTY(QString previewFocus READ previewFocus NOTIFY previewChanged)
     Q_PROPERTY(QString previewText READ previewText NOTIFY previewChanged)
+    // The preview text cut into {text, cls} runs, cls being "keyword", "string",
+    // "number", "comment" or "" for text with no color. Empty for lessons that
+    // have no classes, so the preview is then just `previewText`.
+    Q_PROPERTY(QVariantList previewRuns READ previewRuns NOTIFY previewChanged)
     // The word list lesson's words, and the count and mean length of the words
     // of it or of the custom text: {count, unique, average}.
     Q_PROPERTY(QString wordListText READ wordListText NOTIFY previewChanged)
@@ -113,6 +117,7 @@ public:
     QVariantList previewKeys() const;
     QString previewFocus() const;
     QString previewText() const;
+    QVariantList previewRuns() const;
     QString wordListText() const;
     QVariantMap wordListStats() const;
     QVariantMap customStats() const;
@@ -152,6 +157,7 @@ private:
     mutable QVariantList m_previewKeys;
     mutable QString m_previewFocus;
     mutable QString m_previewText;
+    mutable QVariantList m_previewRuns;
     mutable QString m_wordListText;
     mutable QVariantMap m_wordListStats;
     mutable QString m_bookId;
