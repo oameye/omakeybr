@@ -52,6 +52,11 @@ public:
     // the file. Reading the chosen file is the only synchronous part.
     ImportOutcome importFile(const QString &path);
 
+    // Forgets every result and rewrites the file empty: the profile page's
+    // "Reset statistics", asked for by the user. Returns false, changing
+    // nothing, when the store is not writable.
+    Q_INVOKABLE bool clear();
+
     // Writes every result to `path`, with the header, so keybr.com can
     // import it. The outcome arrives as exported().
     void exportTo(const QString &path);

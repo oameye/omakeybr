@@ -188,6 +188,22 @@ ResultStore::ImportOutcome ResultStore::importFile(const QString &path) {
     return outcome;
 }
 
+bool ResultStore::clear() {
+    if (!m_writable)
+        return false;
+    m_results.clear();
+    const QByteArray data = ResultIo::formatFile(m_results);
+    const QString target = m_path;
+    m_pool.start(new WriteJob([target, data] { return saveWhole(target, data); },
+                              [this](const QString &error) {
+                                  if (!error.isEmpty())
+                                      QMetaObject::invokeMethod(this, [this, error] { emit writeFailed(error); },
+                                                                Qt::QueuedConnection);
+                              }));
+    emit resultsChanged();
+    return true;
+}
+
 void ResultStore::exportTo(const QString &path) {
     const QByteArray data = ResultIo::formatFile(m_results);
     m_pool.start(new WriteJob([path, data] { return saveWhole(path, data); },

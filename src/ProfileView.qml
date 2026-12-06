@@ -693,11 +693,13 @@ FocusScope {
                         heatmapColor: Qt.alpha(win.chartColor(theme.colors.green), 0.8)
                         missColor: Qt.alpha(win.chartColor(theme.colors.red), 0.8)
                         font.pixelSize: 12
-                        frameColor: "transparent"
-                        keyColor: theme.colors.selection
+                        // The keyboard in keybr's keyboard colors (theme.less),
+                        // as on the practice page.
+                        frameColor: win.darken(theme.background, 0.05)
+                        keyColor: theme.background
                         keyTextColor: theme.foreground
-                        deadTextColor: theme.colors.red
-                        ligatureTextColor: theme.colors.blue
+                        deadTextColor: theme.colors.red || "#cc0000"
+                        ligatureTextColor: theme.colors.blue || "#6666ff"
                     }
                     ProfileLegend {
                         Layout.fillWidth: true
@@ -782,7 +784,97 @@ FocusScope {
                         }
                     }
                 }
+
+                // keybr's profile footer: download the results in keybr's
+                // export format, or delete them all after asking.
+                RowLayout {
+                    objectName: "profileFooter"
+                    Layout.fillWidth: true
+                    Layout.topMargin: win.rem
+                    ProfileButton {
+                        objectName: "downloadData"
+                        text: qsTr("Download data")
+                        glyph: "\u2913"
+                        enabled: !transfer.busy
+                        onClicked: transfer.exportResults()
+                    }
+                    Item { Layout.fillWidth: true }
+                    ProfileButton {
+                        objectName: "resetStatistics"
+                        text: qsTr("Reset statistics")
+                        glyph: "\u2715"
+                        enabled: store.error === ""
+                        onClicked: resetStatisticsDialog.open()
+                    }
+                }
             }
         }
+    }
+
+    // keybr's accent button with a glyph and capitals, 2rem high.
+    component ProfileButton: Rectangle {
+        id: button
+        property string text
+        property string glyph
+        signal clicked
+        implicitWidth: Math.max(10 * win.rem, buttonLabel.implicitWidth + 3 * win.rem)
+        implicitHeight: 2 * win.rem
+        radius: 0.25 * win.rem
+        opacity: enabled ? 1 : 0.5
+        color: buttonHover.hovered && enabled ? win.lighten(theme.accent, 0.1) : theme.accent
+        Text {
+            id: buttonLabel
+            anchors.centerIn: parent
+            text: (button.glyph !== "" ? button.glyph + "  " : "") + button.text.toUpperCase()
+            color: theme.accentForeground
+            font.pixelSize: Math.round(0.85 * win.rem)
+        }
+        HoverHandler { id: buttonHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: if (button.enabled) button.clicked() }
+    }
+
+    Dialog {
+        id: resetStatisticsDialog
+        objectName: "resetStatisticsDialog"
+        anchors.centerIn: Overlay.overlay
+        modal: true
+        focus: true
+        padding: 2 * win.rem
+        // Dismissing the question, with Escape or a click outside, keeps the results.
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        background: Rectangle { color: theme.background; border.color: win.separatorColor }
+        header: Label {
+            text: qsTr("Reset statistics?")
+            font.pixelSize: Math.round(1.6 * win.rem)
+            color: win.valueColor
+            leftPadding: 2 * win.rem
+            rightPadding: 2 * win.rem
+            topPadding: 2 * win.rem
+        }
+        contentItem: Label {
+            text: qsTr("Every result is deleted, and the statistics start over. This cannot be undone.")
+            wrapMode: Text.WordWrap
+            width: 40 * win.rem
+            color: win.valueColor
+        }
+        footer: Item {
+            implicitHeight: 4 * win.rem
+            Row {
+                anchors.right: parent.right
+                anchors.rightMargin: 2 * win.rem
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: win.rem
+                ProfileButton {
+                    text: qsTr("Cancel")
+                    onClicked: resetStatisticsDialog.reject()
+                }
+                ProfileButton {
+                    objectName: "resetStatisticsAccept"
+                    text: qsTr("Delete")
+                    onClicked: resetStatisticsDialog.accept()
+                }
+            }
+        }
+        onAccepted: store.clear()
     }
 }

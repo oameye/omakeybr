@@ -125,6 +125,7 @@ private slots:
     void legacyJson();
     void corruptFileIsReported();
     void storeAppends();
+    void storeClears();
     void storeImportDedupes();
     void storeExports();
     void storeKeepsCorruptFile();
@@ -244,6 +245,30 @@ void StorageTests::corruptFileIsReported() {
     Result unknown = simple(1700000000000);
     unknown.layout = "no-such-layout";
     QVERIFY(ResultIo::fileChunk({unknown}).isEmpty());
+}
+
+void StorageTests::storeClears() {
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath("results.bin");
+    const std::vector<Result> results = fixtureResults();
+    {
+        ResultStore store(path);
+        QVERIFY(store.append(results[0]));
+        QVERIFY(store.append(results[1]));
+        QSignalSpy changed(&store, &ResultStore::resultsChanged);
+        QVERIFY(store.clear());
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(store.count(), 0);
+        store.waitForWrites();
+    }
+    // The file is rewritten empty, so the results stay gone after a restart.
+    ResultStore again(path);
+    QVERIFY(again.error().isEmpty());
+    QCOMPARE(again.count(), 0);
+    QVERIFY(again.append(results[2]));
+    again.waitForWrites();
+    QVERIFY(sameResults(ResultStore(path).results(), {results[2]}));
 }
 
 void StorageTests::storeAppends() {
