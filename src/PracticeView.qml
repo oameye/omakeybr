@@ -204,7 +204,8 @@ FocusScope {
                 height: implicitHeight
                 chars: backend.chars
                 font.family: "monospace"
-                font.pixelSize: 26
+                // The lesson text grows with the desktop's text size.
+                font.pixelSize: Math.round(26 * theme.textSize / 12)
                 textColor: theme.foreground
                 hitColor: Qt.alpha(theme.foreground, 0.35)
                 missColor: theme.colors.red

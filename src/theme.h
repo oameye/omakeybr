@@ -20,11 +20,14 @@ class Theme : public QObject {
     Q_PROPERTY(QVariantMap colors READ colors NOTIFY changed)
     Q_PROPERTY(bool light READ light NOTIFY changed)
     Q_PROPERTY(int radius READ radius NOTIFY changed)
+    // The shell's text size, `[font] base-size` in Omarchy's shell.toml (the
+    // user's over the theme's), which `omarchy display text size` sets.
+    Q_PROPERTY(int textSize READ textSize NOTIFY changed)
 
 public:
     // Tests pass a temp directory, a fake hyprctl, and their own event socket.
     explicit Theme(const QString &currentDirectory = {}, QObject *parent = nullptr, const QString &hyprctl = {},
-                   const QString &hyprlandEvents = {});
+                   const QString &hyprlandEvents = {}, const QString &configDirectory = {});
     ~Theme() override;
 
     QColor accent() const { return color("accent"); }
@@ -34,6 +37,9 @@ public:
     QVariantMap colors() const;
     bool light() const { return m_light; }
     int radius() const { return m_radius; }
+    int textSize() const { return m_textSize; }
+    // `[font] base-size` in a shell.toml, or 0 when it has none.
+    static int readBaseSize(const QString &path);
 
     struct Palette {
         QHash<QString, QColor> colors;
@@ -56,6 +62,8 @@ private:
     QTimer m_debounce;
     QString m_hyprctl;
     int m_radius = 0;
+    int m_textSize = 12;
+    QString m_configDirectory;
     bool m_roundingAgain = false;
     QProcess m_roundingProcess;
     QTimer m_roundingTimeout;

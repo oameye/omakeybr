@@ -405,6 +405,20 @@ private slots:
         QVERIFY(theme.light());
     }
 
+    void themeFollowsTheTextSize() {
+        QTemporaryDir dir;
+        QVERIFY(QDir(dir.path()).mkpath("theme"));
+        QVERIFY(QDir(dir.path()).mkpath("config"));
+        Theme fallback(dir.path());
+        QCOMPARE(fallback.textSize(), 12);
+        // The theme's size, unless the user's own shell.toml sets one.
+        QVERIFY(write(dir.path() + "/theme/shell.toml", "[bar]\nbase-size = 30\n[font]\nbase-size = 14 # theme\n"));
+        Theme themed(dir.path());
+        QCOMPARE(themed.textSize(), 14);
+        QVERIFY(write(dir.path() + "/config/shell.toml", "[font]\nbase-size = 16\n"));
+        QTRY_COMPARE(themed.textSize(), 16);
+    }
+
     void themeAsksHyprlandAgainOnlyWhenItReloads() {
         // The fake Hyprland lives outside the theme directory, whose changes
         // the Theme also follows.

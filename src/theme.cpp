@@ -43,9 +43,13 @@ double luminance(const QColor &c) {
 
 } // namespace
 
-Theme::Theme(const QString &directory, QObject *parent, const QString &hyprctl, const QString &hyprlandEvents)
+Theme::Theme(const QString &directory, QObject *parent, const QString &hyprctl, const QString &hyprlandEvents,
+             const QString &configDirectory)
     : QObject(parent),
-      m_directory(directory.isEmpty() ? QDir::homePath() + "/.local/state/omarchy/current" : directory) {
+      m_directory(directory.isEmpty() ? QDir::homePath() + "/.local/state/omarchy/current" : directory),
+      m_configDirectory(!configDirectory.isEmpty() ? configDirectory
+                        : directory.isEmpty()      ? QDir::homePath() + "/.config/omarchy"
+                                                   : directory + "/config") {
     m_debounce.setSingleShot(true);
     m_debounce.setInterval(80);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] { m_debounce.start(); });
@@ -198,7 +202,8 @@ void Theme::reload() {
     while (!QFileInfo::exists(ancestor) && ancestor != "/")
         ancestor = QFileInfo(ancestor).absolutePath();
     QStringList candidates{ancestor, QFileInfo(ancestor).absolutePath(), m_directory,
-                           m_directory + "/theme", m_directory + "/theme/colors.toml"};
+                           m_directory + "/theme", m_directory + "/theme/colors.toml",
+                           m_directory + "/theme/shell.toml", m_configDirectory, m_configDirectory + "/shell.toml"};
     candidates.removeDuplicates();
     for (const auto &path : candidates)
         if (QFileInfo::exists(path))
@@ -206,9 +211,33 @@ void Theme::reload() {
 
     const Palette palette = readThemeColors(m_directory + "/theme/colors.toml");
     const bool light = palette.colors.isEmpty() ? false : palette.light;
-    if (palette.colors != m_colors || light != m_light) {
+    int textSize = readBaseSize(m_configDirectory + "/shell.toml");
+    if (textSize <= 0)
+        textSize = readBaseSize(m_directory + "/theme/shell.toml");
+    if (textSize <= 0)
+        textSize = 12;
+    if (palette.colors != m_colors || light != m_light || textSize != m_textSize) {
         m_colors = palette.colors;
         m_light = light;
+        m_textSize = textSize;
         emit changed();
     }
+}
+
+int Theme::readBaseSize(const QString &path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return 0;
+    // Only the [font] table's key counts; other tables may reuse the name.
+    static const QRegularExpression table(R"(^\s*\[([^\]]+)\]\s*(#.*)?$)");
+    static const QRegularExpression key(R"(^\s*base-size\s*=\s*(\d+)\s*(#.*)?$)");
+    QString current;
+    for (const QString &line : QString::fromUtf8(file.readAll()).split('\n')) {
+        if (const auto m = table.match(line); m.hasMatch())
+            current = m.captured(1).trimmed();
+        else if (current == "font")
+            if (const auto m = key.match(line); m.hasMatch())
+                return std::clamp(m.captured(1).toInt(), 6, 48);
+    }
+    return 0;
 }
