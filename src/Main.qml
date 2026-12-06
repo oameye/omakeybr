@@ -121,7 +121,7 @@ ApplicationWindow {
                     { label: qsTr("Practice"), icon: "\u2328", view: 0 },
                     { label: qsTr("Profile"), icon: "\u2261", view: 2 },
                     { label: qsTr("Help"), icon: "?", view: -1 },
-                    { label: qsTr("Typing Test"), icon: "\u23F1", view: 1 },
+                    { label: qsTr("Typing test"), icon: "\u23F1", view: 1 },
                     { label: qsTr("Settings"), icon: "\u2699", view: 3 }
                 ]
                 delegate: Rectangle {
