@@ -302,7 +302,11 @@ FocusScope {
             spacing: 0.4 * root.rem
             anchors.top: parent.top
             anchors.topMargin: root.rem
-            width: parent.width
+            // keybr floats its controls over the top-right corner; the rows
+            // keep clear of them, which matters once a translation is long
+            // or the page is mirrored.
+            anchors.left: parent.left
+            width: parent.width - controls.width - root.rem
 
             Row2 {
                 name: qsTr("Metrics")
