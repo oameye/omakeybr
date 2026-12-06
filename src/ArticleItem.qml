@@ -14,8 +14,25 @@ RowLayout {
     Layout.fillWidth: true
     Layout.leftMargin: 0
     spacing: 0
-    Item { Layout.preferredWidth: 2 * u }
+    readonly property bool disc: marker === "•"
+    // keybr's `ul` draws its disc outside the 2rem indent, so the text starts
+    // at the indent and the disc hangs in it, centered on the first line.
+    Item {
+        Layout.preferredWidth: 2 * u
+        Layout.alignment: Qt.AlignTop
+        implicitHeight: Math.round(lineHeightRem * u)
+        Rectangle {
+            visible: parent.parent.disc
+            width: Math.max(3, Math.round(0.36 * u))
+            height: width
+            radius: width / 2
+            color: win.valueColor
+            x: parent.width - 0.8 * u - width
+            y: Math.round(parent.height * 0.56 - height / 2)
+        }
+    }
     Text {
+        visible: !parent.disc
         Layout.alignment: Qt.AlignTop
         Layout.preferredWidth: 1.2 * u
         text: parent.marker

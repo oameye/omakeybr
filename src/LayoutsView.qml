@@ -49,7 +49,7 @@ ArticlePage {
             anchors.right: parent.right
             anchors.rightMargin: 1.5 * root.u
             anchors.verticalCenter: parent.verticalCenter
-            text: "▾"
+            text: "\u25B6"
             color: theme.accentForeground
             font.pixelSize: Math.round(root.u)
         }
