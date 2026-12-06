@@ -488,6 +488,7 @@ FocusScope {
                     ProfileKeys {
                         Layout.alignment: Qt.AlignHCenter
                         Layout.maximumWidth: parent.width
+                        Layout.preferredWidth: lineWidth
                         compact: true
                         keys: profile.keys
                         selectedKey: profile.selectedKey

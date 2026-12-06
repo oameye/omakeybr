@@ -17,6 +17,9 @@ Flow {
     // keybr's KeySelector sets its keys 1 px apart and centered.
     spacing: compact ? 1 : 4
     layoutDirection: Qt.LeftToRight
+    // The width of all keys on one line, for a layout to give the row, as
+    // keybr's is; a Flow's own implicit width is no guide.
+    readonly property real lineWidth: keys.length > 0 ? keys.length * ((compact ? win.rem * 1.5 : 56) + spacing) - spacing : 0
 
     Repeater {
         model: root.keys
