@@ -44,81 +44,124 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; onActivated: win.showView(3) }
     Shortcut { sequence: "Ctrl+,"; onActivated: win.showView(3) }
 
+    // keybr's type scale: its rem is about 10 px on a laptop screen, which is
+    // Omarchy's 12 px base size scaled the same way, so the page follows
+    // `omarchy display text size`.
+    readonly property real rem: theme.textSize * 5 / 6
+    // keybr's color roles (keybr-themes/lib/themes/palettes.less), with
+    // primary as the Omarchy background, secondary as its foreground, and
+    // accent and error from its palette.
+    function mix(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1) }
+    readonly property color nameColor: mix(theme.foreground, theme.background, 0.3)
+    readonly property color valueColor: theme.foreground
+    readonly property color hitColor: mix(theme.background, theme.foreground, 0.4)
+    readonly property color specialColor: mix(theme.background, theme.foreground, 0.5)
+    readonly property color errorColor: theme.colors.red || "#ff3333"
+    readonly property color moreColor: theme.colors.green || "#2a7e21"
+    readonly property color lessColor: theme.colors.red || "#a1464e"
+    readonly property color surfaceColor: theme.light ? Qt.lighter(theme.background, 1.03) : Qt.lighter(theme.background, 1.35)
+    readonly property color separatorColor: mix(theme.background, theme.foreground, 0.12)
+    readonly property string monoFamily: "monospace"
+
     Item {
         anchors.fill: parent
         LayoutMirroring.enabled: win.rightToLeft
         LayoutMirroring.childrenInherit: true
 
-        ColumnLayout {
-            anchors.fill: parent
-            spacing: 0
+        // keybr's page grid (keybr-pages-browser/lib/Template.module.less,
+        // the ad-free layout): an empty 12rem column, the page, and the
+        // navigation menu, with 1rem around it.
+        StackLayout {
+            id: views
+            anchors.left: parent.left
+            anchors.right: nav.left
+            anchors.leftMargin: 12 * win.rem
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            currentIndex: win.currentView
 
-            // The views, keybr's pages.
-            RowLayout {
-                objectName: "tabs"
-                Layout.fillWidth: true
-                Layout.leftMargin: 24
-                Layout.rightMargin: 24
-                Layout.topMargin: 12
-                spacing: 4
+            PracticeView {
+                id: practice
+                objectName: "practice"
+                typingEnabled: !help.opened && win.currentView === 0
+                speedFactor: win.speedFactor
+                speedUnit: win.speedUnitLabel
+            }
+            TypingTestView {
+                objectName: "typingTest"
+                typingEnabled: !help.opened && win.currentView === 1
+                speedFactor: win.speedFactor
+                speedUnit: win.speedUnitLabel
+            }
+            ProfileView {
+                objectName: "profile"
+                speedFactor: win.speedFactor
+                speedUnit: win.speedUnitLabel
+            }
+            SettingsView {
+                objectName: "settings"
+                speedFactor: win.speedFactor
+                speedUnit: win.speedUnitLabel
+            }
+        }
 
-                Repeater {
-                    model: [qsTr("Practice"), qsTr("Typing test"), qsTr("Profile"), qsTr("Settings")]
-                    delegate: ItemDelegate {
-                        id: tab
-                        required property string modelData
-                        required property int index
-                        focusPolicy: Qt.NoFocus
-                        padding: 8
-                        Material.roundedScale: theme.radius
-                        onClicked: win.showView(index)
-                        contentItem: Label {
-                            text: tab.modelData
-                            font.pixelSize: 14
-                            font.bold: win.currentView === tab.index
-                            color: win.currentView === tab.index ? theme.foreground : Qt.alpha(theme.foreground, 0.55)
+        // keybr's NavMenu: 2rem rows with a 1rem icon and a separator line,
+        // the active page on a lighter background. Its online pages (high
+        // scores, multiplayer, sign-in) have no offline counterpart.
+        Column {
+            id: nav
+            objectName: "nav"
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: win.rem
+            width: 10 * win.rem
+
+            Repeater {
+                model: [
+                    { label: qsTr("Practice"), icon: "\u2328", view: 0 },
+                    { label: qsTr("Profile"), icon: "\u2261", view: 2 },
+                    { label: qsTr("Help"), icon: "?", view: -1 },
+                    { label: qsTr("Typing Test"), icon: "\u23F1", view: 1 },
+                    { label: qsTr("Settings"), icon: "\u2699", view: 3 }
+                ]
+                delegate: Rectangle {
+                    id: navItem
+                    required property var modelData
+                    required property int index
+                    readonly property bool active: modelData.view === win.currentView
+                    width: nav.width
+                    height: 2 * win.rem
+                    color: active ? win.surfaceColor : "transparent"
+
+                    Rectangle {
+                        visible: navItem.index > 0
+                        width: parent.width
+                        height: 1
+                        color: win.separatorColor
+                    }
+                    Row {
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.left: parent.left
+                        anchors.leftMargin: win.rem
+                        spacing: 0.5 * win.rem
+                        Text {
+                            width: win.rem
+                            horizontalAlignment: Text.AlignHCenter
+                            text: navItem.modelData.icon
+                            color: win.nameColor
+                            font.pixelSize: Math.round(win.rem)
                         }
-                        Rectangle {
-                            anchors.bottom: parent.bottom
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            width: parent.width - 12
-                            height: 2
-                            color: theme.accent
-                            visible: win.currentView === tab.index
+                        Text {
+                            text: navItem.modelData.label
+                            color: win.valueColor
+                            font.pixelSize: Math.round(1.1 * win.rem)
                         }
                     }
-                }
-                Item { Layout.fillWidth: true }
-            }
-
-            StackLayout {
-                id: views
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                currentIndex: win.currentView
-
-                PracticeView {
-                    id: practice
-                    objectName: "practice"
-                    typingEnabled: !help.opened && win.currentView === 0
-                    speedFactor: win.speedFactor
-                    speedUnit: win.speedUnitLabel
-                }
-                TypingTestView {
-                    objectName: "typingTest"
-                    typingEnabled: !help.opened && win.currentView === 1
-                    speedFactor: win.speedFactor
-                    speedUnit: win.speedUnitLabel
-                }
-                ProfileView {
-                    objectName: "profile"
-                    speedFactor: win.speedFactor
-                    speedUnit: win.speedUnitLabel
-                }
-                SettingsView {
-                    objectName: "settings"
-                    speedFactor: win.speedFactor
-                    speedUnit: win.speedUnitLabel
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: navItem.modelData.view < 0 ? help.open() : win.showView(navItem.modelData.view)
+                    }
                 }
             }
         }
