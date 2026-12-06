@@ -1,0 +1,41 @@
+# Omakeybr
+
+An offline typing tutor for Omarchy: a native C++/Qt Quick port of
+[keybr.com](https://github.com/aradzie/keybr.com). It follows the Omarchy theme
+and language live.
+
+The lesson begins with the six most frequent letters. A new letter unlocks once
+every letter already in the lesson reaches the target speed (35 wpm by default).
+Each lesson focuses on the weakest letter, using real words when enough of them
+can be typed and keybr's phonetic pseudo-words when not. The lesson generator,
+the forgiving text input and the per-letter statistics are ported from keybr.
+Seeded output is tested against upstream's own code.
+
+## Shortcuts
+
+| Keys | Action |
+| --- | --- |
+| Ctrl+R | Start this text over |
+| Ctrl+N | Skip to a new text |
+| Ctrl+Backspace | Delete the word |
+| F1, Ctrl+? | Show or hide the shortcuts |
+| Ctrl+Q | Quit |
+
+## Build
+
+```sh
+bin/build
+bin/test
+cmake --install build --prefix ~/.local
+```
+
+## Data
+
+`data/` holds keybr's language models, word lists and blacklists. It is copied
+from upstream at the commit in `data/KEYBR_COMMIT` by
+`scripts/import-keybr.py <keybr checkout>`. `scripts/make-fixtures <keybr checkout>`
+regenerates `tests/fixtures/upstream.json` from upstream's TypeScript.
+
+## License
+
+GNU AGPL 3.0, as keybr.com. See `LICENSE` and `NOTICE`.

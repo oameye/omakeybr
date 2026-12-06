@@ -1,0 +1,19 @@
+#!/bin/bash
+# Writes tests/fixtures/upstream.json from keybr.com's own code, so the C++
+# port is tested against what upstream generates for the same seeds.
+# Usage: scripts/make-fixtures <keybr.com checkout>   (needs node and npx)
+set -euo pipefail
+src=$(realpath "$1")
+here=$(dirname "$(realpath "$0")")
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+npx --yes esbuild@0.25 "$here/fixtures/generate.ts" --bundle --platform=node --format=esm \
+  --alias:@keybr/keyboard="$here/fixtures/keyboard-stub.ts" \
+  --alias:@keybr/rand="$src/packages/keybr-rand/lib/index.ts" \
+  --alias:@keybr/binary="$src/packages/keybr-binary/lib/index.ts" \
+  --alias:@keybr/unicode="$src/packages/keybr-unicode/lib/index.ts" \
+  --alias:@keybr/phonetic-model="$src/packages/keybr-phonetic-model" \
+  --alias:@keybr/lesson="$src/packages/keybr-lesson" \
+  --log-level=warning --outfile="$out/generate.mjs"
+node "$out/generate.mjs" "$src" "$here/../tests/fixtures/upstream.json"
+echo "wrote tests/fixtures/upstream.json"

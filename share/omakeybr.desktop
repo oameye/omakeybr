@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Omakeybr
+Comment=Learn to touch type with adaptive lessons
+Comment[da]=Lær at skrive blindt med tilpassede lektioner
+Exec=omakeybr
+Icon=omakeybr
+Terminal=false
+Categories=Education;Utility;
+StartupWMClass=omakeybr
