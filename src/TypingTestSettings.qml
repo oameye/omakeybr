@@ -315,10 +315,19 @@ ColumnLayout {
         Material.roundedScale: theme.radius
         onClicked: root.done()
         contentItem: Label {
-            text: parent.text
+            text: parent.text.toUpperCase()
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             color: theme.accentForeground
+            font.pixelSize: Math.round(1.1 * win.rem)
+        }
+        // keybr's accent button, drawn here because a highlighted Material
+        // button takes its fill from the style, not the theme.
+        background: Rectangle {
+            implicitWidth: 8 * win.rem
+            implicitHeight: 2.2 * win.rem
+            color: parent.down ? Qt.darker(theme.accent, 1.2) : parent.hovered ? Qt.lighter(theme.accent, 1.12) : theme.accent
+            radius: Math.min(4, theme.radius)
         }
     }
 }
