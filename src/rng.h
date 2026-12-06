@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <utility>
 #include <vector>
 
 // Ports of keybr's random number generators (packages/keybr-rand). They
@@ -18,6 +19,10 @@ class Lcg final : public Rng {
 public:
     explicit Lcg(double seed);
     double operator()() override;
+
+    // The stream's position, `mark` and `reset` of `RNGStream` in types.ts.
+    int32_t mark() const { return m_x; }
+    void reset(int32_t mark) { m_x = mark; }
 
 private:
     int32_t m_x;
@@ -56,4 +61,20 @@ const T &weightedRandomSample(const std::vector<T> &list, Weight weight, Rng &ra
         r -= w;
     }
     return list.back(); // Unreachable with finite weights; upstream throws.
+}
+
+// `randomSamples`: `size` distinct elements of the list, in a partial
+// Fisher-Yates shuffle that draws one number per element, as sample.ts does.
+template <typename T>
+std::vector<T> randomSamples(const std::vector<T> &list, size_t size, Rng &random) {
+    const size_t length = list.size();
+    std::vector<T> shuffled = list;
+    if (size > length)
+        return shuffled; // Upstream throws.
+    for (size_t i = 0; i < size; ++i) {
+        const size_t j = static_cast<size_t>(jsToInt32(static_cast<double>(i) + random() * static_cast<double>(length - i)));
+        std::swap(shuffled[i], shuffled[j]);
+    }
+    shuffled.resize(size);
+    return shuffled;
 }
