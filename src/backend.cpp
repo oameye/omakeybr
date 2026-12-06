@@ -95,6 +95,7 @@ void Backend::rebuild() {
     m_keyStats = KeyStatsMap(m_lesson->letters());
     m_results.clear();
     m_summaryAcc = MutableSummaryStats();
+    m_streaks = std::make_unique<MutableStreakList>();
     m_dailyGoalAcc = std::make_unique<MutableDailyGoal>(lessonSettings.dailyGoal);
     m_topSpeed = m_topScore = 0;
     const QString family = layoutFamily(m_layoutId);
@@ -152,6 +153,81 @@ QVariantList Backend::lessonKeys() const {
                            {"speed", k.timeToType ? timeToSpeed(*k.timeToType) : 0.0},
                            {"bestSpeed", k.bestTimeToType ? timeToSpeed(*k.bestTimeToType) : 0.0}};
     }
+    return out;
+}
+
+QString Backend::streakText() const {
+    if (!m_streaks)
+        return streakListText({});
+    return streakListText({m_streaks->streak1(), m_streaks->streak2(), m_streaks->streak3()});
+}
+
+QString Backend::speedText(double cpm, double factor, const QString &unit) const {
+    return formatSpeed(cpm, factor, unit);
+}
+
+QString Backend::percentText(double value, int digits) const { return formatPercents(value, digits); }
+
+QVariantMap Backend::keyDetails(int codePoint, double factor, const QString &unit) const {
+    const LessonKey *k = m_lessonKeys.find(static_cast<CodePoint>(codePoint));
+    if (!k)
+        return {};
+    const Target target{targetSpeed()};
+    const auto rate = LearningRate::from(m_keyStats.get(k->letter).samples(), target);
+    const bool calibrated = k->timeToType && k->bestTimeToType && k->confidence && k->bestConfidence;
+    QVariantMap out{{"label", k->letter.label},
+                    {"included", k->included},
+                    {"focused", k->focused},
+                    {"forced", k->forced},
+                    {"confidence", k->confidence.value_or(-1)},
+                    {"calibrated", calibrated},
+                    {"description", learningRateDescription(k->bestConfidence.value_or(0), rate)}};
+    if (calibrated) {
+        out["lastSpeed"] = QStringLiteral("%1 (%2)")
+                               .arg(formatSpeed(timeToSpeed(*k->timeToType), factor, unit), formatPercents(*k->confidence, 0));
+        out["topSpeed"] = QStringLiteral("%1 (%2)")
+                              .arg(formatSpeed(timeToSpeed(*k->bestTimeToType), factor, unit),
+                                   formatPercents(*k->bestConfidence, 0));
+        const std::optional<double> lr = rate ? std::optional<double>(rate->learningRate()) : std::nullopt;
+        out["learningRate"] = formatLearningRate(lr, factor, unit);
+        out["rateSign"] = lr && !std::isnan(*lr) ? (*lr > 0) - (*lr < 0) : 0;
+        out["rateValue"] = lr && !std::isnan(*lr) ? *lr : 0.0;
+    } else {
+        out["uncalibrated"] = tr("Not calibrated, need more samples.");
+    }
+    // The chart: samples, the fitted curve, the target speed, and "now" while
+    // the letter is not yet unlocked, the curve running ten lessons on.
+    QVariantList series;
+    if (rate && !rate->indices().empty()) {
+        const double now = rate->indices().back();
+        double xLo = rate->indices().front(), xHi = now;
+        const bool locked = k->bestConfidence.value_or(0) < 1;
+        if (locked)
+            xHi = now + 10;
+        if (xHi <= xLo)
+            xHi = xLo + 1;
+        double lo = target.targetSpeed, hi = target.targetSpeed;
+        QVariantList dots, curve;
+        for (size_t i = 0; i < rate->indices().size(); ++i) {
+            lo = std::min(lo, rate->speeds()[i]);
+            hi = std::max(hi, rate->speeds()[i]);
+            dots << rate->indices()[i] << rate->speeds()[i] * factor;
+        }
+        for (int i = 0; i <= 60; ++i) {
+            const double x = xLo + (xHi - xLo) * i / 60;
+            curve << x << rate->model().eval(x) * factor;
+        }
+        lo = std::floor(lo / 5) * 5;
+        hi = std::max(std::ceil(hi / 5) * 5, lo + 5);
+        series << QVariantMap{{"role", "dots"}, {"dots", true}, {"points", dots}}
+               << QVariantMap{{"role", "curve"}, {"width", 2}, {"points", curve}}
+               << QVariantMap{{"role", "target"}, {"width", 1}, {"points", QVariantList{xLo, target.targetSpeed * factor, xHi, target.targetSpeed * factor}}};
+        if (locked)
+            series << QVariantMap{{"role", "now"}, {"width", 1}, {"points", QVariantList{now, lo * factor, now, hi * factor}}};
+        out["yMin"] = lo * factor;
+        out["yMax"] = hi * factor;
+    }
+    out["series"] = series;
     return out;
 }
 
@@ -265,6 +341,7 @@ void Backend::appendResult(const Result &result, bool announce) {
     m_results.push_back(result);
     m_keyStats.append(result);
     m_summaryAcc.append(result);
+    m_streaks->append(result);
     m_dailyGoalAcc->append(result);
 
     const int count = static_cast<int>(m_results.size());

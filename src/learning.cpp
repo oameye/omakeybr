@@ -3,6 +3,18 @@
 #include <algorithm>
 #include <cmath>
 
+#include <QCoreApplication>
+#include <QLocale>
+
+namespace {
+
+// A home for the translated texts below.
+struct Indicators {
+    Q_DECLARE_TR_FUNCTIONS(Indicators)
+};
+
+} // namespace
+
 MutableDailyGoal::MutableDailyGoal(double goalMinutes, const LocalDateRange &today)
     : m_goal(goalMinutes), m_today(today) {}
 
@@ -78,4 +90,55 @@ LearningRate::LearningRate(const std::vector<KeySample> &samples, const Target &
             }
         }
     }
+}
+
+QString formatPercents(double value, int digits) {
+    const QLocale locale;
+    const auto format = [&](double v, int d) {
+        QString s = locale.toString(v * 100, 'f', d);
+        if (d > 0) {
+            const QString point = locale.decimalPoint();
+            while (s.endsWith(locale.zeroDigit()))
+                s.chop(1);
+            if (s.endsWith(point))
+                s.chop(point.size());
+        }
+        return s + locale.percent();
+    };
+    QString s = format(value, digits);
+    // Do not round up to 100% if the value is less than one.
+    for (int i = digits; i <= 5 && value < 1.0 && s == format(1.0, digits); ++i)
+        s = format(value, ++digits);
+    return s;
+}
+
+QString formatSpeed(double cpm, double factor, const QString &unit) {
+    return QLocale().toString(cpm * factor, 'f', factor < 0.1 ? 2 : 1) + unit;
+}
+
+QString streakListText(const std::vector<Streak> &streaks) {
+    QStringList parts;
+    for (const Streak &streak : streaks) {
+        const auto length = static_cast<int>(streak.results.size());
+        if (length == 1)
+            parts << Indicators::tr("One lesson with %1 accuracy.").arg(formatPercents(streak.level));
+        else if (length > 1)
+            parts << Indicators::tr("%1 lessons with %2 accuracy.").arg(length).arg(formatPercents(streak.level));
+    }
+    return parts.isEmpty() ? Indicators::tr("No accuracy streaks.") : parts.join(' ');
+}
+
+QString formatLearningRate(std::optional<double> rate, double factor, const QString &unit) {
+    if (!rate || std::isnan(*rate))
+        return Indicators::tr("Uncertain");
+    return Indicators::tr("%1/lesson").arg((*rate > 0 ? "+" : "") + formatSpeed(*rate, factor, unit));
+}
+
+QString learningRateDescription(double bestConfidence, const std::optional<LearningRate> &rate) {
+    if (bestConfidence >= 1)
+        return Indicators::tr("This letter is already unlocked.");
+    if (rate && rate->remainingLessons() > 0 && rate->certainty() > 0)
+        return Indicators::tr("Approximately %1 lessons remaining to unlock the next letter (%2 certainty).")
+            .arg(QLocale().toString(rate->remainingLessons(), 'f', 0), formatPercents(rate->certainty()));
+    return Indicators::tr("Need more data to compute the remaining lessons to unlock this letter.");
 }
