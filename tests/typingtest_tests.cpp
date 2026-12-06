@@ -422,7 +422,7 @@ private slots:
         if (!shot.isEmpty()) {
             const QStringList size = qEnvironmentVariable("OMAKEYBR_REPORT_SIZE", "1400x1000").split('x');
             window->resize(size.value(0).toInt(), size.value(1).toInt());
-            QTest::qWait(500);
+            QTest::qWait(3700); // As long as keybr is given before its picture, so the replays are as far along.
             QVERIFY(window->grabWindow().save(shot));
         }
 
