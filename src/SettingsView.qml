@@ -47,117 +47,386 @@ FocusScope {
 
     // Building blocks. They read the settings themselves, because an inline
     // component does not see the ids of the file around it.
-    component Heading: ColumnLayout {
-        id: heading
-        property alias text: title.text
+    // keybr's type scale and color roles from Main.qml, under short names
+    // the inline components below can reach through root.
+    readonly property real rem: win.rem
+    function mix(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1) }
+    readonly property color fg: theme.foreground
+    readonly property color faint: mix(theme.foreground, theme.background, 0.2)
+    readonly property color dim: mix(theme.foreground, theme.background, 0.4)
+    readonly property color line: win.separatorColor
+    readonly property color surface: win.surfaceColor
+    readonly property color accentL1: Qt.lighter(theme.accent, 1.12)
+    readonly property color accentL2: Qt.lighter(theme.accent, 1.25)
+    readonly property color accentD1: Qt.darker(theme.accent, 1.2)
+    readonly property int labelSize: Math.round(1.2 * rem)
+    readonly property int smallSize: Math.round(1.1 * rem)
+    readonly property string monoFamily: win.monoFamily
+
+    component Txt: Text {
+        color: root.fg
+        font.pixelSize: root.labelSize
+    }
+
+    // keybr's Header level 1.
+    component Heading: Text {
         Layout.fillWidth: true
-        Layout.topMargin: 28
-        spacing: 6
-        Label {
-            id: title
-            font.pixelSize: 22
-            font.bold: true
+        Layout.topMargin: 2 * root.rem
+        color: root.fg
+        font.pixelSize: Math.round(2.4 * root.rem)
+        elide: Text.ElideRight
+    }
+
+    // keybr's FieldSet: a hairline box with its legend set into the top edge.
+    component FieldSet: Item {
+        id: fieldSet
+        property string legend
+        default property alias content: body.data
+        readonly property real legendHeight: legendText.implicitHeight
+        Layout.fillWidth: true
+        implicitHeight: legendHeight + body.implicitHeight + 1.5 * root.rem
+        Rectangle {
+            y: fieldSet.legendHeight / 2
+            width: parent.width
+            height: parent.height - y
+            color: "transparent"
+            border.color: root.line
         }
         Rectangle {
-            Layout.fillWidth: true
-            implicitHeight: 1
-            color: theme.colors.selection
+            x: root.rem - 0.4 * root.rem
+            width: legendText.implicitWidth + 0.8 * root.rem
+            height: fieldSet.legendHeight
+            color: theme.background
+        }
+        Txt {
+            id: legendText
+            x: root.rem
+            text: fieldSet.legend
+            color: root.faint
+        }
+        ColumnLayout {
+            id: body
+            x: root.rem
+            y: fieldSet.legendHeight + 0.5 * root.rem
+            width: parent.width - 2 * root.rem
+            spacing: root.rem
         }
     }
 
-    component Legend: Label {
-        Layout.topMargin: 10
-        font.bold: true
-        font.pixelSize: 15
-        color: root.secondary
-    }
-
-    // The explanation under a control, which "Explain settings" hides.
-    component Help: Label {
+    // keybr's Explainer and Description: smaller, muted, hidden by "Explain settings".
+    component Help: Text {
         Layout.fillWidth: true
-        Layout.bottomMargin: 6
         visible: root.v["prefs.settings.explain"]
         wrapMode: Text.WordWrap
-        font.pixelSize: 12
-        color: root.secondary
+        font.pixelSize: root.smallSize
+        color: root.faint
         linkColor: theme.accent
         onLinkActivated: link => Qt.openUrlExternally(link)
     }
 
+    // keybr's FieldList: one row, 1rem apart.
     component FieldRow: RowLayout {
         id: fieldRow
         property string label
         default property alias content: slot.data
         Layout.fillWidth: true
-        spacing: 12
-        Label {
+        Layout.minimumHeight: 2 * root.rem
+        spacing: root.rem
+        Txt {
             text: fieldRow.label
             visible: fieldRow.label !== ""
-            Layout.preferredWidth: 220
             Layout.alignment: Qt.AlignVCenter
-            wrapMode: Text.WordWrap
         }
         RowLayout {
             id: slot
             Layout.fillWidth: true
-            spacing: 8
+            spacing: root.rem
         }
     }
 
-    component Check: CheckBox {
+    // The dotted ring keybr draws around a focused control.
+    component FocusRing: Rectangle {
+        property Item target
+        anchors.fill: parent
+        anchors.margins: -2
+        color: "transparent"
+        border.color: root.fg
+        border.width: 1
+        visible: target && target.visualFocus
+        opacity: 0.7
+    }
+
+    // keybr's CheckBox: a square that fills with the accent.
+    component KCheck: Item {
+        id: check
+        property bool checked
+        property string text
+        property bool visualFocus: activeFocus && focusReason !== Qt.MouseFocusReason
+        property int focusReason: Qt.OtherFocusReason
+        signal toggled(bool on)
+        implicitWidth: box.width + (text !== "" ? 0.5 * root.rem + label.implicitWidth : 0)
+        implicitHeight: 2 * root.rem
+        activeFocusOnTab: true
+        opacity: enabled ? 1 : 0.7
+        Rectangle {
+            id: box
+            width: 1.4 * root.rem
+            height: width
+            y: (parent.height - height) / 2
+            radius: 0.2 * root.rem
+            color: check.checked ? theme.accent : "transparent"
+            border.color: theme.accent
+            border.width: Math.max(1, Math.round(0.15 * root.rem))
+            Text {
+                anchors.centerIn: parent
+                visible: check.checked
+                text: "✓"
+                color: theme.accentForeground
+                font.pixelSize: Math.round(1.1 * root.rem)
+                font.bold: true
+            }
+            FocusRing { target: check }
+        }
+        Txt {
+            id: label
+            x: box.width + 0.5 * root.rem
+            anchors.verticalCenter: parent.verticalCenter
+            text: check.text
+        }
+        MouseArea {
+            anchors.fill: parent
+            onPressed: { check.focusReason = Qt.MouseFocusReason; check.forceActiveFocus(Qt.MouseFocusReason) }
+            onClicked: check.toggled(!check.checked)
+        }
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                check.toggled(!check.checked)
+                event.accepted = true
+            }
+        }
+        onActiveFocusChanged: if (activeFocus && focusReason === Qt.MouseFocusReason) focusReason = Qt.OtherFocusReason
+    }
+
+    component Check: KCheck {
         property string key
         objectName: key
         checked: root.v[key]
-        onToggled: settings.set(key, checked)
-        leftPadding: 0
-        Material.roundedScale: theme.radius
+        onToggled: on => settings.set(key, on)
     }
 
-    // One radio button per entry of a {id, name} list, for the setting `key`.
+    // keybr's RadioBox: a ring that holds a dot of the accent.
+    component KRadio: Item {
+        id: radio
+        property bool checked
+        property string text
+        property bool visualFocus: activeFocus
+        signal clicked
+        implicitWidth: ring.width + 0.5 * root.rem + label.implicitWidth
+        implicitHeight: 2 * root.rem
+        activeFocusOnTab: true
+        Rectangle {
+            id: ring
+            width: 1.4 * root.rem
+            height: width
+            y: (parent.height - height) / 2
+            radius: width / 2
+            color: "transparent"
+            border.color: theme.accent
+            border.width: Math.max(1, Math.round(0.15 * root.rem))
+            Rectangle {
+                anchors.centerIn: parent
+                width: 0.7 * root.rem
+                height: width
+                radius: width / 2
+                color: theme.accent
+                visible: radio.checked
+            }
+            FocusRing { target: radio; radius: width / 2 }
+        }
+        Txt {
+            id: label
+            x: ring.width + 0.5 * root.rem
+            anchors.verticalCenter: parent.verticalCenter
+            text: radio.text
+        }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: { radio.forceActiveFocus(Qt.MouseFocusReason); radio.clicked() }
+        }
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                radio.clicked()
+                event.accepted = true
+            }
+        }
+    }
+
+    // One radio box per entry of a {id, name} list, for the setting `key`.
     component Radios: Flow {
         id: radios
         property string key
         property var entries: []
         Layout.fillWidth: true
-        spacing: 4
+        spacing: root.rem
         Repeater {
             model: radios.entries
-            delegate: RadioButton {
+            delegate: KRadio {
                 required property var modelData
                 objectName: radios.key + ":" + modelData.id
                 text: modelData.name
                 checked: root.v[radios.key] === modelData.id
                 onClicked: settings.set(radios.key, modelData.id)
-                leftPadding: 0
-                rightPadding: 12
-                Material.roundedScale: theme.radius
             }
         }
     }
 
-    // A drop-down over a {id, name} list. `picked` says what the user chose;
-    // what shows follows `current`, so a refused choice shows as it was.
-    component Combo: ComboBox {
+    // keybr's Button: an accent box with small capitals.
+    component KButton: Item {
+        id: button
+        property string text
+        property bool compact: false
+        property bool visualFocus: activeFocus && !hover.hovered
+        signal clicked
+        implicitWidth: Math.max(compact ? 2 * root.rem : 10 * root.rem, label.implicitWidth + 3 * root.rem)
+        implicitHeight: 2 * root.rem
+        activeFocusOnTab: true
+        opacity: enabled ? 1 : 0.7
+        Rectangle {
+            anchors.fill: parent
+            radius: 0.25 * root.rem
+            color: button.visualFocus || (hover.hovered && button.enabled) ? root.accentL2 : theme.accent
+        }
+        Text {
+            id: label
+            anchors.centerIn: parent
+            width: Math.min(implicitWidth, parent.width - root.rem)
+            elide: Text.ElideRight
+            text: button.compact ? button.text : button.text.toUpperCase()
+            color: theme.accentForeground
+            font.pixelSize: Math.round(1.0 * root.rem)
+        }
+        HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: { button.forceActiveFocus(Qt.MouseFocusReason); button.clicked() }
+        }
+        Keys.onPressed: event => {
+            if (button.enabled && (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter)) {
+                button.clicked()
+                event.accepted = true
+            }
+        }
+    }
+
+    // keybr's OptionList: an accent box that opens a list of 2rem rows. `picked`
+    // says what the user chose; what shows follows `current`, so a refused
+    // choice shows as it was.
+    component Combo: Item {
         id: combo
         property var entries: []
         property string current
+        readonly property int currentIndex: indexOfCurrent()
+        readonly property string currentText: currentIndex >= 0 ? entries[currentIndex].name : ""
+        property bool visualFocus: activeFocus && !popup.opened
         signal picked(string id)
+        signal activated(int index)
         function indexOfCurrent() {
             for (let i = 0; i < entries.length; ++i)
                 if (entries[i].id === current)
                     return i
             return -1
         }
-        Layout.preferredWidth: 320
-        model: entries
-        textRole: "name"
-        currentIndex: indexOfCurrent()
+        implicitWidth: 20 * root.rem
+        implicitHeight: 2 * root.rem
+        activeFocusOnTab: true
         onActivated: index => picked(entries[index].id)
-        Material.roundedScale: theme.radius
+        Rectangle {
+            anchors.fill: parent
+            color: combo.visualFocus || popup.opened ? root.accentL2 : theme.accent
+        }
+        Text {
+            anchors.left: parent.left
+            anchors.right: arrow.left
+            anchors.leftMargin: 1.5 * root.rem
+            anchors.verticalCenter: parent.verticalCenter
+            text: combo.currentText
+            elide: Text.ElideRight
+            color: theme.accentForeground
+            font.pixelSize: Math.round(1.2 * root.rem)
+        }
+        Text {
+            id: arrow
+            anchors.right: parent.right
+            anchors.rightMargin: 1.5 * root.rem
+            anchors.verticalCenter: parent.verticalCenter
+            text: "▾"
+            color: theme.accentForeground
+            font.pixelSize: Math.round(1.2 * root.rem)
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: { combo.forceActiveFocus(Qt.MouseFocusReason); popup.opened ? popup.close() : popup.open() }
+        }
+        Keys.onPressed: event => {
+            if ([Qt.Key_Space, Qt.Key_Return, Qt.Key_Enter, Qt.Key_Down].indexOf(event.key) >= 0) {
+                popup.open()
+                event.accepted = true
+            }
+        }
+        Popup {
+            id: popup
+            y: combo.height
+            width: combo.width
+            height: Math.min(20 * root.rem, list.contentHeight)
+            padding: 0
+            margins: 0
+            onOpened: { list.currentIndex = Math.max(0, combo.currentIndex); list.positionViewAtIndex(list.currentIndex, ListView.Contain); list.forceActiveFocus() }
+            onClosed: combo.forceActiveFocus()
+            background: Rectangle { color: root.accentL1 }
+            contentItem: ListView {
+                id: list
+                clip: true
+                model: combo.entries
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar { }
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                        combo.activated(list.currentIndex)
+                        popup.close()
+                        event.accepted = true
+                    }
+                }
+                delegate: Rectangle {
+                    required property var modelData
+                    required property int index
+                    width: ListView.view.width
+                    height: 2 * root.rem
+                    color: index === combo.currentIndex ? root.accentD1 : (ListView.isCurrentItem || rowHover.hovered) ? root.accentL2 : root.accentL1
+                    Text {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: 1.5 * root.rem
+                        anchors.rightMargin: 1.5 * root.rem
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: parent.modelData.name
+                        elide: Text.ElideRight
+                        color: theme.accentForeground
+                        font.pixelSize: Math.round(1.2 * root.rem)
+                    }
+                    HoverHandler { id: rowHover; cursorShape: Qt.PointingHandCursor }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: { combo.activated(parent.index); popup.close() }
+                    }
+                }
+            }
+        }
     }
 
-    // A number setting on a slider. `factor` turns the stored value into the
-    // slider's (0.01 stored is 1 shown, with a factor of 100).
+    // keybr's Range: a hairline track with a round accent thumb. `factor` turns
+    // the stored value into the slider's (0.01 stored is 1 shown, with a factor
+    // of 100).
     component SliderField: RowLayout {
         id: field
         property string key
@@ -166,21 +435,114 @@ FocusScope {
         property real to: 100
         property real step: 1
         property string valueText
-        spacing: 8
+        spacing: root.rem
         Slider {
             id: slider
             objectName: field.key
-            Layout.preferredWidth: 220
+            Layout.preferredWidth: 16 * root.rem
+            Layout.preferredHeight: 2 * root.rem
+            padding: 0
             from: field.from
             to: field.to
             stepSize: field.step
             value: Math.round(root.v[field.key] * field.factor)
             onMoved: settings.set(field.key, value / field.factor)
+            opacity: enabled ? 1 : 0.7
+            background: Item {
+                Rectangle {
+                    y: (parent.height - height) / 2
+                    width: parent.width
+                    height: 1
+                    color: theme.accent
+                }
+            }
+            handle: Rectangle {
+                x: slider.visualPosition * (slider.availableWidth - width)
+                y: (slider.height - height) / 2
+                width: 1.8 * root.rem
+                height: width
+                radius: width / 2
+                color: slider.visualFocus || slider.pressed ? root.accentL2 : theme.accent
+                border.color: root.fg
+                border.width: slider.visualFocus ? 1 : 0
+            }
         }
-        Label {
+        Txt {
             text: field.valueText
             visible: field.valueText !== ""
+            font.family: root.monoFamily
         }
+    }
+
+    // keybr's Tab and TabList: boxes with hairline edges, the active one open below.
+    component KTab: Item {
+        id: tab
+        property string text
+        property bool active
+        property bool visualFocus: activeFocus
+        signal clicked
+        signal step(int by)
+        implicitWidth: Math.max(10 * root.rem, label.implicitWidth + 2 * root.rem)
+        implicitHeight: 3 * root.rem
+        activeFocusOnTab: true
+        Rectangle { width: 1; height: parent.height; color: root.line }
+        Rectangle { x: parent.width - 1; width: 1; height: parent.height; color: root.line }
+        Rectangle { width: parent.width; height: 1; color: root.line }
+        Rectangle { y: parent.height - 1; width: parent.width; height: 1; color: root.line; visible: !tab.active }
+        Txt {
+            id: label
+            anchors.centerIn: parent
+            text: tab.text
+            color: tab.active ? root.fg : root.dim
+        }
+        FocusRing { target: tab; anchors.margins: 2 }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: { tab.forceActiveFocus(Qt.MouseFocusReason); tab.clicked() }
+        }
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                tab.clicked()
+                event.accepted = true
+            } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
+                tab.step((event.key === Qt.Key_Right) !== root.mirrored ? 1 : -1)
+                event.accepted = true
+            }
+        }
+    }
+    readonly property bool mirrored: Qt.application.layoutDirection === Qt.RightToLeft
+
+    // The lesson types as tabs, for the setting `key`.
+    component TabList: Item {
+        id: tabs
+        property string key
+        property var entries: []
+        Layout.fillWidth: true
+        implicitHeight: 3 * root.rem
+        Row {
+            id: tabRow
+            Rectangle { width: 3 * root.rem; height: 3 * root.rem; color: "transparent"; Rectangle { y: parent.height - 1; width: parent.width; height: 1; color: root.line } }
+            Repeater {
+                model: tabs.entries
+                delegate: Row {
+                    id: slot
+                    required property var modelData
+                    required property int index
+                    Rectangle { visible: slot.index > 0; width: root.rem; height: 3 * root.rem; color: "transparent"; Rectangle { y: parent.height - 1; width: parent.width; height: 1; color: root.line } }
+                    KTab {
+                        objectName: tabs.key + ":" + slot.modelData.id
+                        text: slot.modelData.name
+                        active: root.v[tabs.key] === slot.modelData.id
+                        onClicked: settings.set(tabs.key, slot.modelData.id)
+                        onStep: by => {
+                            const e = tabs.entries[(slot.index + by + tabs.entries.length) % tabs.entries.length]
+                            settings.set(tabs.key, e.id)
+                        }
+                    }
+                }
+            }
+        }
+        Rectangle { x: tabRow.width; y: parent.height - 1; width: Math.max(0, parent.width - tabRow.width); height: 1; color: root.line }
     }
 
     component Confirm: Dialog {
@@ -191,44 +553,41 @@ FocusScope {
         anchors.centerIn: Overlay.overlay
         modal: true
         focus: true
-        padding: 24
+        padding: 2 * root.rem
         // Dismissing the question, with Escape or a click outside, answers no.
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle {
             color: theme.background
-            border.color: theme.colors.selection
-            radius: theme.radius
+            border.color: root.line
         }
-        header: Label {
+        header: Txt {
             text: confirm.title
-            font.bold: true
-            font.pixelSize: 18
-            leftPadding: 24
-            rightPadding: 24
-            topPadding: 24
+            font.pixelSize: Math.round(1.6 * root.rem)
+            leftPadding: 2 * root.rem
+            rightPadding: 2 * root.rem
+            topPadding: 2 * root.rem
         }
-        contentItem: Label {
+        contentItem: Txt {
             text: confirm.message
             wrapMode: Text.WordWrap
-            width: 400
+            width: 40 * root.rem
         }
-        footer: DialogButtonBox {
-            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
-            LayoutMirroring.childrenInherit: true
-            background: Item {}
-            Button {
-                text: qsTr("Cancel")
-                flat: true
-                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
-                Material.roundedScale: theme.radius
-            }
-            Button {
-                objectName: "confirmAccept"
-                text: confirm.acceptText
-                flat: true
-                Material.foreground: theme.colors.red
-                DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
-                Material.roundedScale: theme.radius
+        footer: Item {
+            implicitHeight: 4 * root.rem
+            Row {
+                anchors.right: parent.right
+                anchors.rightMargin: 2 * root.rem
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: root.rem
+                KButton {
+                    text: qsTr("Cancel")
+                    onClicked: confirm.reject()
+                }
+                KButton {
+                    objectName: "confirmAccept"
+                    text: confirm.acceptText
+                    onClicked: confirm.accept()
+                }
             }
         }
         onAccepted: confirmed()
@@ -237,7 +596,7 @@ FocusScope {
     // Shared lesson options, each with its explanation.
     component TargetSpeed: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0
+        spacing: 0.6 * root.rem
         FieldRow {
             label: qsTr("Target typing speed:")
             SliderField {
@@ -247,23 +606,19 @@ FocusScope {
                 valueText: root.speedText(root.v["lesson.targetSpeed"])
             }
             // Steps to the next multiple of five characters per minute, as keybr's buttons do.
-            Button {
+            KButton {
                 objectName: "targetSpeedDown"
                 text: "−"
-                flat: true
-                implicitWidth: 40
+                compact: true
                 enabled: root.v["lesson.targetSpeed"] > 75
                 onClicked: settings.set("lesson.targetSpeed", Math.ceil(root.v["lesson.targetSpeed"] / 5) * 5 - 5)
-                Material.roundedScale: theme.radius
             }
-            Button {
+            KButton {
                 objectName: "targetSpeedUp"
                 text: "+"
-                flat: true
-                implicitWidth: 40
+                compact: true
                 enabled: root.v["lesson.targetSpeed"] < 750
                 onClicked: settings.set("lesson.targetSpeed", Math.floor(root.v["lesson.targetSpeed"] / 5) * 5 + 5)
-                Material.roundedScale: theme.radius
             }
         }
         Help { text: qsTr("The target speed is used to measure the confidence level and the color of a letter. The closer to the target speed, the greener. In the guided mode a letter is only unlocked when you pass a target speed threshold. When you unlock all letters, you can increase the target speed to go back to the learning mode and unlock the letters again, this time with a higher speed threshold. We recommend to increase the target speed in modest steps only when you have all letters above the target speed.") }
@@ -271,7 +626,7 @@ FocusScope {
 
     component RepeatWords: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0
+        spacing: 0.6 * root.rem
         FieldRow {
             label: qsTr("Repeat each word:")
             SliderField {
@@ -286,7 +641,7 @@ FocusScope {
 
     component Mangling: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0
+        spacing: 0.6 * root.rem
         FieldRow {
             label: qsTr("Add capital letters:")
             SliderField {
@@ -309,7 +664,7 @@ FocusScope {
 
     component LessonLength: ColumnLayout {
         Layout.fillWidth: true
-        spacing: 0
+        spacing: 0.6 * root.rem
         FieldRow {
             label: qsTr("Add words to lessons:")
             SliderField {
@@ -326,9 +681,9 @@ FocusScope {
         id: processing
         property string prefix
         Layout.fillWidth: true
-        spacing: 0
+        spacing: 0.6 * root.rem
         RowLayout {
-            spacing: 16
+            spacing: 2 * root.rem
             Check {
                 key: processing.prefix + ".lettersOnly"
                 text: qsTr("Remove punctuation characters")
@@ -346,34 +701,37 @@ FocusScope {
         objectName: "settingsPage"
         anchors.fill: parent
         contentWidth: width
-        contentHeight: column.implicitHeight + 64
+        contentHeight: column.implicitHeight + 8 * root.rem
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar {}
+        ScrollBar.vertical: ScrollBar {
+            contentItem: Rectangle {
+                implicitWidth: 0.6 * root.rem
+                radius: width / 2
+                color: root.dim
+                opacity: parent.active ? 0.8 : 0.3
+            }
+        }
 
         ColumnLayout {
             id: column
-            x: Math.max(24, (page.width - width) / 2)
-            y: 16
-            width: Math.min(page.width - 48, 780)
-            spacing: 6
+            x: Math.max(root.rem, (page.width - width) / 2)
+            y: root.rem
+            width: Math.min(page.width - 2 * root.rem, 70 * root.rem)
+            spacing: root.rem
 
-            Button {
+            Check {
                 objectName: "explain"
-                flat: true
-                leftPadding: 0
-                text: (root.v["prefs.settings.explain"] ? "▼ " + qsTr("Hide explanations") : "► " + qsTr("Explain settings"))
-                onClicked: settings.set("prefs.settings.explain", !root.v["prefs.settings.explain"])
-                Material.roundedScale: theme.radius
+                key: "prefs.settings.explain"
+                text: qsTr("Explain settings")
+                onToggled: on => settings.set("prefs.settings.explain", on)
             }
 
-            // Lessons.
             Heading { text: qsTr("Lessons") }
 
-            Radios {
+            TabList {
                 key: "lesson.type"
                 entries: catalog.lessonTypes
-                Layout.topMargin: 6
             }
             Help {
                 text: ({
@@ -386,13 +744,14 @@ FocusScope {
                 })[root.lessonType]
             }
 
-            Legend { text: qsTr("Lesson options") }
+            FieldSet {
+                legend: qsTr("Lesson options")
 
             // Common words.
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "wordlist"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 FieldRow {
                     label: qsTr("Word list size:")
                     SliderField {
@@ -412,7 +771,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "books"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 FieldRow {
                     label: qsTr("Book:")
                     Combo {
@@ -437,17 +796,19 @@ FocusScope {
                     Layout.topMargin: 6
                     Layout.bottomMargin: 6
                     implicitHeight: paragraph.implicitHeight + 24
-                    color: theme.colors.selection
-                    radius: theme.radius
+                    color: root.surface
+                    border.color: root.line
                     visible: catalog.paragraphPreview !== ""
-                    Label {
+                    Txt {
                         id: paragraph
                         objectName: "paragraphPreview"
                         anchors.fill: parent
                         anchors.margins: 12
                         text: catalog.paragraphPreview
                         wrapMode: Text.WordWrap
-                        font.pixelSize: 13
+                        font.pixelSize: root.labelSize
+                        font.family: root.monoFamily
+                        color: root.fg
                     }
                 }
                 TextProcessing { prefix: "lesson.books" }
@@ -457,17 +818,17 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "custom"
-                spacing: 6
+                spacing: 0.6 * root.rem
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 6
-                    Label {
+                    spacing: 0.6 * root.rem
+                    Txt {
                         text: qsTr("Examples:")
                         color: root.secondary
                     }
                     Repeater {
                         model: catalog.customExamples
-                        delegate: Label {
+                        delegate: Txt {
                             required property var modelData
                             text: modelData.title
                             color: theme.accent
@@ -486,6 +847,10 @@ FocusScope {
                         placeholderText: qsTr("Custom text")
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
+                        color: root.fg
+                        font.family: root.monoFamily
+                        font.pixelSize: root.labelSize
+                        background: Rectangle { color: root.surface; border.color: root.line }
                         text: root.v["lesson.customText.content"]
                         // A lesson is made from every committed text, so wait for a pause in typing.
                         onTextChanged: {
@@ -494,7 +859,6 @@ FocusScope {
                             commit.restart()
                         }
                         onActiveFocusChanged: if (!activeFocus) commit.triggered()
-                        Material.roundedScale: theme.radius
                         Timer {
                             id: commit
                             interval: 400
@@ -510,7 +874,7 @@ FocusScope {
                         }
                     }
                 }
-                Label {
+                Txt {
                     text: qsTr("%1 of %2").arg(customText.length.toLocaleString(Qt.locale(), 'f', 0)).arg((10000).toLocaleString(Qt.locale(), 'f', 0))
                     font.pixelSize: 12
                     color: root.secondary
@@ -527,7 +891,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "code"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 FieldRow {
                     label: qsTr("Syntax:")
                     Combo {
@@ -539,23 +903,21 @@ FocusScope {
                 }
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 12
+                    spacing: 2 * root.rem
                     Repeater {
                         model: catalog.syntaxFlags
-                        delegate: CheckBox {
+                        delegate: KCheck {
                             required property string modelData
                             objectName: "flag:" + modelData
                             // The flags are the grammar's own words, so they stay as they are.
                             text: modelData
                             checked: root.v["lesson.code.flags"].indexOf(modelData) >= 0
-                            onToggled: {
+                            onToggled: on => {
                                 const flags = root.v["lesson.code.flags"].filter(f => f !== modelData)
-                                if (checked)
+                                if (on)
                                     flags.push(modelData)
                                 settings.set("lesson.code.flags", flags)
                             }
-                            leftPadding: 0
-                            Material.roundedScale: theme.radius
                         }
                     }
                 }
@@ -566,7 +928,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "numbers"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 Check {
                     key: "lesson.numbers.benford"
                     text: qsTr("Benford’s law")
@@ -580,7 +942,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "guided"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 FieldRow {
                     label: qsTr("Unlock a next key only when:")
                     Check {
@@ -606,7 +968,7 @@ FocusScope {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.lessonType === "guided"
-                spacing: 0
+                spacing: 0.6 * root.rem
                 FieldRow {
                     label: qsTr("Unlock more letters:")
                     SliderField {
@@ -622,7 +984,10 @@ FocusScope {
             Mangling { visible: root.lessonType === "guided" || root.lessonType === "wordlist" }
             LessonLength { visible: ["guided", "wordlist", "books", "custom"].indexOf(root.lessonType) >= 0 }
 
-            Legend { text: qsTr("Daily goal") }
+            }
+
+            FieldSet {
+                legend: qsTr("Daily goal")
             FieldRow {
                 label: qsTr("Daily goal:")
                 SliderField {
@@ -634,11 +999,12 @@ FocusScope {
                 }
             }
             Help { text: qsTr("Set the time you want to spend on the exercises daily. It is a simple reminder which does not limit you in any way. You can stop practicing whenever you want.") }
+            }
 
-            // Typing.
             Heading { text: qsTr("Typing") }
 
-            Legend { text: qsTr("Typing options") }
+            FieldSet {
+                legend: qsTr("Typing options")
             Help { text: qsTr("These are the typing assists which help your preserve your concentration and keep the flow by automatically correcting your errors.") }
             Check {
                 key: "textInput.stopOnError"
@@ -655,8 +1021,10 @@ FocusScope {
                 text: qsTr("Space skips words")
             }
             Help { text: qsTr("If enabled, pressing the space key in the middle of a word will skip the remaining characters of the word and position cursor at the beginning of the next word.") }
+            }
 
-            Legend { text: qsTr("Text appearance") }
+            FieldSet {
+                legend: qsTr("Text appearance")
             FieldRow {
                 label: qsTr("Whitespace:")
                 Radios { key: "textDisplay.whitespaceStyle"; entries: catalog.whitespaceStyles }
@@ -674,23 +1042,26 @@ FocusScope {
                 Radios { key: "prefs.practice.view"; entries: catalog.practiceViews }
             }
 
-            Legend { text: qsTr("Interface options") }
+            }
+
+            FieldSet {
+                legend: qsTr("Interface options")
             FieldRow {
                 label: qsTr("Measure typing speed in:")
                 Combo {
                     objectName: "ui.speedUnit"
-                    Layout.preferredWidth: 260
                     entries: catalog.speedUnits
                     current: root.v["ui.speedUnit"]
                     onPicked: id => settings.set("ui.speedUnit", id)
                 }
             }
             Help { text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
+            }
 
-            // Keyboard.
             Heading { text: qsTr("Keyboard") }
 
-            Legend { text: qsTr("Options") }
+            FieldSet {
+                legend: qsTr("Options")
             FieldRow {
                 label: qsTr("Language:")
                 Combo {
@@ -709,26 +1080,27 @@ FocusScope {
                     onPicked: id => catalog.setLayout(id)
                 }
             }
-            CheckBox {
+            KCheck {
                 objectName: "emulateForward"
                 text: qsTr("Emulate layout")
                 enabled: catalog.layoutEmulates
-                Material.roundedScale: theme.radius
                 checked: root.v["keyboard.emulation"] === "forward"
-                onToggled: settings.set("keyboard.emulation", checked ? "forward" : "none")
+                onToggled: on => settings.set("keyboard.emulation", on ? "forward" : "none")
             }
             Help { text: qsTr("Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys).") }
-            CheckBox {
+            KCheck {
                 objectName: "emulateReverse"
                 text: qsTr("Keyboard hardware emulates layout")
                 enabled: catalog.layoutEmulates
-                Material.roundedScale: theme.radius
                 checked: root.v["keyboard.emulation"] === "reverse"
-                onToggled: settings.set("keyboard.emulation", checked ? "reverse" : "none")
+                onToggled: on => settings.set("keyboard.emulation", on ? "reverse" : "none")
             }
             Help { text: qsTr("Use this option if you have a hardware layout switcher on your keyboard, and you see that incorrect keys are highlighted on the virtual keyboard.") }
 
-            Legend { text: qsTr("Preview") }
+            }
+
+            FieldSet {
+                legend: qsTr("Preview")
             KeyboardView {
                 id: keyboardPreview
                 objectName: "keyboardPreview"
@@ -777,7 +1149,6 @@ FocusScope {
                 visible: catalog.zones.length > 0
                 Combo {
                     objectName: "keyboard.zones"
-                    Layout.preferredWidth: 260
                     entries: catalog.zones
                     current: catalog.zonesId
                     onPicked: id => catalog.setZones(id)
@@ -793,10 +1164,12 @@ FocusScope {
                 text: qsTr("Highlight keys")
             }
             Help { text: qsTr("Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well.") }
+            }
 
-            // Sounds.
             Heading { text: qsTr("Sounds") }
 
+            FieldSet {
+                legend: qsTr("Sounds")
             FieldRow {
                 label: qsTr("Play sounds:")
                 Radios { key: "textInput.playSounds"; entries: catalog.playSoundsModes }
@@ -806,18 +1179,14 @@ FocusScope {
                 enabled: root.soundsOn
                 Combo {
                     objectName: "textInput.soundTheme"
-                    Layout.preferredWidth: 260
                     entries: catalog.soundThemes
                     current: root.v["textInput.soundTheme"]
                     onPicked: id => settings.set("textInput.soundTheme", id)
                 }
-                Button {
+                KButton {
                     objectName: "soundPreview"
                     text: qsTr("Play")
-                    flat: true
-                    Material.foreground: theme.accent
                     onClicked: preview.click()
-                    Material.roundedScale: theme.radius
                 }
             }
             FieldRow {
@@ -857,9 +1226,12 @@ FocusScope {
                 }
             }
 
-            // Data.
-            Heading { text: qsTr("Data") }
+            }
 
+            Heading { text: qsTr("Miscellaneous") }
+
+            FieldSet {
+                legend: qsTr("Data")
             // A damaged results file is left alone until the user decides.
             Rectangle {
                 objectName: "corruptNotice"
@@ -869,62 +1241,59 @@ FocusScope {
                 implicitHeight: corrupt.implicitHeight + 24
                 color: Qt.alpha(theme.colors.red, 0.15)
                 border.color: theme.colors.red
-                radius: theme.radius
+                
                 ColumnLayout {
                     id: corrupt
                     anchors.fill: parent
                     anchors.margins: 12
-                    spacing: 8
-                    Label {
+                    spacing: root.rem
+                    Txt {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
                         font.bold: true
                         text: qsTr("The file with your results is damaged.")
                     }
-                    Label {
+                    Txt {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
                         text: qsTr("Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.")
                     }
-                    Label {
+                    Txt {
                         Layout.fillWidth: true
                         wrapMode: Text.WrapAnywhere
                         font.pixelSize: 12
                         color: root.secondary
                         text: store.error
                     }
-                    Button {
+                    KButton {
                         objectName: "discardCorrupt"
                         text: qsTr("Move it aside")
-                        Material.roundedScale: theme.radius
                         onClicked: discardDialog.open()
                     }
                 }
             }
 
-            Label {
+            Txt {
                 objectName: "resultCount"
                 Layout.topMargin: 8
                 text: qsTr("%Ln results stored", "", store.count)
             }
             RowLayout {
-                spacing: 8
-                Button {
+                spacing: root.rem
+                KButton {
                     objectName: "importResults"
                     text: qsTr("Import results")
                     enabled: !transfer.busy
                     onClicked: transfer.importResults()
-                    Material.roundedScale: theme.radius
                 }
-                Button {
+                KButton {
                     objectName: "exportResults"
                     text: qsTr("Export results")
                     enabled: !transfer.busy && store.count > 0 && store.error === ""
                     onClicked: transfer.exportResults()
-                    Material.roundedScale: theme.radius
                 }
             }
-            Label {
+            Txt {
                 objectName: "transferOutcome"
                 Layout.fillWidth: true
                 visible: text !== ""
@@ -933,15 +1302,37 @@ FocusScope {
                 color: transfer.outcome.error ? theme.colors.red : theme.colors.green
             }
             Help { text: qsTr("Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.") }
+            }
+        }
+    }
 
-            Button {
+    // keybr's sticky footer: Reset on the start side, Done on the end side.
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 6 * root.rem
+        gradient: Gradient {
+            GradientStop { position: 0; color: Qt.alpha(theme.background, 0) }
+            GradientStop { position: 0.4; color: theme.background }
+        }
+        RowLayout {
+            x: Math.max(root.rem, (parent.width - width) / 2)
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 2 * root.rem
+            width: Math.min(parent.width - 2 * root.rem, 70 * root.rem)
+            spacing: root.rem
+            KButton {
                 objectName: "resetSettings"
-                Layout.topMargin: 12
                 text: qsTr("Reset settings")
-                Material.roundedScale: theme.radius
                 onClicked: resetDialog.open()
             }
-            Help { text: qsTr("Set every setting back to its default. Your results are kept.") }
+            Item { Layout.fillWidth: true }
+            KButton {
+                objectName: "done"
+                text: qsTr("Done")
+                onClicked: root.Window.window.showView(0)
+            }
         }
     }
 
