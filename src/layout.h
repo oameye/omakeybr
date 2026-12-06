@@ -129,6 +129,9 @@ public:
     // `Layout.ALL`, in upstream order.
     static const std::vector<Layout> &all();
     static const Layout &enUs();
+    // `Layout.custom(language)` for English: the stand-in the custom layout
+    // designer shows its characters on. It is not in `all()`.
+    static const Layout &custom();
     static const Layout *find(const QString &id);
     static const Layout *findByXid(int xid);
     // `Layout.findLayout`: the layout for a locale such as "de_CH" or "fr".

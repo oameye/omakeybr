@@ -263,6 +263,22 @@ GeometryDict Layout::applyMod(const Geometry &geometry, const GeometryDict &dict
 const std::vector<Layout> &Layout::all() { return layoutTable(); }
 const Layout &Layout::enUs() { return *find("en-us"); }
 
+const Layout &Layout::custom() {
+    static const Layout layout = [] {
+        Layout out;
+        out.id = QStringLiteral("custom");
+        out.xid = 0xff;
+        out.name = QStringLiteral("Custom");
+        out.family = QStringLiteral("custom");
+        out.language = enUs().language;
+        out.emulate = true;
+        for (const Geometry &g : Geometry::all())
+            out.geometries.push_back(&g);
+        return out;
+    }();
+    return layout;
+}
+
 const Layout *Layout::find(const QString &id) {
     for (const Layout &layout : all()) {
         if (layout.id == id)

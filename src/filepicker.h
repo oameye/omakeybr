@@ -20,7 +20,15 @@ public:
     // Asks where to write the results; `suggestedName` is only a file name.
     virtual void saveResults(const QString &suggestedName) = 0;
 
+    // Asks for a layout file to import, and where to write one. They answer
+    // on their own signals, so results and layouts never take each other's file.
+    virtual void openLayout() = 0;
+    virtual void saveLayout(const QString &suggestedName) = 0;
+
 signals:
+    void layoutOpenSelected(const QUrl &url);
+    void layoutSaveSelected(const QUrl &url);
+    void layoutFailed(const QString &message);
     void openSelected(const QUrl &url);
     void saveSelected(const QUrl &url);
     void failed(const QString &message);

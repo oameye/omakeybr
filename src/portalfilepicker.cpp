@@ -85,6 +85,14 @@ PortalFileFilters openFilters() {
     };
 }
 
+PortalFileFilter layoutFilter() {
+    return {PortalFilePicker::tr("Keyboard layout"), {{0, QStringLiteral("*.json")}}};
+}
+
+PortalFileFilters layoutOpenFilters() {
+    return {layoutFilter(), {PortalFilePicker::tr("All files"), {{0, QStringLiteral("*")}}}};
+}
+
 PortalFileFilters saveFilters() {
     return {{PortalFilePicker::tr("Typing results"), {{0, QStringLiteral("*.data")}}}};
 }
@@ -137,6 +145,38 @@ void PortalFilePicker::saveResults(const QString &suggestedName) {
     requestFile(QStringLiteral("SaveFile"), tr("Export Typing Results"), options, Action::Save);
 }
 
+void PortalFilePicker::openLayout() {
+    QVariantMap options;
+    options.insert(QStringLiteral("accept_label"), tr("Import"));
+    options.insert(QStringLiteral("modal"), true);
+    options.insert(QStringLiteral("multiple"), false);
+    options.insert(QStringLiteral("current_folder"), portalPathBytes(documentsFolder()));
+    options.insert(QStringLiteral("filters"), QVariant::fromValue(layoutOpenFilters()));
+    options.insert(QStringLiteral("current_filter"), QVariant::fromValue(layoutFilter()));
+
+    requestFile(QStringLiteral("OpenFile"), tr("Import Keyboard Layout"), options, Action::OpenLayout);
+}
+
+void PortalFilePicker::saveLayout(const QString &suggestedName) {
+    QVariantMap options;
+    options.insert(QStringLiteral("accept_label"), tr("Export"));
+    options.insert(QStringLiteral("modal"), true);
+    options.insert(QStringLiteral("current_folder"), portalPathBytes(documentsFolder()));
+    options.insert(QStringLiteral("current_name"), suggestedName);
+    const PortalFileFilters filters{layoutFilter()};
+    options.insert(QStringLiteral("filters"), QVariant::fromValue(filters));
+    options.insert(QStringLiteral("current_filter"), QVariant::fromValue(filters.first()));
+
+    requestFile(QStringLiteral("SaveFile"), tr("Export Keyboard Layout"), options, Action::SaveLayout);
+}
+
+void PortalFilePicker::fail(Action action, const QString &message) {
+    if (action == Action::OpenLayout || action == Action::SaveLayout)
+        emit layoutFailed(message);
+    else
+        emit failed(message);
+}
+
 bool PortalFilePicker::connectToRequestPath(const QString &path) {
     m_pendingPath = path;
     return QDBusConnection::sessionBus().connect(
@@ -171,7 +211,7 @@ void PortalFilePicker::requestFile(const QString &method, const QString &title,
                           QStringLiteral("org.freedesktop.portal.FileChooser"),
                           bus);
     if (!portal.isValid()) {
-        emit failed(tr("The XDG desktop portal file chooser is not available."));
+        fail(action, tr("The XDG desktop portal file chooser is not available."));
         return;
     }
 
@@ -188,7 +228,7 @@ void PortalFilePicker::requestFile(const QString &method, const QString &title,
     m_pendingAction = action;
     if (!connectToRequestPath(predictedPath)) {
         clearPending();
-        emit failed(tr("Could not listen for the portal file picker response."));
+        fail(action, tr("Could not listen for the portal file picker response."));
         return;
     }
 
@@ -197,7 +237,7 @@ void PortalFilePicker::requestFile(const QString &method, const QString &title,
         portal.asyncCall(method, QString(), title, options), this);
     m_pendingWatcher = watcher;
 
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, generation]() {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, generation, action]() {
         QDBusPendingReply<QDBusObjectPath> reply = *watcher;
         watcher->deleteLater();
         if (m_pendingWatcher == watcher)
@@ -210,7 +250,7 @@ void PortalFilePicker::requestFile(const QString &method, const QString &title,
 
         if (reply.isError()) {
             clearPending();
-            emit failed(tr("The portal file picker failed: %1")
+            fail(action, tr("The portal file picker failed: %1")
                             .arg(reply.error().message()));
             return;
         }
@@ -225,7 +265,7 @@ void PortalFilePicker::requestFile(const QString &method, const QString &title,
                 this, SLOT(handleResponse(uint,QVariantMap)));
             if (!connectToRequestPath(actualPath)) {
                 clearPending();
-                emit failed(tr("Could not listen for the portal file picker response."));
+                fail(action, tr("Could not listen for the portal file picker response."));
             }
         }
     });
@@ -247,6 +287,10 @@ void PortalFilePicker::handleResponse(uint response, const QVariantMap &results)
         emit openSelected(url);
     else if (action == Action::Save)
         emit saveSelected(url);
+    else if (action == Action::OpenLayout)
+        emit layoutOpenSelected(url);
+    else if (action == Action::SaveLayout)
+        emit layoutSaveSelected(url);
 }
 
 void PortalFilePicker::clearPending() {

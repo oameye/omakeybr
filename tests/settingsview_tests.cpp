@@ -77,6 +77,9 @@ public:
         else
             emit saveSelected(chosen);
     }
+    // Layout files are the designer's; designer_tests.cpp covers them.
+    void openLayout() override {}
+    void saveLayout(const QString &) override {}
 };
 
 QVariantMap entryWith(const QVariantList &list, const QString &id) {
