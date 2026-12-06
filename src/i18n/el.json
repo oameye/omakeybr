@@ -205,8 +205,6 @@
   "Normal": "Κανονικό",
   "Not calibrated, need more samples.": "Δεν είναι βαθμονομημένο, χρειάζονται περισσότερα δείγματα.",
   "Not enough data": "Δεν υπάρχουν αρκετά δεδομένα",
-  "Not enough lessons with this key yet": "Δεν υπάρχουν ακόμη αρκετά μαθήματα με αυτό το πλήκτρο",
-  "Not enough lessons yet": "Δεν υπάρχουν ακόμη αρκετά μαθήματα",
   "Not set": "Δεν ρυθμίστηκε",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Δεν γράφεται τίποτα σε αυτό και δεν διαγράφεται τίποτα, οπότε προς το παρόν δεν αποθηκεύεται κανένα μάθημα. Μπορείτε να το μετακινήσετε στην άκρη, σε ένα αρχείο δίπλα του που τελειώνει σε .corrupt, και να ξεκινήσετε με κενό ιστορικό.",
   "Nothing new: %Ln results were already stored.": {

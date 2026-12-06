@@ -213,8 +213,6 @@
   "Normal": "Normálny",
   "Not calibrated, need more samples.": "Nekalibrované, treba viac vzoriek.",
   "Not enough data": "Nedostatok údajov",
-  "Not enough lessons with this key yet": "Zatiaľ málo lekcií s týmto klávesom",
-  "Not enough lessons yet": "Zatiaľ málo lekcií",
   "Not set": "Nenastavené",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Nič sa doň nezapisuje a nič sa nemaže, takže sa zatiaľ neuloží žiadna lekcia. Môžete ho odložiť bokom, do súboru vedľa neho s príponou .corrupt, a začať s prázdnou históriou.",
   "Nothing new: %Ln results were already stored.": {

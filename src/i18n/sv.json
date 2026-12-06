@@ -205,8 +205,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Inte kalibrerad, fler prover behövs.",
   "Not enough data": "Otillräcklig data",
-  "Not enough lessons with this key yet": "Ännu för få lektioner med den här tangenten",
-  "Not enough lessons yet": "Ännu för få lektioner",
   "Not set": "Inte angiven",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Ingenting skrivs till den och ingenting raderas, så ingen lektion sparas tills vidare. Du kan flytta undan den till en fil bredvid som slutar på .corrupt och börja med en tom historik.",
   "Nothing new: %Ln results were already stored.": {

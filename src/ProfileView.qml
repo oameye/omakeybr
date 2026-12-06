@@ -241,7 +241,7 @@ FocusScope {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 0
                     spacing: 0
-                    readonly property color line: win.darken(theme.background, 0.05)
+                    readonly property color line: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
                     Rectangle {
                         implicitWidth: win.rem * 3
                         implicitHeight: win.rem * 3
@@ -350,11 +350,17 @@ FocusScope {
                             speedColor: theme.colors.green
                             thresholdColor: theme.colors.magenta
                             valueColor: theme.foreground
-                            gridColor: win.darken(theme.background, 0.05)
+                            gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                             textColor: theme.foreground
                             font.pixelSize: win.rem * 0.7
                             font.family: win.monoFamily
-                            emptyText: qsTr("Not enough lessons yet")
+                            emptyTitle: qsTr("Not enough data")
+                            emptyText: qsTr("Complete a few more lessons to get more data points.")
+                            headerFont.pixelSize: win.rem * 2.2
+                            subheaderFont.pixelSize: win.rem
+                            keyFont.pixelSize: win.rem
+                            keyFont.family: win.monoFamily
+                            emptyStyle: "grid"
                         }
                         RowLayout {
                             Layout.fillWidth: true
@@ -385,13 +391,37 @@ FocusScope {
                     title: qsTr("Learning Progress Overview")
                     lead: qsTr("This chart shows the learning progress overview for all keys.")
 
-                    ProfileKeys {
+                    ChartItem {
                         Layout.fillWidth: true
-                        keys: profile.keys
-                        selectedKey: profile.selectedKey
-                        decimals: root.decimals
-                        speedUnit: root.speedUnit
-                        onSelected: codePoint => profile.selectedKey = codePoint
+                        Layout.leftMargin: -win.rem
+                        Layout.rightMargin: -win.rem
+                        Layout.preferredHeight: win.rem * 35
+                        kind: "progress"
+                        progress: profile.keyProgress
+                        letters: profile.keyProgress.letters
+                        slowColor: "#cc0000"
+                        fastColor: "#60d788"
+                        textColor: root.muted
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
+                        valueColor: theme.foreground
+                        lineHeight: win.rem
+                        font.pixelSize: win.rem * 0.7
+                        font.family: win.monoFamily
+                        emptyStyle: "progress"
+                        emptyTitle: qsTr("Not enough data")
+                        emptyText: qsTr("Complete a few more lessons to get more data points.")
+                        headerFont.pixelSize: win.rem * 2.2
+                        subheaderFont.pixelSize: win.rem
+                        keyFont.pixelSize: win.rem
+                        keyFont.family: win.monoFamily
+                    }
+                    ProfileLegend {
+                        Layout.fillWidth: true
+                        prefix: qsTr("Horizontal axis: lesson number. Vertical axis: typing speed for each individual key,")
+                        items: [
+                            { color: "#cc0000", text: qsTr("slow") },
+                            { color: "#60d788", text: qsTr("fast") }
+                        ]
                     }
                 }
 
@@ -404,6 +434,8 @@ FocusScope {
 
                     ChartItem {
                         Layout.fillWidth: true
+                        Layout.leftMargin: -win.rem
+                        Layout.rightMargin: -win.rem
                         Layout.preferredHeight: win.rem * 25
                         kind: "line"
                         series: root.colored(profile.speedChart.series)
@@ -414,9 +446,17 @@ FocusScope {
                         rightSuffix: "%"
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: Qt.alpha(theme.foreground, 0.12)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
-                        emptyText: qsTr("Not enough lessons yet")
+                        emptyTitle: qsTr("Not enough data")
+                        emptyText: qsTr("Complete a few more lessons to get more data points.")
+                        headerFont.pixelSize: win.rem * 2.2
+                        subheaderFont.pixelSize: win.rem
+                        keyFont.pixelSize: win.rem
+                        keyFont.family: win.monoFamily
+                        valueColor: theme.foreground
+                        lineHeight: win.rem
+                        emptyStyle: "grid"
                     }
                     ProfileSmoothness {
                         Layout.fillWidth: true
@@ -442,7 +482,8 @@ FocusScope {
                     lead: qsTr("This chart shows the typing speed change for each individual key.")
 
                     ProfileKeys {
-                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.maximumWidth: parent.width
                         compact: true
                         keys: profile.keys
                         selectedKey: profile.selectedKey
@@ -476,13 +517,18 @@ FocusScope {
                         }
                         Label {
                             visible: !parent.details.calibrated
-                            color: root.muted
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            font.pixelSize: win.rem
+                            color: win.mix(theme.background, theme.foreground, 0.8)
                             text: qsTr("Not calibrated, need more samples.")
                         }
                     }
 
                     ChartItem {
                         Layout.fillWidth: true
+                        Layout.leftMargin: -win.rem
+                        Layout.rightMargin: -win.rem
                         Layout.preferredHeight: win.rem * 25
                         kind: "line"
                         series: root.colored(profile.keyChart.series)
@@ -490,9 +536,17 @@ FocusScope {
                         yMax: profile.keyChart.yMax ?? 0
                         showXTicks: true
                         textColor: root.muted
-                        gridColor: Qt.alpha(theme.foreground, 0.12)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
-                        emptyText: qsTr("Not enough lessons with this key yet")
+                        emptyTitle: qsTr("Not enough data")
+                        emptyText: qsTr("Complete a few more lessons to get more data points.")
+                        headerFont.pixelSize: win.rem * 2.2
+                        subheaderFont.pixelSize: win.rem
+                        keyFont.pixelSize: win.rem
+                        keyFont.family: win.monoFamily
+                        valueColor: theme.foreground
+                        lineHeight: win.rem
+                        emptyStyle: "grid"
                     }
                     ProfileSmoothness {
                         Layout.fillWidth: true
@@ -519,6 +573,8 @@ FocusScope {
 
                     ChartItem {
                         Layout.fillWidth: true
+                        Layout.leftMargin: -win.rem
+                        Layout.rightMargin: -win.rem
                         Layout.preferredHeight: win.rem * 18
                         kind: "bar"
                         bars: profile.keySpeedHistogram.bars.map(b => Object.assign({}, b, { color: root.tones.speed }))
@@ -526,9 +582,17 @@ FocusScope {
                         yMax: profile.keySpeedHistogram.yMax
                         barColor: root.tones.speed
                         textColor: root.muted
-                        gridColor: Qt.alpha(theme.foreground, 0.12)
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                         font.pixelSize: 11
-                        emptyText: qsTr("Not enough lessons yet")
+                        emptyTitle: qsTr("Not enough data")
+                        emptyText: qsTr("Complete a few more lessons to get more data points.")
+                        headerFont.pixelSize: win.rem * 2.2
+                        subheaderFont.pixelSize: win.rem
+                        keyFont.pixelSize: win.rem
+                        keyFont.family: win.monoFamily
+                        valueColor: theme.foreground
+                        lineHeight: win.rem
+                        emptyStyle: "frame"
                     }
                 }
 
@@ -539,6 +603,26 @@ FocusScope {
                     title: qsTr("Key Frequency Histogram")
                     lead: qsTr("This chart shows relative key frequencies.")
 
+                    // keybr draws the three frames and one message when there is no data.
+                    ChartItem {
+                        visible: profile.keyHits.bars.length === 0
+                        Layout.fillWidth: true
+                        Layout.leftMargin: -win.rem
+                        Layout.rightMargin: -win.rem
+                        Layout.preferredHeight: profile.keyHits.bars.length === 0 ? win.rem * 28 : 0
+                        kind: "bar"
+                        letters: profile.keyProgress.letters
+                        gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
+                        valueColor: theme.foreground
+                        lineHeight: win.rem
+                        emptyStyle: "frames"
+                        emptyTitle: qsTr("Not enough data")
+                        emptyText: qsTr("Complete a few more lessons to get more data points.")
+                        headerFont.pixelSize: win.rem * 2.2
+                        subheaderFont.pixelSize: win.rem
+                        keyFont.pixelSize: win.rem
+                        keyFont.family: win.monoFamily
+                    }
                     Repeater {
                         model: [
                             { data: profile.keyHits, color: theme.colors.green, decimals: 0 },
@@ -547,9 +631,10 @@ FocusScope {
                         ]
                         delegate: Item {
                             id: frequency
+                            visible: modelData.data.bars.length > 0
                             required property var modelData
                             Layout.fillWidth: true
-                            Layout.preferredHeight: win.rem * 28 / 3
+                            Layout.preferredHeight: modelData.data.bars.length > 0 ? win.rem * 28 / 3 : 0
 
                             ChartItem {
                                 anchors.fill: parent
@@ -558,9 +643,17 @@ FocusScope {
                                 barColor: frequency.modelData.color
                                 yDecimals: frequency.modelData.decimals
                                 textColor: root.muted
-                                gridColor: Qt.alpha(theme.foreground, 0.12)
+                                gridColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
                                 font.pixelSize: 11
-                                emptyText: qsTr("Not enough lessons yet")
+                                emptyTitle: qsTr("Not enough data")
+                                emptyText: qsTr("Complete a few more lessons to get more data points.")
+                                headerFont.pixelSize: win.rem * 2.2
+                                subheaderFont.pixelSize: win.rem
+                                keyFont.pixelSize: win.rem
+                                keyFont.family: win.monoFamily
+                                valueColor: theme.foreground
+                                lineHeight: win.rem
+                                emptyStyle: "frame"
                             }
                         }
                     }
@@ -631,12 +724,15 @@ FocusScope {
                         months: profile.calendar
                         weekdayNames: qsTr("M|T|W|T|F|S|S").split("|")
                         textColor: theme.foreground
-                        mutedColor: root.muted
-                        cellColor: Qt.alpha(theme.foreground, 0.05)
-                        captionColor: theme.colors.selection
-                        activeColor: theme.accent
-                        activeTextColor: theme.accentForeground
-                        font.pixelSize: 11
+                        mutedColor: win.mix(theme.background, theme.foreground, 0.8)
+                        cellColor: (theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.03))
+                        captionColor: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
+                        headerColor: (theme.light ? win.darken(theme.background, 0.1) : win.lighten(theme.background, 0.1))
+                        borderColor: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
+                        cellSize: win.rem * 1.5
+                        activeColor: theme.colors.blue
+                        activeTextColor: theme.foreground
+                        font.pixelSize: win.rem * 0.75
 
                         function tip(day) {
                             if (day.day === undefined)
@@ -654,34 +750,33 @@ FocusScope {
                             text: calendar.tip(calendar.hovered)
                         }
                     }
+                    // keybr's EffortLegend: 4rem cells on the calendar's cell color.
                     Row {
                         visible: profile.calendar.length > 0
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 6
+                        spacing: 0
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: qsTr("Daily goal:")
-                            color: root.muted
-                            font.pixelSize: 12
+                            text: qsTr("Daily goal:") + " "
+                            font.pixelSize: win.rem * 0.9
+                            color: win.mix(theme.background, theme.foreground, 0.8)
                         }
                         Repeater {
                             model: [1, 0.75, 0.5, 0.25, 0]
                             delegate: Rectangle {
                                 required property real modelData
-                                width: 48
-                                height: 20
-                                radius: Math.min(2, theme.radius)
-                                color: theme.colors.selection
+                                width: win.rem * 4
+                                height: win.rem * 2
+                                color: (theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.03))
                                 Rectangle {
                                     anchors.fill: parent
-                                    radius: parent.radius
-                                    color: Qt.alpha(theme.accent, Math.max(0.15, parent.modelData))
+                                    color: Qt.alpha(theme.colors.blue, parent.modelData)
                                 }
                                 Label {
                                     anchors.centerIn: parent
                                     text: root.percent(parent.modelData, 0)
-                                    font.pixelSize: 11
-                                    color: parent.modelData > 0.6 ? theme.accentForeground : theme.foreground
+                                    font.pixelSize: win.rem * 0.9
+                                    color: win.mix(theme.background, theme.foreground, 0.8)
                                 }
                             }
                         }

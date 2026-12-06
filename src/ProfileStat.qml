@@ -15,7 +15,7 @@ Rectangle {
     implicitHeight: win.rem * (1.5 + root.valueSize * 1.5 + 2)
     color: "transparent"
     border.width: 1
-    border.color: win.darken(theme.background, 0.05)
+    border.color: (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
 
     Column {
         id: column

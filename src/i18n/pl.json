@@ -221,8 +221,6 @@
   "Normal": "Normalny",
   "Not calibrated, need more samples.": "Nie skalibrowano, potrzeba więcej próbek.",
   "Not enough data": "Za mało danych",
-  "Not enough lessons with this key yet": "Zbyt mało lekcji z tym klawiszem",
-  "Not enough lessons yet": "Zbyt mało lekcji",
   "Not set": "Nie ustawiono",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Nic do niego nie jest zapisywane ani usuwane, więc na razie żadna lekcja nie zostanie zapisana. Możesz odłożyć go na bok, do pliku obok z końcówką .corrupt, i zacząć z pustą historią.",
   "Nothing new: %Ln results were already stored.": {

@@ -205,8 +205,6 @@
   "Normal": "இயல்பு",
   "Not calibrated, need more samples.": "அளவுதிருத்தப்படவில்லை, கூடுதல் மாதிரிகள் தேவை.",
   "Not enough data": "போதுமான தரவு இல்லை",
-  "Not enough lessons with this key yet": "இந்த விசையுடன் இன்னும் போதுமான பாடங்கள் இல்லை",
-  "Not enough lessons yet": "இன்னும் போதுமான பாடங்கள் இல்லை",
   "Not set": "அமைக்கப்படவில்லை",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "அதில் எதுவும் எழுதப்படாது, எதுவும் நீக்கப்படாது; எனவே இப்போதைக்கு எந்தப் பாடமும் சேமிக்கப்படாது. அதை அருகிலுள்ள .corrupt என முடியும் கோப்பிற்கு ஒதுக்கி வைத்து, வெற்று வரலாற்றுடன் தொடங்கலாம்.",
   "Nothing new: %Ln results were already stored.": {

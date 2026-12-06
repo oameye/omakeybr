@@ -205,8 +205,6 @@
   "Normal": "Kawaida",
   "Not calibrated, need more samples.": "Haijasawazishwa, sampuli zaidi zinahitajika.",
   "Not enough data": "Data haitoshi",
-  "Not enough lessons with this key yet": "Bado hakuna masomo ya kutosha yenye ufunguo huu",
-  "Not enough lessons yet": "Bado hakuna masomo ya kutosha",
   "Not set": "Haijawekwa",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Hakuna kinachoandikwa humo wala kufutwa, kwa hivyo hakuna somo litakalohifadhiwa kwa sasa. Unaweza kuiweka kando, kwenye faili iliyo karibu nayo inayoishia na .corrupt, na kuanza na historia tupu.",
   "Nothing new: %Ln results were already stored.": {

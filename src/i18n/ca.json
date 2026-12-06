@@ -213,8 +213,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "No calibrada, fan falta més mostres.",
   "Not enough data": "No hi ha prou dades",
-  "Not enough lessons with this key yet": "Encara no hi ha prou lliçons amb aquesta tecla",
-  "Not enough lessons yet": "Encara no hi ha prou lliçons",
   "Not set": "No establert",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "No s’hi escriu res ni se n’esborra res, de manera que per ara no es desa cap lliçó. Pots apartar-lo, a un fitxer al costat que acabi en .corrupt, i començar amb un historial buit.",
   "Nothing new: %Ln results were already stored.": {

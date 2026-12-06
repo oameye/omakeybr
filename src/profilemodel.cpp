@@ -1,5 +1,7 @@
 #include "profilemodel.h"
 
+#include <set>
+
 #include <QCollator>
 #include <QLocale>
 #include <QSet>
@@ -106,7 +108,7 @@ std::vector<double> segment(double x0, double x1, const Polynomial &model, doubl
 // The inputs every property is built from, read from the backend on demand.
 struct ProfileModel::Cache {
     std::optional<QVariantMap> allTime, today, speedChart, keyDetails, keyChart, speedHistogram, accuracyHistogram,
-        keySpeedHistogram, keyHits, keyMisses, keyRatios, hitHeatmap, missHeatmap;
+        keySpeedHistogram, keyProgress, keyHits, keyMisses, keyRatios, hitHeatmap, missHeatmap;
     std::optional<QVariantList> keys, calendar, streaks;
     std::optional<SummaryStats> summary;
     std::optional<std::vector<QString>> layoutIds;
@@ -490,6 +492,30 @@ QVariantMap ProfileModel::keyDetails() const {
 }
 
 // KeySpeedChart.tsx, with the learning rate fit of KeyDetails drawn over it.
+// ProgressOverviewChart.tsx: a row per letter, with the confidence of the
+// letter's time to type in each lesson it appeared in.
+QVariantMap ProfileModel::keyProgress() const {
+    Cache &c = cache();
+    if (c.keyProgress)
+        return *c.keyProgress;
+    const Target target{m_backend->targetSpeed()};
+    QVariantList letters, rows;
+    for (const KeyStats &s : keyStats().all()) {
+        QVariantList row;
+        for (const KeySample &sample : s.samples())
+            if (const auto confidence = target.confidence(sample.timeToType)) {
+                row << sample.index;
+                row << *confidence;
+            }
+        letters << s.letter().label;
+        rows << QVariant(row);
+    }
+    const bool enough = hasData(results().size());
+    QVariantMap out{{"letters", letters}, {"count", enough ? static_cast<int>(results().size()) : 0}, {"rows", enough ? rows : QVariantList()}};
+    c.keyProgress = out;
+    return out;
+}
+
 QVariantMap ProfileModel::keyChart() const {
     Cache &c = cache();
     if (c.keyChart)
@@ -548,8 +574,11 @@ QVariantList ProfileModel::calendar() const {
     const DailyStatsMap days(results(), now);
     const MutableDailyGoal goal(m_backend->dailyGoal());
     QVariantList months;
-    for (int back = 11; back >= 0; --back) {
-        const int serial = now.year() * 12 + now.month() - 1 - back;
+    // Calendar.tsx shows the months that have results, and the current one.
+    std::set<int> serials{now.year() * 12 + now.month() - 1};
+    for (const DailyStats &day : days.all())
+        serials.insert(day.date.year() * 12 + day.date.month() - 1);
+    for (const int serial : serials) {
         const int year = serial / 12, month = serial % 12 + 1;
         const LocalDate first(year, month, 1);
         QVariantList cells;

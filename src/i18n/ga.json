@@ -229,8 +229,6 @@
   "Normal": "Gnáth",
   "Not calibrated, need more samples.": "Gan chalabrú, teastaíonn níos mó samplaí.",
   "Not enough data": "Níl go leor sonraí ann",
-  "Not enough lessons with this key yet": "Níl go leor ceachtanna leis an eochair seo go fóill",
-  "Not enough lessons yet": "Níl go leor ceachtanna ann go fóill",
   "Not set": "Gan socraithe",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Ní scríobhtar aon rud air agus ní scriostar aon rud, mar sin ní shábháiltear aon cheacht anois. Is féidir leat é a chur i leataobh, i gcomhad lena thaobh a chríochnaíonn le .corrupt, agus tosú le stair fholamh.",
   "Nothing new: %Ln results were already stored.": {

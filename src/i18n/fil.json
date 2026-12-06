@@ -205,8 +205,6 @@
   "Normal": "Normal",
   "Not calibrated, need more samples.": "Hindi naka-calibrate, kailangan ng mas maraming sample.",
   "Not enough data": "Kulang ang datos",
-  "Not enough lessons with this key yet": "Hindi pa sapat ang mga aralin gamit ang key na ito",
-  "Not enough lessons yet": "Hindi pa sapat ang mga aralin",
   "Not set": "Hindi nakatakda",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Walang isinusulat dito at walang binubura, kaya walang aralin na mase-save sa ngayon. Maaari mo itong itabi sa isang file sa tabi nito na nagtatapos sa .corrupt, at magsimula sa walang lamang kasaysayan.",
   "Nothing new: %Ln results were already stored.": {

@@ -70,6 +70,10 @@ class ProfileModel : public QObject {
     Q_PROPERTY(QVariantMap keyHits READ keyHits NOTIFY resultsChanged)
     Q_PROPERTY(QVariantMap keyMisses READ keyMisses NOTIFY resultsChanged)
     Q_PROPERTY(QVariantMap keyRatios READ keyRatios NOTIFY resultsChanged)
+    // {letters: [label], count (lessons), rows: [[lesson, confidence, ...]]}: for
+    // every letter the lessons it was typed in with its confidence, as the
+    // rows of keybr's ProgressOverviewChart. Empty when there is too little data.
+    Q_PROPERTY(QVariantMap keyProgress READ keyProgress NOTIFY resultsChanged)
     // Counts per character, {"a": 120}, for KeyboardView's heatmaps.
     Q_PROPERTY(QVariantMap hitHeatmap READ hitHeatmap NOTIFY resultsChanged)
     Q_PROPERTY(QVariantMap missHeatmap READ missHeatmap NOTIFY resultsChanged)
@@ -106,6 +110,7 @@ public:
     QVariantMap speedChart() const;
     QVariantMap keyDetails() const;
     QVariantMap keyChart() const;
+    QVariantMap keyProgress() const;
     QVariantList calendar() const;
     QVariantMap speedHistogram() const;
     QVariantMap accuracyHistogram() const;

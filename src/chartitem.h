@@ -64,6 +64,25 @@ class ChartItem : public QQuickPaintedItem {
     Q_PROPERTY(QColor accuracyColor MEMBER m_accuracyColor NOTIFY changed)
     Q_PROPERTY(QColor valueColor MEMBER m_valueColor NOTIFY changed)
 
+    // keybr's empty charts, drawn instead of `emptyText` alone when no data
+    // is given: "grid" (the line charts), "frame" (one framed histogram),
+    // "frames" (the three frequency histograms) and "progress". The title
+    // `emptyTitle` and the text `emptyText` sit in the middle in the fonts
+    // `headerFont` and `subheaderFont`, in `gridColor`.
+    Q_PROPERTY(QString emptyStyle MEMBER m_emptyStyle NOTIFY changed)
+    Q_PROPERTY(QString emptyTitle MEMBER m_emptyTitle NOTIFY changed)
+    Q_PROPERTY(QFont headerFont MEMBER m_headerFont NOTIFY changed)
+    Q_PROPERTY(QFont subheaderFont MEMBER m_subheaderFont NOTIFY changed)
+    // Labels of the keys under (frames) or beside (progress) the chart, in `keyFont`.
+    Q_PROPERTY(QStringList letters MEMBER m_letters NOTIFY changed)
+    Q_PROPERTY(QFont keyFont MEMBER m_keyFont NOTIFY changed)
+    // kind "progress", keybr's ProgressOverviewChart: {letters, count, rows:
+    // [[lesson, confidence, ...]]}, a row per letter with its confidence in
+    // every lesson, painted from `slowColor` to `fastColor`.
+    Q_PROPERTY(QVariantMap progress MEMBER m_progress NOTIFY changed)
+    Q_PROPERTY(QColor slowColor MEMBER m_slowColor NOTIFY changed)
+    Q_PROPERTY(QColor fastColor MEMBER m_fastColor NOTIFY changed)
+
 public:
     explicit ChartItem(QQuickItem *parent = nullptr);
     static void registerQmlType();
@@ -85,6 +104,11 @@ private:
     void paintReportTicks(QPainter *painter, const QRectF &area);
     void paintHistogram(QPainter *painter, const QRectF &area);
     void paintRolling(QPainter *painter, const QRectF &area);
+    void paintProgress(QPainter *painter, const QRectF &area);
+    void paintEmpty(QPainter *painter);
+    void paintNoData(QPainter *painter, const QRectF &box);
+    void paintFrame(QPainter *painter, const QRectF &box);
+    void paintKeyTicks(QPainter *painter, const QRectF &box, bool left, double margin);
 
     QVariantList m_series;
     QVariantList m_bars;
@@ -107,5 +131,10 @@ private:
     QVariantList m_thresholds;
     QVariantMap m_rolling;
     double m_lineHeight = 16;
+    QString m_emptyStyle, m_emptyTitle;
+    QFont m_headerFont, m_subheaderFont, m_keyFont;
+    QStringList m_letters;
+    QVariantMap m_progress;
+    QColor m_slowColor = Qt::red, m_fastColor = Qt::green;
     QColor m_speedColor = Qt::yellow, m_thresholdColor = Qt::gray, m_accuracyColor = Qt::red, m_valueColor = Qt::white;
 };

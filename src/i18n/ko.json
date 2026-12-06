@@ -197,8 +197,6 @@
   "Normal": "보통",
   "Not calibrated, need more samples.": "보정되지 않았습니다. 샘플이 더 필요합니다.",
   "Not enough data": "데이터가 부족합니다",
-  "Not enough lessons with this key yet": "이 키가 포함된 레슨이 아직 충분하지 않습니다",
-  "Not enough lessons yet": "레슨이 아직 충분하지 않습니다",
   "Not set": "설정 안 됨",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "아무것도 쓰거나 삭제하지 않으므로 지금은 레슨이 저장되지 않습니다. 옆에 .corrupt로 끝나는 파일로 따로 옮기고 빈 기록으로 시작할 수 있습니다.",
   "Nothing new: %Ln results were already stored.": {

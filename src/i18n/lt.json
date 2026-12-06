@@ -213,8 +213,6 @@
   "Normal": "Įprastas",
   "Not calibrated, need more samples.": "Nesukalibruota, reikia daugiau pavyzdžių.",
   "Not enough data": "Nepakanka duomenų",
-  "Not enough lessons with this key yet": "Su šiuo klavišu dar nepakanka pamokų",
-  "Not enough lessons yet": "Dar nepakanka pamokų",
   "Not set": "Nenustatyta",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Į jį niekas neįrašoma ir niekas neištrinama, todėl kol kas jokia pamoka nesaugoma. Galite jį perkelti į šalį, į šalia esantį failą, kurio pavadinimas baigiasi .corrupt, ir pradėti su tuščia istorija.",
   "Nothing new: %Ln results were already stored.": {

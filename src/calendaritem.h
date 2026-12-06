@@ -23,6 +23,11 @@ class CalendarItem : public QQuickPaintedItem {
     Q_PROPERTY(QColor mutedColor MEMBER m_mutedColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor cellColor MEMBER m_cellColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor captionColor MEMBER m_captionColor NOTIFY appearanceChanged)
+    // Header row background, and the size of a cell (also of the caption and
+    // the header row, as keybr's 1.5rem table cells); 0 sizes cells by the font.
+    Q_PROPERTY(QColor headerColor MEMBER m_headerColor NOTIFY appearanceChanged)
+    Q_PROPERTY(QColor borderColor MEMBER m_borderColor NOTIFY appearanceChanged)
+    Q_PROPERTY(double cellSize MEMBER m_cellSize NOTIFY appearanceChanged)
     Q_PROPERTY(QColor activeColor MEMBER m_activeColor NOTIFY appearanceChanged)
     Q_PROPERTY(QColor activeTextColor MEMBER m_activeTextColor NOTIFY appearanceChanged)
     Q_PROPERTY(QFont font MEMBER m_font NOTIFY appearanceChanged)
@@ -59,6 +64,8 @@ private:
 
     QVariantList m_months;
     QStringList m_weekdayNames;
+    double m_cellSize = 0;
+    QColor m_headerColor = Qt::darkGray, m_borderColor = Qt::darkGray;
     QColor m_textColor = Qt::white, m_mutedColor = Qt::gray, m_cellColor = Qt::darkGray, m_captionColor = Qt::darkGray;
     QColor m_activeColor = Qt::yellow, m_activeTextColor = Qt::black;
     QFont m_font;

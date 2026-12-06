@@ -197,8 +197,6 @@
   "Normal": "正常",
   "Not calibrated, need more samples.": "未校准，需要更多样本。",
   "Not enough data": "数据不足",
-  "Not enough lessons with this key yet": "此键的课程还不够多",
-  "Not enough lessons yet": "课程还不够多",
   "Not set": "未设置",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "不会向其中写入任何内容，也不会删除任何内容，因此目前不会保存任何课程。您可以把它移到旁边以 .corrupt 结尾的文件中，并从空的历史记录开始。",
   "Nothing new: %Ln results were already stored.": {

@@ -197,8 +197,6 @@
   "Normal": "通常",
   "Not calibrated, need more samples.": "調整されていません、より多くのサンプルが必要です。",
   "Not enough data": "データ不足",
-  "Not enough lessons with this key yet": "このキーのレッスンがまだ足りません",
-  "Not enough lessons yet": "レッスンがまだ足りません",
   "Not set": "未設定",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "ファイルには何も書き込まれず、何も削除されないため、今のところレッスンは保存されません。隣に .corrupt で終わるファイルとして脇へ移動し、空の履歴で始めることができます。",
   "Nothing new: %Ln results were already stored.": {

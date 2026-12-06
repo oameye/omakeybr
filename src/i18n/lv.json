@@ -213,8 +213,6 @@
   "Normal": "Parasts",
   "Not calibrated, need more samples.": "Nav kalibrēts, vajag vairāk paraugu.",
   "Not enough data": "Nepietiek datu",
-  "Not enough lessons with this key yet": "Ar šo taustiņu vēl nav pietiekami daudz nodarbību",
-  "Not enough lessons yet": "Vēl nav pietiekami daudz nodarbību",
   "Not set": "Nav iestatīts",
   "Nothing is written to it and nothing is deleted, so no lesson is saved for now. You can move it aside, to a file next to it that ends in .corrupt, and start with an empty history.": "Tajā nekas netiek rakstīts un nekas netiek dzēsts, tāpēc pagaidām neviena nodarbība netiek saglabāta. Varat to pārvietot malā uz blakus failu ar galotni .corrupt un sākt ar tukšu vēsturi.",
   "Nothing new: %Ln results were already stored.": {
