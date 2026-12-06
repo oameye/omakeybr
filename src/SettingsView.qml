@@ -82,8 +82,9 @@ FocusScope {
         property string name
         property string value
         spacing: 0.5 * root.rem
-        Txt { text: parent.name; color: root.dim }
-        Txt { text: parent.value }
+        Txt { id: statName; text: parent.name; color: root.dim }
+        // keybr's Value is in the monospace font.
+        Txt { anchors.baseline: statName.baseline; text: parent.value; font.family: root.monoFamily }
     }
 
     // keybr's lesson Key: a square per letter, crossed out while locked.
@@ -840,14 +841,15 @@ FocusScope {
                 }
                 ScrollView {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 100
+                    // keybr's read-only text area: five 1.5rem lines of the
+                    // interface font, in its padding.
+                    Layout.preferredHeight: Math.round(8.3 * root.rem)
                     TextArea {
                         objectName: "wordListText"
                         readOnly: true
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
                         color: root.fg
-                        font.family: root.monoFamily
                         font.pixelSize: root.labelSize
                         background: Rectangle { color: root.surface; border.color: root.line }
                         text: catalog.wordListText
@@ -1146,6 +1148,9 @@ FocusScope {
                         Layout.topMargin: root.rem
                         objectName: "previewText"
                         text: catalog.previewText
+                        // Lesson text is text: a code lesson's "<p>" must not
+                        // be read as markup.
+                        textFormat: Text.PlainText
                         wrapMode: Text.WordWrap
                         font.family: catalog.textFont.family
                         font.weight: catalog.textFont.weight

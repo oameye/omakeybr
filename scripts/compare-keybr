@@ -44,6 +44,13 @@ magenta = "#d3869b"
 blue = "#5f6cb4"
 EOF
 echo en > "$home/.config/omarchy/language"
+# COMPARE_SETTINGS presets Omakeybr's settings, as a JSON object of keys and
+# values, and KEYBR_CLICK names a button or tab to press on keybr's side, so
+# that both show the same state (another lesson type, say).
+if [ -n "${COMPARE_SETTINGS:-}" ]; then
+    mkdir -p "$home/.config/omakeybr"
+    printf '%s\n' "$COMPARE_SETTINGS" > "$home/.config/omakeybr/settings.json"
+fi
 
 declare -A keys=([practice]="" [test]="Ctrl+2" [profile]="Ctrl+3" [settings]="Ctrl+4" [help]="Ctrl+5" [layouts]="Ctrl+6")
 declare -A paths=([practice]="/" [test]="/typing-test" [profile]="/profile" [settings]="/" [help]="/help" [layouts]="/layouts")

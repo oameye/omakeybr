@@ -74,6 +74,12 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
     await evaluate(
       `[...document.querySelectorAll('button,[role=button],a')].find((b) => /settings/i.test(b.title + b.textContent + (b.ariaLabel ?? "")))?.click()`,
     );
+  if (process.env.KEYBR_CLICK) {
+    await sleep(500);
+    await evaluate(
+      `[...document.querySelectorAll('button,[role=button],[role=tab],a,span,div')].find((b) => b.children.length === 0 && b.textContent.trim() === ${JSON.stringify(process.env.KEYBR_CLICK)})?.click()`,
+    );
+  }
   await sleep(1000);
   const shot = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(`${dir}/${name}-keybr.png`, Buffer.from(shot.result.data, "base64"));
