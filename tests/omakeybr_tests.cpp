@@ -28,6 +28,7 @@
 #include "chartitem.h"
 #include "profilemodel.h"
 #include "keyboardview.h"
+#include "layoutsmodel.h"
 #include "textboard.h"
 #include "textinput.h"
 #include "theme.h"
@@ -740,7 +741,34 @@ private slots:
         QTest::keyClick(window, Qt::Key_Escape);
         QTRY_VERIFY(!help->property("visible").toBool());
 
+        // Help and Layouts open on Ctrl+5 and Ctrl+6 and keep the other pages' indexes.
+        QCOMPARE(window->property("currentView").toInt(), 0);
+        QTest::keyClick(window, Qt::Key_5, Qt::ControlModifier);
+        QCOMPARE(window->property("currentView").toInt(), 4);
+        QVERIFY(item(window->contentItem(), "helpPage"));
+        QTest::keyClick(window, Qt::Key_6, Qt::ControlModifier);
+        QCOMPARE(window->property("currentView").toInt(), 5);
+        auto *alphabet = item(window->contentItem(), "layouts.alphabet");
+        QVERIFY(alphabet);
+        QCOMPARE(alphabet->property("text").toString(), QString("ABCDEFGHIJKLMNOPQRSTUVWXYZ"));
+        QTest::keyClick(window, Qt::Key_4, Qt::ControlModifier);
+        QCOMPARE(window->property("currentView").toInt(), 3);
+
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
+    }
+
+    void layoutStatsFollowTheKeyboard() {
+        // QWERTY keeps 30% of English on its home row and Dvorak 68%; the
+        // hand and finger shares are those of keyboard stats.ts.
+        LayoutsModel model;
+        const QVariantMap qwerty = model.stats("en-us", "en");
+        const QVariantMap dvorak = model.stats("en-dvorak", "en");
+        QVERIFY(!qwerty.isEmpty() && !dvorak.isEmpty());
+        QVERIFY(qwerty.value("homeRow").toDouble() < 0.35);
+        QVERIFY(dvorak.value("homeRow").toDouble() > 0.6);
+        QVERIFY(dvorak.value("sameHand").toDouble() < qwerty.value("sameHand").toDouble());
+        QCOMPARE(model.layouts("en").first().toMap().value("id").toString(), QString("en-us"));
+        QVERIFY(model.stats("nope", "en").isEmpty());
     }
 };
 

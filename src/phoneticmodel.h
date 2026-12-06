@@ -90,6 +90,14 @@ public:
     const std::vector<CodePoint> &alphabet() const { return m_alphabet; }
     const Segment &segment(const Word &chain) const;
     std::vector<Letter> letters(const Language &language) const;
+    // `toNgram1` and `toNgram2`: how often each letter, and each pair of letters,
+    // occurs in the table. Space is in the alphabet; callers skip it.
+    std::vector<std::pair<CodePoint, double>> ngram1() const;
+    struct Pair {
+        CodePoint first, second;
+        double frequency;
+    };
+    std::vector<Pair> ngram2() const;
 
 private:
     int index(CodePoint codePoint) const;
@@ -125,6 +133,7 @@ public:
 
     const Language &language() const { return m_language; }
     const std::vector<Letter> &letters() const { return m_letters; }
+    const TransitionTable &table() const { return m_table; }
     // Keeps only the letters the keyboard can type, as `PhoneticModel.restrict`.
     void restrict(const QSet<CodePoint> &codePoints);
 
