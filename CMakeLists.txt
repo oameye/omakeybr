@@ -46,3 +46,10 @@ add_executable(lessons_tests tests/lessons_tests.cpp src/resources.qrc data/data
 target_link_libraries(lessons_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME lessons_tests COMMAND lessons_tests)
 set_tests_properties(lessons_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
+# Persistence, statistics and settings; they run offscreen with temporary
+# files, never the user's.
+add_executable(storage_tests tests/storage_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(storage_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME storage_tests COMMAND storage_tests)
+set_tests_properties(storage_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
