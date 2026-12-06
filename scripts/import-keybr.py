@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -56,6 +57,42 @@ def import_unicode(src: Path) -> None:
         "replace": {str(c): to for to, froms in replace for c in froms},
     }
     (DATA / "unicode.json").write_text(json.dumps(out, separators=(",", ":")))
+
+
+def import_keyboard(src: Path) -> None:
+    """Languages, layouts and geometries from keybr-keyboard, evaluated by node.
+
+    The upstream tables are TypeScript with computed zone mods, so bundling the
+    real modules and dumping their result is more faithful than parsing them.
+    """
+    pkgs = src / "packages"
+    scripts = ROOT / "scripts"
+    with tempfile.TemporaryDirectory() as tmp:
+        bundle = Path(tmp) / "export-keyboard.mjs"
+        subprocess.run(
+            [
+                "npx", "--yes", "esbuild@0.25", str(scripts / "export-keyboard.ts"),
+                "--bundle", "--platform=node", "--format=esm", "--log-level=warning",
+                f"--alias:@keybr/keyboard={pkgs / 'keybr-keyboard'}",
+                f"--alias:@keybr/lang={pkgs / 'keybr-lang/lib/index.ts'}",
+                f"--alias:@keybr/unicode={pkgs / 'keybr-unicode/lib/index.ts'}",
+                f"--alias:@keybr/settings={scripts / 'fixtures/settings-stub.ts'}",
+                f"--outfile={bundle}",
+            ],
+            check=True,
+        )
+        subprocess.run(["node", str(bundle), str(DATA / "keyboard.json")], check=True)
+    # keybr-unicode's diacritics table is not exported, so it is read from the
+    # source: [combining code point, base letters, combined letters].
+    text = (pkgs / "keybr-unicode/lib/diacritics.ts").read_text()
+    table = [
+        [int(cp, 16), bases, combined]
+        for cp, bases, combined in re.findall(r'(0x03[0-9a-f]{2}),\s*(?://)?\s*"([^"]*)",\s*"([^"]*)"', text)
+    ]
+    path = DATA / "keyboard.json"
+    data = json.loads(path.read_text())
+    data["diacritics"] = table
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
 def copy_glob(src_dir: Path, pattern: str, dest: Path) -> list[str]:
@@ -136,6 +173,8 @@ def main() -> None:
     files += import_quotes(src)
     compact_json(DATA)
     files += import_code(src)
+    import_keyboard(src)
+    files.append("keyboard.json")
 
     commit = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (DATA / "KEYBR_COMMIT").write_text(commit + "\n")

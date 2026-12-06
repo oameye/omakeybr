@@ -94,5 +94,6 @@
         <file alias="books/fr-alice-wonderland.json">books/fr-alice-wonderland.json</file>
         <file alias="quotes.json">quotes.json</file>
         <file alias="code/grammars.json">code/grammars.json</file>
+        <file alias="keyboard.json">keyboard.json</file>
     </qresource>
 </RCC>

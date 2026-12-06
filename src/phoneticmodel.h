@@ -19,12 +19,36 @@ using Word = std::u32string;
 QString toQString(const Word &word);
 Word toWord(const QString &text);
 
-// A language's casing rules, `Language` in keybr-keyboard/lib/language.ts.
+// A language, `Language` in keybr-keyboard/lib/language.ts: its script,
+// alphabet and casing rules. Only the id is stored; the rest comes from the
+// compiled-in table (data/keyboard.json), so `Language{"de"}` stays valid.
 struct Language {
     QString id = "en";
+
+    bool operator==(const Language &other) const { return id == other.id; }
+
+    // "arabic", "armenian", "cyrillic", "greek", "hebrew", "hiragana", "latin"
+    // or "thai"; "latin" for an unknown id.
+    QString script() const;
+    // "ltr" or "rtl".
+    QString direction() const;
+    const std::vector<CodePoint> &alphabet() const;
+    // Whether the code point can be a letter of this language's script.
+    bool includes(CodePoint codePoint) const;
+    // Whether the text is made only of the alphabet's letters, case-insensitive.
+    bool test(const QString &text) const;
+    QString exampleText() const;
+    std::vector<CodePoint> exampleLetters() const;
+
     QString lowerCase(const QString &text) const;
     QString capitalCase(const QString &text) const;
     QString letterName(CodePoint codePoint) const;
+
+    // `Language.ALL`: the languages offered in settings, in upstream order.
+    static const std::vector<Language> &all();
+    // Every language upstream defines, including those not offered (Japanese).
+    static const std::vector<Language> &known();
+    static std::optional<Language> find(const QString &id);
 };
 
 // `Letter` in keybr-phonetic-model/lib/letter.ts.

@@ -63,3 +63,13 @@ npx --yes esbuild@0.25 "$here/fixtures/storage.ts" --bundle --platform=node --fo
   --log-level=warning --outfile="$out/storage.mjs"
 node "$out/storage.mjs" "$here/../tests/fixtures/storage.json" "$here/../tests/fixtures/upstream_results.bin"
 echo "wrote tests/fixtures/storage.json and upstream_results.bin"
+
+# What keybr-keyboard reports for every layout, from its own code.
+npx --yes esbuild@0.25 "$here/fixtures/keyboard.ts" --bundle --platform=node --format=esm \
+  --alias:@keybr/keyboard="$src/packages/keybr-keyboard" \
+  --alias:@keybr/lang="$src/packages/keybr-lang/lib/index.ts" \
+  --alias:@keybr/unicode="$src/packages/keybr-unicode/lib/index.ts" \
+  --alias:@keybr/settings="$here/fixtures/settings-stub.ts" \
+  --log-level=warning --outfile="$out/keyboard.mjs"
+node "$out/keyboard.mjs" "$here/../tests/fixtures/keyboard.json"
+echo "wrote tests/fixtures/keyboard.json"
