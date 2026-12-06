@@ -16,6 +16,9 @@
 #include <vector>
 
 #include "keyboard.h"
+#include "layoutdesigner.h"
+
+
 
 // The virtual keyboard, keybr-keyboard-ui's VirtualKeyboard with its key,
 // zones, pointers and heatmap layers. Sizes follow upstream's key units (40
@@ -31,6 +34,11 @@ class KeyboardView : public QQuickPaintedItem {
     Q_PROPERTY(QString geometryId READ geometryId WRITE setGeometryId NOTIFY keyboardChanged)
     Q_PROPERTY(QString zonesId READ zonesId WRITE setZonesId NOTIFY keyboardChanged)
     // KeyboardEvent.code names of the keys held down, such as "KeyA".
+    // Shows the designer's custom layout on the ANSI 101 geometry, as keybr's
+    // CustomLayoutProvider does, instead of the layout of `layoutId`.
+    Q_PROPERTY(LayoutDesigner *designer READ designer WRITE setDesigner NOTIFY keyboardChanged)
+    // Whether a click on a key says so with `keyClicked`: KeyLayer's `onKeyClick`.
+    Q_PROPERTY(bool interactive READ interactive WRITE setInteractive NOTIFY interactiveChanged)
     Q_PROPERTY(QStringList depressedKeys READ depressedKeys WRITE setDepressedKeys NOTIFY depressedKeysChanged)
     // The code point to type next, 0 for none. Its key, its dead key and the
     // Shift or Alt of the other hand are highlighted.
@@ -79,6 +87,10 @@ public:
     void setGeometryId(const QString &id);
     QString zonesId() const { return m_zonesId; }
     void setZonesId(const QString &id);
+    LayoutDesigner *designer() const { return m_designer; }
+    void setDesigner(LayoutDesigner *designer);
+    bool interactive() const { return m_interactive; }
+    void setInteractive(bool interactive);
     QStringList depressedKeys() const { return m_depressedKeys; }
     void setDepressedKeys(const QStringList &codes);
     int nextCodePoint() const { return m_nextCodePoint; }
@@ -105,6 +117,9 @@ public:
 
 signals:
     void keyboardChanged();
+    void interactiveChanged();
+    // The id of the key under a click, such as "KeyA".
+    void keyClicked(const QString &id);
     void depressedKeysChanged();
     void nextCodePointChanged();
     void heatmapChanged();
@@ -112,6 +127,8 @@ signals:
 
 protected:
     void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
 
 private:
     struct DrawnLabel {
@@ -140,6 +157,12 @@ private:
     static QPainterPath parseSvgPath(const QString &d);
     void drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color) const;
 
+    QString keyAt(const QPointF &position) const;
+
+    LayoutDesigner *m_designer = nullptr;
+    QMetaObject::Connection m_designerConnection;
+    bool m_interactive = false;
+    QString m_pressedKey;
     QString m_layoutId = QStringLiteral("en-us");
     QString m_geometryId;
     QString m_zonesId;

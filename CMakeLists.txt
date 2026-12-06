@@ -82,3 +82,10 @@ add_executable(settingsview_tests tests/settingsview_tests.cpp src/resources.qrc
 target_link_libraries(settingsview_tests PRIVATE omakeybr_core Qt6::Test)
 add_test(NAME settingsview_tests COMMAND settingsview_tests)
 set_tests_properties(settingsview_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
+# The custom layout designer: keybr's layout JSON in and out, live import,
+# files through a fake picker, and clicks on the virtual keyboard.
+add_executable(designer_tests tests/designer_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc data/fonts.qrc)
+target_link_libraries(designer_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME designer_tests COMMAND designer_tests)
+set_tests_properties(designer_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

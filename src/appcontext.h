@@ -8,6 +8,7 @@
 #include "backend.h"
 #include "datatransfer.h"
 #include "filepicker.h"
+#include "layoutdesigner.h"
 #include "profilemodel.h"
 #include "resultstore.h"
 #include "settings.h"
@@ -61,4 +62,5 @@ private:
 
 public:
     DataTransfer transfer;
+    LayoutDesigner designer;
 };

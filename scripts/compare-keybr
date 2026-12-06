@@ -47,7 +47,9 @@ EOF
 echo en > "$home/.config/omarchy/language"
 # COMPARE_SETTINGS presets Omakeybr's settings, as a JSON object of keys and
 # values, and KEYBR_CLICK names a button or tab to press on keybr's side, so
-# that both show the same state (another lesson type, say).
+# that both show the same state (another lesson type, say). COMPARE_DESIGNER=1
+# opens the layouts page's custom layout designer on Omakeybr's side, for use
+# with KEYBR_CLICK="Design a custom layout".
 if [ -n "${COMPARE_SETTINGS:-}" ]; then
     mkdir -p "$home/.config/omakeybr"
     printf '%s\n' "$COMPARE_SETTINGS" > "$home/.config/omakeybr/settings.json"
@@ -69,7 +71,7 @@ for page in "${pages[@]}"; do
         continue
     fi
     env -i HOME="$home" PATH="$PATH" XDG_RUNTIME_DIR="$home" QT_QPA_PLATFORM=offscreen \
-        OMARCHY_PATH=/nonexistent \
+        OMARCHY_PATH=/nonexistent ${COMPARE_DESIGNER:+OMAKEYBR_LOOK_DESIGNER=1} \
         OMARCHY_LOOK_SCREENSHOT="$out/$page-omakeybr.png" OMARCHY_LOOK_SIZE="${width}x${height}" \
         OMARCHY_LOOK_KEYS="${keys[$page]}" "$here/build/omakeybr" >/dev/null 2>&1 || true
 done

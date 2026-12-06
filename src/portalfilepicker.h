@@ -19,12 +19,16 @@ public:
 
     void openResults() override;
     void saveResults(const QString &suggestedName) override;
+    void openLayout() override;
+    void saveLayout(const QString &suggestedName) override;
 
 private slots:
     void handleResponse(uint response, const QVariantMap &results);
 
 private:
-    enum class Action { None, Open, Save };
+    enum class Action { None, Open, Save, OpenLayout, SaveLayout };
+    // Reports a failure on the signal that belongs to the action.
+    void fail(Action action, const QString &message);
 
     void requestFile(const QString &method, const QString &title, QVariantMap options, Action action);
     bool connectToRequestPath(const QString &path);

@@ -3,8 +3,11 @@
 #include "keyboardview.h"
 
 #include "keyboardoptions.h"
+#include "layoutdesigner.h"
 
+#include <QCursor>
 #include <QFontMetricsF>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QQmlEngine>
 #include <QRegularExpression>
@@ -100,6 +103,52 @@ void KeyboardView::setZonesId(const QString &id) {
         return;
     m_zonesId = id;
     emit keyboardChanged();
+}
+
+void KeyboardView::setDesigner(LayoutDesigner *designer) {
+    if (designer == m_designer)
+        return;
+    disconnect(m_designerConnection);
+    m_designer = designer;
+    if (m_designer != nullptr)
+        m_designerConnection = connect(m_designer, &LayoutDesigner::layoutChanged, this, &KeyboardView::keyboardChanged);
+    emit keyboardChanged();
+}
+
+void KeyboardView::setInteractive(bool interactive) {
+    if (interactive == m_interactive)
+        return;
+    m_interactive = interactive;
+    setAcceptedMouseButtons(interactive ? Qt::LeftButton : Qt::NoButton);
+    setCursor(QCursor(interactive ? Qt::PointingHandCursor : Qt::ArrowCursor));
+    emit interactiveChanged();
+}
+
+QString KeyboardView::keyAt(const QPointF &position) const {
+    if (m_frameSize.width() <= 0 || width() <= 0)
+        return {};
+    const double scale = width() / m_frameSize.width();
+    const QPointF frame = position / scale - QPointF(margin, margin);
+    // Later keys are drawn on top, so the last one that holds the point wins.
+    for (auto it = m_keys.rbegin(); it != m_keys.rend(); ++it) {
+        const bool inside = it->path.isEmpty() ? it->rect.contains(frame) : it->path.contains(frame - it->rect.topLeft());
+        if (inside)
+            return it->id;
+    }
+    return {};
+}
+
+void KeyboardView::mousePressEvent(QMouseEvent *event) {
+    m_pressedKey = m_interactive ? keyAt(event->position()) : QString();
+    event->setAccepted(!m_pressedKey.isEmpty());
+}
+
+void KeyboardView::mouseReleaseEvent(QMouseEvent *event) {
+    // A click is a press and a release on the same key.
+    const QString key = m_pressedKey;
+    m_pressedKey.clear();
+    if (!key.isEmpty() && keyAt(event->position()) == key)
+        emit keyClicked(key);
 }
 
 void KeyboardView::setDepressedKeys(const QStringList &codes) {
@@ -245,13 +294,21 @@ void KeyboardView::rebuild() {
     const Layout *layout = Layout::find(m_layoutId);
     if (layout == nullptr)
         layout = &Layout::enUs();
-    const Geometry *geometry = Geometry::find(m_geometryId);
-    if (geometry == nullptr || !layout->hasGeometry(geometry))
-        geometry = &Geometry::first(layout->geometries);
-    const ZoneMod *zones = ZoneMod::find(m_zonesId);
-    if (zones == nullptr || layout->mod != Layout::Mod::None || !geometry->hasZones(zones))
-        zones = geometry->zones.empty() ? &ZoneMod::standard() : geometry->zones.front();
-    m_keyboard = std::make_unique<Keyboard>(Keyboard::load(*layout, geometry, zones));
+    if (m_designer != nullptr) {
+        // The designer's characters on the US layout's own geometry, as in
+        // keybr's context.tsx; the custom layout has no zones of its own.
+        const Geometry &ansi = Geometry::ansi101();
+        layout = &Layout::custom();
+        m_keyboard = std::make_unique<Keyboard>(layout, &ansi, m_designer->builder().dict(), ansi.dict);
+    } else {
+        const Geometry *geometry = Geometry::find(m_geometryId);
+        if (geometry == nullptr || !layout->hasGeometry(geometry))
+            geometry = &Geometry::first(layout->geometries);
+        const ZoneMod *zones = ZoneMod::find(m_zonesId);
+        if (zones == nullptr || layout->mod != Layout::Mod::None || !geometry->hasZones(zones))
+            zones = geometry->zones.empty() ? &ZoneMod::standard() : geometry->zones.front();
+        m_keyboard = std::make_unique<Keyboard>(Keyboard::load(*layout, geometry, zones));
+    }
 
     const Language &language = layout->language;
     m_keys.clear();

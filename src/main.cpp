@@ -52,6 +52,10 @@ int main(int argc, char *argv[]) {
         typingTest.keyPressed(0, QString::fromUcs4(&next, 1), 0);
     }
 
+    // OMAKEYBR_LOOK_DESIGNER starts the layouts page with its designer open.
+    if (qEnvironmentVariableIsSet("OMAKEYBR_LOOK_DESIGNER"))
+        context.designer.show();
+
     QQmlApplicationEngine engine;
     context.expose(engine);
     engine.load(QUrl("qrc:/Main.qml"));
