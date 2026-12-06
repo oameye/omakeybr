@@ -18,8 +18,10 @@ ArticlePage {
     // algorithm unlocks them (examples.ts); the first few are in use.
     readonly property string letterOrder: "enitrlsauodychgmpbkvwfzxqj"
 
-    // One key indicator (keybr-lesson-ui Key.tsx): red to green by confidence,
-    // gray when not measured, crossed out when not yet included.
+    // One key indicator (keybr-lesson-ui Key.tsx and styles.module.less):
+    // red to green by confidence once measured, otherwise the background
+    // darkened by 5%, crossed out by a hairline while not yet included, and
+    // the focused key outlined by 1px outside the square.
     component KeyBox: Rectangle {
         id: box
         property string label: "?"
@@ -31,25 +33,40 @@ ArticlePage {
         width: Math.round(1.5 * root.u)
         height: width
         color: calibrated ? win.mix(root.badColor, root.okColor, Math.max(0, Math.min(1, confidence)))
-             : included ? "transparent" : win.separatorColor
-        border.width: focused || forced || (included && !calibrated) ? 1 : 0
-        border.color: focused ? win.valueColor : win.nameColor
-        clip: true
+             : win.darken(theme.background, 0.05)
+        z: focused ? 1 : 0
         Rectangle {
-            visible: !included
-            anchors.centerIn: parent
-            width: parent.width * 1.42
-            height: 1
-            rotation: -45
-            color: win.nameColor
+            visible: box.focused && box.included && !box.forced
+            anchors.fill: parent
+            anchors.margins: -1
+            color: "transparent"
+            border.width: 1
+            border.color: win.nameColor
+        }
+        Canvas {
+            visible: !box.included
+            anchors.fill: parent
+            property color stroke: win.valueColor
+            onStrokeChanged: requestPaint()
+            onPaint: {
+                const c = getContext("2d")
+                c.reset()
+                c.strokeStyle = stroke
+                // A 2px stroke in the cross's 100-unit viewBox.
+                c.lineWidth = Math.max(0.5, width / 50)
+                c.beginPath()
+                c.moveTo(0, height)
+                c.lineTo(width, 0)
+                c.stroke()
+            }
         }
         Text {
             anchors.centerIn: parent
-            text: label
+            text: box.label
             font.family: win.monoFamily
             font.pixelSize: Math.round(root.u)
-            font.underline: forced && included
-            color: calibrated ? theme.background : win.nameColor
+            font.underline: box.forced && box.included
+            color: win.valueColor
         }
     }
 
