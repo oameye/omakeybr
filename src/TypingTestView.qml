@@ -83,11 +83,11 @@ FocusScope {
         objectName: "typingSurface"
         anchors.fill: parent
         focus: true
-        onCommitted: text => { if (root.typingEnabled) typingTest.inputText(text) }
+        onCommitted: text => { if (root.typingEnabled && !settingsPage.visible) typingTest.inputText(text) }
     }
 
     Keys.onPressed: event => {
-        if (root.typingEnabled)
+        if (root.typingEnabled && !settingsPage.visible)
             event.accepted = typingTest.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)
     }
     Keys.onReleased: event => typingTest.keyReleased(event.key, event.nativeScanCode, event.isAutoRepeat)
@@ -112,7 +112,7 @@ FocusScope {
     // a few rem below them, the status bar under the lines.
     ColumnLayout {
         id: page
-        visible: !root.finished
+        visible: !root.finished && !settingsPage.visible
         width: Math.min(parent.width - 2 * win.rem, 58 * win.rem)
         // Upstream's 60rem text box is centered in a column that leaves the
         // lines 1.2rem further left than a plain centered 58rem column.
@@ -175,7 +175,7 @@ FocusScope {
                     anchors.fill: parent
                     anchors.margins: -win.rem / 2
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: sourcePopup.opened ? sourcePopup.close() : sourcePopup.open()
+                    onClicked: settingsPage.opened ? settingsPage.close() : settingsPage.open()
                 }
             }
         }
@@ -290,31 +290,28 @@ FocusScope {
         view: root
     }
 
-    // keybr's settings screen, from the gear.
-    Popup {
-        id: sourcePopup
+    // keybr's settings screen, from the gear: a page of its own in place of
+    // the test, 70rem wide, closed by its Done button.
+    Flickable {
+        id: settingsPage
         objectName: "sourcePopup"
-        parent: page
-        x: Math.round((page.width - width) / 2)
-        y: 3 * win.rem
-        width: Math.min(root.width - 2 * win.rem, 44 * win.rem)
-        height: Math.min(implicitHeight, root.height - 5 * win.rem)
-        padding: win.rem
-        modal: false
-        onClosed: root.forceActiveFocus()
-        background: Rectangle {
-            color: win.surfaceColor
-            border.color: win.separatorColor
-            radius: theme.radius
-        }
-        contentItem: ScrollView {
-            contentWidth: availableWidth
-            clip: true
-            TypingTestSettings {
-                width: sourcePopup.availableWidth
-                test: typingTest
-                onDone: sourcePopup.close()
-            }
+        readonly property bool opened: visible
+        function open() { visible = true }
+        function close() { visible = false; root.forceActiveFocus() }
+        visible: false
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: settingsForm.implicitHeight + 4 * win.rem
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { }
+        TypingTestSettings {
+            id: settingsForm
+            width: Math.min(settingsPage.width - 2 * win.rem, 70 * win.rem)
+            x: Math.round((settingsPage.width - width) / 2 - 1.2 * win.rem)
+            y: 2 * win.rem
+            test: typingTest
+            onDone: settingsPage.close()
         }
     }
 }
