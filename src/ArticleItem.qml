@@ -6,6 +6,9 @@ import QtQuick.Layouts
 RowLayout {
     property string marker: "•"
     property alias text: body.text
+    // Lines are 1.5rem, or taller where an inline value in another font
+    // raises keybr's line box (the layouts page's monospace percentages).
+    property real lineHeightRem: 1.5
     readonly property real u: win.rem
 
     Layout.fillWidth: true
@@ -19,7 +22,7 @@ RowLayout {
         color: win.valueColor
         font.pixelSize: Math.round(u)
         lineHeightMode: Text.FixedHeight
-        lineHeight: Math.round(1.5 * u)
+        lineHeight: Math.round(lineHeightRem * u)
     }
     Text {
         id: body
@@ -28,7 +31,7 @@ RowLayout {
         textFormat: Text.RichText
         wrapMode: Text.WordWrap
         lineHeightMode: Text.FixedHeight
-        lineHeight: Math.round(1.5 * u)
+        lineHeight: Math.round(lineHeightRem * u)
         font.pixelSize: Math.round(u)
     }
 }

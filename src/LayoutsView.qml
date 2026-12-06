@@ -121,6 +121,7 @@ ArticlePage {
         property string name
         property real fraction
         property string description
+        lineHeightRem: 1.6
         text: qsTr("%1 <span style=\"font-family: '%2'\">%3</span>").arg(name).arg(win.monoFamily).arg(root.percent(fraction))
         HoverHandler { id: statHover }
         ToolTip.visible: statHover.hovered
