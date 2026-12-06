@@ -14,7 +14,10 @@ Text {
     color: win.valueColor
     textFormat: Text.RichText
     wrapMode: Text.WordWrap
-    lineHeight: 1.5
+    // Qt's proportional line height scales the font's own leading, which is
+    // taller than CSS's, so the 1.5 is applied to the pixel size instead.
+    lineHeightMode: Text.FixedHeight
+    lineHeight: Math.round(1.5 * font.pixelSize)
     linkColor: theme.accent
     font.pixelSize: Math.round((kind === "h1" ? 2 : kind === "h2" ? 1.6 : kind === "h3" ? 1.2 : 1) * u)
     horizontalAlignment: kind === "p" ? Text.AlignJustify : Text.AlignLeft
