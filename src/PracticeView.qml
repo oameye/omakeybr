@@ -23,8 +23,15 @@ FocusScope {
         return v.toLocaleString(Qt.locale(), 'f', v < 10 ? 1 : 0)
     }
     function speedWithUnit(cpm) { return qsTr("%1 %2").arg(speedText(cpm)).arg(speedUnit) }
-    function signed(value, text) { return (value > 0 ? "+" : value < 0 ? "−" : "±") + text }
-    function percent(v) { return Math.round(v * 100).toLocaleString(Qt.locale(), 'f', 0) + "%" }
+    function percent(v) { return backend.percentText(v, 0) }
+    // keybr's gauge delta: an arrow and a plus sign for a gain.
+    function signed(text, delta) { return delta > 0 ? "\u2191+" + text : delta < 0 ? "\u2193" + text : text }
+    function fmtSpeed(cpm) { return backend.speedText(cpm, speedFactor, speedUnit) }
+    // normal, compact, bare, as Presenter.tsx cycles them.
+    function nextView() {
+        settings.set("prefs.practice.view", view === "normal" ? "compact" : view === "compact" ? "bare" : "normal")
+        backend.resetLesson()
+    }
     function notice(text) {
         toast.text = text
         toast.opacity = 1
@@ -69,38 +76,125 @@ FocusScope {
         return null
     }
 
+    readonly property var focusedDetails: {
+        return focusedKey ? backend.keyDetails(focusedKey.codePoint, speedFactor, speedUnit) : ({})
+    }
+
+    // KeyExtendedDetails' popup, shown after a pause over a key as in
+    // Indicators.tsx: hidden, visible-in, visible, visible-out.
+    property string popupState: "hidden"
+    property var popupKey: null
+    property Item popupAnchor: null
+    function popupHoverIn(key, anchor) {
+        popupKey = key
+        popupAnchor = anchor
+        popupState = "visible-in"
+        popupTimer.restart()
+    }
+    function popupHoverOut() {
+        if (popupState === "visible-in") {
+            popupState = "hidden"
+            popupTimer.stop()
+        } else if (popupState === "visible") {
+            popupState = "visible-out"
+            popupTimer.restart()
+        }
+    }
+    function popupHold(held) {
+        if (popupState !== "visible" && popupState !== "visible-out")
+            return
+        popupState = held ? "visible" : "visible-out"
+        if (held)
+            popupTimer.stop()
+        else
+            popupTimer.restart()
+    }
+    Timer {
+        id: popupTimer
+        interval: 300
+        onTriggered: root.popupState = root.popupState === "visible-in" ? "visible" : "hidden"
+    }
+    readonly property bool popupShown: popupState === "visible" || popupState === "visible-out"
+
     // keybr's key box (keybr-lesson-ui Key.tsx): a 1.5rem square tinted by
     // confidence, crossed out while the key is locked.
     component KeyBox: Rectangle {
         id: box
         property var key
         property bool current: false
+        // 1.5rem as in the strip, 3rem for the large key of the popup.
+        property real size: 1
         readonly property bool calibrated: key.included && key.confidence >= 0
 
-        width: Math.round(1.5 * root.rem)
+        width: Math.round(1.5 * root.rem * size)
         height: width
         color: calibrated ? win.mix(theme.colors.red || "#cc0000", theme.colors.green || "#60d788", Math.max(0, Math.min(1, key.confidence)))
-             : key.included && !current ? "transparent" : win.separatorColor
-        border.width: current ? Math.max(2, Math.round(root.rem * 0.2)) : key.focused || key.forced ? 1 : 0
-        border.color: current || key.focused ? win.valueColor : win.nameColor
+             : win.separatorColor
+        border.width: current ? Math.max(2, Math.round(root.rem * 0.2)) : key.included && key.focused && !key.forced ? 1 : 0
+        border.color: win.valueColor
         z: current ? 1 : 0
-        clip: true
 
-        Rectangle {
+        Canvas {
             visible: !box.key.included
-            anchors.centerIn: parent
-            width: parent.width * 1.42
-            height: 1
-            rotation: -45
-            color: win.nameColor
+            anchors.fill: parent
+            property color stroke: win.nameColor
+            onStrokeChanged: requestPaint()
+            onPaint: {
+                const c = getContext("2d")
+                c.reset()
+                c.strokeStyle = stroke
+                c.lineWidth = 2
+                c.beginPath()
+                c.moveTo(0, height)
+                c.lineTo(width, 0)
+                c.stroke()
+            }
         }
         Text {
             anchors.centerIn: parent
             text: box.key.label
             font.family: win.monoFamily
-            font.pixelSize: root.smallText
+            font.pixelSize: box.size > 1 ? Math.round(2 * root.rem) : root.smallText
             font.underline: box.key.forced && box.key.included
-            color: box.calibrated ? theme.background : win.nameColor
+            color: win.nameColor
+        }
+    }
+
+    // KeyDetails.tsx: the last and top speed and the learning rate, or why not.
+    component KeyDetails: Row {
+        id: kd
+        property var details
+        spacing: 0.4 * root.rem
+        Text {
+            visible: kd.details && !kd.details.calibrated
+            text: kd.details && kd.details.uncalibrated || ""
+            color: win.valueColor
+            font.pixelSize: root.smallText
+        }
+        Repeater {
+            model: kd.details && kd.details.calibrated ? [
+                { name: qsTr("Last speed"), value: kd.details.lastSpeed, sign: 0 },
+                { name: qsTr("Top speed"), value: kd.details.topSpeed, sign: 0 },
+                { name: qsTr("Learning rate"), value: kd.details.learningRate, sign: kd.details.rateSign }
+            ] : []
+            delegate: Row {
+                id: nv
+                required property var modelData
+                spacing: 0.2 * root.rem
+                Text { text: qsTr("%1:").arg(nv.modelData.name); color: win.nameColor; font.pixelSize: root.smallText }
+                Text {
+                    text: nv.modelData.value
+                    color: nv.modelData.sign > 0 ? win.moreColor : nv.modelData.sign < 0 ? win.lessColor : win.valueColor
+                    font.family: win.monoFamily
+                    font.pixelSize: root.smallText - 1
+                }
+                Text {
+                    visible: nv.modelData.sign !== 0
+                    text: (nv.modelData.sign > 0 ? "\u263A" : "\u2639").repeat(Math.min(3, 1 + (Math.abs(kd.details.rateValue) >= 5 ? 1 : 0) + (Math.abs(kd.details.rateValue) >= 10 ? 1 : 0)))
+                    color: nv.modelData.sign > 0 ? win.moreColor : win.lessColor
+                    font.pixelSize: root.smallText
+                }
+            }
         }
     }
 
@@ -124,22 +218,29 @@ FocusScope {
         }
     }
 
+    // One gauge of the metrics row: "Name: value (delta)".
     component Fig: Row {
         id: fig
         property string name
         property string value
         property string delta
         property int trend: 0
+        property string tip
+        property string deltaTip: qsTr("The difference from the average value.")
         spacing: 0.4 * root.rem
+        width: Math.max(5 * root.rem, implicitWidth)
         Text { text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
         Text { text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText - 1 }
         Text {
-            visible: fig.delta !== ""
             text: "(" + fig.delta + ")"
             font.family: win.monoFamily
             font.pixelSize: root.smallText - 1
             color: fig.trend > 0 ? win.moreColor : fig.trend < 0 ? win.lessColor : win.valueColor
         }
+        HoverHandler { id: figHover }
+        ToolTip.visible: figHover.hovered
+        ToolTip.delay: 400
+        ToolTip.text: fig.tip
     }
 
     Item {
@@ -162,6 +263,7 @@ FocusScope {
                     { glyph: "?", tip: qsTr("Shortcuts"), act: 0 },
                     { glyph: "↺", tip: qsTr("Start over"), act: 1 },
                     { glyph: "↻", tip: qsTr("Skip to a new text"), act: 2 },
+                    { glyph: "\u25AD", tip: qsTr("Switch the current interface layout."), act: 4 },
                     { glyph: "\u26ED", tip: qsTr("Settings"), act: 3 }
                 ]
                 delegate: Text {
@@ -184,6 +286,7 @@ FocusScope {
                             case 0: root.helpRequested(); break
                             case 1: backend.resetLesson(); break
                             case 2: backend.skipLesson(); break
+                            case 4: root.nextView(); break
                             default: win.showView(3)
                             }
                         }
@@ -204,24 +307,27 @@ FocusScope {
             Row2 {
                 name: qsTr("Metrics")
                 Row {
-                    spacing: 1.5 * root.rem
+                    spacing: root.rem
                     Fig {
                         name: qsTr("Speed")
-                        value: (backend.resultCount > 0 ? root.speedText(backend.lastSpeed) : "0.0") + root.speedUnit
-                        delta: backend.resultCount > 1 ? "" + root.signed(backend.speedDelta, root.speedText(Math.abs(backend.speedDelta))) : root.speedText(0) + root.speedUnit
-                        trend: backend.resultCount > 1 ? Math.sign(backend.speedDelta) : 0
+                        value: root.fmtSpeed(backend.lastSpeed)
+                        delta: root.signed(root.fmtSpeed(backend.speedDelta), backend.speedDelta)
+                        trend: Math.sign(backend.speedDelta)
+                        tip: qsTr("Typing speed in the last lesson.")
                     }
                     Fig {
                         name: qsTr("Accuracy")
-                        value: backend.resultCount > 0 ? (backend.lastAccuracy * 100).toLocaleString(Qt.locale(), 'f', 1) + "%" : "0%"
-                        delta: backend.resultCount > 1 ? root.signed(backend.accuracyDelta, (Math.abs(backend.accuracyDelta) * 100).toLocaleString(Qt.locale(), 'f', 1) + "%") : "0%"
-                        trend: backend.resultCount > 1 ? Math.sign(backend.accuracyDelta) : 0
+                        value: backend.percentText(backend.lastAccuracy)
+                        delta: root.signed(backend.percentText(backend.accuracyDelta), backend.accuracyDelta)
+                        trend: Math.sign(backend.accuracyDelta)
+                        tip: qsTr("The percentage of characters typed without errors in the last lesson.")
                     }
                     Fig {
                         name: qsTr("Score")
-                        value: backend.resultCount > 0 ? Math.round(backend.lastScore).toLocaleString(Qt.locale(), 'f', 0) : "0"
-                        delta: backend.resultCount > 1 ? root.signed(backend.scoreDelta, Math.round(Math.abs(backend.scoreDelta)).toLocaleString(Qt.locale(), 'f', 0)) : "0"
-                        trend: backend.resultCount > 1 ? Math.sign(backend.scoreDelta) : 0
+                        value: Math.round(backend.lastScore).toLocaleString(Qt.locale(), 'f', 0)
+                        delta: root.signed(Math.round(backend.scoreDelta).toLocaleString(Qt.locale(), 'f', 0), backend.scoreDelta)
+                        trend: Math.sign(backend.scoreDelta)
+                        tip: qsTr("Score of the last lesson in abstract points. Scores are greater when you type faster and with fewer errors.")
                     }
                 }
             }
@@ -236,14 +342,12 @@ FocusScope {
                     Repeater {
                         model: backend.lessonKeys
                         delegate: KeyBox {
+                            id: stripKey
                             required property var modelData
                             key: modelData
-                            ToolTip.visible: tipHover.hovered
-                            ToolTip.delay: 400
-                            ToolTip.text: modelData.bestSpeed > 0
-                                ? qsTr("%1: best %2, now %3").arg(modelData.label).arg(root.speedWithUnit(modelData.bestSpeed)).arg(root.speedWithUnit(modelData.speed))
-                                : qsTr("%1: not yet measured").arg(modelData.label)
-                            HoverHandler { id: tipHover }
+                            HoverHandler {
+                                onHoveredChanged: if (hovered) root.popupHoverIn(stripKey.modelData, stripKey); else root.popupHoverOut()
+                            }
                         }
                     }
                 }
@@ -261,19 +365,16 @@ FocusScope {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
+                        visible: !root.focusedKey
                         anchors.verticalCenter: parent.verticalCenter
                         color: win.valueColor
                         font.pixelSize: root.smallText
-                        text: {
-                            const k = root.focusedKey
-                            if (!k)
-                                return qsTr("All keys are unlocked.")
-                            if (k.speed > 0 && k.bestSpeed > 0 && k.confidence >= 0)
-                                return qsTr("Last speed: %1 (%2)  Top speed: %3 (%4)")
-                                    .arg(root.speedWithUnit(k.speed)).arg(root.percent(k.confidence))
-                                    .arg(root.speedWithUnit(k.bestSpeed)).arg(root.percent(k.bestConfidence))
-                            return qsTr("Not calibrated, need more samples.")
-                        }
+                        text: qsTr("All keys are unlocked.")
+                    }
+                    KeyDetails {
+                        visible: root.focusedKey !== null
+                        anchors.verticalCenter: parent.verticalCenter
+                        details: root.focusedDetails
                     }
                 }
             }
@@ -283,8 +384,7 @@ FocusScope {
                 Text {
                     color: win.valueColor
                     font.pixelSize: root.smallText
-                    text: backend.lastAccuracy >= 1 && backend.resultCount > 0
-                        ? qsTr("Last lesson without a mistake.") : qsTr("No accuracy streaks.")
+                    text: backend.streakText
                 }
             }
 
@@ -295,7 +395,7 @@ FocusScope {
                     spacing: root.rem
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("%1/%2 minutes").arg(root.percent(backend.dailyGoalProgress)).arg(Math.round(backend.dailyGoal))
+                        text: root.percent(backend.dailyGoalProgress) + "/" + qsTr("%Ln minutes", "", Math.round(backend.dailyGoal))
                         color: win.valueColor
                         font.family: win.monoFamily
                         font.pixelSize: root.smallText - 1
@@ -310,7 +410,8 @@ FocusScope {
                             color: win.mix(win.nameColor, theme.background, 0.2)
                         }
                         Rectangle {
-                            anchors.fill: parent
+                            width: parent.width * (backend.dailyGoalProgress > 1 ? 1 / backend.dailyGoalProgress : 1)
+                            height: parent.height
                             color: "transparent"
                             border.width: 1
                             border.color: win.separatorColor
@@ -326,11 +427,13 @@ FocusScope {
             objectName: "board"
             anchors.top: indicators.visible ? indicators.bottom : parent.top
             anchors.topMargin: indicators.visible ? 3 * root.rem : 10 * root.rem
-            width: parent.width
+            anchors.horizontalCenter: parent.horizontalCenter
+            // margin-inline of -4rem and -8rem in the compact and bare layouts.
+            width: parent.width + (root.view === "compact" ? 8 : root.view === "bare" ? 16 : 0) * root.rem
             height: implicitHeight
             chars: backend.chars
             font.family: win.monoFamily
-            font.pixelSize: Math.round(2 * root.rem)
+            font.pixelSize: Math.round((root.view === "compact" ? 3 : root.view === "bare" ? 4 : 2) * root.rem)
             lineHeight: 1.2
             textColor: win.valueColor
             hitColor: win.hitColor
@@ -396,6 +499,74 @@ FocusScope {
             accentTextColor: theme.background
             depressedColor: win.mix(theme.background, theme.foreground, 0.5)
             depressedTextColor: theme.background
+        }
+    }
+
+    // KeyExtendedDetails.tsx: the key, its details, the learning rate and a chart.
+    Popup {
+        id: keyPopup
+        objectName: "keyPopup"
+        parent: Overlay.overlay
+        visible: root.popupShown && root.popupAnchor !== null
+        focus: false
+        modal: false
+        closePolicy: Popup.NoAutoClose
+        padding: root.rem
+        readonly property var details: {
+            return backend.lessonKeys.length > 0 && root.popupKey ? backend.keyDetails(root.popupKey.codePoint, root.speedFactor, root.speedUnit) : ({})
+        }
+        readonly property point anchorPoint: root.popupAnchor ? root.popupAnchor.mapToItem(Overlay.overlay, root.popupAnchor.width / 2, root.popupAnchor.height) : Qt.point(0, 0)
+        x: Math.max(root.rem, Math.min(win.width - width - root.rem, anchorPoint.x - width / 2))
+        y: anchorPoint.y + 4
+        enter: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 100 } }
+        exit: Transition { NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 100 } }
+        background: Rectangle {
+            color: win.surfaceColor
+            border.width: 1
+            border.color: win.separatorColor
+        }
+        contentItem: Column {
+            id: popupColumn
+            spacing: root.rem
+            HoverHandler { onHoveredChanged: root.popupHold(hovered) }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 0.5 * root.rem
+                KeyBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    key: keyPopup.details.label !== undefined ? keyPopup.details : ({ label: "", included: true, focused: false, forced: false, confidence: -1 })
+                    size: 2
+                }
+                KeyDetails {
+                    anchors.verticalCenter: parent.verticalCenter
+                    details: keyPopup.details
+                }
+            }
+            Text {
+                width: chart.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: keyPopup.details.description || ""
+                color: win.nameColor
+                font.pixelSize: root.smallText
+            }
+            ChartItem {
+                id: chart
+                width: Math.min(50 * root.rem, win.width - 4 * root.rem)
+                height: 15 * root.rem
+                kind: "line"
+                series: (keyPopup.details.series || []).map(s => Object.assign({}, s, {
+                    color: s.role === "dots" || s.role === "curve" ? theme.accent
+                        : Qt.alpha(theme.foreground, 0.5)
+                }))
+                yMin: keyPopup.details.yMin || 0
+                yMax: keyPopup.details.yMax || 0
+                showXTicks: true
+                textColor: win.nameColor
+                gridColor: Qt.alpha(theme.foreground, 0.12)
+                font.pixelSize: 11
+                emptyText: qsTr("No data")
+            }
         }
     }
 }

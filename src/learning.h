@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QString>
+
 #include <cmath>
 #include <optional>
 #include <vector>
@@ -60,3 +62,17 @@ private:
     double m_learningRate = NAN;
     double m_remainingLessons = NAN;
 };
+
+// The words of keybr-lesson-ui's indicator rows (format.ts, StreakList.tsx,
+// KeyDetails.tsx) and page-practice's LearningRateDescription.tsx.
+
+// `formatPercents`: up to `digits` decimals, never rounding below 100% up to it.
+QString formatPercents(double value, int digits = 2);
+// `formatSpeed` with the unit: one decimal, two for per-second units (factor < 0.1).
+QString formatSpeed(double cpm, double factor, const QString &unit);
+// `StreakList`: "N lessons with X accuracy." for every streak that has results.
+QString streakListText(const std::vector<Streak> &streaks);
+// `formatLearningRate`: "+1.5wpm/lesson", or "Uncertain".
+QString formatLearningRate(std::optional<double> rate, double factor, const QString &unit);
+// `LearningRateDescription`: what is left before the next letter unlocks.
+QString learningRateDescription(double bestConfidence, const std::optional<LearningRate> &rate);

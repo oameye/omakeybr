@@ -20,6 +20,7 @@
 #include "resultstore.h"
 #include "settings.h"
 #include "settingscatalog.h"
+#include "learning.h"
 #include "lesson.h"
 #include "phoneticmodel.h"
 #include "rng.h"
@@ -70,6 +71,16 @@ QString fakeHyprctl(const QString &directory) {
 QJsonObject fixtures() {
     QFile file(QFINDTESTDATA("fixtures/upstream.json"));
     return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()).object() : QJsonObject();
+}
+
+// A lesson of 100 characters with this many mistakes.
+Result lessonWithErrors(int errors) {
+    Result r;
+    r.length = 100;
+    r.errors = errors;
+    r.time = 10000;
+    r.histogram = Histogram({Sample{'a', 100, errors, 400}});
+    return r;
 }
 
 QSet<CodePoint> codePointsOf(const QString &text) {
@@ -395,6 +406,87 @@ private slots:
         QVERIFY(settings.set("lesson.type", "numbers"));
         QVERIFY(!backend.guided());
         QVERIFY(backend.text().contains(QRegularExpression("[0-9]")));
+    }
+
+    void streakListReadsLikeUpstream() {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        const auto text = [](const MutableStreakList &streaks) {
+            return streakListText({streaks.streak1(), streaks.streak2(), streaks.streak3()});
+        };
+        MutableStreakList streaks;
+        QCOMPARE(text(streaks), QString("No accuracy streaks."));
+        streaks.append(lessonWithErrors(0));
+        QCOMPARE(text(streaks), QString("One lesson with 100% accuracy."));
+        streaks.append(lessonWithErrors(0));
+        QCOMPARE(text(streaks), QString("2 lessons with 100% accuracy."));
+        // A lesson at 97% ends the perfect streak, which the next level takes over.
+        streaks.append(lessonWithErrors(3));
+        QCOMPARE(text(streaks), QString("3 lessons with 97% accuracy."));
+        streaks.append(lessonWithErrors(4));
+        QCOMPARE(text(streaks), QString("4 lessons with 95% accuracy."));
+        streaks.append(lessonWithErrors(10));
+        QCOMPARE(text(streaks), QString("No accuracy streaks."));
+        QLocale::setDefault(QLocale::c());
+    }
+
+    void percentsNeverRoundUpToAll() {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(formatPercents(1.0), QString("100%"));
+        QCOMPARE(formatPercents(0.9), QString("90%"));
+        QCOMPARE(formatPercents(0.99123456), QString("99.12%"));
+        QCOMPARE(formatPercents(0.99999), QString("99.999%"));
+        QCOMPARE(formatPercents(0.5, 0), QString("50%"));
+        QLocale::setDefault(QLocale::c());
+    }
+
+    void keyDetailsTextFollowsUpstream() {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QCOMPARE(formatSpeed(175, 0.2, "wpm"), QString("35.0wpm"));
+        QCOMPARE(formatSpeed(150, 1.0 / 60, "cps"), QString("2.50cps"));
+        QCOMPARE(formatLearningRate(2.5, 0.2, "wpm"), QString("+0.5wpm/lesson"));
+        QCOMPARE(formatLearningRate(-5, 0.2, "wpm"), QString("-1.0wpm/lesson"));
+        QCOMPARE(formatLearningRate(NAN, 0.2, "wpm"), QString("Uncertain"));
+        QCOMPARE(formatLearningRate(std::nullopt, 0.2, "wpm"), QString("Uncertain"));
+
+        QCOMPARE(learningRateDescription(1.0, std::nullopt), QString("This letter is already unlocked."));
+        QCOMPARE(learningRateDescription(0.4, std::nullopt),
+                 QString("Need more data to compute the remaining lessons to unlock this letter."));
+        const LearningRate rate = LearningRate::example(Target{175});
+        QVERIFY(rate.remainingLessons() > 0);
+        QCOMPARE(learningRateDescription(0.4, rate),
+                 QString("Approximately %1 lessons remaining to unlock the next letter (%2 certainty).")
+                     .arg(rate.remainingLessons())
+                     .arg(formatPercents(rate.certainty())));
+        QLocale::setDefault(QLocale::c());
+    }
+
+    void backendDescribesCalibratedKeys() {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        QTemporaryDir dir;
+        Settings settings(dir.filePath("settings.json"));
+        ResultStore store(dir.filePath("results.bin"));
+        Backend backend(&settings, &store, nullptr, 5.0);
+        QCOMPARE(backend.streakText(), QString("No accuracy streaks."));
+        for (int i = 0; i < 3; ++i)
+            backend.typeForTest(backend.text(), 150);
+        QCOMPARE(backend.streakText(), QString("3 lessons with 100% accuracy."));
+        bool found = false;
+        for (const QVariant &v : backend.lessonKeys()) {
+            const QVariantMap key = v.toMap();
+            const QVariantMap d = backend.keyDetails(key["codePoint"].toInt(), 0.2, "wpm");
+            if (!d["calibrated"].toBool()) {
+                QCOMPARE(d["uncalibrated"].toString(), QString("Not calibrated, need more samples."));
+                continue;
+            }
+            found = true;
+            const QRegularExpression speed("^\\d+\\.\\dwpm \\(\\d+%\\)$");
+            QVERIFY2(speed.match(d["lastSpeed"].toString()).hasMatch(), qPrintable(d["lastSpeed"].toString()));
+            QVERIFY2(speed.match(d["topSpeed"].toString()).hasMatch(), qPrintable(d["topSpeed"].toString()));
+            QVERIFY(d["learningRate"].toString() == "Uncertain" || d["learningRate"].toString().endsWith("wpm/lesson"));
+            QVERIFY(!d["description"].toString().isEmpty());
+        }
+        QVERIFY(found);
+        QLocale::setDefault(QLocale::c());
     }
 
     void themeFallsBack() {

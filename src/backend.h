@@ -47,6 +47,7 @@ class Backend : public QObject {
     Q_PROPERTY(double averageSpeed READ averageSpeed NOTIFY statsChanged)
     Q_PROPERTY(double dailyGoal READ dailyGoal NOTIFY statsChanged)
     Q_PROPERTY(double dailyGoalProgress READ dailyGoalProgress NOTIFY statsChanged)
+    Q_PROPERTY(QString streakText READ streakText NOTIFY statsChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(QStringList depressedKeys READ depressedKeys NOTIFY depressedKeysChanged)
     Q_PROPERTY(int nextCodePoint READ nextCodePoint NOTIFY textChanged)
@@ -81,6 +82,7 @@ public:
     double averageSpeed() const { return m_summary.speed.avg; }
     double dailyGoal() const { return m_dailyGoal.goal; }
     double dailyGoalProgress() const { return m_dailyGoal.value; }
+    QString streakText() const;
     QString error() const { return m_error; }
     QStringList depressedKeys() const { return m_keys.depressed(); }
     int nextCodePoint() const;
@@ -94,6 +96,15 @@ public:
     const std::vector<Result> &results() const { return m_results; }
     const KeyStatsMap &keyStats() const { return m_keyStats; }
     const Lesson *lesson() const { return m_lesson.get(); }
+
+    // What the key popup shows for a letter, with speeds in `unit`
+    // (`factor` times characters per minute): the texts of KeyDetails.tsx and
+    // LearningRateDescription.tsx and the chart of KeyDetailsChart.tsx.
+    Q_INVOKABLE QVariantMap keyDetails(int codePoint, double factor, const QString &unit) const;
+
+    // keybr-lesson-ui's number formats, for the indicator rows.
+    Q_INVOKABLE QString speedText(double cpm, double factor, const QString &unit) const;
+    Q_INVOKABLE QString percentText(double value, int digits = 2) const;
 
     // Keys from the window. Returns whether the key was the lesson's.
     Q_INVOKABLE bool keyPressed(int key, const QString &text, int modifiers, int nativeScanCode = 0,
@@ -150,6 +161,7 @@ private:
     std::vector<Result> m_results;
     MutableSummaryStats m_summaryAcc;
     SummaryStats m_summary;
+    std::unique_ptr<MutableStreakList> m_streaks;
     std::unique_ptr<MutableDailyGoal> m_dailyGoalAcc;
     DailyGoal m_dailyGoal;
     double m_topSpeed = 0, m_topScore = 0;
