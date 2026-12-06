@@ -5,8 +5,8 @@ import Omakeybr
 
 // keybr's layouts page (page-layouts): for a language, each of its keyboard
 // layouts with how well the language's letters fall on it. The circles are
-// relative key frequencies and the arcs relative key pair frequencies. The
-// custom layout designer is not part of this port.
+// relative key frequencies and the arcs relative key pair frequencies. Above
+// them sits the custom layout designer's toggle (CustomLayoutDesignerToggler.tsx).
 ArticlePage {
     id: root
 
@@ -128,6 +128,28 @@ ArticlePage {
         ToolTip.delay: 400
         ToolTip.text: description
     }
+
+    // keybr unmounts the designer with the page, so leaving it closes the designer.
+    StackLayout.onIsCurrentItemChanged: if (!StackLayout.isCurrentItem) layoutDesigner.close()
+
+    RowLayout {
+        Layout.fillWidth: true
+        visible: !layoutDesigner.open
+        Item { Layout.fillWidth: true }
+        KeybrButton {
+            objectName: "layouts.design"
+            text: qsTr("Design a custom layout")
+            onClicked: layoutDesigner.show()
+        }
+        Item { Layout.fillWidth: true }
+    }
+    CustomLayoutDesigner {
+        objectName: "layouts.designer"
+        Layout.fillWidth: true
+        visible: layoutDesigner.open
+    }
+    // Spacer size 3.
+    Item { Layout.preferredHeight: 3 * root.u }
 
     ArticleText { kind: "h1"; text: qsTr("Keyboard Layouts") }
     ArticleText { text: qsTr("These charts visualize the efficiency of different keyboard layouts. An efficiency is a measure of how easy it is to type on a keyboard.") }
