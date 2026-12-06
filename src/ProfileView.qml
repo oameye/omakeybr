@@ -129,14 +129,15 @@ FocusScope {
 
                     Rectangle {
                         Layout.alignment: Qt.AlignRight
-                        implicitWidth: explainLabel.implicitWidth + win.rem * 2
+                        // keybr's Button: 1.5rem of padding, at least 10rem wide.
+                        implicitWidth: Math.max(win.rem * 10, explainLabel.implicitWidth + win.rem * 3)
                         implicitHeight: win.rem * 2
                         color: theme.accent
                         Label {
                             id: explainLabel
                             anchors.centerIn: parent
                             text: (root.explain ? "▼ " : "▶ ") + (root.explain ? qsTr("Hide explanations") : qsTr("Show explanations")).toUpperCase()
-                            font.pixelSize: win.rem * 0.8
+                            font.pixelSize: Math.round(win.rem * 0.85)
                             font.capitalization: Font.AllUppercase
                             color: theme.accentForeground
                         }
@@ -147,7 +148,7 @@ FocusScope {
                         spacing: win.rem
                         Label {
                             text: qsTr("Show statistics for:")
-                            font.pixelSize: win.rem * 0.9
+                            font.pixelSize: win.rem
                             color: win.valueColor
                         }
                         ProfileSelector {
