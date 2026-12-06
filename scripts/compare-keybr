@@ -7,7 +7,8 @@
 #
 # <keybr url> is a keybr server, such as a local build at
 # http://localhost:3000 (see keybr's docs/getting_started.md). Pages are
-# practice, test, profile, help, layouts and settings; all by default.
+# practice, test, report (a finished 100 character test), profile, help,
+# layouts and settings; all but report by default.
 # Needs chromium, node and ImageMagick. KEYBR_CDP_PORT picks the DevTools
 # port (9334), so that several comparisons can run at once.
 set -euo pipefail
@@ -53,15 +54,24 @@ if [ -n "${COMPARE_SETTINGS:-}" ]; then
 fi
 
 declare -A keys=([practice]="" [test]="Ctrl+2" [profile]="Ctrl+3" [settings]="Ctrl+4" [help]="Ctrl+5" [layouts]="Ctrl+6")
-declare -A paths=([practice]="/" [test]="/typing-test" [profile]="/profile" [settings]="/" [help]="/help" [layouts]="/layouts")
+declare -A paths=([practice]="/" [test]="/typing-test" [report]="/typing-test" [profile]="/profile" [settings]="/" [help]="/help" [layouts]="/layouts")
 
 refs=()
 for page in "${pages[@]}"; do
+    refs+=("$page=${url%/}${paths[$page]}")
+    # The typing test report needs a finished test, which the window test
+    # types and pictures when asked to.
+    if [ "$page" = report ]; then
+        env -i HOME="$home" PATH="$PATH" XDG_RUNTIME_DIR="$home" QT_QPA_PLATFORM=offscreen \
+            OMAKEYBR_REPORT_SHOT="$out/report-omakeybr.png" OMAKEYBR_REPORT_SIZE="${width}x${height}" \
+            OMAKEYBR_REPORT_THEME="$home/.local/state/omarchy/current/theme/colors.toml" \
+            "$here/build/typingtest_tests" windowSwitchesToTheTest >/dev/null 2>&1 || true
+        continue
+    fi
     env -i HOME="$home" PATH="$PATH" XDG_RUNTIME_DIR="$home" QT_QPA_PLATFORM=offscreen \
         OMARCHY_PATH=/nonexistent \
         OMARCHY_LOOK_SCREENSHOT="$out/$page-omakeybr.png" OMARCHY_LOOK_SIZE="${width}x${height}" \
         OMARCHY_LOOK_KEYS="${keys[$page]}" "$here/build/omakeybr" >/dev/null 2>&1 || true
-    refs+=("$page=${url%/}${paths[$page]}")
 done
 
 node "$here/scripts/keybr-screenshots.mjs" "$out" "$width" "$height" "${refs[@]}"

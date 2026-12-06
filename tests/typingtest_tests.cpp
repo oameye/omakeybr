@@ -1,3 +1,5 @@
+#include <QDir>
+#include <QFile>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickItem>
@@ -351,6 +353,13 @@ private slots:
         options.configDirectory = options.dataDirectory = options.themeDirectory = dir.path();
         options.languageFile = dir.path() + "/language";
         options.seed = 9.0;
+        // scripts/compare-keybr sets these to picture the report beside
+        // keybr's: a theme to draw it in, the window size, and the file.
+        const QString shot = qEnvironmentVariable("OMAKEYBR_REPORT_SHOT");
+        if (const QString colors = qEnvironmentVariable("OMAKEYBR_REPORT_THEME"); !colors.isEmpty()) {
+            QDir(dir.path()).mkpath("theme");
+            QVERIFY(QFile::copy(colors, dir.path() + "/theme/colors.toml"));
+        }
         AppContext app(options);
         Settings &settings = app.settings;
         Backend &backend = app.backend;
@@ -409,6 +418,12 @@ private slots:
             QVERIFY2(item(window->contentItem(), name), name);
         QVERIFY(item(window->contentItem(), "progressBar"));
         QVERIFY(!window->grabWindow().isNull());
+        if (!shot.isEmpty()) {
+            const QStringList size = qEnvironmentVariable("OMAKEYBR_REPORT_SIZE", "1400x1000").split('x');
+            window->resize(size.value(0).toInt(), size.value(1).toInt());
+            QTest::qWait(500);
+            QVERIFY(window->grabWindow().save(shot));
+        }
 
         QTest::keyClick(window, Qt::Key_Return);
         QCOMPARE(typingTest.state(), QString("ready"));

@@ -44,7 +44,14 @@ Rectangle {
     Popup {
         id: popup
         y: root.height
-        width: Math.max(root.width, list.contentItem.childrenRect.width)
+        // As wide as the widest option, measured from the names rather than
+        // from the delegates, whose width follows the popup's.
+        width: Math.max(root.width, root.options.reduce((w, o) => Math.max(w, optionMetrics.advanceWidth(o.name)), 0) + win.rem * 2.8)
+        FontMetrics {
+            id: optionMetrics
+            font.pixelSize: win.rem
+            font.bold: true
+        }
         height: Math.min(list.contentHeight, win.rem * 20) + topPadding + bottomPadding
         padding: 0
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside

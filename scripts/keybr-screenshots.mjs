@@ -74,6 +74,25 @@ for (const [name, url] of pages.map((s) => s.split(/=(.*)/s))) {
     await evaluate(
       `[...document.querySelectorAll('button,[role=button],a')].find((b) => /settings/i.test(b.title + b.textContent + (b.ariaLabel ?? "")))?.click()`,
     );
+  // The report: a 100 character test, typed without a mistake from the
+  // text on the page, where a space is an empty "special" span.
+  if (name === "report") {
+    await evaluate(
+      `[...document.querySelectorAll('span,a,button')].find((b) => b.children.length === 0 && b.textContent.trim() === "100 characters")?.click()`,
+    );
+    await sleep(1000);
+    const text = (
+      await evaluate(
+        `[...document.querySelectorAll("[class*=TextLines] span")].filter((x) => x.children.length === 0).map((x) => ((x.getAttribute("style") || "").includes("special") ? " " : x.textContent)).join("")`,
+      )
+    ).result.result.value;
+    for (const ch of [...text].slice(0, 100)) {
+      await send("Input.dispatchKeyEvent", { type: "keyDown", key: ch, text: ch });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", key: ch });
+      await sleep(60);
+    }
+    await sleep(1500);
+  }
   if (process.env.KEYBR_CLICK) {
     await sleep(500);
     await evaluate(
