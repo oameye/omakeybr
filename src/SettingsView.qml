@@ -413,7 +413,8 @@ FocusScope {
             anchors.right: parent.right
             anchors.rightMargin: 1.5 * root.rem
             anchors.verticalCenter: parent.verticalCenter
-            text: "▾"
+            // keybr's OptionListButton points right while closed.
+            text: "\u25B6"
             color: theme.accentForeground
             font.pixelSize: Math.round(root.rem)
         }
@@ -1502,7 +1503,7 @@ FocusScope {
             KButton {
                 objectName: "resetSettings"
                 text: qsTr("Reset")
-                glyph: "🗑"
+                glyph: "\u2715" // Not the wastebasket emoji, which draws in color.
                 onClicked: resetDialog.open()
             }
             Item { Layout.fillWidth: true }
