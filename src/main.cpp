@@ -12,8 +12,10 @@
 #include <QUrl>
 
 #include "backend.h"
+#include "calendaritem.h"
 #include "chartitem.h"
 #include "keyboardview.h"
+#include "profilemodel.h"
 #include "resultstore.h"
 #include "settings.h"
 #include "textboard.h"
@@ -34,6 +36,7 @@ int main(int argc, char *argv[]) {
     QQuickStyle::setStyle("Material");
     TextBoard::registerQmlType();
     ChartItem::registerQmlType();
+    CalendarItem::registerQmlType();
     KeyboardView::registerQmlType();
 
     // Installed before anything is translated, and every qsTr() binding is
@@ -46,12 +49,14 @@ int main(int argc, char *argv[]) {
     Settings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/omakeybr/settings.json");
     ResultStore store(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/omakeybr/results.bin");
     Backend backend(&settings, &store);
+    ProfileModel profile(&backend);
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
     engine.rootContext()->setContextProperty("translator", &translator);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
+    engine.rootContext()->setContextProperty("profile", &profile);
     engine.rootContext()->setContextProperty("settings", &settings);
     engine.rootContext()->setContextProperty("store", &store);
     engine.load(QUrl("qrc:/Main.qml"));
