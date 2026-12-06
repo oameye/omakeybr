@@ -245,7 +245,6 @@
   "Repeat each word a number of times. Type a word for the first time to develop your muscle memory. Typing the same word consecutively should be easier.": "ทำแต่ละคำซ้ำตามจำนวนครั้งที่กำหนด พิมพ์คำครั้งแรกเพื่อสร้างความจำของกล้ามเนื้อ การพิมพ์คำเดิมติดต่อกันควรง่ายขึ้น",
   "Repeat each word:": "ทำแต่ละคำซ้ำ:",
   "Reset": "รีเซ็ต",
-  "Reset settings": "รีเซ็ตการตั้งค่า",
   "Reset settings?": "รีเซ็ตการตั้งค่าหรือไม่",
   "Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.": "ผลลัพธ์ถูกเก็บในรูปแบบที่ keybr.com ส่งออก ดังนั้นไฟล์จากหน้าโปรไฟล์ของคุณที่นั่นนำเข้าที่นี่ได้ และไฟล์ที่เขียนที่นี่นำเข้าที่นั่นได้ ผลลัพธ์ที่เก็บไว้แล้วจะถูกข้าม",
   "Score": "คะแนน",

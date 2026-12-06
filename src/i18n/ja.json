@@ -245,7 +245,6 @@
   "Repeat each word a number of times. Type a word for the first time to develop your muscle memory. Typing the same word consecutively should be easier.": "それぞれの単語を何度も繰り返しましょう。最初に単語を入力して、感覚を鍛えましょう。同じ単語を続けて入力していくと、簡単になっていくはずです。",
   "Repeat each word:": "各単語を繰り返す:",
   "Reset": "リセット",
-  "Reset settings": "設定をリセット",
   "Reset settings?": "設定をリセットしますか?",
   "Results are kept in the format keybr.com exports, so the file from your profile page there imports here, and the file written here imports there. Results already stored are skipped.": "結果は keybr.com がエクスポートする形式で保存されるため、そちらのプロフィールページのファイルはここにインポートでき、ここで書き出したファイルもそちらにインポートできます。すでに保存済みの結果はスキップされます。",
   "Score": "スコア",
