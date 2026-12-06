@@ -39,3 +39,10 @@ install(TARGETS omakeybr RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/omakeybr.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/omakeybr.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/omakeybr)
+
+# Persistence, statistics and settings; they run offscreen with temporary
+# files, never the user's.
+add_executable(storage_tests tests/storage_tests.cpp src/resources.qrc data/data.qrc data/sounds.qrc)
+target_link_libraries(storage_tests PRIVATE omakeybr_core Qt6::Test)
+add_test(NAME storage_tests COMMAND storage_tests)
+set_tests_properties(storage_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)

@@ -17,3 +17,30 @@ npx --yes esbuild@0.25 "$here/fixtures/generate.ts" --bundle --platform=node --f
   --log-level=warning --outfile="$out/generate.mjs"
 node "$out/generate.mjs" "$src" "$here/../tests/fixtures/upstream.json"
 echo "wrote tests/fixtures/upstream.json"
+
+# The storage fixtures run upstream's result file writer and statistics. Its
+# lesson files import settings that drag in the whole content tree, so a copy
+# of the three it needs sits beside a stub settings.ts.
+lesson="$out/lesson"
+mkdir -p "$lesson"
+for f in dailygoal learningrate learningsession; do cp "$src/packages/keybr-lesson/lib/$f.ts" "$lesson/$f.ts"; done
+cp "$here/fixtures/storage-lesson-settings-stub.ts" "$lesson/settings.ts"
+echo 'export type Target = { readonly targetSpeed: number };' > "$lesson/target.ts"
+npx --yes esbuild@0.25 "$here/fixtures/storage.ts" --bundle --platform=node --format=esm \
+  --alias:@keybr/keyboard="$here/fixtures/storage-keyboard-stub.ts" \
+  --alias:@keybr/result="$here/fixtures/storage-result-stub.ts" \
+  --alias:@keybr/result/lib="$src/packages/keybr-result/lib" \
+  --alias:@keybr/textinput="$here/fixtures/storage-textinput-stub.ts" \
+  --alias:@keybr/textinput/lib="$src/packages/keybr-textinput/lib" \
+  --alias:@keybr/lesson-storage="$lesson" \
+  --alias:@keybr/rand="$src/packages/keybr-rand/lib/index.ts" \
+  --alias:@keybr/binary="$src/packages/keybr-binary/lib/index.ts" \
+  --alias:@keybr/unicode="$src/packages/keybr-unicode/lib/index.ts" \
+  --alias:@keybr/lang="$src/packages/keybr-lang/lib/index.ts" \
+  --alias:@keybr/lang/lib="$src/packages/keybr-lang/lib" \
+  --alias:@keybr/math="$src/packages/keybr-math" \
+  --alias:@keybr/result-io="$src/packages/keybr-result-io" \
+  --alias:@keybr/settings="$src/packages/keybr-settings" \
+  --log-level=warning --outfile="$out/storage.mjs"
+node "$out/storage.mjs" "$here/../tests/fixtures/storage.json" "$here/../tests/fixtures/upstream_results.bin"
+echo "wrote tests/fixtures/storage.json and upstream_results.bin"
