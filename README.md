@@ -4,6 +4,8 @@ An offline typing tutor for Omarchy: a native C++/Qt Quick port of
 [keybr.com](https://github.com/aradzie/keybr.com). It follows the Omarchy theme
 and language live.
 
+![Omakeybr practising the first six letters](share/screenshot.png)
+
 The lesson begins with the six most frequent letters. A new letter unlocks once
 every letter already in the lesson reaches the target speed (35 wpm by default).
 Each lesson focuses on the weakest letter, using real words when enough of them
