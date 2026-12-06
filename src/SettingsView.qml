@@ -184,7 +184,7 @@ FocusScope {
         ColumnLayout {
             id: body
             x: root.rem
-            y: fieldSet.legendHeight + 1.3 * root.rem
+            y: fieldSet.legendHeight + 1.1 * root.rem
             width: parent.width - 2 * root.rem
             spacing: 2 * root.rem
         }
@@ -931,6 +931,9 @@ FocusScope {
             // Common words.
             ColumnLayout {
                 Layout.fillWidth: true
+                // A row of values ends it, which keybr follows by a field
+                // list's margin rather than an explanation's.
+                Layout.bottomMargin: -0.6 * root.rem
                 visible: root.lessonType === "wordlist"
                 spacing: root.rem
                 FieldRow {
@@ -949,9 +952,28 @@ FocusScope {
                 // 1.5 lines, 10em tall, 1rem and 0.5rem of padding, on
                 // --primary-l1 with a --primary-d1 border.
                 ScrollView {
+                    id: wordListView
                     Layout.fillWidth: true
                     Layout.preferredHeight: Math.round(10 * 0.85 * root.rem)
+                    // The textarea's scrollbar takes its width from the text,
+                    // as a browser's classic one does.
                     contentWidth: availableWidth
+                    ScrollBar.vertical: ScrollBar {
+                        id: wordListBar
+                        parent: wordListView
+                        x: wordListView.width - width - 1
+                        y: 1
+                        height: wordListView.height - 2
+                        width: Math.round(1.6 * root.rem)
+                        policy: ScrollBar.AlwaysOn
+                        padding: Math.round(0.4 * root.rem)
+                        contentItem: Rectangle {
+                            implicitWidth: Math.round(0.8 * root.rem)
+                            radius: width / 2
+                            color: root.fg
+                        }
+                        background: Item {}
+                    }
                     TextArea {
                         objectName: "wordListText"
                         readOnly: true
@@ -960,7 +982,7 @@ FocusScope {
                         color: root.fg
                         font.pixelSize: Math.round(0.85 * root.rem)
                         leftPadding: root.rem
-                        rightPadding: root.rem
+                        rightPadding: root.rem + wordListBar.width
                         topPadding: Math.round(0.5 * root.rem)
                         bottomPadding: Math.round(0.5 * root.rem)
                         background: Rectangle {
@@ -968,16 +990,16 @@ FocusScope {
                             border.color: theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05)
                         }
                         // Rich text only for the line height, which a
-                        // TextEdit has no property for. Qt takes it as a share
-                        // of the font's line spacing, 1.362 em for Open Sans,
-                        // so 110% is CSS's 1.5 em.
+                        // TextEdit has no property for: 1.5 times keybr's
+                        // 0.85rem, in pixels.
                         textFormat: TextEdit.RichText
-                        text: "<p style=\"line-height:110%\">" + root.escapeHtml(catalog.wordListText) + "</p>"
+                        text: "<p style=\"line-height:" + Math.round(1.275 * root.rem) + "px\">" + root.escapeHtml(catalog.wordListText) + "</p>"
                     }
                 }
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 2 * root.rem
+                    Layout.topMargin: Math.round(0.2 * root.rem)
+                    spacing: root.rem
                     Stat { name: qsTr("Unique words:"); value: catalog.wordListStats.count.toLocaleString(Qt.locale(), 'f', 0) }
                     Stat { name: qsTr("Average word length:"); value: catalog.wordListStats.average.toLocaleString(Qt.locale(), 'f', 2) }
                 }
@@ -1308,7 +1330,8 @@ FocusScope {
                     Layout.fillWidth: true
                     Layout.maximumWidth: 60 * root.rem
                     Layout.alignment: Qt.AlignHCenter
-                    spacing: 0.4 * root.rem
+                    Layout.topMargin: 0.4 * root.rem
+                    spacing: 0.6 * root.rem
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: root.rem
@@ -1359,7 +1382,7 @@ FocusScope {
                     // as markup.
                     TextBoard {
                         Layout.fillWidth: true
-                        Layout.topMargin: root.rem
+                        Layout.topMargin: 0.6 * root.rem
                         objectName: "previewText"
                         chars: catalog.previewChars
                         font.family: catalog.textFont.family
