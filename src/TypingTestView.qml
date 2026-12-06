@@ -83,11 +83,11 @@ FocusScope {
         objectName: "typingSurface"
         anchors.fill: parent
         focus: true
-        onCommitted: text => { if (root.typingEnabled) typingTest.inputText(text) }
+        onCommitted: text => { if (root.typingEnabled && !settingsPage.visible) typingTest.inputText(text) }
     }
 
     Keys.onPressed: event => {
-        if (root.typingEnabled)
+        if (root.typingEnabled && !settingsPage.visible)
             event.accepted = typingTest.keyPressed(event.key, event.text, event.modifiers, event.nativeScanCode, event.isAutoRepeat)
     }
     Keys.onReleased: event => typingTest.keyReleased(event.key, event.nativeScanCode, event.isAutoRepeat)
@@ -112,11 +112,14 @@ FocusScope {
     // a few rem below them, the status bar under the lines.
     ColumnLayout {
         id: page
-        visible: !root.finished
+        visible: !root.finished && !settingsPage.visible
         width: Math.min(parent.width - 2 * win.rem, 58 * win.rem)
+        // Upstream's 60rem text box is centered in a column that leaves the
+        // lines 1.2rem further left than a plain centered 58rem column.
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: -1.2 * win.rem
         anchors.top: parent.top
-        anchors.topMargin: 4 * win.rem
+        anchors.topMargin: 1.7 * win.rem
         anchors.bottom: parent.bottom
         anchors.bottomMargin: win.rem
         spacing: 0
@@ -125,6 +128,7 @@ FocusScope {
         RowLayout {
             objectName: "toolbar"
             Layout.alignment: Qt.AlignHCenter
+            Layout.leftMargin: 0.6 * win.rem
             spacing: 0
             // A running test keeps its settings.
             enabled: typingTest.state !== "running"
@@ -164,19 +168,19 @@ FocusScope {
             }
             Text {
                 Layout.leftMargin: 1.5 * win.rem
-                text: "\u26ED"
-                color: win.nameColor
+                text: "\u2699\uFE0E"
+                color: win.valueColor
                 font.pixelSize: Math.round(1.8 * win.rem)
                 MouseArea {
                     anchors.fill: parent
                     anchors.margins: -win.rem / 2
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: sourcePopup.opened ? sourcePopup.close() : sourcePopup.open()
+                    onClicked: settingsPage.opened ? settingsPage.close() : settingsPage.open()
                 }
             }
         }
 
-        Item { Layout.preferredHeight: 8 * win.rem; Layout.maximumHeight: 8 * win.rem; Layout.minimumHeight: 8 * win.rem }
+        Item { Layout.preferredHeight: 9.8 * win.rem; Layout.maximumHeight: 9.8 * win.rem; Layout.minimumHeight: 9.8 * win.rem }
 
         // The lines being typed, then the status bar.
         ColumnLayout {
@@ -197,7 +201,7 @@ FocusScope {
                         id: line
                         required property int index
                         width: lines.width
-                        height: Math.round(1.5 * board.font.pixelSize) + 1
+                        height: Math.round(1.2 * board.font.pixelSize) + 1
                         TextBoard {
                             id: board
                             y: Math.round((parent.height - 1 - implicitHeight) / 2)
@@ -207,8 +211,8 @@ FocusScope {
                             font.family: catalog.textFont.family
                             font.weight: catalog.textFont.weight
                             font.italic: catalog.textFont.italic
-                            // Fits the 55 columns of a line, so a line is one row.
-                            font.pixelSize: Math.floor(Math.min(2 * win.rem, lines.width / (55 * 0.62)))
+                            // 2rem and unwrapped as upstream, so a long line overflows the column.
+                            font.pixelSize: Math.round(2 * win.rem)
                             textColor: win.valueColor
                             hitColor: win.hitColor
                             missColor: win.errorColor
@@ -237,14 +241,14 @@ FocusScope {
                 Layout.fillWidth: true
                 Layout.topMargin: 0.8 * win.rem
                 Layout.preferredHeight: 1.8 * win.rem
-                color: win.mix(theme.background, theme.accent, 0.15)
+                color: win.lighten(theme.background, 0.03)
                 Rectangle {
                     objectName: "progressBar"
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     width: parent.width * Math.max(0, Math.min(1, typingTest.progress))
-                    color: win.mix(theme.background, theme.accent, 0.4)
+                    color: win.darken(theme.background, 0.05)
                 }
                 Text {
                     objectName: "remaining"
@@ -286,31 +290,28 @@ FocusScope {
         view: root
     }
 
-    // keybr's settings screen, from the gear.
-    Popup {
-        id: sourcePopup
+    // keybr's settings screen, from the gear: a page of its own in place of
+    // the test, 70rem wide, closed by its Done button.
+    Flickable {
+        id: settingsPage
         objectName: "sourcePopup"
-        parent: page
-        x: Math.round((page.width - width) / 2)
-        y: 3 * win.rem
-        width: Math.min(root.width - 2 * win.rem, 44 * win.rem)
-        height: Math.min(implicitHeight, root.height - 5 * win.rem)
-        padding: win.rem
-        modal: false
-        onClosed: root.forceActiveFocus()
-        background: Rectangle {
-            color: win.surfaceColor
-            border.color: win.separatorColor
-            radius: theme.radius
-        }
-        contentItem: ScrollView {
-            contentWidth: availableWidth
-            clip: true
-            TypingTestSettings {
-                width: sourcePopup.availableWidth
-                test: typingTest
-                onDone: sourcePopup.close()
-            }
+        readonly property bool opened: visible
+        function open() { visible = true }
+        function close() { visible = false; root.forceActiveFocus() }
+        visible: false
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: settingsForm.implicitHeight + 4 * win.rem
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { }
+        TypingTestSettings {
+            id: settingsForm
+            width: Math.min(settingsPage.width - 2 * win.rem, 70 * win.rem)
+            x: Math.round((settingsPage.width - width) / 2 - 1.2 * win.rem)
+            y: 2 * win.rem
+            test: typingTest
+            onDone: settingsPage.close()
         }
     }
 }
