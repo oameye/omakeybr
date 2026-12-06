@@ -153,10 +153,10 @@ ArticlePage {
         }
         ColumnLayout {
             id: ruleColumn
-            x: 2 * root.u
+            x: 2 * root.u + 1
             // Pixel offsets measured against keybr's own rendering.
             y: 1.6 * root.u + 1
-            width: parent.width - 2 * root.u
+            width: parent.width - 2 * root.u - 1
             spacing: 0
             ArticleText { kind: "h3"; text: rule.title; Layout.topMargin: 1; Layout.bottomMargin: 0 }
             KeySet { confidences: rule.confidences }
