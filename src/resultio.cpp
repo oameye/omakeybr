@@ -1,5 +1,6 @@
 #include "resultio.h"
 
+#include <QDateTime>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -174,11 +175,51 @@ bool histogramFromJson(const QJsonValue &json, Histogram &out) {
     return true;
 }
 
+// A record of keybr's "Download data" file (`Result.toJSON` in
+// keybr-result/lib/result.ts): full field names, the time stamp as an ISO
+// date, and the histogram as a list of samples. Its speed is derived, so it
+// is not read.
+bool resultFromDownload(const QJsonObject &o, Result &out) {
+    if (!o["layout"].isString() || !o["textType"].isString() || !o["timeStamp"].isString()
+        || !isSafeInteger(o["length"]) || !isSafeInteger(o["time"]) || !isSafeInteger(o["errors"])
+        || !o["histogram"].isArray())
+        return false;
+    const QDateTime timeStamp = QDateTime::fromString(o["timeStamp"].toString(), Qt::ISODateWithMs);
+    if (!timeStamp.isValid())
+        return false;
+    Result r;
+    r.layout = fixLegacyLayoutId(o["layout"].toString());
+    r.textType = fixTextTypeId(o["textType"].toString());
+    if (!layoutXid(r.layout) || !textTypeXid(r.textType))
+        return false;
+    r.timeStamp = static_cast<double>(timeStamp.toMSecsSinceEpoch());
+    r.length = static_cast<int>(o["length"].toDouble());
+    r.time = static_cast<int>(o["time"].toDouble());
+    r.errors = static_cast<int>(o["errors"].toDouble());
+    std::vector<Sample> samples;
+    for (const QJsonValue &value : o["histogram"].toArray()) {
+        const QJsonObject sample = value.toObject();
+        const double codePoint = sample["codePoint"].toDouble();
+        if (!isSafeInteger(sample["codePoint"]) || codePoint <= 0 || codePoint > 65535
+            || !isSafeInteger(sample["hitCount"]) || !isSafeInteger(sample["missCount"])
+            || !sample["timeToType"].isDouble() || !std::isfinite(sample["timeToType"].toDouble()))
+            return false;
+        samples.push_back({static_cast<CodePoint>(codePoint), static_cast<int>(sample["hitCount"].toDouble()),
+                           static_cast<int>(sample["missCount"].toDouble()),
+                           static_cast<int>(std::round(sample["timeToType"].toDouble()))});
+    }
+    r.histogram = Histogram(std::move(samples));
+    out = std::move(r);
+    return true;
+}
+
 // `resultFromJson` in legacyjson.ts.
 bool resultFromJson(const QJsonValue &json, Result &out) {
     if (!json.isObject())
         return false;
     const QJsonObject o = json.toObject();
+    if (o.contains("layout"))
+        return resultFromDownload(o, out);
     if (!o["l"].isString() || !o["m"].isString() || !isSafeInteger(o["ts"]) || !isSafeInteger(o["n"])
         || !isSafeInteger(o["t"]) || !isSafeInteger(o["e"]))
         return false;

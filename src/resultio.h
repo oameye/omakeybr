@@ -42,9 +42,10 @@ struct ParseOutcome {
 ParseOutcome parseFile(const QByteArray &data);
 // Records without a header, as `fileChunk` writes them and appends make them.
 ParseOutcome parseRecords(const QByteArray &data);
-// `resultFromJson` in legacyjson.ts over a JSON array of results.
+// A JSON array of results: keybr's legacy records (`resultFromJson` in
+// legacyjson.ts) or those of its "Download data" file, `typing-data.json`.
 ParseOutcome parseLegacyJson(const QByteArray &data);
-// A binary file or, when the content starts with `[`, the legacy JSON.
+// A binary file or, when the content starts with `[`, a JSON array.
 ParseOutcome parseAny(const QByteArray &data);
 
 } // namespace ResultIo

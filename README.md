@@ -19,6 +19,10 @@ quotes). The first key starts the clock, and a report follows with speed,
 accuracy, errors and the speed over time. Like upstream, it does not add to the
 lessons' results.
 
+To bring your history over from keybr.com, press "Download data" at the bottom
+of its profile page, then "Import results" in Omakeybr's settings and pick the
+`typing-data.json` it saved. Results already there are skipped.
+
 ## Shortcuts
 
 | Keys | Action |

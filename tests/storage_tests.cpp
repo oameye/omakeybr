@@ -123,6 +123,7 @@ private slots:
     void readsUpstreamFile();
     void writesWhatUpstreamWrites();
     void legacyJson();
+    void downloadJson();
     void corruptFileIsReported();
     void storeAppends();
     void storeClears();
@@ -231,6 +232,30 @@ void StorageTests::legacyJson() {
     QCOMPARE(parsed.results[0].histogram.get('a')->timeToType, 200);
     QCOMPARE(parsed.results[1].textType, QStringLiteral("natural"));
     QVERIFY(!ResultIo::parseLegacyJson("{").ok());
+}
+
+void StorageTests::downloadJson() {
+    // keybr's "Download data" file, as `JSON.stringify` writes its results.
+    const QByteArray json = R"([
+      {"layout":"en-us","textType":"generated","timeStamp":"2023-11-14T22:13:20.000Z","length":40,"time":12000,
+       "errors":1,"speed":200,"histogram":[{"codePoint":97,"hitCount":5,"missCount":0,"timeToType":200.4},
+       {"codePoint":98,"hitCount":5,"missCount":1,"timeToType":210}]},
+      {"layout":"nonsense","textType":"generated","timeStamp":"2023-11-14T22:13:20.000Z","length":1,"time":1,
+       "errors":0,"speed":60000,"histogram":[]},
+      {"layout":"de-de","textType":"natural","timeStamp":"2023-11-14T22:15:00.000Z","length":40,"time":12000,
+       "errors":0,"speed":200,"histogram":[{"codePoint":97,"hitCount":1,"missCount":0,"timeToType":100}]}
+    ])";
+    const auto parsed = ResultIo::parseAny(json);
+    QVERIFY2(parsed.ok(), qPrintable(parsed.error));
+    QCOMPARE(parsed.results.size(), size_t(2)); // The unknown layout is dropped.
+    QCOMPARE(parsed.results[0].layout, QStringLiteral("en-us"));
+    QCOMPARE(parsed.results[0].textType, QStringLiteral("generated"));
+    QCOMPARE(parsed.results[0].timeStamp, 1700000000000.0);
+    QCOMPARE(parsed.results[0].errors, 1);
+    QCOMPARE(parsed.results[0].histogram.get('a')->timeToType, 200);
+    QCOMPARE(parsed.results[0].histogram.get('b')->missCount, 1);
+    QCOMPARE(parsed.results[1].layout, QStringLiteral("de-de"));
+    QCOMPARE(parsed.results[1].textType, QStringLiteral("natural"));
 }
 
 void StorageTests::corruptFileIsReported() {
