@@ -69,7 +69,11 @@ ApplicationWindow {
     function keybrRootSize(w) {
         return w >= 3840 ? 24 : w >= 2560 ? 18 : w >= 1920 ? 15 : w >= 1600 ? 12 : w >= 1440 ? 11 : w >= 1280 ? 10 : 8
     }
-    readonly property real rem: keybrRootSize(width) * theme.textSize / 12
+    // keybr leaves a full screen window mostly empty, so the page scales up
+    // to fill it: 100rem across fits the 12rem gutter, the 70rem page and
+    // the nav, and 48rem down fits the practice page. keybr's own size is
+    // the floor, for small windows.
+    readonly property real rem: Math.max(keybrRootSize(width), Math.min(width / 100, height / 48)) * theme.textSize / 12
     // keybr's color roles (keybr-themes/lib/themes/palettes.less), with
     // primary as the Omarchy background, secondary as its foreground, and
     // accent and error from its palette.
