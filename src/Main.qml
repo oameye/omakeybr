@@ -73,7 +73,8 @@ ApplicationWindow {
     // to fill it: 100rem across fits the 12rem gutter, the 70rem page and
     // the nav, and 48rem down fits the practice page. keybr's own size is
     // the floor, for small windows.
-    readonly property real rem: Math.max(keybrRootSize(width), Math.min(width / 100, height / 48)) * theme.textSize / 12
+    // Whole pixels keep text and borders on the pixel grid, so they stay sharp.
+    readonly property real rem: Math.round(Math.max(keybrRootSize(width), Math.min(width / 100, height / 48)) * theme.textSize / 12)
     // keybr's color roles (keybr-themes/lib/themes/palettes.less), with
     // primary as the Omarchy background, secondary as its foreground, and
     // accent and error from its palette.

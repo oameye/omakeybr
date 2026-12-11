@@ -18,6 +18,10 @@ int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     app.setApplicationName("omakeybr");
     app.setApplicationVersion("0.1.0");
+    // Qt Quick's default distance field text looks soft next to the rest of
+    // the desktop; native rendering hints glyphs to the pixel grid like a
+    // browser does.
+    QQuickWindow::setTextRenderType(QQuickWindow::NativeTextRendering);
 
     // Matches the window to omakeybr.desktop, so the compositor (Wayland app_id)
     // and the launcher pick up the installed icon. The compiled-in copy covers
