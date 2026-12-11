@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import Omakeybr
 
@@ -60,7 +61,7 @@ ArticlePage {
                 c.stroke()
             }
         }
-        Text {
+        Label {
             anchors.centerIn: parent
             text: box.label
             font.family: win.monoFamily
@@ -102,7 +103,7 @@ ArticlePage {
     }
 
     // keybr's StaticText of an example.
-    component Sample: Text {
+    component Sample: Label {
         Layout.fillWidth: true
         Layout.topMargin: root.u
         Layout.bottomMargin: root.u
@@ -144,7 +145,7 @@ ArticlePage {
             height: width
             radius: width / 2
             color: win.valueColor
-            Text {
+            Label {
                 anchors.centerIn: parent
                 text: rule.number
                 color: theme.background
@@ -182,7 +183,7 @@ ArticlePage {
             focused: parent.focused
             forced: parent.forced
         }
-        Text {
+        Label {
             id: legendText
             Layout.fillWidth: true
             color: win.valueColor
@@ -362,7 +363,7 @@ ArticlePage {
             Layout.fillWidth: true
             Layout.leftMargin: 2 * root.u
             spacing: root.u
-            Text {
+            Label {
                 Layout.preferredWidth: 12 * root.u
                 text: parent.modelData.keys
                 color: theme.accent
@@ -371,7 +372,7 @@ ArticlePage {
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Math.round(1.5 * root.u)
             }
-            Text {
+            Label {
                 Layout.fillWidth: true
                 text: parent.modelData.action
                 color: win.valueColor

@@ -34,7 +34,7 @@ ArticlePage {
             anchors.fill: parent
             color: picker.activeFocus || drop.opened ? root.accentL2 : theme.accent
         }
-        Text {
+        Label {
             anchors.left: parent.left
             anchors.right: arrow.left
             anchors.leftMargin: 1.5 * root.u
@@ -44,7 +44,7 @@ ArticlePage {
             color: theme.accentForeground
             font.pixelSize: Math.round(root.u)
         }
-        Text {
+        Label {
             id: arrow
             anchors.right: parent.right
             anchors.rightMargin: 1.5 * root.u
@@ -93,7 +93,7 @@ ArticlePage {
                     width: ListView.view.width
                     height: 2 * root.u
                     color: index === picker.currentIndex ? root.accentD1 : (ListView.isCurrentItem || rowHover.hovered) ? root.accentL2 : root.accentL1
-                    Text {
+                    Label {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.leftMargin: 1.5 * root.u
@@ -172,7 +172,7 @@ ArticlePage {
             Layout.fillWidth: true
             Layout.bottomMargin: index === 4 ? root.u : 0
             spacing: 0
-            Text {
+            Label {
                 Layout.fillWidth: true
                 text: parent.modelData.name
                 font.bold: true
@@ -181,7 +181,7 @@ ArticlePage {
                 lineHeight: Math.round(1.5 * root.u)
                 font.pixelSize: Math.round(root.u)
             }
-            Text {
+            Label {
                 Layout.fillWidth: true
                 Layout.leftMargin: 2 * root.u
                 text: parent.modelData.text
@@ -198,7 +198,7 @@ ArticlePage {
         Layout.fillWidth: true
         Layout.bottomMargin: root.u
         spacing: root.u
-        Text {
+        Label {
             text: qsTr("Language:")
             color: win.valueColor
             font.pixelSize: Math.round(root.u)
@@ -217,12 +217,12 @@ ArticlePage {
         Layout.topMargin: Math.round(0.3 * root.u)
         Layout.bottomMargin: root.u + Math.round(0.2 * root.u)
         spacing: root.u
-        Text {
+        Label {
             text: qsTr("Alphabet:")
             color: win.valueColor
             font.pixelSize: Math.round(root.u)
         }
-        Text {
+        Label {
             Layout.fillWidth: true
             objectName: "layouts.alphabet"
             text: layoutsModel.alphabet(root.languageId)

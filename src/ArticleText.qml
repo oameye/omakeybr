@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 // One block of an article, with keybr's typography (keybr-themes
@@ -7,7 +8,7 @@ import QtQuick.Layouts
 // which is what the collapsing margins of the style sheet come to: a heading
 // is followed by a larger neighbor margin of 1rem, except h3, whose 0.6rem
 // is not collapsed against a paragraph.
-Text {
+Label {
     property string kind: "p"
     readonly property real u: win.rem
 

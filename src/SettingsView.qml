@@ -67,7 +67,7 @@ FocusScope {
     readonly property int smallSize: Math.round(rem)
     readonly property string monoFamily: win.monoFamily
 
-    component Txt: Text {
+    component Txt: Label {
         color: root.fg
         font.pixelSize: root.labelSize
     }
@@ -80,7 +80,7 @@ FocusScope {
         Layout.fillWidth: true
         Layout.topMargin: 4 * root.rem
         implicitHeight: 3 * root.rem
-        Text {
+        Label {
             id: headingText
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
@@ -142,7 +142,7 @@ FocusScope {
                 c.stroke()
             }
         }
-        Text {
+        Label {
             anchors.centerIn: parent
             text: box.key.label
             font.family: root.monoFamily
@@ -191,7 +191,7 @@ FocusScope {
     }
 
     // keybr's Explainer and Description: smaller, muted, hidden by "Explain settings".
-    component Help: Text {
+    component Help: Label {
         Layout.fillWidth: true
         visible: root.v["prefs.settings.explain"]
         wrapMode: Text.WordWrap
@@ -457,7 +457,7 @@ FocusScope {
             size: 1.8 * root.rem
             color: hover.hovered && button.enabled ? root.accentL2 : theme.accent
         }
-        Text {
+        Label {
             id: label
             visible: button.icon === ""
             anchors.centerIn: parent
@@ -506,7 +506,7 @@ FocusScope {
             anchors.fill: parent
             color: combo.visualFocus || popup.opened ? root.accentL2 : theme.accent
         }
-        Text {
+        Label {
             anchors.left: parent.left
             anchors.right: arrow.left
             anchors.leftMargin: 1.5 * root.rem
@@ -520,7 +520,7 @@ FocusScope {
             font.weight: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].weight : win.font.weight
             font.italic: combo.currentIndex >= 0 && combo.entries[combo.currentIndex].family ? combo.entries[combo.currentIndex].italic : win.font.italic
         }
-        Text {
+        Label {
             id: arrow
             anchors.right: parent.right
             anchors.rightMargin: 1.5 * root.rem
@@ -570,7 +570,7 @@ FocusScope {
                     width: ListView.view.width
                     height: 2 * root.rem
                     color: index === combo.currentIndex ? root.accentD1 : (ListView.isCurrentItem || rowHover.hovered) ? root.accentL2 : root.accentL1
-                    Text {
+                    Label {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.leftMargin: 1.5 * root.rem
@@ -1063,7 +1063,7 @@ FocusScope {
                         width: Math.round(5.8 * root.rem)
                         height: 8 * root.rem
                         color: theme.accent
-                        Text {
+                        Label {
                             anchors.fill: parent
                             anchors.margins: 0.5 * root.rem
                             text: catalog.bookInfo.title || ""
@@ -1200,7 +1200,7 @@ FocusScope {
                 spacing: root.rem
                 // keybr's Para: "Examples:" and the titles as link buttons,
                 // underlined in the text color and parted by commas.
-                Text {
+                Label {
                     objectName: "customExamples"
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
@@ -1220,7 +1220,7 @@ FocusScope {
                         id: customText
                         objectName: "lesson.customText.content"
                         // A plain placeholder: Material's floats up as a label.
-                        Text {
+                        Label {
                             x: customText.leftPadding
                             y: customText.topPadding
                             visible: customText.length === 0 && !customText.preeditText

@@ -871,7 +871,7 @@ FocusScope {
         radius: 0.25 * win.rem
         opacity: enabled ? 1 : 0.5
         color: buttonHover.hovered && enabled ? win.lighten(theme.accent, 0.1) : theme.accent
-        Text {
+        Label {
             id: buttonLabel
             anchors.centerIn: parent
             text: (button.glyph !== "" ? button.glyph + "  " : "") + button.text.toUpperCase()

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 
 // keybr's Button (keybr-widget Button.module.less): an accent box at least
 // 10rem wide and 2rem tall with a small uppercase label.
@@ -20,7 +21,7 @@ Item {
         radius: 0.25 * button.u
         color: (button.activeFocus && !hover.hovered) || (hover.hovered && button.enabled) ? button.accentLight : theme.accent
     }
-    Text {
+    Label {
         id: label
         anchors.centerIn: parent
         width: Math.min(implicitWidth, parent.width - button.u)

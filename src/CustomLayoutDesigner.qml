@@ -34,7 +34,7 @@ ColumnLayout {
             radius: 0.5 * root.u
             color: root.boxColor
             border.color: root.boxBorder
-            Text {
+            Label {
                 id: glyph
                 anchors.centerIn: parent
                 text: info.cell.text
@@ -44,19 +44,19 @@ ColumnLayout {
                      : info.cell.kind === "ligature" ? (theme.colors.blue || "#6666ff") : win.valueColor
             }
         }
-        Text {
+        Label {
             visible: info.label !== ""
             text: info.label
             font: info.valueFont
             color: win.valueColor
         }
-        Text {
+        Label {
             visible: info.cell.code !== ""
             text: info.cell.code
             font: info.valueFont
             color: win.valueColor
         }
-        Text {
+        Label {
             visible: info.cell.kind === "none"
             text: qsTr("Unassigned")
             font: info.valueFont
@@ -78,7 +78,7 @@ ColumnLayout {
     }
 
     // Field.tsx's `size`: a fixed width of 6 or 10 rem.
-    component Name: Text {
+    component Name: Label {
         property real rems: 6
         Layout.preferredWidth: rems * root.u
         color: win.nameColor
@@ -135,7 +135,7 @@ ColumnLayout {
                             height: 2
                             color: theme.background
                         }
-                        Text {
+                        Label {
                             id: label
                             anchors.centerIn: parent
                             text: tab.modelData
@@ -160,7 +160,7 @@ ColumnLayout {
         }
     }
 
-    component Notice: Text {
+    component Notice: Label {
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
         color: win.errorColor
@@ -212,7 +212,7 @@ ColumnLayout {
 
             FieldList {
                 Name { text: qsTr("Id") }
-                Text {
+                Label {
                     objectName: "designer.keyId"
                     text: detailsBox.details.id
                     color: win.valueColor
@@ -271,7 +271,7 @@ ColumnLayout {
                 color: win.surfaceColor
                 Row {
                     anchors.fill: parent
-                    Text {
+                    Label {
                         width: tableView.width * 0.2
                         height: parent.height
                         leftPadding: root.u
@@ -283,7 +283,7 @@ ColumnLayout {
                     }
                     Repeater {
                         model: 4
-                        Text {
+                        Label {
                             required property int index
                             width: tableView.width * 0.2
                             height: parent.height
@@ -304,7 +304,7 @@ ColumnLayout {
                 height: 1.5 * root.u + 1
                 Row {
                     anchors.fill: parent
-                    Text {
+                    Label {
                         width: tableView.width * 0.2
                         height: parent.height
                         leftPadding: root.u
@@ -366,7 +366,7 @@ ColumnLayout {
     // Shift and AltGr level held.
     FieldList {
         Layout.topMargin: root.u
-        Text {
+        Label {
             text: qsTr("Live import:")
             color: win.valueColor
             font.pixelSize: Math.round(root.u)
@@ -379,7 +379,7 @@ ColumnLayout {
             activeFocusOnTab: true
             color: theme.light ? win.lighten(theme.background, 0.03) : win.darken(theme.background, 0.02)
             border.color: activeFocus ? theme.accent : (theme.light ? win.darken(theme.background, 0.05) : win.lighten(theme.background, 0.05))
-            Text {
+            Label {
                 anchors.fill: parent
                 anchors.leftMargin: root.u
                 verticalAlignment: Text.AlignVCenter
@@ -406,14 +406,14 @@ ColumnLayout {
         Row {
             visible: layoutDesigner.liveInput.key !== undefined
             spacing: 0.4 * root.u
-            Text { text: qsTr("Id"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
-            Text { text: layoutDesigner.liveInput.key || ""; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: Math.round(root.u) }
+            Label { text: qsTr("Id"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
+            Label { text: layoutDesigner.liveInput.key || ""; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: Math.round(root.u) }
             Item { width: 0.6 * root.u; height: 1 }
-            Text { text: qsTr("Character"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
+            Label { text: qsTr("Character"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
             CharacterInfo { cell: layoutDesigner.liveInput.cell || ({ kind: "none", text: "", code: "" }); mono: true; anchors.verticalCenter: parent.verticalCenter }
             Item { width: 0.6 * root.u; height: 1 }
-            Text { text: qsTr("Modifier"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
-            Text {
+            Label { text: qsTr("Modifier"); color: win.nameColor; font.pixelSize: Math.round(root.u) }
+            Label {
                 text: layoutDesigner.liveInput.modifier === undefined ? "" : root.modifierName(layoutDesigner.liveInput.modifier)
                 color: win.valueColor
                 font.family: win.monoFamily

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
 // A list item of an article: its marker, then text indented 2rem as keybr's
@@ -34,7 +35,7 @@ RowLayout {
             x: parent.width - 0.8 * u - width
             y: Math.round(parent.height * 0.56 - height / 2)
         }
-        Text {
+        Label {
             visible: !parent.parent.disc
             anchors.right: parent.right
             anchors.rightMargin: Math.round(0.25 * u)
@@ -48,7 +49,7 @@ RowLayout {
             font.pixelSize: Math.round(u)
         }
     }
-    Text {
+    Label {
         id: body
         Layout.fillWidth: true
         color: win.valueColor

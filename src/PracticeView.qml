@@ -176,7 +176,7 @@ FocusScope {
                 c.stroke()
             }
         }
-        Text {
+        Label {
             anchors.centerIn: parent
             text: box.key.label
             font.family: win.monoFamily
@@ -191,7 +191,7 @@ FocusScope {
         id: kd
         property var details
         spacing: 0.4 * root.rem
-        Text {
+        Label {
             visible: kd.details && !kd.details.calibrated
             text: kd.details && kd.details.uncalibrated || ""
             color: win.valueColor
@@ -207,14 +207,14 @@ FocusScope {
                 id: nv
                 required property var modelData
                 spacing: 0.2 * root.rem
-                Text { text: qsTr("%1:").arg(nv.modelData.name); color: win.nameColor; font.pixelSize: root.smallText }
-                Text {
+                Label { text: qsTr("%1:").arg(nv.modelData.name); color: win.nameColor; font.pixelSize: root.smallText }
+                Label {
                     text: nv.modelData.value
                     color: nv.modelData.sign > 0 ? win.moreColor : nv.modelData.sign < 0 ? win.lessColor : win.valueColor
                     font.family: win.monoFamily
                     font.pixelSize: root.smallText
                 }
-                Text {
+                Label {
                     visible: nv.modelData.sign !== 0
                     text: (nv.modelData.sign > 0 ? "\u263A" : "\u2639").repeat(Math.min(3, 1 + (Math.abs(kd.details.rateValue) >= 5 ? 1 : 0) + (Math.abs(kd.details.rateValue) >= 10 ? 1 : 0)))
                     color: nv.modelData.sign > 0 ? win.moreColor : win.lessColor
@@ -233,7 +233,7 @@ FocusScope {
         default property alias content: valueRow.data
         spacing: root.rem
         height: Math.max(valueRow.implicitHeight, Math.round(1.65 * root.rem))
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             width: 10 * root.rem - root.rem
             horizontalAlignment: Text.AlignRight
@@ -264,12 +264,12 @@ FocusScope {
         spacing: 0
         width: Math.max(5 * root.rem, implicitWidth)
         FontMetrics { id: spaceMetrics; font.pixelSize: root.smallText }
-        Text { id: figName; text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
-        Text { anchors.baseline: figName.baseline; leftPadding: spaceMetrics.advanceWidth(" ") + 0.2 * root.rem; text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText }
+        Label { id: figName; text: qsTr("%1:").arg(fig.name); color: win.nameColor; font.pixelSize: root.smallText }
+        Label { anchors.baseline: figName.baseline; leftPadding: spaceMetrics.advanceWidth(" ") + 0.2 * root.rem; text: fig.value; color: win.valueColor; font.family: win.monoFamily; font.pixelSize: root.smallText }
         Row {
             leftPadding: spaceMetrics.advanceWidth(" ")
-            Text { id: openParen; text: "("; font.pixelSize: root.smallText; color: deltaText.color }
-            Text {
+            Label { id: openParen; text: "("; font.pixelSize: root.smallText; color: deltaText.color }
+            Label {
                 id: deltaText
                 anchors.baseline: openParen.baseline
                 text: fig.delta
@@ -277,7 +277,7 @@ FocusScope {
                 font.pixelSize: root.smallText
                 color: fig.trend > 0 ? win.moreColor : fig.trend < 0 ? win.lessColor : win.valueColor
             }
-            Text { anchors.baseline: openParen.baseline; text: ")"; font.pixelSize: root.smallText; color: deltaText.color }
+            Label { anchors.baseline: openParen.baseline; text: ")"; font.pixelSize: root.smallText; color: deltaText.color }
         }
         HoverHandler { id: figHover }
         ToolTip.visible: figHover.hovered
@@ -366,7 +366,7 @@ FocusScope {
                         size: Math.round(1.4 * root.rem)
                         color: theme.accentForeground
                     }
-                    Text {
+                    Label {
                         id: settingsLabel
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Settings")
@@ -455,7 +455,7 @@ FocusScope {
                         key: root.focusedKey || ({ label: "", included: true, focused: false, forced: false, confidence: -1 })
                         anchors.verticalCenter: parent.verticalCenter
                     }
-                    Text {
+                    Label {
                         visible: !root.focusedKey
                         anchors.verticalCenter: parent.verticalCenter
                         color: win.valueColor
@@ -472,7 +472,7 @@ FocusScope {
 
             Row2 {
                 name: qsTr("Accuracy")
-                Text {
+                Label {
                     color: win.valueColor
                     font.pixelSize: root.smallText
                     text: backend.streakText
@@ -484,7 +484,7 @@ FocusScope {
                 visible: backend.dailyGoal > 0
                 Row {
                     spacing: root.rem
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.percent(backend.dailyGoalProgress) + "/" + qsTr("%Ln minutes", "", Math.round(backend.dailyGoal))
                         color: win.valueColor
@@ -543,7 +543,7 @@ FocusScope {
             smoothCaret: root.prefs["textDisplay.caretMovementStyle"] === "smooth"
         }
 
-        Text {
+        Label {
             id: toast
             objectName: "toast"
             anchors.top: board.bottom
@@ -556,7 +556,7 @@ FocusScope {
             Timer { id: toastTimer; interval: 3000; onTriggered: toast.opacity = 0 }
         }
 
-        Text {
+        Label {
             anchors.top: board.bottom
             anchors.topMargin: 3 * root.rem
             width: parent.width
@@ -640,7 +640,7 @@ FocusScope {
                     details: keyPopup.details
                 }
             }
-            Text {
+            Label {
                 width: chart.width
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap

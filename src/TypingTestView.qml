@@ -143,13 +143,13 @@ FocusScope {
                     required property int index
                     readonly property bool active: root.isDuration(modelData)
                     spacing: 0
-                    Text {
+                    Label {
                         visible: mode.index > 0
                         text: " | "
                         color: win.nameColor
                         font.pixelSize: Math.round(win.rem)
                     }
-                    Text {
+                    Label {
                         text: mode.modelData.label
                         color: win.valueColor
                         font.pixelSize: Math.round(win.rem)
@@ -250,7 +250,7 @@ FocusScope {
                     width: parent.width * Math.max(0, Math.min(1, typingTest.progress))
                     color: win.darken(theme.background, 0.05)
                 }
-                Text {
+                Label {
                     objectName: "remaining"
                     anchors.centerIn: parent
                     font.family: win.monoFamily
@@ -266,7 +266,7 @@ FocusScope {
                 }
             }
 
-            Text {
+            Label {
                 Layout.fillWidth: true
                 Layout.topMargin: win.rem
                 horizontalAlignment: Text.AlignHCenter

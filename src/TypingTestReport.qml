@@ -66,7 +66,7 @@ Flickable {
             Layout.preferredHeight: valueText.implicitHeight + 0.4 * win.rem
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                Text {
+                Label {
                     id: valueText
                     text: indicator.value
                     color: win.valueColor
@@ -74,7 +74,7 @@ Flickable {
                     font.pixelSize: Math.round(5 * win.rem)
                     font.bold: true
                 }
-                Text {
+                Label {
                     anchors.baseline: valueText.baseline
                     text: indicator.unit
                     color: win.valueColor
@@ -89,7 +89,7 @@ Flickable {
                 color: win.separatorColor
             }
         }
-        Text {
+        Label {
             Layout.alignment: Qt.AlignHCenter
             text: indicator.name
             color: win.nameColor
@@ -104,13 +104,13 @@ Flickable {
         property string value
         implicitWidth: nameText.width + 0.2 * win.rem + valueText.width
         implicitHeight: Math.max(nameText.height, valueText.height)
-        Text {
+        Label {
             id: nameText
             text: parent.name
             color: win.nameColor
             font.pixelSize: Math.round(win.rem)
         }
-        Text {
+        Label {
             id: valueText
             anchors.baseline: nameText.baseline
             x: nameText.width + 0.2 * win.rem
@@ -121,7 +121,7 @@ Flickable {
         }
     }
 
-    component Para: Text {
+    component Para: Label {
         Layout.alignment: Qt.AlignHCenter
         Layout.maximumWidth: 50 * win.rem
         horizontalAlignment: Text.AlignHCenter

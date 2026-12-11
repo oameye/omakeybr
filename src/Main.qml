@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
+import QtCore
 
 ApplicationWindow {
     id: win
@@ -12,8 +13,9 @@ ApplicationWindow {
     visible: true
     title: "Omakeybr"
     color: theme.background
-    // keybr's interface font; the bundled files load in AppContext.
-    font.family: "Open Sans"
+    // keybr's interface font, from its font menu; the bundled files load in
+    // AppContext.
+    font.family: currentFont.family
 
     Material.theme: theme.light ? Material.Light : Material.Dark
     Material.accent: theme.accent
@@ -109,7 +111,49 @@ ApplicationWindow {
     readonly property color separatorColor: mix(theme.background, theme.foreground, 0.12)
     // keybr's --value-font-family, for numbers and labels; the practice text
     // follows `catalog.textFont` instead.
-    readonly property string monoFamily: "Ubuntu Mono"
+    readonly property string monoFamily: currentFont.value
+
+    // keybr's font menu (keybr-themes/lib/themes/themes.ts): each choice sets
+    // the interface font and the font of values (keybr-themes/lib/fonts/index.less).
+    readonly property var fonts: [
+        { id: "open-sans", name: "Open Sans", family: "Open Sans", value: "Ubuntu Mono" },
+        { id: "roboto", name: "Roboto", family: "Roboto", value: "Roboto Mono" },
+        { id: "rubik", name: "Rubik", family: "Rubik", value: "Rubik" },
+        { id: "shantell-sans", name: "Shantell Sans", family: "Shantell Sans", value: "Shantell Sans" },
+        { id: "spectral", name: "Spectral", family: "Spectral", value: "Spectral" },
+        { id: "nunito", name: "Nunito", family: "Nunito", value: "Nunito" },
+        { id: "ubuntu", name: "Ubuntu", family: "Ubuntu", value: "Ubuntu Mono" },
+        { id: "cormorant", name: "Cormorant", family: "Cormorant", value: "Cormorant" },
+        { id: "sans-serif", name: "sans-serif", family: "sans-serif", value: "sans-serif" },
+        { id: "serif", name: "serif", family: "serif", value: "serif" },
+        { id: "monospace", name: "monospace", family: "monospace", value: "monospace" },
+        { id: "cursive", name: "cursive", family: "cursive", value: "cursive" }
+    ]
+    readonly property var currentFont: fonts.find(f => f.id === themePrefs.font) ?? fonts[0]
+    // keybr keeps its theme apart from the settings, so a settings reset
+    // leaves the font as it is.
+    Settings {
+        id: themePrefs
+        location: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/omakeybr/theme.conf"
+        property string font: "open-sans"
+    }
+
+    // keybr's IconButton: a 2rem square around a 1.8rem icon in the accent.
+    component NavIconButton: Item {
+        id: navButton
+        property alias kind: navIcon.kind
+        signal clicked
+        width: 2 * win.rem
+        height: width
+        ControlIcon {
+            id: navIcon
+            anchors.centerIn: parent
+            size: Math.round(1.8 * win.rem)
+            color: navButtonHover.hovered ? win.lighten(theme.accent, 0.1) : theme.accent
+        }
+        HoverHandler { id: navButtonHover; cursorShape: Qt.PointingHandCursor }
+        TapHandler { onTapped: navButton.clicked() }
+    }
 
     Item {
         anchors.fill: parent
@@ -174,6 +218,72 @@ ApplicationWindow {
             anchors.margins: win.rem
             width: 10 * win.rem
 
+            // keybr's ThemeSwitcher, a 3rem row above the pages. Its color
+            // menu is left out: the colors are the Omarchy theme's.
+            Item {
+                width: nav.width
+                height: 3 * win.rem
+                Row {
+                    anchors.centerIn: parent
+                    NavIconButton {
+                        id: fontButton
+                        objectName: "fontButton"
+                        kind: "font"
+                        onClicked: fontMenu.opened ? fontMenu.close() : fontMenu.open()
+
+                        // keybr's theme Menu: 2rem rows with 1.5rem inside, at
+                        // most 20rem tall, 1rem below its button.
+                        Popup {
+                            id: fontMenu
+                            objectName: "fontMenu"
+                            x: Math.round((fontButton.width - width) / 2)
+                            y: fontButton.height + win.rem
+                            width: win.fonts.reduce((w, f) => Math.max(w, fontMetrics.advanceWidth(f.name)), 0) + 3 * win.rem
+                            height: Math.min(20 * win.rem, fontList.contentHeight)
+                            padding: 0
+                            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+                            FontMetrics { id: fontMetrics; font.family: win.font.family; font.pixelSize: Math.round(win.rem) }
+                            background: Rectangle { color: win.lighten(theme.accent, 0.12) }
+                            contentItem: ListView {
+                                id: fontList
+                                clip: true
+                                model: win.fonts
+                                boundsBehavior: Flickable.StopAtBounds
+                                onVisibleChanged: if (visible) positionViewAtIndex(win.fonts.indexOf(win.currentFont), ListView.Contain)
+                                delegate: Rectangle {
+                                    id: fontRow
+                                    required property var modelData
+                                    readonly property bool selected: modelData.id === win.currentFont.id
+                                    width: ListView.view.width
+                                    height: 2 * win.rem
+                                    color: selected ? Qt.darker(theme.accent, 1.2) : fontRowHover.hovered ? win.lighten(theme.accent, 0.25) : "transparent"
+                                    Label {
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 1.5 * win.rem
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        text: fontRow.modelData.name
+                                        color: theme.accentForeground
+                                        font.pixelSize: Math.round(win.rem)
+                                    }
+                                    HoverHandler { id: fontRowHover; cursorShape: Qt.PointingHandCursor }
+                                    TapHandler {
+                                        onTapped: {
+                                            themePrefs.font = fontRow.modelData.id
+                                            fontMenu.close()
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    NavIconButton {
+                        objectName: "fullscreenButton"
+                        kind: win.visibility === Window.FullScreen ? "exitFullscreen" : "fullscreen"
+                        onClicked: win.visibility === Window.FullScreen ? win.showNormal() : win.showFullScreen()
+                    }
+                }
+            }
+
             Repeater {
                 model: [
                     { label: qsTr("Practice"), icon: "\u2328", view: 0 },
@@ -192,7 +302,6 @@ ApplicationWindow {
                     color: active ? win.surfaceColor : "transparent"
 
                     Rectangle {
-                        visible: navItem.index > 0
                         width: parent.width
                         height: 1
                         color: win.separatorColor
@@ -202,7 +311,7 @@ ApplicationWindow {
                         anchors.left: parent.left
                         anchors.leftMargin: win.rem
                         spacing: 0.5 * win.rem
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: win.rem
                             horizontalAlignment: Text.AlignHCenter
@@ -210,7 +319,7 @@ ApplicationWindow {
                             color: win.nameColor
                             font.pixelSize: Math.round(win.rem)
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: navItem.modelData.label
                             color: win.valueColor

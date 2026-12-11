@@ -67,6 +67,52 @@ Canvas {
             c.closePath()
             c.fill()
             c.fillRect(16 * u, 6 * u, 2 * u, 12 * u)
+        } else if (kind === "font") {
+            // A large A and a small slanted one beside it, each two legs and
+            // a crossbar, in a 24 unit box.
+            const u = s / 24
+            c.lineCap = "butt"
+            c.lineJoin = "miter"
+            c.lineWidth = 2.5 * u
+            c.beginPath()
+            c.moveTo(2 * u, 20 * u)
+            c.lineTo(7.5 * u, 4 * u)
+            c.lineTo(13 * u, 20 * u)
+            c.moveTo(4.3 * u, 14 * u)
+            c.lineTo(10.7 * u, 14 * u)
+            c.stroke()
+            c.lineWidth = 1.6 * u
+            c.beginPath()
+            c.moveTo(13.5 * u, 21 * u)
+            c.lineTo(19.5 * u, 10 * u)
+            c.lineTo(21 * u, 21 * u)
+            c.moveTo(16 * u, 17 * u)
+            c.lineTo(20.5 * u, 17 * u)
+            c.stroke()
+        } else if (kind === "fullscreen" || kind === "exitFullscreen") {
+            // Four arrows along the diagonals, out to the corners, or in from
+            // them to the middle, in a 24 unit box.
+            const u = s / 24
+            c.lineWidth = 2 * u
+            c.lineCap = "butt"
+            for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+                // The head's tip, and the end of the shaft at the other side.
+                const tip = kind === "fullscreen" ? 9 : 2.5
+                const tail = kind === "fullscreen" ? 2.5 : 9
+                const tx = 12 + dx * tip, ty = 12 + dy * tip
+                c.beginPath()
+                c.moveTo((12 + dx * tail) * u, (12 + dy * tail) * u)
+                c.lineTo((tx - dx * (kind === "fullscreen" ? 2 : -2)) * u, (ty - dy * (kind === "fullscreen" ? 2 : -2)) * u)
+                c.stroke()
+                // The head: a right triangle whose square corner is the tip.
+                const back = kind === "fullscreen" ? -5 : 5
+                c.beginPath()
+                c.moveTo(tx * u, ty * u)
+                c.lineTo((tx + dx * back) * u, ty * u)
+                c.lineTo(tx * u, (ty + dy * back) * u)
+                c.closePath()
+                c.fill()
+            }
         } else if (kind === "aspect") {
             // A frame with corner marks inside, top left and bottom right.
             const m = s * 0.12, h = s * 0.62

@@ -53,13 +53,13 @@ ColumnLayout {
     readonly property color accentL2: Qt.lighter(theme.accent, 1.25)
     readonly property color accentD1: Qt.darker(theme.accent, 1.2)
 
-    component Name: Text {
+    component Name: Label {
         color: win.nameColor
         font.pixelSize: Math.round(win.rem)
         wrapMode: Text.WordWrap
     }
     // keybr's Explainer: smaller, muted.
-    component Help: Text {
+    component Help: Label {
         Layout.fillWidth: true
         color: root.faint
         font.pixelSize: Math.round(1.1 * win.rem)
@@ -86,7 +86,7 @@ ColumnLayout {
             height: fieldSet.legendHeight
             color: theme.background
         }
-        Text {
+        Label {
             id: legendText
             x: win.rem
             text: fieldSet.legend
@@ -127,7 +127,7 @@ ColumnLayout {
                 visible: radio.checked
             }
         }
-        Text {
+        Label {
             id: label
             x: ring.width + 0.5 * win.rem
             anchors.verticalCenter: parent.verticalCenter
@@ -155,7 +155,7 @@ ColumnLayout {
             color: check.checked ? theme.accent : "transparent"
             border.color: theme.accent
             border.width: Math.max(1, Math.round(0.15 * win.rem))
-            Text {
+            Label {
                 anchors.centerIn: parent
                 text: "\u2713"
                 visible: check.checked
@@ -163,7 +163,7 @@ ColumnLayout {
                 font.pixelSize: Math.round(win.rem)
             }
         }
-        Text {
+        Label {
             id: label
             x: box.width + 0.5 * win.rem
             anchors.verticalCenter: parent.verticalCenter
@@ -185,7 +185,7 @@ ColumnLayout {
             radius: 0.25 * win.rem
             color: hover.hovered ? root.accentL2 : theme.accent
         }
-        Text {
+        Label {
             id: label
             anchors.centerIn: parent
             text: button.text.toUpperCase()
@@ -206,7 +206,7 @@ ColumnLayout {
         implicitHeight: 2 * win.rem
         opacity: enabled ? 1 : 0.7
         Rectangle { anchors.fill: parent; color: popup.opened ? root.accentL2 : theme.accent }
-        Text {
+        Label {
             anchors.left: parent.left
             anchors.right: arrow.left
             anchors.leftMargin: 1.5 * win.rem
@@ -216,7 +216,7 @@ ColumnLayout {
             color: theme.accentForeground
             font.pixelSize: Math.round(win.rem)
         }
-        Text {
+        Label {
             id: arrow
             anchors.right: parent.right
             anchors.rightMargin: 1.5 * win.rem
@@ -249,7 +249,7 @@ ColumnLayout {
                     width: ListView.view.width
                     height: 2 * win.rem
                     color: index === combo.currentIndex ? root.accentD1 : rowHover.hovered ? root.accentL2 : root.accentL1
-                    Text {
+                    Label {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.leftMargin: 1.5 * win.rem
@@ -297,7 +297,7 @@ ColumnLayout {
         Rectangle { x: parent.width - 1; width: 1; height: parent.height; color: win.separatorColor }
         Rectangle { width: parent.width; height: 1; color: win.separatorColor }
         Rectangle { y: parent.height - 1; width: parent.width; height: 1; color: win.separatorColor; visible: !tab.active }
-        Text {
+        Label {
             anchors.centerIn: parent
             text: tab.text
             color: tab.active ? theme.foreground : win.mix(theme.foreground, theme.background, 0.4)
@@ -427,7 +427,7 @@ ColumnLayout {
                     visible: root.source === "pseudowords" && (root.info.alphabet ?? "") !== ""
                     spacing: win.rem
                     Name { text: qsTr("Alphabet:") }
-                    Text {
+                    Label {
                         Layout.fillWidth: true
                         text: root.info.alphabet ?? ""
                         color: win.valueColor
@@ -468,7 +468,7 @@ ColumnLayout {
                     Row {
                         spacing: 0.2 * win.rem
                         Name { id: uniqueName; text: qsTr("Unique words:") }
-                        Text {
+                        Label {
                             anchors.baseline: uniqueName.baseline
                             text: root.number(root.info.wordCount ?? 0, 0)
                             color: win.valueColor
@@ -479,7 +479,7 @@ ColumnLayout {
                     Row {
                         spacing: 0.2 * win.rem
                         Name { id: averageName; text: qsTr("Average word length:") }
-                        Text {
+                        Label {
                             anchors.baseline: averageName.baseline
                             text: root.number(root.info.avgWordLength ?? 0, 2)
                             color: win.valueColor

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 
 // keybr's Figure.Legend: one centered line naming what each color of a chart
 // stands for, after an optional `prefix`. keybr's Marker is a 1rem square
@@ -55,7 +56,7 @@ Item {
                     height: width
                     color: modelData.color ?? "transparent"
                 }
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.text
                     color: root.textColor
