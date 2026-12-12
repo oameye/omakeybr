@@ -155,7 +155,7 @@ private:
     Heat heatOf(const QVariantMap &source) const;
     void updateImplicitSize();
     static QPainterPath parseSvgPath(const QString &d);
-    void drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color) const;
+    void drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color, double scale) const;
 
     QString keyAt(const QPointF &position) const;
 

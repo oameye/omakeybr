@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 
 namespace {
 
@@ -224,7 +225,7 @@ void KeyboardView::updateImplicitSize() {
         return;
     setImplicitWidth(m_frameSize.width());
     const qreal w = width() > 0 ? width() : m_frameSize.width();
-    setImplicitHeight(w * m_frameSize.height() / m_frameSize.width());
+    setImplicitHeight(std::round(w * m_frameSize.height() / m_frameSize.width()));
 }
 
 QPainterPath KeyboardView::parseSvgPath(const QString &d) {
@@ -450,29 +451,37 @@ KeyboardView::Heat KeyboardView::heatOf(const QVariantMap &source) const {
     return heat;
 }
 
-void KeyboardView::drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color) const {
+// Draws in device pixels from the key's snapped corner: the font at a whole
+// pixel size and the baseline on a whole pixel, so the label stays sharp.
+void KeyboardView::drawLabel(QPainter *painter, const DrawnLabel &label, const QColor &color, double scale) const {
     QFont font = m_font;
-    font.setPixelSize(label.pixelSize);
+    font.setPixelSize(std::max(1, static_cast<int>(std::lround(label.pixelSize * scale))));
     painter->setFont(font);
     painter->setPen(color);
     const QFontMetricsF metrics(font);
+    const qreal x = label.x * scale, y = label.y * scale;
     const qreal w = metrics.horizontalAdvance(label.text);
-    const qreal left = label.horizontal == 's' ? label.x : label.horizontal == 'm' ? label.x - w / 2 : label.x - w;
-    const qreal top = label.vertical == 't' ? label.y : label.vertical == 'b' ? label.y - metrics.height() : label.y - metrics.height() / 2;
-    painter->drawText(QPointF(left, top + metrics.ascent()), label.text);
+    const qreal left = label.horizontal == 's' ? x : label.horizontal == 'm' ? x - w / 2 : x - w;
+    const qreal top = label.vertical == 't' ? y : label.vertical == 'b' ? y - metrics.height() : y - metrics.height() / 2;
+    painter->drawText(QPointF(std::round(left), std::round(top + metrics.ascent())), label.text);
 }
 
 void KeyboardView::paint(QPainter *painter) {
     if (m_frameSize.width() <= 0 || width() <= 0)
         return;
     const double scale = width() / m_frameSize.width();
+    // The frame and keys go on whole device pixels, so their edges stay sharp
+    // at any size; the pointers and heatmap are round and keep the plain scale.
+    const auto snap = [scale](const QRectF &r) {
+        return QRectF(QPointF(std::round(r.left() * scale), std::round(r.top() * scale)),
+                      QPointF(std::round(r.right() * scale), std::round(r.bottom() * scale)));
+    };
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setRenderHint(QPainter::TextAntialiasing);
-    painter->scale(scale, scale);
     painter->setPen(Qt::NoPen);
     painter->setBrush(m_frameColor);
-    painter->drawRoundedRect(QRectF(QPointF(0, 0), m_frameSize), 10, 10);
+    painter->drawRoundedRect(snap(QRectF(QPointF(0, 0), m_frameSize)), 10 * scale, 10 * scale);
 
     for (const DrawnKey &key : m_keys) {
         const bool depressed = m_depressed.contains(key.id);
@@ -488,17 +497,22 @@ void KeyboardView::paint(QPainter *painter) {
             text = m_depressedTextColor;
         }
 
+        const QRectF rect = snap(key.rect.translated(margin, margin));
         painter->save();
-        painter->translate(margin + key.rect.x(), margin + key.rect.y());
+        painter->translate(rect.topLeft());
         painter->setPen(Qt::NoPen);
         painter->setBrush(fill);
-        if (key.path.isEmpty())
-            painter->drawRect(QRectF(0, 0, key.rect.width(), key.rect.height()));
-        else
+        if (key.path.isEmpty()) {
+            painter->drawRect(QRectF(QPointF(0, 0), rect.size()));
+        } else {
+            painter->save();
+            painter->scale(rect.width() / key.rect.width(), rect.height() / key.rect.height());
             painter->drawPath(key.path);
+            painter->restore();
+        }
         if (key.homing) {
             painter->setBrush(text);
-            painter->drawEllipse(QPointF(key.rect.width() / 2, key.rect.height() - 5), 3, 3);
+            painter->drawEllipse(QPointF(rect.width() / 2, rect.height() - 5 * scale), 3 * scale, 3 * scale);
         }
         for (const DrawnLabel &label : key.labels) {
             QColor color = text;
@@ -508,10 +522,11 @@ void KeyboardView::paint(QPainter *painter) {
                 else if (label.role == DrawnLabel::Ligature)
                     color = m_ligatureTextColor;
             }
-            drawLabel(painter, label, color);
+            drawLabel(painter, label, color, scale);
         }
         painter->restore();
     }
+    painter->scale(scale, scale);
 
     // PointersLayer.tsx: a ring of radius 30 on the key's center, solid for
     // the key and dashed for the Shift or Alt it needs; its color is
