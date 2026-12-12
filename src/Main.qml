@@ -35,6 +35,7 @@ ApplicationWindow {
         { keys: "Ctrl+N", action: qsTr("Skip to a new text") },
         { keys: "Enter", action: qsTr("Start the next typing test, after a report") },
         { keys: "Ctrl+Backspace", action: qsTr("Delete the word") },
+        { keys: "Ctrl+= / Ctrl+- / Ctrl+0", action: qsTr("Make everything bigger, smaller, or the default size") },
         { keys: "F1", action: qsTr("Show or hide the shortcuts") },
         { keys: "Ctrl+Q", action: qsTr("Quit") }
     ]
@@ -48,6 +49,9 @@ ApplicationWindow {
     Shortcut { sequence: "F1"; onActivated: help.opened ? help.close() : help.open() }
     Shortcut { sequence: "Ctrl+?"; onActivated: help.opened ? help.close() : help.open() }
     Shortcut { sequence: "Ctrl+Q"; onActivated: Qt.quit() }
+    Shortcut { sequences: ["Ctrl+=", "Ctrl++"]; onActivated: win.zoomBy(0.1) }
+    Shortcut { sequence: "Ctrl+-"; onActivated: win.zoomBy(-0.1) }
+    Shortcut { sequence: "Ctrl+0"; onActivated: settings.set("ui.zoom", 1) }
     Shortcut { sequence: "Ctrl+R"; enabled: win.currentView === 0; onActivated: backend.resetLesson() }
     Shortcut { sequence: "Ctrl+N"; enabled: win.currentView === 0; onActivated: backend.skipLesson() }
     Shortcut { sequence: "Ctrl+R"; enabled: win.currentView === 1; onActivated: typingTest.restart() }
@@ -74,7 +78,9 @@ ApplicationWindow {
     // the nav, and 48rem down fits the practice page. keybr's own size is
     // the floor, for small windows.
     // Whole pixels keep text and borders on the pixel grid, so they stay sharp.
-    readonly property real rem: Math.round(Math.max(keybrRootSize(width), Math.min(width / 100, height / 48)) * theme.textSize / 12)
+    // ui.zoom is the user's own scale on top, like a browser's zoom.
+    readonly property real rem: Math.round(Math.max(keybrRootSize(width), Math.min(width / 100, height / 48)) * theme.textSize / 12 * settings.values["ui.zoom"])
+    function zoomBy(step) { settings.set("ui.zoom", Math.max(0.5, Math.min(2, Math.round((settings.values["ui.zoom"] + step) * 10) / 10))) }
     // keybr's color roles (keybr-themes/lib/themes/palettes.less), with
     // primary as the Omarchy background, secondary as its foreground, and
     // accent and error from its palette.

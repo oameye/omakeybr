@@ -107,6 +107,8 @@ const std::vector<Settings::Prop> &Settings::props() {
 
         // keybr-result/lib/settings.ts
         choice("ui.speedUnit", "wpm", {"wpm", "wps", "cpm", "cps"});
+        // Omakeybr's own: scales the whole page, like a browser's zoom.
+        number("ui.zoom", 1, 0.5, 2);
 
         // keybr-textinput-sounds/lib/settings.ts
         choice("textInput.playSounds", "none", {"none", "errorsonly", "all", "keysonly"});

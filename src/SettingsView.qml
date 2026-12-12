@@ -1775,6 +1775,18 @@ FocusScope {
                 }
             }
             Help { Layout.topMargin: -root.rem; text: qsTr("For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation.") }
+            FieldRow {
+                label: qsTr("Interface size:")
+                SliderField {
+                    key: "ui.zoom"
+                    factor: 100
+                    from: 50
+                    to: 200
+                    step: 10
+                    valueText: Math.round(root.v["ui.zoom"] * 100) + "%"
+                }
+            }
+            Help { Layout.topMargin: -root.rem; text: qsTr("Makes everything bigger or smaller. Ctrl+= and Ctrl+- do the same, and Ctrl+0 goes back to 100%.") }
             }
 
             FieldSet {

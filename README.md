@@ -33,6 +33,7 @@ of its profile page, then "Import results" in Omakeybr's settings and pick the
 | Ctrl+N | Skip to a new text |
 | Enter | Start the next typing test, after a report |
 | Ctrl+Backspace | Delete the word |
+| Ctrl+=, Ctrl+-, Ctrl+0 | Make everything bigger, smaller, or the default size |
 | F1, Ctrl+? | Show or hide the shortcuts |
 | Ctrl+Q | Quit |
 
